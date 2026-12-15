@@ -35,7 +35,7 @@ for pkg in "${packages[@]}"; do
     for example in $(ls "$examples" | sort -n); do
         n=$((n + 1))
         project="$work/$pkg-$n"
-        dep="$project/deps/Almaju/$pkg@0.0.0"
+        dep="$project/deps/almaju/$pkg@0.0.0"
         mkdir -p "$project/src" "$dep"
         [ -d "$dir/src" ] && cp -R "$dir/src/." "$dep/"
         rm -f "$dep"/*_test.can

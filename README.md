@@ -12,7 +12,7 @@ canon add https://github.com/Almaju/canon-packages//postgres@v0.1.0
 
 `canon add` clones this repository at the tag `postgres@v0.1.0` and
 vendors the `postgres/` folder (after the `//`) under
-`deps/Almaju/postgres@0.1.0/`.
+`deps/almaju/postgres@0.1.0/`.
 A program then imports its names by the package's name
 (`Rows <- postgres`).
 
