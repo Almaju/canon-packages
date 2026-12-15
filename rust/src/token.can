@@ -1,0 +1,5 @@
+Lexeme = String
+
+Line = Int
+
+Token = Kind * Lexeme * Line

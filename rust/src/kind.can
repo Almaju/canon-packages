@@ -1,0 +1,24 @@
+Closing = Unit
+
+Comment = Unit
+
+Documentation = Unit
+
+Identifier = Unit
+
+Kind = Closing
+  + Comment
+  + Documentation
+  + Identifier
+  + Lifetime
+  + Literal
+  + Opening
+  + Punctuation
+
+Lifetime = Unit
+
+Literal = Unit
+
+Opening = Unit
+
+Punctuation = Unit
