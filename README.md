@@ -1,11 +1,40 @@
 # canon-packages
 
-Canon packages that live outside [Canon](https://github.com/Almaju/canon)'s repository, so the language stays small.
-Each top-level folder is one package with its sources under `src/` and its tests beside them (`*_test.can`).
+The packages of [Canon](https://github.com/Almaju/canon) that a program
+can live without: one folder per package, each released by its own tag.
+The index of every package, with its version, install command and an
+example, is at **https://almaju.github.io/canon-packages/**, built from
+these folders.
 
-| Package | What it gives |
-|---|---|
-| `rust/` | Rust source as tokens: `String -> Tokens`, each `Token` a `Kind`, its `Lexeme` and its `Line`. Comments, doc comments, strings, raw strings, chars and lifetimes are told apart, so a rule never matches inside them by accident. |
+```sh
+canon add https://github.com/Almaju/canon-packages/postgres@v0.1.0
+```
 
-Use one by linking or copying its `src/` into a project's `deps/<owner>/<name>@<version>/` and importing what you
-use (`Tokens <- rust`; `canon check --fix` writes the imports). Run a package's tests with `canon test <package>/src`.
+`canon add` clones this repository at the tag `postgres@v0.1.0` and
+vendors the `postgres/` folder under `deps/canon-packages/postgres@0.1.0/`.
+A program then imports its names by the package's name
+(`Rows <- postgres`).
+
+## A package
+
+```
+<name>/
+  README.md       # line 3 is the description; the first ```canon block is the example
+  src/            # Canon sources, and its tests as *_test.can
+  wit/            # optional: the WIT its bindings import
+  components/     # optional: components exporting that WIT, linked at build
+```
+
+Releasing is pushing a tag, `<name>@v<major>.<minor>.<patch>`. The index
+shows the highest tag of each package.
+
+## CI
+
+On every pull request, every push to `main` and every morning, each
+package runs against the latest nightly `canon`: `canon test` on its
+`src/`, and `canon check` on every ```` ```canon ```` block of its README as
+a program that vendored it (```` ```canon,run ```` blocks also run). A
+fragment that is not a whole program is fenced ```` ```text ````.
+`.github/check.sh [name...]` runs the same locally. After a push to `main`
+or a new tag, `site/` — a Canon program — rebuilds the index and GitHub
+Pages publishes it.
