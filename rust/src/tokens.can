@@ -474,7 +474,7 @@ Step => Tokens {
     Step.Scan.Input
         -> Substring(Step.Scan.Position -> From * Step.Next.Lexed.End -> To)
         -> Lexeme
-        -> Token(Step.Next.Lexed.Kind * Step.Scan.Line)
+        -> Token(Step.Next.Lexed.Kind * Step.Scan.Line * Step.Scan.Position -> Offset)
         -> Filed(
             Step.Scan
                 -> Scan(

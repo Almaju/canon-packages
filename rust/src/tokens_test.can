@@ -4,8 +4,6 @@ CharactersAreNotLifetimes = TestResult
 
 DocumentationCommentsAreTheirOwnKind = TestResult
 
-Label = String
-
 NumbersKeepFractionsAndExponents = TestResult
 
 OperatorsAreOneToken = TestResult
@@ -25,69 +23,56 @@ TokensCountLinesInsideStrings = TestResult
 Unit => BlockCommentsNest {
     Sample("/* a /* b */ c */ x")
         -> Shown
-        -> Eq("[comment /* a /* b */ c */ 1][ident x 1]")
+        -> Eq("[comment /* a /* b */ c */ 1][identifier x 1]")
         -> TestResult
 }
 
 Unit => CharactersAreNotLifetimes {
     Sample("&'a str 'x' '\\'' '\\n' 'é'")
         -> Shown
-        -> Eq("[punct & 1][lifetime 'a 1][ident str 1][literal 'x' 1][literal '\\'' 1][literal '\\n' 1][literal 'é' 1]")
+        -> Eq("[punctuation & 1][lifetime 'a 1][identifier str 1][literal 'x' 1][literal '\\'' 1][literal '\\n' 1][literal 'é' 1]")
         -> TestResult
 }
 
 Unit => DocumentationCommentsAreTheirOwnKind {
     Sample("/// a\n//// b\n//! c\n/** d */ /**/ /*! e */")
         -> Shown
-        -> Eq("[doc /// a 1][comment //// b 2][doc //! c 3][doc /** d */ 4][comment /**/ 4][doc /*! e */ 4]")
+        -> Eq("[documentation /// a 1][comment //// b 2][documentation //! c 3][documentation /** d */ 4][comment /**/ 4][documentation /*! e */ 4]")
         -> TestResult
-}
-
-Kind => Label {
-    Kind -> (
-        * Closing { "close" }
-        * Comment { "comment" }
-        * Documentation { "doc" }
-        * Identifier { "ident" }
-        * Lifetime { "lifetime" }
-        * Literal { "literal" }
-        * Opening { "open" }
-        * Punctuation { "punct" }
-    )
 }
 
 Unit => NumbersKeepFractionsAndExponents {
     Sample("1.5e-3 0x1F_u8 1..2 x.0")
         -> Shown
-        -> Eq("[literal 1.5e-3 1][literal 0x1F_u8 1][literal 1 1][punct .. 1][literal 2 1][ident x 1][punct . 1][literal 0 1]")
+        -> Eq("[literal 1.5e-3 1][literal 0x1F_u8 1][literal 1 1][punctuation .. 1][literal 2 1][identifier x 1][punctuation . 1][literal 0 1]")
         -> TestResult
 }
 
 Unit => OperatorsAreOneToken {
     Sample("a::b->c..=d!=e<f>>g")
         -> Shown
-        -> Eq("[ident a 1][punct :: 1][ident b 1][punct -> 1][ident c 1][punct ..= 1][ident d 1][punct != 1][ident e 1][punct < 1][ident f 1][punct > 1][punct > 1][ident g 1]")
+        -> Eq("[identifier a 1][punctuation :: 1][identifier b 1][punctuation -> 1][identifier c 1][punctuation ..= 1][identifier d 1][punctuation != 1][identifier e 1][punctuation < 1][identifier f 1][punctuation > 1][punctuation > 1][identifier g 1]")
         -> TestResult
 }
 
 Unit => PrefixedStringsAreOneLiteral {
     Sample("b\"x\" br#\"y\"# b'z' c\"w\" bar")
         -> Shown
-        -> Eq("[literal b\"x\" 1][literal br#\"y\"# 1][literal b'z' 1][literal c\"w\" 1][ident bar 1]")
+        -> Eq("[literal b\"x\" 1][literal br#\"y\"# 1][literal b'z' 1][literal c\"w\" 1][identifier bar 1]")
         -> TestResult
 }
 
 Unit => RawIdentifiersAreIdentifiers {
     Sample("r#type rust")
         -> Shown
-        -> Eq("[ident r#type 1][ident rust 1]")
+        -> Eq("[identifier r#type 1][identifier rust 1]")
         -> TestResult
 }
 
 Unit => RawStringsEndAtTheirHashes {
     Sample("r#\"a \"b\" c\"#; r\"\\\"")
         -> Shown
-        -> Eq("[literal r#\"a \"b\" c\"# 1][punct ; 1][literal r\"\\\" 1]")
+        -> Eq("[literal r#\"a \"b\" c\"# 1][punctuation ; 1][literal r\"\\\" 1]")
         -> TestResult
 }
 
@@ -106,6 +91,6 @@ Sample => Shown {
 Unit => TokensCountLinesInsideStrings {
     Sample("\"a\nb\" (x)\n}")
         -> Shown
-        -> Eq("[literal \"a\nb\" 1][open ( 2][ident x 2][close ) 2][close } 3]")
+        -> Eq("[literal \"a\nb\" 1][opening ( 2][identifier x 2][closing ) 2][closing } 3]")
         -> TestResult
 }
