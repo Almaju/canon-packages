@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["*@v*"]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the latest nightly canon
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/almaju/canon/main/install.sh | CANON_CHANNEL=nightly sh
+          echo "$HOME/.canon/bin" >> "$GITHUB_PATH"
+      - run: canon --version
+      - name: Every package passes its tests and README examples
+        run: .github/check.sh
+      - name: The site generator checks
+        run: canon check site
+
+  site:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install the latest nightly canon
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/almaju/canon/main/install.sh | CANON_CHANNEL=nightly sh
+          echo "$HOME/.canon/bin" >> "$GITHUB_PATH"
+      - name: Build the package index from the READMEs and tags
+        run: |
+          mkdir -p _site
+          canon run site $(git tag --list '*@v*' --sort=version:refname) > _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploy
+        uses: actions/deploy-pages@v4

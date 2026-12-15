@@ -1,0 +1,103 @@
+Card = Html
+
+Description = String
+
+Example = String
+
+Name = String
+
+Page = Html
+
+Readme = String
+
+Sections = Html
+
+Style = String
+
+Tags = List<String>
+
+Version = String
+
+Name * Readme * Tags => Card {
+    Html(`<section id="{Name}"><h2><a href="#{Name}">{Name}</a> <small>{Name -> Version(Tags)}</small></h2><p>{
+        Readme -> Description
+    }</p><pre class="install"><code>canon add https://github.com/Almaju/canon-packages//{Name}@v{
+        Name -> Version(Tags)
+    }</code></pre><pre><code>{Readme -> Example -> Escaped}</code></pre><p><a href="https://github.com/Almaju/canon-packages/tree/main/{Name}">Source</a></p></section>`)
+}
+
+Folder * Tags => Card {
+    File(`{Folder}/README.md`) -> Read -> (
+        * Err<IoError> { "" }
+        * Ok<Read> {
+            Folder
+                -> Substring(From(3) * Folder -> Length -> To)
+                -> Name
+                -> Card(Read -> String -> Readme * Tags)
+        }
+    )
+}
+
+Readme => Description {
+    Readme -> Lines -> At(3) -> (
+        * None { "" }
+        * Some<String> { String }
+    )
+}
+
+Readme => Example {
+    Readme -> Split(Separator("```canon")) -> At(2) -> (
+        * None { "" }
+        * Some<String> {
+            String -> Split(Separator("\n```")) -> First -> (
+                * None { "" }
+                * Some<String> {
+                    String
+                        -> Substring(
+                            String
+                                -> SplitAt(Separator("\n"))
+                                -> Sum(1)
+                                -> From
+                            * String
+                                -> Length
+                                -> To
+                        )
+                }
+            )
+        }
+    )
+}
+
+Listed * Tags => Page {
+    Listed.Folders
+        -> Mapped((Folder) => Card { Folder -> Card(Tags) })
+        -> Folded(Sections("") * (Card * Sections) => Sections { Sections -> Joined(Card) })
+        -> Page
+}
+
+Sections => Page {
+    Html(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Canon packages</title><style>{
+        Style()
+    }</style></head><body><header><h1>Canon packages</h1><p>Packages for <a href="https://github.com/Almaju/canon">Canon</a>, each a folder of <a href="https://github.com/Almaju/canon-packages">canon-packages</a> released by its own tag.</p></header><main>{Sections}</main></body></html>`)
+}
+
+Unit => Style {
+    "body{font:16px/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#1f2328}h2 small{color:#59636e;font-weight:normal;font-size:.9rem}section{border-top:1px solid #d1d9e0;padding-top:.5rem}pre{background:#f6f8fa;padding:.75rem;overflow-x:auto;border-radius:6px}pre.install{background:#1f2328;color:#f6f8fa}a{color:#0969da}"
+}
+
+Unit => Program {
+    Folder(".")
+        -> Listed?
+        -> Page(Args() -> Tags)
+        -> Print
+    Ok()
+}
+
+Name * Tags => Version {
+    Tags -> Filtered((String) => Bool { String -> StartsWith(`{Name}@v`) }) -> Reversed -> First -> (
+        * None { "unreleased" }
+        * Some<String> {
+            String -> Substring(Name -> Length -> Sum(3) -> From * String -> Length -> To)
+        }
+    )
+}
