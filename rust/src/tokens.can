@@ -1,10 +1,6 @@
-Advanced = Scan
-
 Ahead = Int
 
 Apostrophe = Int
-
-Batch = List<Token>
 
 Block = Int
 
@@ -21,8 +17,6 @@ Digit = Bool
 End = Int
 
 Fence = Int
-
-Filed = Scan * Token
 
 Found = List<Token>
 
@@ -64,7 +58,7 @@ Rest = Int
 
 Run = Int
 
-Scan = Batch * Found * Input * Line * Position
+Scan = Found * Input * Line * Position
 
 Slash = Cursor
 
@@ -79,26 +73,6 @@ Tokens = List<Token>
 Word = Int
 
 Wordy = Bool
-
-Filed => Advanced {
-    Filed.Scan.Batch -> Length -> Lt(256) -> (
-        * False {
-            Filed.Scan
-                -> Scan(
-                    List(Filed.Token) -> Batch
-                    * Filed.Scan.Found
-                        -> Joined(Filed.Scan.Batch)
-                        -> Found
-                )
-                -> Advanced
-        }
-        * True {
-            Filed.Scan
-                -> Scan(Filed.Scan.Batch -> Appended(Filed.Token) -> Batch)
-                -> Advanced
-        }
-    )
-}
 
 Cursor => Apostrophe {
     Ahead(0) -> Peek(Cursor) -> Code -> (
@@ -471,37 +445,35 @@ Cursor => Run {
 }
 
 Step => Tokens {
-    Step.Scan.Input
-        -> Substring(Step.Scan.Position -> From * Step.Next.Lexed.End -> To)
-        -> Lexeme
-        -> Token(Step.Next.Lexed.Kind * Step.Scan.Line * Step.Scan.Position -> Offset)
-        -> Filed(
-            Step.Scan
-                -> Scan(
-                    Breaks(0)
-                        -> Tally(
-                            Step.Scan.Position -> Cursor(Step.Scan.Input)
-                            * Step.Next.Lexed.End
+    Step.Scan
+        -> Scan(
+            Step.Scan.Found
+                -> Appended(
+                    Step.Scan.Input
+                        -> Substring(Step.Scan.Position -> From * Step.Next.Lexed.End -> To)
+                        -> Lexeme
+                        -> Token(
+                            Step.Next.Lexed.Kind
+                            * Step.Scan.Line
+                            * Step.Scan.Position -> Offset
                         )
-                        -> Breaks
-                        -> Sum(Step.Scan.Line.Int)
-                        -> Line
-                    * Step.Next.Lexed.End
-                        -> Sum(1)
-                        -> Position
                 )
+                -> Found
+            * Breaks(0)
+                -> Tally(Step.Scan.Position -> Cursor(Step.Scan.Input) * Step.Next.Lexed.End)
+                -> Breaks
+                -> Sum(Step.Scan.Line.Int)
+                -> Line
+            * Step.Next.Lexed.End
+                -> Sum(1)
+                -> Position
         )
-        -> Advanced
         -> Tokens
-}
-
-Advanced => Tokens {
-    Advanced.Scan -> Tokens
 }
 
 Scan => Tokens {
     Ahead(0) -> Peek(Scan.Position -> Cursor(Scan.Input)) -> Code -> (
-        * 0 { Scan.Found -> Joined(Scan.Batch) -> Tokens }
+        * 0 { Scan.Found -> Tokens }
         * 9 + 13 + 32 { Scan -> Scan(Scan.Position -> Sum(1) -> Position) -> Tokens }
         * 10 {
             Scan
@@ -514,8 +486,8 @@ Scan => Tokens {
 
 String => Tokens {
     List()
-        -> Batch
-        -> Scan(List() -> Found * String -> Input * Line(1) * Position(1))
+        -> Found
+        -> Scan(String -> Input * Line(1) * Position(1))
         -> Tokens
 }
 
