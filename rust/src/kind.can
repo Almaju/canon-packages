@@ -15,6 +15,8 @@ Kind = Closing
   + Opening
   + Punctuation
 
+Label = String
+
 Lifetime = Unit
 
 Literal = Unit
@@ -22,3 +24,16 @@ Literal = Unit
 Opening = Unit
 
 Punctuation = Unit
+
+Kind => Label {
+    Kind -> (
+        * Closing { "closing" }
+        * Comment { "comment" }
+        * Documentation { "documentation" }
+        * Identifier { "identifier" }
+        * Lifetime { "lifetime" }
+        * Literal { "literal" }
+        * Opening { "opening" }
+        * Punctuation { "punctuation" }
+    )
+}
