@@ -7,6 +7,15 @@ Unit => MarkdownEscapesInline {
         -> TestResult
 }
 
+MarkdownKeepsWrappedSpansWhole = TestResult
+
+Unit => MarkdownKeepsWrappedSpansWhole {
+    Markdown("A **bold span** that wraps\nonto the next line stays one span.\n\n- item **wrapping\n  its bold** here\n- plain item that wraps\n  onto a second line\n- with a nested list\n  - sub **wrapping\n    its bold** too\n- last\n\n1. ordered **wrapping\n   its bold** here\n2. second\n\n> quote **wrapping\n> its bold** here\n\nafter")
+        -> Html
+        -> Eq("<p>A <strong>bold span</strong> that wraps onto the next line stays one span.</p><ul><li>item <strong>wrapping   its bold</strong> here</li><li>plain item that wraps   onto a second line</li><li>with a nested list<ul><li>sub <strong>wrapping     its bold</strong> too</li></ul></li><li>last</li></ul><ol><li>ordered <strong>wrapping    its bold</strong> here</li><li>second</li></ol><blockquote>quote <strong>wrapping its bold</strong> here</blockquote><p>after</p>")
+        -> TestResult
+}
+
 MarkdownRendersBlockquote = TestResult
 
 Unit => MarkdownRendersBlockquote {
@@ -58,6 +67,15 @@ Unit => MarkdownRendersHeading {
     Markdown("# Hello")
         -> Html
         -> Eq("<h1>Hello</h1>")
+        -> TestResult
+}
+
+MarkdownRendersHeadingsAndEscapesText = TestResult
+
+Unit => MarkdownRendersHeadingsAndEscapesText {
+    Markdown("# Title\nA paragraph with a < b & c > d.\n\n## Section\nSecond paragraph.\n\n### Deep\nDone.")
+        -> Html
+        -> Eq("<h1>Title</h1><p>A paragraph with a &lt; b &amp; c &gt; d.</p><h2>Section</h2><p>Second paragraph.</p><h3>Deep</h3><p>Done.</p>")
         -> TestResult
 }
 
@@ -121,6 +139,15 @@ Unit => MarkdownRendersTable {
     Markdown("| a | b |\n| --- | --- |\n| 1 | 2 |")
         -> Html
         -> Eq("<table><thead><tr><th> a </th><th> b </th></tr></thead><tbody><tr><td> 1 </td><td> 2 </td></tr></tbody></table>")
+        -> TestResult
+}
+
+MarkdownRendersTables = TestResult
+
+Unit => MarkdownRendersTables {
+    Markdown("# Grid\n\n| Lang | Trait |\n|------|-------|\n| Canon | `pure` |\n| Rust | **borrow** |\n\nAfter the table.")
+        -> Html
+        -> Eq("<h1>Grid</h1><table><thead><tr><th> Lang </th><th> Trait </th></tr></thead><tbody><tr><td> Canon </td><td> <code>pure</code> </td></tr><tr><td> Rust </td><td> <strong>borrow</strong> </td></tr></tbody></table><p>After the table.</p>")
         -> TestResult
 }
 
