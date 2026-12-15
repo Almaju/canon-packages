@@ -21,7 +21,7 @@ Version = String
 Name * Readme * Tags => Card {
     Html(`<section id="{Name}"><h2><a href="#{Name}">{Name}</a> <small>{Name -> Version(Tags)}</small></h2><p>{
         Readme -> Description
-    }</p><pre class="install"><code>canon add https://github.com/Almaju/canon-packages/{Name}@v{
+    }</p><pre class="install"><code>canon add https://github.com/Almaju/canon-packages//{Name}@v{
         Name -> Version(Tags)
     }</code></pre><pre><code>{Readme -> Example -> Escaped}</code></pre><p><a href="https://github.com/Almaju/canon-packages/tree/main/{Name}">Source</a></p></section>`)
 }
