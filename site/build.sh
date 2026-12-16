@@ -19,6 +19,11 @@ for dir in */; do
         canon doc "$pkg" >/dev/null
         cp -R "$pkg/build/doc" "_site/$pkg/api"
         rm -rf "$pkg/build"
+        # One site, not two: every reference page leads back to its
+        # package page, and installs the way this repository does.
+        find "_site/$pkg/api" -name '*.html' -exec sed -i \
+            -e "s|<a class=\"brand\" href=\"\([^\"]*\)index.html\">|<a class=\"up\" href=\"\1../\">\&#8592; $pkg</a>\n&|" \
+            -e "s|canon add $pkg<|canon add https://github.com/Almaju/canon-packages//$pkg@v$(cat "$pkg/VERSION")<|" {} +
     fi
 done
 
