@@ -16,6 +16,14 @@ vendors the `postgres/` folder (after the `//`) under
 A program then imports its names by the package's name
 (`Rows <- postgres`).
 
+A program not written in Canon takes a package as a WebAssembly
+component instead, its constructors exported as the WIT interface
+`canon:<name>/<name>` (shown on its page of the index):
+
+```sh
+wkg oci pull ghcr.io/almaju/canon-packages/ansi:0.1.0 -o ansi.wasm
+```
+
 ## A package
 
 ```
@@ -28,8 +36,11 @@ A program then imports its names by the package's name
 ```
 
 Releasing is raising `VERSION` in a pull request: once it merges, CI
-tags that commit `<name>@v<version>`, the tag `canon add` clones. The
-index shows the highest tag of each package.
+tags that commit `<name>@v<version>`, the tag `canon add` clones, and
+`.github/publish.sh` pushes the tag's component to
+`ghcr.io/almaju/canon-packages/<name>:<version>` (its `canon build`
+component, or a component package's own `.wasm`). The index shows the highest tag of
+each package.
 
 ## CI
 

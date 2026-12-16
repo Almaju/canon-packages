@@ -16,9 +16,11 @@ Link = Html
 
 Name = String
 
-Package = Api * Name * Readme * Tags
+Package = Api * Name * Readme * Tags * Wit
 
 Page = Html
+
+Pull = Html
 
 Readme = String
 
@@ -32,9 +34,15 @@ Sheet = Html
 
 Style = String
 
+Tab = Html
+
 Tags = List<String>
 
 Version = String
+
+Wasi = Html
+
+Wit = String
 
 Readme => Body {
     Readme
@@ -75,7 +83,7 @@ Folder * Tags => Card {
             Folder(`{Folder}/src`) -> Listed -> (
                 * Err<IoError> => Bool { False() }
                 * Ok<Listed> => Bool { True() }
-            ) -> Api -> Package(Folder -> Substring(From(3) * Folder -> Length -> To) -> Name * Read -> String -> Readme * Tags) -> Card
+            ) -> Api -> Package(Folder -> Substring(From(3) * Folder -> Length -> To) -> Name * Read -> String -> Readme * Tags * Folder -> Wit) -> Card
         }
     )
 }
@@ -109,8 +117,19 @@ Rows => Page {
     }</script></body></html>`)
 }
 
+Package => Pull {
+    Package.Wit -> Eq("") -> (
+        * False {
+            <div class="install" data-pane="wasi" hidden><code>wkg oci pull ghcr.io/almaju/canon-packages/{Package.Name}:{
+                Package.Name -> Version(Package.Tags)
+            } -o {Package.Name}.wasm</code><button class="copy">Copy</button></div>
+        }
+        * True { "" }
+    )
+}
+
 Unit => Script {
-    "document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})})});var s=document.getElementById('search');if(s){s.addEventListener('input',function(){var q=s.value.toLowerCase();document.querySelectorAll('li.pkg').forEach(function(li){li.hidden=li.dataset.search.toLowerCase().indexOf(q)<0})})}"
+    "document.querySelectorAll('button.tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('button.tab').forEach(function(u){u.classList.toggle('on',u===t)});document.querySelectorAll('.install[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.pane})})});document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})})});var s=document.getElementById('search');if(s){s.addEventListener('input',function(){var q=s.value.toLowerCase();document.querySelectorAll('li.pkg').forEach(function(li){li.hidden=li.dataset.search.toLowerCase().indexOf(q)<0})})}"
 }
 
 String => Segment {
@@ -145,6 +164,35 @@ String => Segment {
     }`)
 }
 
+Package => Sheet {
+    Html(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{Package.Name} · Canon packages</title><style>{
+        Style()
+    }</style></head><body><aside class="side"><a class="up" href="../">&#8592; all packages</a><a class="brand" href="./"><b>&#10033;</b> {Package.Name}</a><div class="sec">Install</div>{
+        Package -> Tab
+    }<div class="install" data-pane="canon"><code>canon add https://github.com/Almaju/canon-packages//{Package.Name}@v{
+        Package.Name -> Version(Package.Tags)
+    }</code><button class="copy">Copy</button></div>{Package -> Pull}<div class="sec">Version</div><p class="side-text">{
+        Package.Name -> Version(Package.Tags)
+    }</p><div class="sec">Links</div><ul class="tree">{Package -> Link}<li><a href="https://github.com/Almaju/canon-packages/tree/main/{Package.Name}">Source</a></li></ul></aside><main class="main readme"><h1><span class="kind">package</span> {Package.Name}</h1><p class="lead">{
+        Package.Readme
+            -> Description
+            -> Escaped
+    }</p>{Package.Readme -> Body}{Package -> Wasi}</main><script>{Script()}</script></body></html>`)
+}
+
+Unit => Style {
+    ":root{--bg:#0a0a0a;--panel:#0e0e0f;--fg:#ededed;--body:#c9c9cf;--dim:#63636b;--line:#1e1e21;--line-hi:#2c2c31;--accent:#e8a24b;--t:#8ad4c0;--s:#a9c181;--n:#d699b6;--o:#e8a24b;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace}@media (prefers-color-scheme:light){:root{--bg:#fdfdfc;--panel:#f5f5f2;--fg:#16161a;--body:#33333a;--dim:#77777f;--line:#e4e4e0;--line-hi:#d4d4cf;--accent:#9a6a10;--t:#1f7a64;--s:#4d7a1f;--n:#9a3f84;--o:#9a6a10}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased;display:grid;grid-template-columns:17rem minmax(0,1fr)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}code,pre{font-family:var(--mono)}.side{border-right:1px solid var(--line);padding:22px 14px 40px;height:100vh;position:sticky;top:0;overflow-y:auto;scrollbar-width:thin}.brand{display:block;font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.04em;color:var(--fg);padding:4px 10px 16px}.brand b{color:var(--accent);margin-right:.4em}.up{display:block;padding:0 10px 8px;font-size:12.5px;color:var(--dim)}.search{width:100%;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font:13px/1.4 var(--sans);outline:none}.search::placeholder{color:var(--dim)}.search:focus{border-color:var(--accent)}.sec{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:18px 0 5px;padding:0 10px}.tree{list-style:none;margin:0;padding:0}.tree li{margin:1px 0}.tree a{display:block;border-radius:6px;padding:5px 10px;color:var(--dim);font-size:13.5px}.tree a:hover{color:var(--fg);background:rgba(127,127,127,.12);text-decoration:none}.side-text{margin:0;padding:0 10px;color:var(--fg);font-size:13.5px}.install{display:flex;align-items:center;gap:8px;margin:0 2px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 8px 7px 10px}.install code{flex:1;word-break:break-all;font-size:11.5px;color:var(--fg);line-height:1.5}button.copy{font:12px/1 var(--mono);color:var(--dim);border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:5px 9px;cursor:pointer}button.copy:hover{color:var(--fg);border-color:var(--line-hi)}.tabs{display:flex;gap:4px;margin:0 2px 6px}button.tab{font:12px/1 var(--mono);color:var(--dim);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer}button.tab.on{color:var(--fg);border-color:var(--accent)}.install[hidden]{display:none}.main{padding:56px 40px 96px;max-width:62rem;min-width:0}h1{font-size:30px;font-weight:700;letter-spacing:-.03em;margin:0 0 .4em;color:var(--fg)}.kind{color:var(--dim);font-weight:400}h2{font-size:22px;font-weight:650;letter-spacing:-.02em;margin:2.2em 0 .4em;color:var(--fg)}h3{font-size:17px;font-weight:650;margin:2em 0 .3em;color:var(--fg)}strong{color:var(--fg)}.lead{color:var(--dim);font-size:16px;margin-top:0}.meta{color:var(--dim);font-size:13px}pre{margin:1.4em 0;padding:16px 20px;border:1px solid var(--line-hi);border-radius:12px;background:var(--panel);overflow-x:auto}pre code{color:var(--fg);font-size:13.5px;line-height:1.7}p code,li code,td code{font-size:.86em;color:var(--fg);background:rgba(127,127,127,.1);border:1px solid var(--line);border-radius:5px;padding:1.5px 6px}table{border-collapse:collapse;font-size:14px}td,th{border:1px solid var(--line);padding:6px 12px;text-align:left}th{color:var(--fg)}ul.pkgs{list-style:none;margin:2em 0 0;padding:0}li.pkg{padding:12px 2px;border-top:1px solid var(--line)}li.pkg:first-child{border-top:0}li.pkg>a{font-size:16px;font-weight:600}li.pkg p{margin:2px 0 0;font-size:14px}.t{color:var(--t)}.s{color:var(--s)}.n{color:var(--n)}.o{color:var(--o)}@media (max-width:52rem){body{grid-template-columns:1fr}.side{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:14px 12px}.main{padding:32px 22px 72px}h1{font-size:26px}}"
+}
+
+Package => Tab {
+    Package.Wit -> Eq("") -> (
+        * False {
+            <div class="tabs"><button class="tab on" data-pane="canon">Canon</button><button class="tab" data-pane="wasi">WASI</button></div>
+        }
+        * True { "" }
+    )
+}
+
 Unit => Program {
     Folder(".")
         -> Listed?
@@ -154,29 +202,31 @@ Unit => Program {
     Ok()
 }
 
-Package => Sheet {
-    Html(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{Package.Name} · Canon packages</title><style>{
-        Style()
-    }</style></head><body><aside class="side"><a class="up" href="../">&#8592; all packages</a><a class="brand" href="./"><b>&#10033;</b> {Package.Name}</a><div class="sec">Install</div><div class="install"><code>canon add https://github.com/Almaju/canon-packages//{Package.Name}@v{
-        Package.Name -> Version(Package.Tags)
-    }</code><button class="copy">Copy</button></div><div class="sec">Version</div><p class="side-text">{
-        Package.Name -> Version(Package.Tags)
-    }</p><div class="sec">Links</div><ul class="tree">{Package -> Link}<li><a href="https://github.com/Almaju/canon-packages/tree/main/{Package.Name}">Source</a></li></ul></aside><main class="main readme"><h1><span class="kind">package</span> {Package.Name}</h1><p class="lead">{
-        Package.Readme
-            -> Description
-            -> Escaped
-    }</p>{Package.Readme -> Body}</main><script>{Script()}</script></body></html>`)
-}
-
-Unit => Style {
-    ":root{--bg:#0a0a0a;--panel:#0e0e0f;--fg:#ededed;--body:#c9c9cf;--dim:#63636b;--line:#1e1e21;--line-hi:#2c2c31;--accent:#e8a24b;--t:#8ad4c0;--s:#a9c181;--n:#d699b6;--o:#e8a24b;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace}@media (prefers-color-scheme:light){:root{--bg:#fdfdfc;--panel:#f5f5f2;--fg:#16161a;--body:#33333a;--dim:#77777f;--line:#e4e4e0;--line-hi:#d4d4cf;--accent:#9a6a10;--t:#1f7a64;--s:#4d7a1f;--n:#9a3f84;--o:#9a6a10}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased;display:grid;grid-template-columns:17rem minmax(0,1fr)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}code,pre{font-family:var(--mono)}.side{border-right:1px solid var(--line);padding:22px 14px 40px;height:100vh;position:sticky;top:0;overflow-y:auto;scrollbar-width:thin}.brand{display:block;font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.04em;color:var(--fg);padding:4px 10px 16px}.brand b{color:var(--accent);margin-right:.4em}.up{display:block;padding:0 10px 8px;font-size:12.5px;color:var(--dim)}.search{width:100%;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font:13px/1.4 var(--sans);outline:none}.search::placeholder{color:var(--dim)}.search:focus{border-color:var(--accent)}.sec{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:18px 0 5px;padding:0 10px}.tree{list-style:none;margin:0;padding:0}.tree li{margin:1px 0}.tree a{display:block;border-radius:6px;padding:5px 10px;color:var(--dim);font-size:13.5px}.tree a:hover{color:var(--fg);background:rgba(127,127,127,.12);text-decoration:none}.side-text{margin:0;padding:0 10px;color:var(--fg);font-size:13.5px}.install{display:flex;align-items:center;gap:8px;margin:0 2px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 8px 7px 10px}.install code{flex:1;word-break:break-all;font-size:11.5px;color:var(--fg);line-height:1.5}button.copy{font:12px/1 var(--mono);color:var(--dim);border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:5px 9px;cursor:pointer}button.copy:hover{color:var(--fg);border-color:var(--line-hi)}.main{padding:56px 40px 96px;max-width:62rem;min-width:0}h1{font-size:30px;font-weight:700;letter-spacing:-.03em;margin:0 0 .4em;color:var(--fg)}.kind{color:var(--dim);font-weight:400}h2{font-size:22px;font-weight:650;letter-spacing:-.02em;margin:2.2em 0 .4em;color:var(--fg)}h3{font-size:17px;font-weight:650;margin:2em 0 .3em;color:var(--fg)}strong{color:var(--fg)}.lead{color:var(--dim);font-size:16px;margin-top:0}.meta{color:var(--dim);font-size:13px}pre{margin:1.4em 0;padding:16px 20px;border:1px solid var(--line-hi);border-radius:12px;background:var(--panel);overflow-x:auto}pre code{color:var(--fg);font-size:13.5px;line-height:1.7}p code,li code,td code{font-size:.86em;color:var(--fg);background:rgba(127,127,127,.1);border:1px solid var(--line);border-radius:5px;padding:1.5px 6px}table{border-collapse:collapse;font-size:14px}td,th{border:1px solid var(--line);padding:6px 12px;text-align:left}th{color:var(--fg)}ul.pkgs{list-style:none;margin:2em 0 0;padding:0}li.pkg{padding:12px 2px;border-top:1px solid var(--line)}li.pkg:first-child{border-top:0}li.pkg>a{font-size:16px;font-weight:600}li.pkg p{margin:2px 0 0;font-size:14px}.t{color:var(--t)}.s{color:var(--s)}.n{color:var(--n)}.o{color:var(--o)}@media (max-width:52rem){body{grid-template-columns:1fr}.side{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:14px 12px}.main{padding:32px 22px 72px}h1{font-size:26px}}"
-}
-
 Name * Tags => Version {
     Tags -> Filtered((String) => Bool { String -> StartsWith(`{Name}@v`) }) -> Reversed -> First -> (
         * None { "unreleased" }
         * Some<String> {
             String -> Substring(Name -> Length -> Sum(3) -> From * String -> Length -> To)
         }
+    )
+}
+
+Package => Wasi {
+    Package.Wit -> Eq("") -> (
+        * False {
+            <section><h2>Without Canon</h2>
+            <p>Every release is also a WebAssembly component, for any language with a component host: <code>wkg oci pull ghcr.io/almaju/canon-packages/{Package.Name}:{
+                Package.Name -> Version(Package.Tags)
+            } -o {Package.Name}.wasm</code> fetches it. It exports this interface (<a href="interface.wit">interface.wit</a>):</p>
+            <pre><code>{Package.Wit}</code></pre></section>
+        }
+        * True { "" }
+    )
+}
+
+Folder => Wit {
+    File(`_site/{Folder}/interface.wit`) -> Read -> (
+        * Err<IoError> { Wit("") }
+        * Ok<Read> { Read -> String -> Wit }
     )
 }

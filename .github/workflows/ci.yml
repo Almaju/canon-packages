@@ -49,6 +49,34 @@ jobs:
             fi
           done
 
+  publish:
+    needs: [check, tag]
+    if: always() && needs.check.result == 'success' && needs.tag.result != 'failure' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install the latest nightly canon
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/almaju/canon/main/install.sh | CANON_CHANNEL=nightly sh
+          echo "$HOME/.canon/bin" >> "$GITHUB_PATH"
+      - name: Install wkg
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL -o "$HOME/.local/bin/wkg" \
+            https://github.com/bytecodealliance/wasm-pkg-tools/releases/latest/download/wkg-x86_64-unknown-linux-gnu \
+            || cargo install wkg --locked --root "$HOME/.local"
+          chmod +x "$HOME/.local/bin/wkg"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Sign in to ghcr.io
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Push every release not on ghcr.io yet
+        run: .github/publish.sh
+
   site:
     needs: [check, tag]
     if: always() && needs.check.result == 'success' && needs.tag.result != 'failure' && github.event_name != 'pull_request'
