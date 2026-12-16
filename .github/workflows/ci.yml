@@ -52,7 +52,6 @@ jobs:
   site:
     needs: [check, tag]
     if: always() && needs.check.result == 'success' && needs.tag.result != 'failure' && github.event_name != 'pull_request'
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write
