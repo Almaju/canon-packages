@@ -21,6 +21,10 @@ for pkg in "${packages[@]}"; do
     dir="$root/$pkg"
     echo "::group::$pkg"
     ok=1
+    if ! grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' "$dir/VERSION" 2>/dev/null; then
+        echo "$pkg: VERSION must hold one version, like 0.1.0"
+        ok=0
+    fi
     if compgen -G "$dir/src/*_test.can" >/dev/null; then
         canon test "$dir/src" || ok=0
     fi

@@ -27,8 +27,31 @@ jobs:
       - name: The site generator checks
         run: canon check site
 
-  site:
+  tag:
     needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag every package whose VERSION has no tag yet
+        run: |
+          for file in */VERSION; do
+            pkg=${file%/VERSION}
+            tag="$pkg@v$(tr -d '[:space:]' < "$file")"
+            if ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+              git tag "$tag"
+              git push origin "refs/tags/$tag"
+              echo "tagged $tag"
+            fi
+          done
+
+  site:
+    needs: [check, tag]
+    if: always() && needs.check.result == 'success' && needs.tag.result != 'failure' && github.event_name != 'pull_request'
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:

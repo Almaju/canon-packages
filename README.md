@@ -20,14 +20,16 @@ A program then imports its names by the package's name
 
 ```
 <name>/
+  VERSION         # the package's version, like 0.1.0
   README.md       # line 3 is the description; the first ```canon block is the example
   src/            # Canon sources, and its tests as *_test.can
   wit/            # optional: the WIT its bindings import
   components/     # optional: components exporting that WIT, linked at build
 ```
 
-Releasing is pushing a tag, `<name>@v<major>.<minor>.<patch>`. The index
-shows the highest tag of each package.
+Releasing is raising `VERSION` in a pull request: once it merges, CI
+tags that commit `<name>@v<version>`, the tag `canon add` clones. The
+index shows the highest tag of each package.
 
 ## CI
 
