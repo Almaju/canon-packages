@@ -39,5 +39,7 @@ package runs against the latest nightly `canon`: `canon test` on its
 a program that vendored it (```` ```canon,run ```` blocks also run). A
 fragment that is not a whole program is fenced ```` ```text ````.
 `.github/check.sh [name...]` runs the same locally. After a push to `main`
-or a new tag, `site/` — a Canon program — rebuilds the index and GitHub
-Pages publishes it.
+or a new tag, `site/build.sh` rebuilds the index and GitHub Pages
+publishes it: `site/` is a Canon program that writes a page per package
+(its README rendered by `markdown`, examples highlighted, beside its
+`canon doc` API reference) and a searchable index.

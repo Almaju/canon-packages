@@ -24,8 +24,8 @@ jobs:
       - run: canon --version
       - name: Every package passes its tests and README examples
         run: .github/check.sh
-      - name: The site generator checks
-        run: canon check site
+      - name: The package index builds
+        run: site/build.sh
 
   tag:
     needs: check
@@ -71,9 +71,7 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/almaju/canon/main/install.sh | CANON_CHANNEL=nightly sh
           echo "$HOME/.canon/bin" >> "$GITHUB_PATH"
       - name: Build the package index from the READMEs and tags
-        run: |
-          mkdir -p _site
-          canon run site $(git tag --list '*@v*' --sort=version:refname) > _site/index.html
+        run: site/build.sh
       - uses: actions/upload-pages-artifact@v3
       - id: deploy
         uses: actions/deploy-pages@v4

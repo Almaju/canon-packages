@@ -1,0 +1,186 @@
+Class = String
+
+Cursor = Position * Source
+
+Digits = Unit
+
+Highlighted = Html
+
+Member = Bool
+
+Operators = Unit
+
+Piece = Class * Cursor * Stop
+
+Position = Int
+
+Quote = Int
+
+Run = Cursor * Set
+
+Seek = Cursor * Quote
+
+Set = Digits
+  + Operators
+  + Word
+
+Source = String
+
+Stop = Int
+
+Word = Unit
+
+Cursor => Highlighted {
+    Cursor.Source -> ByteAt(Cursor.Position) -> (
+        * None { "" }
+        * Some<Byte> {
+            Byte -> Int -> (
+                * 34 + 96 {
+                    Cursor
+                        -> Seek(Byte -> Int -> Quote)
+                        -> Stop
+                        -> Piece(Class("s") * Cursor)
+                        -> Highlighted
+                }
+                * Int {
+                    Byte -> Member(Digits() -> Set) -> (
+                        * False {
+                            Byte -> Member(Operators() -> Set) -> (
+                                * False {
+                                    Byte -> Member(Word() -> Set) -> (
+                                        * False {
+                                            Cursor.Position
+                                                -> Stop
+                                                -> Piece(Class("") * Cursor)
+                                                -> Highlighted
+                                        }
+                                        * True {
+                                            Byte -> Int -> Ge(65) -> And(Byte -> Int -> Le(90)) -> (
+                                                * False {
+                                                    Cursor
+                                                        -> Run(Word() -> Set)
+                                                        -> Stop
+                                                        -> Piece(Class("") * Cursor)
+                                                        -> Highlighted
+                                                }
+                                                * True {
+                                                    Cursor
+                                                        -> Run(Word() -> Set)
+                                                        -> Stop
+                                                        -> Piece(Class("t") * Cursor)
+                                                        -> Highlighted
+                                                }
+                                            )
+                                        }
+                                    )
+                                }
+                                * True {
+                                    Cursor
+                                        -> Run(Operators() -> Set)
+                                        -> Stop
+                                        -> Piece(Class("o") * Cursor)
+                                        -> Highlighted
+                                }
+                            )
+                        }
+                        * True {
+                            Cursor
+                                -> Run(Digits() -> Set)
+                                -> Stop
+                                -> Piece(Class("n") * Cursor)
+                                -> Highlighted
+                        }
+                    )
+                }
+            )
+        }
+    )
+}
+
+Piece => Highlighted {
+    Piece.Cursor.Source
+        -> Substring(Piece.Cursor.Position -> From * Piece.Stop -> To)
+        -> Escaped
+        -> Wrapped(Piece.Class)
+        -> Joined(Piece.Stop -> Sum(1) -> Position -> Cursor(Piece.Cursor.Source) -> Highlighted)
+}
+
+Wrapped = Html
+
+Byte * Set => Member {
+    Set -> (
+        * Digits { Byte -> Int -> Ge(48) -> And(Byte -> Int -> Le(57)) }
+        * Operators {
+            Byte -> Int -> (
+                * 42 + 43 + 45 + 60 + 61 + 62 + 63 + 94 { True() }
+                * Int { False() }
+            )
+        }
+        * Word {
+            Byte
+                -> Int
+                -> Ge(48)
+                -> And(Byte -> Int -> Le(57))
+                -> Or(Byte -> Int -> Ge(65) -> And(Byte -> Int -> Le(90)))
+                -> Or(Byte -> Int -> Ge(97) -> And(Byte -> Int -> Le(122)))
+                -> Or(Byte -> Int -> Eq(95))
+        }
+    )
+}
+
+Run => Stop {
+    Run.Cursor.Source -> ByteAt(Run.Cursor.Position -> Sum(1)) -> (
+        * None { Run.Cursor.Position }
+        * Some<Byte> {
+            Byte -> Member(Run.Set) -> (
+                * False { Run.Cursor.Position }
+                * True {
+                    Run.Cursor.Position
+                        -> Sum(1)
+                        -> Position
+                        -> Cursor(Run.Cursor.Source)
+                        -> Run(Run.Set)
+                        -> Stop
+                }
+            )
+        }
+    )
+}
+
+Seek => Stop {
+    Seek.Cursor.Source -> ByteAt(Seek.Cursor.Position -> Sum(1)) -> (
+        * None { Seek.Cursor.Position }
+        * Some<Byte> {
+            Byte -> Int -> (
+                * 92 {
+                    Seek.Cursor.Position
+                        -> Sum(2)
+                        -> Position
+                        -> Cursor(Seek.Cursor.Source)
+                        -> Seek(Seek.Quote)
+                        -> Stop
+                }
+                * Int {
+                    Int -> Eq(Seek.Quote) -> (
+                        * False {
+                            Seek.Cursor.Position
+                                -> Sum(1)
+                                -> Position
+                                -> Cursor(Seek.Cursor.Source)
+                                -> Seek(Seek.Quote)
+                                -> Stop
+                        }
+                        * True { Seek.Cursor.Position -> Sum(1) }
+                    )
+                }
+            )
+        }
+    )
+}
+
+Html * Class => Wrapped {
+    Class -> (
+        * "" { Html }
+        * String { Html(`<span class="{Class}">{Html}</span>`) }
+    )
+}
