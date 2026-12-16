@@ -1,0 +1,43 @@
+Closing = Unit
+
+Comment = Unit
+
+Dedent = Unit
+
+Identifier = Unit
+
+Indent = Unit
+
+Kind = Closing
+  + Comment
+  + Dedent
+  + Identifier
+  + Indent
+  + Literal
+  + Newline
+  + Opening
+  + Punctuation
+
+Label = String
+
+Literal = Unit
+
+Newline = Unit
+
+Opening = Unit
+
+Punctuation = Unit
+
+Kind => Label {
+    Kind -> (
+        * Closing { "closing" }
+        * Comment { "comment" }
+        * Dedent { "dedent" }
+        * Identifier { "identifier" }
+        * Indent { "indent" }
+        * Literal { "literal" }
+        * Newline { "newline" }
+        * Opening { "opening" }
+        * Punctuation { "punctuation" }
+    )
+}
