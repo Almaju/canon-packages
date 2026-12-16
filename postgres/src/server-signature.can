@@ -1,10 +1,4 @@
-Base64 <- crypto
-Hmac <- crypto
-HmacKey <- crypto
-HmacMessage <- crypto
-Octets <- crypto
-SaltedPassword <- crypto
-Text <- crypto
+Base64 * Hmac * HmacKey * HmacMessage * Octets * SaltedPassword * Text <- crypto
 
 ServerSignature = Base64
 

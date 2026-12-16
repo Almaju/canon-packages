@@ -7,9 +7,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Channel <- slack
-Posted <- slack
-Text <- slack
+Channel * Posted * Text <- slack
 
 Unit => Program {
     Channel("C0123456789") -> Posted(Text("Deployment done"))?

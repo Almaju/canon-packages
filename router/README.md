@@ -7,11 +7,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-JsonResponse <- router
-Location <- router
-NotFound <- router
-Redirect <- router
-Segments <- router
+JsonResponse * Location * NotFound * Redirect * Segments <- router
 
 Request => Response {
     Request.path() -> (

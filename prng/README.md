@@ -7,10 +7,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Below <- prng
-Bound <- prng
-Next <- prng
-Seed <- prng
+Below * Bound * Next * Seed <- prng
 
 Unit => Program {
     Seed("any text")

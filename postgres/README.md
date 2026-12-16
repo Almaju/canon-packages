@@ -7,14 +7,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Database <- postgres
-Parameters <- postgres
-Password <- postgres
-Postgres <- postgres
-Query <- postgres
-Rows <- postgres
-Sql <- postgres
-User <- postgres
+Database * Parameters * Password * Postgres * Query * Rows * Sql * User <- postgres
 
 Unit => Program {
     Host("localhost")

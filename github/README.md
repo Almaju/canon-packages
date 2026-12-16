@@ -7,12 +7,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Comment <- github
-Description <- github
-Issue <- github
-Issues <- github
-Repository <- github
-Title <- github
+Comment * Description * Issue * Issues * Repository * Title <- github
 
 Unit => Program {
     Repository("acme/app")

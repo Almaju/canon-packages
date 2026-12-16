@@ -7,17 +7,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Closing <- rust
-Comment <- rust
-Documentation <- rust
-Identifier <- rust
-Kind <- rust
-Lifetime <- rust
-Literal <- rust
-Opening <- rust
-Punctuation <- rust
-Token <- rust
-Tokens <- rust
+Closing * Comment * Documentation * Identifier * Kind * Lifetime * Literal * Opening * Punctuation * Token * Tokens <- rust
 
 Commented = Bool
 

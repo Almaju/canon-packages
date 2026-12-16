@@ -1,5 +1,4 @@
-Base64 <- crypto
-Octets <- crypto
+Base64 * Octets <- crypto
 
 Nonce = String
 

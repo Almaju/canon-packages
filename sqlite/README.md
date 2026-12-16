@@ -13,16 +13,10 @@ component exporting it: SQLite built for WASI, under `components/`.
 ## Example
 
 ```canon,run
-Blob <- sqlite.spin.sqlite.sqlite.value
+Execute * Open <- sqlite.spin.sqlite.sqlite
 Error <- sqlite.spin.sqlite.sqlite.error
-Execute <- sqlite.spin.sqlite.sqlite
-Integer <- sqlite.spin.sqlite.sqlite.value
-Null <- sqlite.spin.sqlite.sqlite.value
-Open <- sqlite.spin.sqlite.sqlite
-Real <- sqlite.spin.sqlite.sqlite.value
 RowResult <- sqlite.spin.sqlite.sqlite.row-result
-Text <- sqlite.spin.sqlite.sqlite.value
-Value <- sqlite.spin.sqlite.sqlite.value
+Blob * Integer * Null * Real * Text * Value <- sqlite.spin.sqlite.sqlite.value
 
 Line = String
 
