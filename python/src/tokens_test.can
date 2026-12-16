@@ -1,0 +1,78 @@
+BlocksIndentAndDedent = TestResult
+
+BracketsJoinLines = TestResult
+
+Unit => BlocksIndentAndDedent {
+    Sample("def f():\n    return 1\nx")
+        -> Shown
+        -> Eq("[identifier def 1][identifier f 1][opening ( 1][closing ) 1][punctuation : 1][newline  1][indent  2][identifier return 2][literal 1 2][newline  2][dedent  3][identifier x 3][newline  3]")
+        -> TestResult
+}
+
+CommentsAndBlankLinesKeepTheIndent = TestResult
+
+Unit => BracketsJoinLines {
+    Sample("f(a,\n  b) \\\n  + c\n")
+        -> Shown
+        -> Eq("[identifier f 1][opening ( 1][identifier a 1][punctuation , 1][identifier b 2][closing ) 2][punctuation + 3][identifier c 3][newline  3]")
+        -> TestResult
+}
+
+NestedBlocksCloseAtTheEnd = TestResult
+
+Unit => CommentsAndBlankLinesKeepTheIndent {
+    Sample("if a:\n    b\n\n# c\n    d\n  # e\n")
+        -> Shown
+        -> Eq("[identifier if 1][identifier a 1][punctuation : 1][newline  1][indent  2][identifier b 2][newline  2][comment # c 4][identifier d 5][newline  5][comment # e 6][dedent  7]")
+        -> TestResult
+}
+
+NumbersAndOperators = TestResult
+
+Unit => NestedBlocksCloseAtTheEnd {
+    Sample("class A:\n  def f(self):\n    pass")
+        -> Shown
+        -> Eq("[identifier class 1][identifier A 1][punctuation : 1][newline  1][indent  2][identifier def 2][identifier f 2][opening ( 2][identifier self 2][closing ) 2][punctuation : 2][newline  2][indent  3][identifier pass 3][newline  3][dedent  3][dedent  3]")
+        -> TestResult
+}
+
+PrefixedStringsAreOneLiteral = TestResult
+
+Unit => NumbersAndOperators {
+    Sample("x **= 1.5e-3 // .5j; y := a->b != 0x1F")
+        -> Shown
+        -> Eq("[identifier x 1][punctuation **= 1][literal 1.5e-3 1][punctuation // 1][literal .5j 1][punctuation ; 1][identifier y 1][punctuation := 1][identifier a 1][punctuation -> 1][identifier b 1][punctuation != 1][literal 0x1F 1][newline  1]")
+        -> TestResult
+}
+
+Sample = String
+
+Unit => PrefixedStringsAreOneLiteral {
+    Sample("rb'\\\\' f\"{x}\" Br\"\\\"\" u'' bar")
+        -> Shown
+        -> Eq("[literal rb'\\\\' 1][literal f\"{x}\" 1][literal Br\"\\\"\" 1][literal u'' 1][identifier bar 1][newline  1]")
+        -> TestResult
+}
+
+Shown = String
+
+Sample => Shown {
+    Sample.String
+        -> Tokens
+        -> Folded(
+            ""
+            * (String * Token) => String {
+                `{String}[{Token.Kind -> Label} {Token.Lexeme} {Token.Line}]`
+            }
+        )
+        -> Shown
+}
+
+TripleQuotedStringsSpanLines = TestResult
+
+Unit => TripleQuotedStringsSpanLines {
+    Sample("\"\"\"a \"b\" # c\n'''\"\"\" + '''x\n''' # d")
+        -> Shown
+        -> Eq("[literal \"\"\"a \"b\" # c\n'''\"\"\" 1][punctuation + 2][literal '''x\n''' 2][comment # d 3][newline  3]")
+        -> TestResult
+}
