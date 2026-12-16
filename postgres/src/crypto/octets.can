@@ -20,7 +20,7 @@ Octets = List<Int>
 
 Count => Octets {
     List(56 * 48 * 40 * 32 * 24 * 16 * 8 * 0)
-        -> Mapped((Int) => Int { Count -> ShiftedRight(Int) -> BitAnd(255) })
+        -> List((Int) => Int { Count -> ShiftedRight(Int) -> BitAnd(255) })
 }
 
 Zeros => Octets {
@@ -40,7 +40,7 @@ Text => Octets {
             * (Int * Octets) => Octets {
                 Text -> ByteAt(Octets -> Length -> Sum(1)) -> (
                     * None { Octets }
-                    * Some<Byte> { Octets -> Appended(Byte) }
+                    * Some<Byte> { Octets -> Append(Byte) }
                 )
             }
         )
@@ -48,7 +48,7 @@ Text => Octets {
 
 Random => Octets {
     List(40 * 32 * 24 * 16 * 8 * 0)
-        -> Mapped((Shift) => Int { Random -> ShiftedRight(Shift) -> BitAnd(255) })
+        -> List((Shift) => Int { Random -> ShiftedRight(Shift) -> BitAnd(255) })
 }
 
 None => Octets {

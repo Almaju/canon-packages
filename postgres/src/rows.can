@@ -12,12 +12,7 @@ Backend * Columns * Objects => Result<Rows, PostgresError> {
         * 68 {
             Backend.Postgres
                 -> Reply?
-                -> Rows(
-                    Columns
-                    * Objects
-                        -> Appended(Backend.Payload -> Object(Columns))
-                        -> Objects
-                )
+                -> Rows(Columns * Objects -> Append(Backend.Payload -> Object(Columns)) -> Objects)
         }
         * 69 {
             Backend.Postgres

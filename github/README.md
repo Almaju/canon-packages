@@ -18,7 +18,7 @@ Unit => Program {
         -> Comment(Description("Looking into it"))?
     Repository("acme/app")
         -> Issues?
-        -> Mapped((Issue) => String { Issue.Title })
+        -> List((Issue) => String { Issue.Title })
         -> Length
         -> String
         -> Print

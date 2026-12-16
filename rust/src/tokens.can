@@ -448,7 +448,7 @@ Step => Tokens {
     Step.Scan
         -> Scan(
             Step.Scan.Found
-                -> Appended(
+                -> Append(
                     Step.Scan.Input
                         -> Substring(Step.Scan.Position -> From * Step.Next.Lexed.End -> To)
                         -> Lexeme

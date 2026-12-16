@@ -47,7 +47,7 @@ Wit = String
 Readme => Body {
     Readme
         -> Lines
-        -> Skipped(6)
+        -> Skip(6)
         -> Folded(Kept("") * (Kept * String) => Kept { `{Kept}{String}\n` })
         -> Split(Separator("```canon"))
         -> Chunks
@@ -58,7 +58,7 @@ Chunks => Body {
     Chunks -> First -> (
         * None => Body { Body("") }
         * Some<String> => Body { String -> Markdown -> Html -> Body }
-    ) -> Joined(Chunks -> Skipped(1) -> Mapped((String) => Segment { String -> Segment }) -> Folded(Body("") * (Body * Segment) => Body { Body -> Joined(Segment) }))
+    ) -> Joined(Chunks -> Skip(1) -> List((String) => Segment { String -> Segment }) -> Folded(Body("") * (Body * Segment) => Body { Body -> Joined(Segment) }))
 }
 
 Package => Card {
@@ -104,7 +104,7 @@ Package => Link {
 
 Listed * Tags => Page {
     Listed.Folders
-        -> Mapped((Folder) => Card { Folder -> Card(Tags) })
+        -> List((Folder) => Card { Folder -> Card(Tags) })
         -> Folded(Rows("") * (Card * Rows) => Rows { Rows -> Joined(Card) })
         -> Page
 }
@@ -203,7 +203,7 @@ Unit => Program {
 }
 
 Name * Tags => Version {
-    Tags -> Filtered((String) => Bool { String -> StartsWith(`{Name}@v`) }) -> Reversed -> First -> (
+    Tags -> Filter((String) => Bool { String -> StartsWith(`{Name}@v`) }) -> Reverse -> First -> (
         * None { "unreleased" }
         * Some<String> {
             String -> Substring(Name -> Length -> Sum(3) -> From * String -> Length -> To)

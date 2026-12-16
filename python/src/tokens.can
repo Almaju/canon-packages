@@ -89,10 +89,10 @@ Align => Aligned {
                     Align.Scan
                         -> Scan(
                             Align.Scan.Found
-                                -> Appended(Dedent() -> Kind -> Marked(Align.Scan))
+                                -> Append(Dedent() -> Kind -> Marked(Align.Scan))
                                 -> Found
                             * Align.Scan.Indents
-                                -> Skipped(1)
+                                -> Skip(1)
                                 -> Indents
                         )
                         -> Align(Align.Column)
@@ -104,7 +104,7 @@ Align => Aligned {
             Align.Scan
                 -> Scan(
                     Align.Scan.Found
-                        -> Appended(Indent() -> Kind -> Marked(Align.Scan))
+                        -> Append(Indent() -> Kind -> Marked(Align.Scan))
                         -> Found
                     * List(Align.Column.Int)
                         -> Joined(Align.Scan.Indents)
@@ -305,7 +305,7 @@ Step => Placed {
                 -> Sum(Step.Next.Lexed.Kind -> Shift)
                 -> Brackets
             * Step.Scan.Found
-                -> Appended(
+                -> Append(
                     Step.Scan.Input
                         -> Substring(Step.Scan.Position -> From * Step.Next.Lexed.End -> To)
                         -> Lexeme
@@ -418,7 +418,7 @@ Scan => Tokens {
                     Scan
                         -> Scan(
                             Scan.Found
-                                -> Appended(Newline() -> Kind -> Marked(Scan))
+                                -> Append(Newline() -> Kind -> Marked(Scan))
                                 -> Found
                             * False() -> Pending
                         )
@@ -433,7 +433,7 @@ Scan => Tokens {
                         * False => Found { Scan.Found }
                         * True => Found {
                             Scan.Found
-                                -> Appended(Newline() -> Kind -> Marked(Scan))
+                                -> Append(Newline() -> Kind -> Marked(Scan))
                                 -> Found
                         }
                     )
@@ -475,10 +475,10 @@ Ended => Tokens {
             Ended.Scan
                 -> Scan(
                     Ended.Scan.Found
-                        -> Appended(Dedent() -> Kind -> Marked(Ended.Scan))
+                        -> Append(Dedent() -> Kind -> Marked(Ended.Scan))
                         -> Found
                     * Ended.Scan.Indents
-                        -> Skipped(1)
+                        -> Skip(1)
                         -> Indents
                 )
                 -> Ended

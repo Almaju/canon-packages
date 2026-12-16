@@ -11,7 +11,7 @@ Label * Token * Tokens <- python
 
 Unit => Program {
     Tokens("def f():\n    return 1  # one\n")
-        -> Filtered((Token) => Bool { Token.Kind -> Label -> Eq("comment") })
+        -> Filter((Token) => Bool { Token.Kind -> Label -> Eq("comment") })
         -> Length
         -> Print
     Ok()

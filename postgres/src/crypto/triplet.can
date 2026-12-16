@@ -2,6 +2,6 @@ Triplet = Octets
 
 Padding * Sextet => Triplet {
     List(16 * 8 * 0)
-        -> Mapped((Shift) => Int { Sextet -> ShiftedRight(Shift) -> BitAnd(255) })
-        -> Taken(3 -> Difference(Padding))
+        -> List((Shift) => Int { Sextet -> ShiftedRight(Shift) -> BitAnd(255) })
+        -> Take(3 -> Difference(Padding))
 }
