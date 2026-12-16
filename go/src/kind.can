@@ -1,0 +1,31 @@
+Closing = Unit
+
+Comment = Unit
+
+Identifier = Unit
+
+Kind = Closing
+  + Comment
+  + Identifier
+  + Literal
+  + Opening
+  + Punctuation
+
+Label = String
+
+Literal = Unit
+
+Opening = Unit
+
+Punctuation = Unit
+
+Kind => Label {
+    Kind -> (
+        * Closing { "closing" }
+        * Comment { "comment" }
+        * Identifier { "identifier" }
+        * Literal { "literal" }
+        * Opening { "opening" }
+        * Punctuation { "punctuation" }
+    )
+}
