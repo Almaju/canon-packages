@@ -1,0 +1,16 @@
+Lexeme = String
+
+Line = Int
+
+Offset = Int
+
+Origin = Token
+
+Token = Kind * Lexeme * Line * Offset
+
+Unit => Origin {
+    Comment()
+        -> Kind
+        -> Token(Lexeme("") * Line(0) * Offset(0))
+        -> Origin
+}
