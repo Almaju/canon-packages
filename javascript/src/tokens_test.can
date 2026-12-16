@@ -1,0 +1,69 @@
+CommentsAreTheirOwnKind = TestResult
+
+DivisionIsNotARegex = TestResult
+
+Unit => CommentsAreTheirOwnKind {
+    Sample("#!/usr/bin/env node\na // b 'c\n/* d\n*/ e")
+        -> Shown
+        -> Eq("[comment #!/usr/bin/env node 1][identifier a 2][comment // b 'c 2][comment /* d\n*/ 3][identifier e 4]")
+        -> TestResult
+}
+
+OperatorsAreOneToken = TestResult
+
+Unit => DivisionIsNotARegex {
+    Sample("a / b / c; f(x) /2/ 1; <a/> </a>")
+        -> Shown
+        -> Eq("[identifier a 1][punctuation / 1][identifier b 1][punctuation / 1][identifier c 1][punctuation ; 1][identifier f 1][opening ( 1][identifier x 1][closing ) 1][punctuation / 1][literal 2 1][punctuation / 1][literal 1 1][punctuation ; 1][punctuation < 1][identifier a 1][punctuation / 1][punctuation > 1][punctuation < 1][punctuation / 1][identifier a 1][punctuation > 1]")
+        -> TestResult
+}
+
+RegexesAreOneLiteral = TestResult
+
+Unit => OperatorsAreOneToken {
+    Sample("a?.b ?? c === d !== e => ...f >>= g")
+        -> Shown
+        -> Eq("[identifier a 1][punctuation ?. 1][identifier b 1][punctuation ?? 1][identifier c 1][punctuation === 1][identifier d 1][punctuation !== 1][identifier e 1][punctuation => 1][punctuation ... 1][identifier f 1][punctuation > 1][punctuation >= 1][identifier g 1]")
+        -> TestResult
+}
+
+Sample = String
+
+Unit => RegexesAreOneLiteral {
+    Sample("x = /a[/]b\\/c/gi.test(s); return /'/")
+        -> Shown
+        -> Eq("[identifier x 1][punctuation = 1][literal /a[/]b\\/c/gi 1][punctuation . 1][identifier test 1][opening ( 1][identifier s 1][closing ) 1][punctuation ; 1][identifier return 1][literal /'/ 1]")
+        -> TestResult
+}
+
+Shown = String
+
+Sample => Shown {
+    Sample.String
+        -> Tokens
+        -> Folded(
+            ""
+            * (String * Token) => String {
+                `{String}[{Token.Kind -> Label} {Token.Lexeme} {Token.Line}]`
+            }
+        )
+        -> Shown
+}
+
+StringsAndNumbersAreLiterals = TestResult
+
+Unit => StringsAndNumbersAreLiterals {
+    Sample("'a\\'b' \"c//d\" 0x1F 1_000n .5e-3 $el")
+        -> Shown
+        -> Eq("[literal 'a\\'b' 1][literal \"c//d\" 1][literal 0x1F 1][literal 1_000n 1][literal .5e-3 1][identifier $el 1]")
+        -> TestResult
+}
+
+TemplatesNestCode = TestResult
+
+Unit => TemplatesNestCode {
+    Sample("`a ${ {b: `c${d}`}['}'] } e\nf` g")
+        -> Shown
+        -> Eq("[literal `a ${ {b: `c${d}`}['}'] } e\nf` 1][identifier g 2]")
+        -> TestResult
+}
