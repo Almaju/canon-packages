@@ -7,9 +7,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Gpt <- openai
-Prompt <- openai
-Reply <- openai
+Gpt * Prompt * Reply <- openai
 
 Unit => Program {
     Gpt("gpt-6.3-astra")

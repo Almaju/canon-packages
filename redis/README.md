@@ -7,16 +7,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Assignment <- redis
-Expiration <- redis
-Found <- redis
-Key <- redis
-Lookup <- redis
-Missing <- redis
-Password <- redis
-Redis <- redis
-Text <- redis
-TimeToLive <- redis
+Assignment * Expiration * Found * Key * Lookup * Missing * Password * Redis * Text * TimeToLive <- redis
 
 Unit => Program {
     Host("localhost")

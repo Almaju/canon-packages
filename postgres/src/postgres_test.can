@@ -1,15 +1,4 @@
-Base64 <- crypto
-Digest <- crypto
-Hmac <- crypto
-HmacKey <- crypto
-HmacMessage <- crypto
-Iterations <- crypto
-Octets <- crypto
-Salt <- crypto
-SaltedPassword <- crypto
-Secret <- crypto
-Sha256 <- crypto
-Text <- crypto
+Base64 * Digest * Hmac * HmacKey * HmacMessage * Iterations * Octets * Salt * SaltedPassword * Secret * Sha256 * Text <- crypto
 
 Base64RoundTrips = TestResult
 

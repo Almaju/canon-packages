@@ -1,10 +1,4 @@
-Base64 <- crypto
-Iterations <- crypto
-Octets <- crypto
-Salt <- crypto
-SaltedPassword <- crypto
-Secret <- crypto
-Text <- crypto
+Base64 * Iterations * Octets * Salt * SaltedPassword * Secret * Text <- crypto
 
 Postgres = Pending * Socket
 

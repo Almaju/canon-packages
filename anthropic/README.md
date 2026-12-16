@@ -7,9 +7,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Claude <- anthropic
-Prompt <- anthropic
-Reply <- anthropic
+Claude * Prompt * Reply <- anthropic
 
 Unit => Program {
     Claude("claude-opus-5-5")

@@ -1,9 +1,4 @@
-Hmac <- crypto
-HmacKey <- crypto
-HmacMessage <- crypto
-Octets <- crypto
-SaltedPassword <- crypto
-Text <- crypto
+Hmac * HmacKey * HmacMessage * Octets * SaltedPassword * Text <- crypto
 
 SaltedPassword => ClientKey {
     SaltedPassword

@@ -7,12 +7,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-A <- ui
-Class <- ui
-Div <- ui
-H2 <- ui
-Href <- ui
-P <- ui
+A * Class * Div * H2 * Href * P <- ui
 
 Card = Html
 

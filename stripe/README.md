@@ -7,15 +7,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Amount <- stripe
-Article <- stripe
-Checkout <- stripe
-Currency <- stripe
-Id <- stripe
-NoPaymentRequired <- stripe
-Paid <- stripe
-Success <- stripe
-Unpaid <- stripe
+Amount * Article * Checkout * Currency * Id * NoPaymentRequired * Paid * Success * Unpaid <- stripe
 
 Unit => Program {
     Article("Blue T-shirt")

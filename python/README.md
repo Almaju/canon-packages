@@ -7,9 +7,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Label <- python
-Token <- python
-Tokens <- python
+Label * Token * Tokens <- python
 
 Unit => Program {
     Tokens("def f():\n    return 1  # one\n")
