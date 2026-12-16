@@ -448,15 +448,17 @@ Step => Tokens {
     Step.Scan
         -> Scan(
             Step.Scan.Found
-                -> Appended(
-                    Step.Scan.Input
-                        -> Substring(Step.Scan.Position -> From * Step.Next.Lexed.End -> To)
-                        -> Lexeme
-                        -> Token(
-                            Step.Next.Lexed.Kind
-                            * Step.Scan.Line
-                            * Step.Scan.Position -> Offset
-                        )
+                -> Joined(
+                    List(
+                        Step.Scan.Input
+                            -> Substring(Step.Scan.Position -> From * Step.Next.Lexed.End -> To)
+                            -> Lexeme
+                            -> Token(
+                                Step.Next.Lexed.Kind
+                                * Step.Scan.Line
+                                * Step.Scan.Position -> Offset
+                            )
+                    )
                 )
                 -> Found
             * Breaks(0)

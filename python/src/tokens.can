@@ -26,6 +26,8 @@ Fence = Int
 
 Found = List<Token>
 
+Fresh = Bool
+
 Indents = List<Int>
 
 Input = String
@@ -47,6 +49,8 @@ Peek = Ahead * Cursor
 Pending = Bool
 
 Placed = Scan
+
+Popping = Fresh * Indents
 
 Position = Int
 
@@ -89,10 +93,10 @@ Align => Aligned {
                     Align.Scan
                         -> Scan(
                             Align.Scan.Found
-                                -> Appended(Dedent() -> Kind -> Marked(Align.Scan))
+                                -> Joined(List(Dedent() -> Kind -> Marked(Align.Scan)))
                                 -> Found
                             * Align.Scan.Indents
-                                -> Skipped(1)
+                                -> Popping
                                 -> Indents
                         )
                         -> Align(Align.Column)
@@ -104,7 +108,7 @@ Align => Aligned {
             Align.Scan
                 -> Scan(
                     Align.Scan.Found
-                        -> Appended(Indent() -> Kind -> Marked(Align.Scan))
+                        -> Joined(List(Indent() -> Kind -> Marked(Align.Scan)))
                         -> Found
                     * List(Align.Column.Int)
                         -> Joined(Align.Scan.Indents)
@@ -181,6 +185,10 @@ Code => Digit {
         -> Ge(48)
         -> And(Code -> Le(57))
         -> Digit
+}
+
+Popping => Indents {
+    Popping.Indents
 }
 
 Kind * Scan => Marked {
@@ -305,15 +313,17 @@ Step => Placed {
                 -> Sum(Step.Next.Lexed.Kind -> Shift)
                 -> Brackets
             * Step.Scan.Found
-                -> Appended(
-                    Step.Scan.Input
-                        -> Substring(Step.Scan.Position -> From * Step.Next.Lexed.End -> To)
-                        -> Lexeme
-                        -> Token(
-                            Step.Next.Lexed.Kind
-                            * Step.Scan.Line
-                            * Step.Scan.Position -> Offset
-                        )
+                -> Joined(
+                    List(
+                        Step.Scan.Input
+                            -> Substring(Step.Scan.Position -> From * Step.Next.Lexed.End -> To)
+                            -> Lexeme
+                            -> Token(
+                                Step.Next.Lexed.Kind
+                                * Step.Scan.Line
+                                * Step.Scan.Position -> Offset
+                            )
+                    )
                 )
                 -> Found
             * Breaks(0)
@@ -331,6 +341,26 @@ Step => Placed {
                 -> Position
         )
         -> Placed
+}
+
+Indents => Popping {
+    Indents
+        -> Folded(
+            True()
+                -> Fresh
+                -> Popping(List() -> Indents)
+            * (Int * Popping) => Popping {
+                Popping.Fresh -> (
+                    * False {
+                        Popping.Indents
+                            -> Joined(List(Int))
+                            -> Indents
+                            -> Popping(False() -> Fresh)
+                    }
+                    * True { False() -> Fresh -> Popping(Popping.Indents) }
+                )
+            }
+        )
 }
 
 Symbol => Reach {
@@ -418,7 +448,7 @@ Scan => Tokens {
                     Scan
                         -> Scan(
                             Scan.Found
-                                -> Appended(Newline() -> Kind -> Marked(Scan))
+                                -> Joined(List(Newline() -> Kind -> Marked(Scan)))
                                 -> Found
                             * False() -> Pending
                         )
@@ -433,7 +463,7 @@ Scan => Tokens {
                         * False => Found { Scan.Found }
                         * True => Found {
                             Scan.Found
-                                -> Appended(Newline() -> Kind -> Marked(Scan))
+                                -> Joined(List(Newline() -> Kind -> Marked(Scan)))
                                 -> Found
                         }
                     )
@@ -475,10 +505,10 @@ Ended => Tokens {
             Ended.Scan
                 -> Scan(
                     Ended.Scan.Found
-                        -> Appended(Dedent() -> Kind -> Marked(Ended.Scan))
+                        -> Joined(List(Dedent() -> Kind -> Marked(Ended.Scan)))
                         -> Found
                     * Ended.Scan.Indents
-                        -> Skipped(1)
+                        -> Popping
                         -> Indents
                 )
                 -> Ended

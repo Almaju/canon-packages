@@ -11,8 +11,15 @@ Label * Token * Tokens <- python
 
 Unit => Program {
     Tokens("def f():\n    return 1  # one\n")
-        -> Filtered((Token) => Bool { Token.Kind -> Label -> Eq("comment") })
-        -> Length
+        -> Folded(
+            0
+            * (Int * Token) => Int {
+                Token.Kind -> Label -> Eq("comment") -> (
+                    * False { Int }
+                    * True { Int -> Sum(1) }
+                )
+            }
+        )
         -> Print
     Ok()
 }
