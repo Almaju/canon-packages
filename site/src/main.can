@@ -1,16 +1,34 @@
+Markdown <- markdown
+
+Api = Bool
+
+Body = Html
+
 Card = Html
+
+Chunks = List<String>
 
 Description = String
 
-Example = String
+Kept = String
+
+Link = Html
 
 Name = String
+
+Package = Api * Name * Readme * Tags
 
 Page = Html
 
 Readme = String
 
-Sections = Html
+Rows = Html
+
+Script = String
+
+Segment = Html
+
+Sheet = Html
 
 Style = String
 
@@ -18,22 +36,46 @@ Tags = List<String>
 
 Version = String
 
-Name * Readme * Tags => Card {
-    Html(`<section id="{Name}"><h2><a href="#{Name}">{Name}</a> <small>{Name -> Version(Tags)}</small></h2><p>{
-        Readme -> Description
-    }</p><pre class="install"><code>canon add https://github.com/Almaju/canon-packages//{Name}@v{
-        Name -> Version(Tags)
-    }</code></pre><pre><code>{Readme -> Example -> Escaped}</code></pre><p><a href="https://github.com/Almaju/canon-packages/tree/main/{Name}">Source</a></p></section>`)
+Readme => Body {
+    Readme
+        -> Lines
+        -> Skipped(6)
+        -> Folded(Kept("") * (Kept * String) => Kept { `{Kept}{String}\n` })
+        -> Split(Separator("```canon"))
+        -> Chunks
+        -> Body
+}
+
+Chunks => Body {
+    Chunks -> First -> (
+        * None => Body { Body("") }
+        * Some<String> => Body { String -> Markdown -> Html -> Body }
+    ) -> Joined(Chunks -> Skipped(1) -> Mapped((String) => Segment { String -> Segment }) -> Folded(Body("") * (Body * Segment) => Body { Body -> Joined(Segment) }))
+}
+
+Package => Card {
+    Package -> Sheet -> Contents -> Written(Path(`_site/{Package.Name}/index.html`)) -> (
+        * Err<IoError> { "" }
+        * Ok<Written> {
+            Html(`<li class="pkg" data-search="{Package.Name} {
+                Package.Readme
+                    -> Description
+                    -> Escaped
+            }"><a href="{Package.Name}/"><b>{Package.Name}</b></a> <small>{
+                Package.Name -> Version(Package.Tags)
+            }</small><p>{Package.Readme -> Description -> Escaped}</p></li>`)
+        }
+    )
 }
 
 Folder * Tags => Card {
     File(`{Folder}/README.md`) -> Read -> (
         * Err<IoError> { "" }
         * Ok<Read> {
-            Folder
-                -> Substring(From(3) * Folder -> Length -> To)
-                -> Name
-                -> Card(Read -> String -> Readme * Tags)
+            Folder(`{Folder}/src`) -> Listed -> (
+                * Err<IoError> => Bool { False() }
+                * Ok<Listed> => Bool { True() }
+            ) -> Api -> Package(Folder -> Substring(From(3) * Folder -> Length -> To) -> Name * Read -> String -> Readme * Tags) -> Card
         }
     )
 }
@@ -45,52 +87,91 @@ Readme => Description {
     )
 }
 
-Readme => Example {
-    Readme -> Split(Separator("```canon")) -> At(2) -> (
-        * None { "" }
-        * Some<String> {
-            String -> Split(Separator("\n```")) -> First -> (
-                * None { "" }
-                * Some<String> {
-                    String
-                        -> Substring(
-                            String
-                                -> SplitAt(Separator("\n"))
-                                -> Sum(1)
-                                -> From
-                            * String
-                                -> Length
-                                -> To
-                        )
-                }
-            )
-        }
+Package => Link {
+    Package.Api -> (
+        * False { "" }
+        * True { <p><a href="api/index.html">API reference and examples</a></p> }
     )
 }
 
 Listed * Tags => Page {
     Listed.Folders
         -> Mapped((Folder) => Card { Folder -> Card(Tags) })
-        -> Folded(Sections("") * (Card * Sections) => Sections { Sections -> Joined(Card) })
+        -> Folded(Rows("") * (Card * Rows) => Rows { Rows -> Joined(Card) })
         -> Page
 }
 
-Sections => Page {
+Rows => Page {
     Html(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Canon packages</title><style>{
         Style()
-    }</style></head><body><header><h1>Canon packages</h1><p>Packages for <a href="https://github.com/Almaju/canon">Canon</a>, each a folder of <a href="https://github.com/Almaju/canon-packages">canon-packages</a> released by its own tag.</p></header><main>{Sections}</main></body></html>`)
+    }</style></head><body><header><b>Canon packages</b></header><main class="index"><h1>Canon packages</h1><p class="lead">Packages for <a href="https://github.com/Almaju/canon">Canon</a>, each a folder of <a href="https://github.com/Almaju/canon-packages">canon-packages</a> released by its own tag.</p><input id="search" type="search" placeholder="Search packages" autofocus><ul class="pkgs">{Rows}</ul></main><script>{
+        Script()
+    }</script></body></html>`)
 }
 
-Unit => Style {
-    "body{font:16px/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#1f2328}h2 small{color:#59636e;font-weight:normal;font-size:.9rem}section{border-top:1px solid #d1d9e0;padding-top:.5rem}pre{background:#f6f8fa;padding:.75rem;overflow-x:auto;border-radius:6px}pre.install{background:#1f2328;color:#f6f8fa}a{color:#0969da}"
+Unit => Script {
+    "document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})})});var s=document.getElementById('search');if(s){s.addEventListener('input',function(){var q=s.value.toLowerCase();document.querySelectorAll('li.pkg').forEach(function(li){li.hidden=li.dataset.search.toLowerCase().indexOf(q)<0})})}"
+}
+
+String => Segment {
+    Html(`<pre><code>{
+        String
+            -> Substring(
+                String
+                    -> SplitAt(Separator("\n"))
+                    -> Sum(1)
+                    -> From
+                * String
+                    -> SplitAt(Separator("\n```"))
+                    -> Difference(1)
+                    -> To
+            )
+            -> Source
+            -> Cursor(Position(1))
+            -> Highlighted
+    }</code></pre>{
+        String
+            -> Substring(
+                String
+                    -> SplitAt(Separator("\n```"))
+                    -> Sum(4)
+                    -> From
+                * String
+                    -> Length
+                    -> To
+            )
+            -> Markdown
+            -> Html
+    }`)
 }
 
 Unit => Program {
     Folder(".")
         -> Listed?
         -> Page(Args() -> Tags)
-        -> Print
+        -> Contents
+        -> Written(Path("_site/index.html"))?
     Ok()
+}
+
+Package => Sheet {
+    Html(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{Package.Name} · Canon packages</title><style>{
+        Style()
+    }</style></head><body><header><a href="../">Canon packages</a></header><div class="sheet"><main><h1>{Package.Name} <small>{
+        Package.Name -> Version(Package.Tags)
+    }</small></h1><p class="lead">{Package.Readme -> Description -> Escaped}</p>{
+        Package.Readme -> Body
+    }</main><aside><h3>Install</h3><div class="install"><code>canon add https://github.com/Almaju/canon-packages//{Package.Name}@v{
+        Package.Name -> Version(Package.Tags)
+    }</code><button class="copy">Copy</button></div><h3>Version</h3><p>{
+        Package.Name -> Version(Package.Tags)
+    }</p><h3>Links</h3><p><a href="https://github.com/Almaju/canon-packages/tree/main/{Package.Name}">Source</a></p>{
+        Package -> Link
+    }</aside></div><script>{Script()}</script></body></html>`)
+}
+
+Unit => Style {
+    ":root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--line:#d1d9e0;--code:#f6f8fa;--link:#0969da;--t:#8250df;--s:#0a3069;--n:#0550ae;--o:#cf222e}@media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--line:#3d444d;--code:#151b23;--link:#4493f8;--t:#d2a8ff;--s:#a5d6ff;--n:#79c0ff;--o:#ff7b72}}*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;margin:0;color:var(--fg);background:var(--bg)}header{padding:.75rem 1.5rem;border-bottom:1px solid var(--line)}header a,header b{color:var(--fg);font-weight:600;text-decoration:none}main,.sheet{max-width:68rem;margin:0 auto;padding:1.5rem}.sheet{display:grid;grid-template-columns:minmax(0,1fr) 18rem;gap:2.5rem}.sheet main{padding:0;max-width:none;margin:0}@media (max-width:52rem){.sheet{grid-template-columns:1fr}}h1 small,li small{color:var(--muted);font-weight:normal;font-size:.9rem}.lead{color:var(--muted);font-size:1.1rem}a{color:var(--link)}pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.875rem}pre{background:var(--code);padding:1rem;overflow-x:auto;border-radius:6px;border:1px solid var(--line)}p code,li code,td code{background:var(--code);padding:.1rem .3rem;border-radius:4px}table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:.3rem .6rem}aside h3{font-size:.8rem;text-transform:uppercase;color:var(--muted);margin:1.5rem 0 .4rem}.install{display:flex;align-items:center;gap:.5rem;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:.5rem}.install code{flex:1;word-break:break-all;font-size:.75rem}button.copy{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.25rem .6rem;cursor:pointer}#search{width:100%;padding:.6rem .8rem;font-size:1rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);margin:1rem 0}ul.pkgs{list-style:none;padding:0}li.pkg{border-bottom:1px solid var(--line);padding:.75rem 0}li.pkg p{margin:.2rem 0 0;color:var(--muted)}li.pkg a{font-size:1.1rem}.t{color:var(--t)}.s{color:var(--s)}.n{color:var(--n)}.o{color:var(--o)}"
 }
 
 Name * Tags => Version {
