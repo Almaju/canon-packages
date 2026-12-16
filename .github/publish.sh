@@ -4,7 +4,9 @@
 # ghcr.io/almaju/canon-packages/<name>:<version>, built from the tag's
 # own files. A Canon package is its library component (`canon build`), a
 # component package the component it ships. The source annotation links
-# each to this public repository, whose visibility it takes.
+# each to this public repository, whose visibility it takes. An older
+# tag the current compiler no longer accepts is left out with a warning;
+# a package's latest tag must build.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -18,7 +20,12 @@ for tag in $(git tag --list '*@v*'); do
     work=$(mktemp -d)
     git archive "$tag" "$pkg" | tar -x -C "$work"
     if [ -d "$work/$pkg/src" ]; then
-        canon build "$work/$pkg"
+        if ! canon build "$work/$pkg"; then
+            latest=$(git tag --list "$pkg@v*" --sort=-v:refname | head -n 1)
+            [ "$tag" != "$latest" ] || exit 1
+            echo "::warning::$tag no longer builds; $latest supersedes it"
+            continue
+        fi
         wasm=$work/$pkg/build/$pkg.wasm
     else
         wasm=$(ls "$work/$pkg"/components/*.wasm)
