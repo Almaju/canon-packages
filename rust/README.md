@@ -26,8 +26,15 @@ Kind => Commented {
 
 Unit => Program {
     Tokens("/// Adds one.\nfn inc(x: i32) -> i32 { x + 1 } // done")
-        -> Filter((Token) => Bool { Token.Kind -> Commented })
-        -> Length
+        -> Folded(
+            0
+            * (Int * Token) => Int {
+                Token.Kind -> Commented -> (
+                    * False { Int }
+                    * True { Int -> Sum(1) }
+                )
+            }
+        )
         -> Print
     Ok()
 }
