@@ -1,0 +1,55 @@
+Letters = String
+
+RemovedAtDropsTheElementAtThatPosition = TestResult
+
+Unit => RemovedAtDropsTheElementAtThatPosition {
+    List("a" * "b" * "c")
+        -> RemovedAt(Position(2))
+        -> Folded(
+            Letters("")
+            * (Letters * String) => Letters { Letters -> Joined(String) -> Letters }
+        )
+        -> Eq("ac")
+        -> TestResult
+}
+
+RemovedAtOutsideTheListKeepsItWhole = TestResult
+
+Unit => RemovedAtOutsideTheListKeepsItWhole {
+    List("a" * "b" * "c")
+        -> RemovedAt(Position(9))
+        -> RemovedAt(Position(0))
+        -> Folded(
+            Letters("")
+            * (Letters * String) => Letters { Letters -> Joined(String) -> Letters }
+        )
+        -> Eq("abc")
+        -> TestResult
+}
+
+ReplacedAtChangesOnlyTheElementAtThatPosition = TestResult
+
+Unit => ReplacedAtChangesOnlyTheElementAtThatPosition {
+    List("a" * "b" * "c")
+        -> ReplacedAt(Position(2) * "B")
+        -> Folded(
+            Letters("")
+            * (Letters * String) => Letters { Letters -> Joined(String) -> Letters }
+        )
+        -> Eq("aBc")
+        -> TestResult
+}
+
+ReplacedAtOutsideTheListKeepsItWhole = TestResult
+
+Unit => ReplacedAtOutsideTheListKeepsItWhole {
+    List("a" * "b" * "c")
+        -> ReplacedAt(Position(4) * "d")
+        -> ReplacedAt(Position(0) * "z")
+        -> Folded(
+            Letters("")
+            * (Letters * String) => Letters { Letters -> Joined(String) -> Letters }
+        )
+        -> Eq("abc")
+        -> TestResult
+}
