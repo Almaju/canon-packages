@@ -1,0 +1,5 @@
+Failed = Html
+
+String => Failed {
+    Html(`<div class="chat-failed">{String}</div>`)
+}

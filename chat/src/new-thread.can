@@ -1,0 +1,5 @@
+NewThread = Html
+
+Msg * String => NewThread {
+    Html(`<button class="chat-new" data-msg="{Msg}">{String}</button>`)
+}
