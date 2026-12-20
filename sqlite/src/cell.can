@@ -1,0 +1,19 @@
+RowResult <- spin.sqlite.sqlite.row-result
+Blob * Integer * Null * Real * Text * Value <- spin.sqlite.sqlite.value
+
+Cell = String
+
+Column * RowResult => Cell {
+    RowResult -> At(Column) -> (
+        * None { "" }
+        * Some<Value> {
+            Value -> (
+                * Blob { "" }
+                * Integer { `{Integer}` }
+                * Null { "" }
+                * Real { `{Real}` }
+                * Text { Text }
+            )
+        }
+    )
+}

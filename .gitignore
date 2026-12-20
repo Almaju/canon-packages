@@ -4,3 +4,5 @@ _install.toml
 _site/
 sqlite/component/target/
 site/deps/
+*.db
+*.db.lock/

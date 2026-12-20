@@ -1,0 +1,26 @@
+RowResult <- spin.sqlite.sqlite.row-result
+Blob * Integer * Null * Real * Text * Value <- spin.sqlite.sqlite.value
+
+Whole = Int
+
+Column * RowResult => Whole {
+    RowResult -> At(Column) -> (
+        * None { 0 }
+        * Some<Value> {
+            Value -> (
+                * Blob { 0 }
+                * Integer { Integer }
+                * Null { 0 }
+                * Real { 0 }
+                * Text { 0 }
+            )
+        }
+    )
+}
+
+Ran => Whole {
+    Ran -> First -> (
+        * None { 0 }
+        * Some<RowResult> { RowResult -> Whole(Column(1)) }
+    )
+}

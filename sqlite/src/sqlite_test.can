@@ -1,0 +1,168 @@
+AClaimPastItsLeaseIsClaimedAgain = TestResult
+
+Unit => AClaimPastItsLeaseIsClaimedAgain {
+    Name("jobs")
+        -> Database?
+        -> Enqueued(Payload("slow") * Queue("lease"))?
+    Name("jobs")
+        -> Database?
+        -> Claimed(Lease(0) * Queue("lease"))?
+    Name("jobs") -> Database? -> Claimed(Lease(60) * Queue("lease"))? -> (
+        * None { Err("the job was lost with its worker") }
+        * Some<Job> {
+            Name("jobs")
+                -> Database?
+                -> Finished(Job.JobId)?
+            Job.Attempt
+                -> Eq(2)
+                -> TestResult
+        }
+    )
+}
+
+AFailedStepUndoesTheWholeCall = TestResult
+
+Unit => AFailedStepUndoesTheWholeCall {
+    Name("failed")
+        -> Database?
+        -> Migrated(
+            Name("app")
+                -> Schema(
+                    List(Statement("CREATE TABLE gone (n)") * Statement("CREATE TABLE gone (n)"))
+                        -> Steps
+                )
+        ) -> (
+        * Err<String> {
+            Name("failed")
+                -> Database?
+                -> Ran(
+                    Parameters()
+                    * Statement("SELECT count(*) FROM sqlite_master WHERE name = 'gone'")
+                )?
+                -> Whole
+                -> Eq(0)
+                -> TestResult
+        }
+        * Ok<Migrated> { Err("the second step should have failed") }
+    )
+}
+
+AJobIsClaimedByOneWorkerOnly = TestResult
+
+Unit => AJobIsClaimedByOneWorkerOnly {
+    Name("jobs")
+        -> Database?
+        -> Enqueued(Payload("hello") * Queue("one"))?
+    Name("jobs") -> Database? -> Claimed(Lease(60) * Queue("one"))? -> (
+        * None { Err("nothing to claim") }
+        * Some<Job> {
+            Name("jobs") -> Database? -> Claimed(Lease(60) * Queue("one"))? -> (
+                * None {
+                    Name("jobs")
+                        -> Database?
+                        -> Finished(Job.JobId)?
+                    Job.Payload
+                        -> Eq("hello")
+                        -> TestResult
+                }
+                * Some<Job> { Err("claimed twice") }
+            )
+        }
+    )
+}
+
+ARetriedJobWaitsForItsDelay = TestResult
+
+Unit => ARetriedJobWaitsForItsDelay {
+    Name("jobs")
+        -> Database?
+        -> Enqueued(Payload("later") * Queue("retry"))?
+    Name("jobs") -> Database? -> Claimed(Lease(60) * Queue("retry"))? -> (
+        * None { Err("nothing to claim") }
+        * Some<Job> {
+            Name("jobs")
+                -> Database?
+                -> Retried(Delay(3600) * Job.JobId * Reason("busy"))?
+            Name("jobs") -> Database? -> Claimed(Lease(60) * Queue("retry"))? -> (
+                * None {
+                    Name("jobs")
+                        -> Database?
+                        -> Abandoned(Job.JobId * Reason("test over"))?
+                    Ok()
+                }
+                * Some<Job> { Err("claimed before its delay") }
+            )
+        }
+    )
+}
+
+AnAbandonedJobIsNeverClaimed = TestResult
+
+Unit => AnAbandonedJobIsNeverClaimed {
+    Name("jobs")
+        -> Database?
+        -> Abandoned(
+            Name("jobs")
+                -> Database?
+                -> Enqueued(Payload("bad") * Queue("dead"))?
+                -> JobId
+            * Reason("unreadable")
+        )?
+    Name("jobs") -> Database? -> Claimed(Lease(60) * Queue("dead"))? -> (
+        * None { Ok() }
+        * Some<Job> { Err("claimed after it was abandoned") }
+    )
+}
+
+EachSchemaCountsItsOwnSteps = TestResult
+
+Unit => EachSchemaCountsItsOwnSteps {
+    Name("two")
+        -> Database?
+        -> Migrated(Name("first") -> Schema(List(Statement("CREATE TABLE a (n)")) -> Steps))?
+    Name("two")
+        -> Database?
+        -> Migrated(Name("second") -> Schema(List(Statement("CREATE TABLE b (n)")) -> Steps))?
+    Name("two")
+        -> Database?
+        -> Ran(
+            Parameters()
+            * Statement("SELECT count(*) FROM sqlite_master WHERE name IN ('a', 'b')")
+        )?
+        -> Whole
+        -> Eq(2)
+        -> TestResult
+}
+
+MigratedAppliesEachStepOnce = TestResult
+
+Unit => MigratedAppliesEachStepOnce {
+    Name("once")
+        -> Database?
+        -> Migrated(
+            Name("app")
+                -> Schema(
+                    List(Statement("CREATE TABLE t (n)") * Statement("INSERT INTO t VALUES (1)"))
+                        -> Steps
+                )
+        )?
+    Name("once")
+        -> Database?
+        -> Migrated(
+            Name("app")
+                -> Schema(
+                    List(
+                        Statement("CREATE TABLE t (n)")
+                        * Statement("INSERT INTO t VALUES (1)")
+                        * Statement("INSERT INTO t VALUES (2)")
+                    )
+                        -> Steps
+                )
+        )?
+    Name("once")
+        -> Database?
+        -> Ran(Parameters() * Statement("SELECT sum(n) * 10 + count(*) FROM t"))?
+        -> Whole
+        -> Eq(32)
+        -> TestResult
+}

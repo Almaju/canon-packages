@@ -1,0 +1,13 @@
+AccessDenied * DatabaseFull * Error * InvalidConnection * Io * NoSuchDatabase <- spin.sqlite.sqlite.error
+
+Reason = String
+
+Error => Reason {
+    Error -> (
+        * AccessDenied { "sqlite: access denied" }
+        * DatabaseFull { "sqlite: database full" }
+        * InvalidConnection { "sqlite: invalid connection" }
+        * Io { `sqlite: {Io}` }
+        * NoSuchDatabase { "sqlite: no such database" }
+    )
+}
