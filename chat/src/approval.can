@@ -1,0 +1,5 @@
+Approval = Html
+
+Detail * String * Title => Approval {
+    Html(`<div class="chat-approval"><b>{Title -> Escaped}</b><pre>{Detail -> Escaped}</pre><div class="chat-approval-row">{String}</div></div>`)
+}

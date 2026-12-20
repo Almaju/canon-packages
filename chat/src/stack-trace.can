@@ -1,0 +1,7 @@
+StackTrace = Html
+
+Detail * Title => StackTrace {
+    Html(`<details class="chat-fold chat-trace"><summary>{Title -> Escaped}</summary><pre>{
+        Detail -> Escaped
+    }</pre></details>`)
+}

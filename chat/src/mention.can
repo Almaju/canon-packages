@@ -1,0 +1,5 @@
+Mention = Html
+
+String => Mention {
+    Html(`<span class="chat-mention">{String}</span>`)
+}

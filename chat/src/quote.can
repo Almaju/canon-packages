@@ -1,0 +1,5 @@
+Quote = Html
+
+String => Quote {
+    Html(`<blockquote class="chat-quote">{String}</blockquote>`)
+}

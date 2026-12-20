@@ -1,4 +1,4 @@
-Action * Actions * Actor * Alt * Answered * Arguments * Artifact * AssistantMessage * Attach * Attached * Attachment * Attachments * Badge * Banner * Bar * Bars * Branch * BranchPicker * Branches * Choice * Citation * Code * CodeBlock * Composer * Copy * CurrentTab * CurrentThread * Destination * Detail * Dictate * Dictating * Divider * Draft * Editing * Failed * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Frame * Gallery * Header * Hint * Index * Label * Lanes * Language * Link * Messages * Meter * ModelChoice * ModelChosen * ModelPicker * Name * NewThread * Next * Note * Origin * Outcome * Panel * Percent * Picture * PillDone * PillFailed * PillQueued * PillRunning * Pressed * Previous * Progress * PromptBox * Property * Question * Reasoning * Recommended * Renaming * Section * Sequence * Shell * Shimmer * SidePanel * Signal * Skeleton * Slug * Source * Sources * Spinner * StepActive * StepDone * StepPending * Steps * Streaming * Stylesheet * Suggestion * Suggestions * Tab * Tabs * Thread * ThreadEntry * ThreadGroup * ThreadItem * ThreadList * ThreadSearch * Title * Tool * ToolCall * ToolRunning * Toolbar * Tray * Typing * UserMessage * Vacant * Video * Waiting * Warning * Welcome <- chat
+Action * Actions * Actor * Alt * Answered * Approval * Approve * Approved * Arguments * Artifact * AssistantMessage * Attach * Attached * Attachment * Attachments * Author * Badge * Banner * Bar * Bars * Branch * BranchPicker * Branches * Breadcrumbs * CheckFailed * CheckPassed * CheckSkipped * Checkpoint * Checks * Chip * ChipOn * Chips * Choice * Citation * Code * CodeBlock * Compare * Composer * Copy * Crumb * CurrentCrumb * CurrentTab * CurrentThread * Denied * Deny * Destination * Detail * Dictate * Dictating * Diff * DiffAdded * DiffKept * DiffRemoved * Divider * Draft * Editing * Failed * Feedback * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Frame * Gallery * Header * Hint * Index * Label * Lanes * Language * Launcher * Lightbox * Link * Mention * Menu * MenuItem * Messages * Meter * Milestone * ModelChoice * ModelChosen * ModelPicker * More * Name * NewThread * Next * Note * Origin * Outcome * Panel * Percent * Picture * PillDone * PillFailed * PillQueued * PillRunning * Popup * Pressed * Previous * Progress * PromptBox * Property * Question * Queue * Queued * Quote * Quoted * Reacted * Reaction * Reactions * Reasoning * Recommended * Renaming * Section * Sequence * Shell * Shimmer * Side * SidePanel * Signal * Skeleton * Slug * Source * Sources * Speak * Spinner * StackTrace * Stat * Stats * StepActive * StepDone * StepPending * Steps * Streaming * Stylesheet * Subagent * Suggestion * Suggestions * Tab * Tabs * Tagged * Terminal * Thread * ThreadEntry * ThreadGroup * ThreadItem * ThreadList * ThreadSearch * Thumbnail * Timeline * Title * ToBottom * Toast * Tool * ToolCall * ToolRunning * Toolbar * Tray * TreeFile * TreeFolder * Typing * UserMessage * Vacant * Video * Voice * Waiting * Warning * Welcome <- chat
 Markdown <- markdown
 
 Answer = String
@@ -6,6 +6,8 @@ Answer = String
 Arriving = Html
 
 Composing = Html
+
+Decision = Html
 
 Details = Html
 
@@ -20,6 +22,8 @@ Latest = String
 Model = Earlier * Latest * Page * Picked * Shown * Variant
 
 Models = Html
+
+Overlay = Html
 
 Page = String
 
@@ -94,6 +98,32 @@ Page => Composing {
                 )
                 -> Html
                 -> Composing
+        }
+    )
+}
+
+Page => Decision {
+    Page -> (
+        * "agents-no" {
+            Denied("Refused: the card leaves a <code>Denied</code> line")
+                -> Html
+                -> Decision
+        }
+        * "agents-yes" {
+            Approved("Allowed: the card leaves an <code>Approved</code> line")
+                -> Html
+                -> Decision
+        }
+        * String {
+            Title("Run this command?")
+                -> Approval(
+                    Detail("git push origin main")
+                    * `{Msg("Open:agents-yes") -> Approve("Allow")}{
+                        Msg("Open:agents-no") -> Deny("Refuse")
+                    }`
+                )
+                -> Html
+                -> Decision
         }
     )
 }
@@ -268,6 +298,46 @@ Picked => Models {
     )
 }
 
+Page => Overlay {
+    Page -> (
+        * "overlays-popup" {
+            Title("Help")
+                -> Popup(
+                    Msg("Open:overlays")
+                    * `{
+                        AssistantMessage("<p>A <code>Popup</code> holds a thread and a composer.</p>")
+                            -> Messages
+                    }{Hint("Ask anything") -> Composer(Msg("Noop:"))}`
+                )
+                -> Html
+                -> Overlay
+        }
+        * "overlays-toast" {
+            Overlay(`{Toast("Copied: this is a Toast")}{
+                Label("Open the chat") -> Launcher(Msg("Open:overlays-popup"))
+            }`)
+        }
+        * "overlays-voice" {
+            Label("Listening…")
+                -> Voice(Msg("Open:overlays"))
+                -> Html
+                -> Overlay
+        }
+        * "overlays-zoom" {
+            Alt("Dawn")
+                -> Lightbox(Link("dawn.svg") * Msg("Open:overlays"))
+                -> Html
+                -> Overlay
+        }
+        * String {
+            Label("Open the chat")
+                -> Launcher(Msg("Open:overlays-popup"))
+                -> Html
+                -> Overlay
+        }
+    )
+}
+
 Page => Renamed {
     Page -> (
         * "live" {
@@ -294,7 +364,11 @@ Page => Sidebar {
         Hint("Search") -> ThreadSearch(Msg("Find:"))
     }{Label("Try it") -> ThreadGroup}{Page -> Renamed}{Label("Elements") -> ThreadGroup}{
         Page -> Entry(Label("Long thread") * Target("long"))
+    }{Page -> Entry(Label("Approvals and agents") * Target("agents"))}{
+        Page -> Entry(Label("Terminal, tests, files") * Target("code"))
     }{Page -> Entry(Label("Composer") * Target("composer"))}{
+        Page -> Entry(Label("Menus, quotes, reactions") * Target("extras"))
+    }{Page -> Entry(Label("Overlays") * Target("overlays"))}{
         Page -> Entry(Label("Messages") * Target("messages"))
     }{Page -> Entry(Label("Sources, code, media") * Target("sources"))}{
         Page -> Entry(Label("Diagrams") * Target("diagrams"))
@@ -324,6 +398,36 @@ Model => Turn {
 
 Model => View {
     Model.Page -> (
+        * "agents" + "agents-no" + "agents-yes" {
+            Thread(`{
+                Breadcrumbs(`{Msg("Open:live") -> Crumb("Demo")}{
+                    Msg("Open:agents") -> Crumb("Agents")
+                }{CurrentCrumb("Release")}`)
+                    -> Header
+            }{
+                Messages(`{UserMessage("Ship the release.")}{
+                    AssistantMessage("<p>Before a tool that changes something, an <code>Approval</code> shows what will run, with an <code>Approve</code> and a <code>Deny</code> button. The path in the header is <code>Breadcrumbs</code>.</p>")
+                }{Model.Page -> Decision}{
+                    Msg("Open:agents") -> Checkpoint("&#9873; Restore this checkpoint")
+                }{
+                    AssistantMessage("<p>The line above is a <code>Checkpoint</code>. Below, two <code>Subagent</code>s: each folds its own work, with an <code>Author</code> naming who speaks.</p>")
+                }{
+                    Name("Reviewer")
+                        -> Subagent(
+                            Detail("done in 12 s")
+                            * `{Name("Reviewer") -> Author(Detail("Fast"))}{
+                                AssistantMessage("<p>The diff is safe to merge.</p>")
+                            }`
+                        )
+                }{Name("Tester") -> Subagent(Detail("running") * Shimmer("Running the suite…"))}{
+                    Note("Under the thread, a <code>Queue</code> of two <code>Queued</code> messages waiting for the run to end.")
+                }`)
+            }{
+                Queue(`{Msg("Open:agents") -> Queued("Then write the release notes")}{
+                    Msg("Open:agents") -> Queued("And post them in the channel")
+                }`)
+            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+        }
         * "cards" {
             Thread(`{
                 Messages(`{UserMessage("Plan the release.")}{Shimmer("Planning the release…")}{
@@ -384,6 +488,65 @@ Model => View {
                     )
             }`
         }
+        * "code" {
+            Thread(`{
+                Messages(`{UserMessage("Run the tests and fix what fails.")}{
+                    AssistantMessage("<p>A <code>Terminal</code> shows a command and what it printed; <code>Checks</code> list the results as <code>CheckPassed</code>, <code>CheckFailed</code> and <code>CheckSkipped</code>; a <code>StackTrace</code> folds under its error.</p>")
+                }{
+                    Code("canon test chat/src")
+                        -> Terminal(
+                            Outcome("running 131 test(s) from src/chat_test.can\n[ ok ] ActionSendsItsMsg\n[FAIL] TabKeepsItsSize")
+                        )
+                }{
+                    Label("129 passed, 1 failed, 1 skipped")
+                        -> Checks(
+                            `{CheckPassed("ActionSendsItsMsg")}{
+                                Name("TabKeepsItsSize")
+                                    -> CheckFailed(Detail("expected 14px, got 16px"))
+                            }{CheckSkipped("SlowNetwork")}`
+                        )
+                }{
+                    Title("Error: unknown type Tag")
+                        -> StackTrace(
+                            Detail("at chat/src/tagged.can:1\nat chat/src/chat_test.can:412")
+                        )
+                }{
+                    AssistantMessage("<p>A <code>FileTree</code> of <code>TreeFolder</code>s and <code>TreeFile</code>s, then a <code>Diff</code> with its <code>DiffKept</code>, <code>DiffRemoved</code> and <code>DiffAdded</code> lines.</p>")
+                }{
+                    Name("chat")
+                        -> TreeFolder(
+                            `{
+                                Name("src")
+                                    -> TreeFolder(
+                                        `{Msg("Noop") -> TreeFile(Name("stylesheet.can"))}{
+                                            Msg("Noop") -> TreeFile(Name("tab.can"))
+                                        }`
+                                    )
+                            }{Msg("Noop") -> TreeFile(Name("README.md"))}`
+                        )
+                        -> FileTree
+                }{
+                    Name("chat/stylesheet.css")
+                        -> Diff(
+                            `{DiffKept(".chat-tab")}{DiffRemoved("    font-size: 16px")}{
+                                DiffAdded("    font-size: .875rem")
+                            }`
+                        )
+                }{
+                    AssistantMessage("<p>And <code>Compare</code> puts two <code>Side</code>s next to each other: before and after, or two agents on the same task.</p>")
+                }{
+                    Compare(`{
+                        Label("Before")
+                            -> Side(
+                                `{PillFailed("1 failed")}<p>The selected tab was drawn smaller than the others.</p>`
+                            )
+                    }{
+                        Label("After")
+                            -> Side(`{PillDone("131 passed")}<p>Every tab keeps the same size.</p>`)
+                    }`)
+                }`)
+            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+        }
         * "composer" + "composer-mic" {
             Thread(`{Header(`Composer{Msg("Model:") -> ModelPicker(Model.Picked -> Models)}`)}{
                 Messages(`{
@@ -423,6 +586,64 @@ Model => View {
                 }`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
+        * "extras" {
+            Thread(`{
+                Header(`Menus, quotes, reactions{
+                    Label("More")
+                        -> More(
+                            `{Msg("Noop") -> Action("Rename")}{Msg("Noop") -> Action("Archive")}`
+                        )
+                }`)
+            }{
+                Messages(`{
+                    Chips(`{Msg("Noop") -> ChipOn("All")}{Msg("Noop") -> Chip("Unread")}{
+                        Msg("Noop") -> Chip("Mine")
+                    }`)
+                }{
+                    UserMessage(`{Quote("One constructor per element.")}Is that still true, {
+                        Mention("@reviewer")
+                    }?`)
+                }{Name("Reviewer") -> Author(Detail("12:04"))}{
+                    AssistantMessage(`<p>Yes {Tagged("0.4.0")}. Above: <code>Chips</code> to filter, a <code>Quote</code> and a <code>Mention</code> in the message, an <code>Author</code> over this reply and a <code>Tagged</code> label in it. The dots in the header are a <code>More</code> menu. Under this reply: <code>Speak</code> reads it aloud, then <code>Reactions</code>, <code>Stats</code> and a <code>Feedback</code> field.</p>`)
+                }{
+                    Actions(`{Label("Copy") -> Copy}{Label("Read aloud") -> Speak}{
+                        Label("More")
+                            -> More(
+                                `{Msg("Noop") -> Action("Share")}{Msg("Noop") -> Action("Report")}`
+                            )
+                    }`)
+                }{
+                    Reactions(`{Msg("Noop") -> Reacted("&#128077; 2")}{
+                        Msg("Noop") -> Reaction("&#127881; 1")
+                    }`)
+                }{
+                    Stats(`{Name("tokens") -> Stat(Detail("1 204"))}{
+                        Name("seconds") -> Stat(Detail("3.2"))
+                    }{Name("tokens a second") -> Stat(Detail("376"))}`)
+                }{Hint("What went wrong?") -> Feedback(Msg("Noop:"))}{
+                    AssistantMessage("<p>A <code>Timeline</code> of <code>Milestone</code>s. In the composer: a <code>Quoted</code> passage with its cross and a <code>Menu</code> of commands, each a <code>MenuItem</code>.</p>")
+                }{
+                    Timeline(`{Title("Asked") -> Milestone(Detail("12:03"))}{
+                        Title("Reviewed by a subagent") -> Milestone(Detail("12:04"))
+                    }{Title("Merged") -> Milestone(Detail("12:06"))}`)
+                }`)
+            }{
+                Hint("Type / for commands")
+                    -> PromptBox(
+                        Msg("Send:")
+                        * Toolbar(`{Msg("Noop") -> Attach}`)
+                        * Tray(`{Msg("Noop") -> Quoted("One constructor per element.")}{
+                            Menu(`{
+                                Name("/clear")
+                                    -> MenuItem(Detail("Start a new thread") * Msg("Reset"))
+                            }{
+                                Name("/model")
+                                    -> MenuItem(Detail("Pick another model") * Msg("Open:composer"))
+                            }`)
+                        }`)
+                    )
+            }`)
+        }
         * "long" {
             Thread(`{
                 Messages(`{UserMessage("Tell me a long story.")}{
@@ -431,7 +652,7 @@ Model => View {
                     AssistantMessage("<p>Then came the packages. Each one was a folder, its tests were its documentation, and its version was a single line in a file.</p><p>One package drew a chat: a thread, a composer, the small buttons under a reply. It had no script of its own; the page it lived in was a pure function of a model.</p><p>People asked for more elements, so it grew: attachments, sources, code, diagrams, a panel on the side.</p>")
                 }{UserMessage("Does it end well?")}{
                     AssistantMessage("<p>It ends with a demo, which is where you are. Every element is on one of these threads.</p><p>The last lines of a long reply are the ones under the fade right now, unless you have scrolled to the very end.</p><p>That is all. Scroll up and down to watch the edge.</p>")
-                }`)
+                }{Label("Latest messages") -> ToBottom}`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
         * "messages" {
@@ -460,6 +681,19 @@ Model => View {
                     AssistantMessage("<p><code>Editing</code> turns the bubble into a field: Enter or the arrow sends the new text, Cancel is an <code>Action</code>.</p>")
                 }`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+        }
+        * "overlays" + "overlays-popup" + "overlays-toast" + "overlays-voice" + "overlays-zoom" {
+            Thread(`{
+                Messages(`{UserMessage("What can float over the thread?")}{
+                    AssistantMessage("<p>A <code>Thumbnail</code> opens a <code>Lightbox</code>: press the picture, press again to close.</p>")
+                }{Alt("Dawn") -> Thumbnail(Link("dawn.svg") * Msg("Open:overlays-zoom"))}{
+                    AssistantMessage("<p><code>Voice</code> covers the thread while listening, a <code>Toast</code> is a short notice, and the round <code>Launcher</code> at the bottom right opens a <code>Popup</code>: a whole chat over any page.</p>")
+                }{
+                    Actions(`{Msg("Open:overlays-voice") -> Action("Voice mode")}{
+                        Msg("Open:overlays-toast") -> Action("Show a toast")
+                    }`)
+                }`)
+            }{Model.Page -> Overlay}`)
         }
         * "panel" + "panel-files" {
             `{

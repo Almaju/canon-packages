@@ -33,6 +33,32 @@ Unit => AnsweredKeepsTheChosenLetter {
         -> TestResult
 }
 
+ApprovalAsksBeforeATool = TestResult
+
+Unit => ApprovalAsksBeforeATool {
+    Title("Run this command?")
+        -> Approval(Detail("rm -rf build") * "")
+        -> Eq("<div class=\"chat-approval\"><b>Run this command?</b><pre>rm -rf build</pre><div class=\"chat-approval-row\"></div></div>")
+        -> TestResult
+}
+
+ApproveSendsItsMsg = TestResult
+
+Unit => ApproveSendsItsMsg {
+    Msg("Yes")
+        -> Approve("Allow")
+        -> Eq("<button class=\"chat-approve\" data-msg=\"Yes\">Allow</button>")
+        -> TestResult
+}
+
+ApprovedKeepsTheAnswer = TestResult
+
+Unit => ApprovedKeepsTheAnswer {
+    Approved("Allowed")
+        -> Eq("<div class=\"chat-settled chat-approved\">Allowed</div>")
+        -> TestResult
+}
+
 ArtifactOpensItsPanel = TestResult
 
 Unit => ArtifactOpensItsPanel {
@@ -82,6 +108,15 @@ AttachmentsSitAboveTheirMessage = TestResult
 Unit => AttachmentsSitAboveTheirMessage {
     Attachments("")
         -> Eq("<div class=\"chat-attachments\"></div>")
+        -> TestResult
+}
+
+AuthorNamesWhoWroteAMessage = TestResult
+
+Unit => AuthorNamesWhoWroteAMessage {
+    Name("Reviewer")
+        -> Author(Detail("12:04"))
+        -> Eq("<div class=\"chat-author\"><b>Reviewer</b><small>12:04</small></div>")
         -> TestResult
 }
 
@@ -136,6 +171,57 @@ Unit => BranchPickerStopsAtTheLastBranch {
         -> TestResult
 }
 
+BreadcrumbsEndOnTheCurrentPlace = TestResult
+
+Unit => BreadcrumbsEndOnTheCurrentPlace {
+    Breadcrumbs(`{Msg("Open:1") -> Crumb("Project")}{CurrentCrumb("Thread")}`)
+        -> Eq("<nav class=\"chat-crumbs\"><button class=\"chat-crumb\" data-msg=\"Open:1\">Project</button><b class=\"chat-crumb\">Thread</b></nav>")
+        -> TestResult
+}
+
+CheckFailedSaysWhy = TestResult
+
+Unit => CheckFailedSaysWhy {
+    Name("divides")
+        -> CheckFailed(Detail("expected 2, got 3"))
+        -> Eq("<li class=\"chat-check chat-check-failed\">divides<pre>expected 2, got 3</pre></li>")
+        -> TestResult
+}
+
+CheckSkippedIsMuted = TestResult
+
+Unit => CheckSkippedIsMuted {
+    CheckSkipped("slow")
+        -> Eq("<li class=\"chat-check chat-check-skipped\">slow</li>")
+        -> TestResult
+}
+
+CheckpointRestoresFromItsLine = TestResult
+
+Unit => CheckpointRestoresFromItsLine {
+    Msg("Restore:3")
+        -> Checkpoint("Restore")
+        -> Eq("<div class=\"chat-checkpoint\"><button class=\"chat-action\" data-msg=\"Restore:3\">Restore</button></div>")
+        -> TestResult
+}
+
+ChecksListTestResults = TestResult
+
+Unit => ChecksListTestResults {
+    Label("2 passed")
+        -> Checks(CheckPassed("adds"))
+        -> Eq("<details class=\"chat-fold chat-checks\" open><summary>2 passed</summary><ul><li class=\"chat-check chat-check-passed\">adds</li></ul></details>")
+        -> TestResult
+}
+
+ChipsFilterWithOneOn = TestResult
+
+Unit => ChipsFilterWithOneOn {
+    Chips(`{Msg("All") -> ChipOn("All")}{Msg("Open") -> Chip("Open")}`)
+        -> Eq("<div class=\"chat-chips\"><button class=\"chat-chip chat-chip-on\" data-msg=\"All\">All</button><button class=\"chat-chip\" data-msg=\"Open\">Open</button></div>")
+        -> TestResult
+}
+
 ChoiceSendsItsMsg = TestResult
 
 Unit => ChoiceSendsItsMsg {
@@ -169,6 +255,16 @@ Unit => CodeBlockNamesItsLanguage {
     Code("x")
         -> CodeBlock(Language("canon"))
         -> StartsWith("<div class=\"chat-code\"><div class=\"chat-code-head\"><span>canon</span>")
+        -> TestResult
+}
+
+CompareSetsSidesNextToEachOther = TestResult
+
+Unit => CompareSetsSidesNextToEachOther {
+    Label("Before")
+        -> Side("<p>old</p>")
+        -> Compare
+        -> Eq("<div class=\"chat-compare\"><div class=\"chat-compare-side\"><small>Before</small><p>old</p></div></div>")
         -> TestResult
 }
 
@@ -206,6 +302,23 @@ Unit => CurrentThreadIsNotAButtonToPress {
         -> TestResult
 }
 
+DeniedKeepsTheAnswer = TestResult
+
+Unit => DeniedKeepsTheAnswer {
+    Denied("Refused")
+        -> Eq("<div class=\"chat-settled chat-denied\">Refused</div>")
+        -> TestResult
+}
+
+DenySendsItsMsg = TestResult
+
+Unit => DenySendsItsMsg {
+    Msg("No")
+        -> Deny("Refuse")
+        -> Eq("<button class=\"chat-deny\" data-msg=\"No\">Refuse</button>")
+        -> TestResult
+}
+
 DictateStartsRecording = TestResult
 
 Unit => DictateStartsRecording {
@@ -221,6 +334,15 @@ Unit => DictatingShowsTheMicIsLive {
     Msg("Mic")
         -> Dictating
         -> StartsWith("<button class=\"chat-tool-button chat-recording\"")
+        -> TestResult
+}
+
+DiffMarksAddedAndRemovedLines = TestResult
+
+Unit => DiffMarksAddedAndRemovedLines {
+    Name("a.can")
+        -> Diff(`{DiffKept("x")}{DiffRemoved("a < b")}{DiffAdded("a > b")}`)
+        -> Eq("<div class=\"chat-diff\"><div class=\"chat-diff-name\">a.can</div><pre><span class=\"chat-diff-kept\">x</span><span class=\"chat-diff-removed\">a &lt; b</span><span class=\"chat-diff-added\">a &gt; b</span></pre></div>")
         -> TestResult
 }
 
@@ -247,6 +369,25 @@ FailedShowsWhatWentWrong = TestResult
 Unit => FailedShowsWhatWentWrong {
     Failed("The model did not answer.")
         -> Eq("<div class=\"chat-failed\">The model did not answer.</div>")
+        -> TestResult
+}
+
+FeedbackSendsWhatWasWrong = TestResult
+
+Unit => FeedbackSendsWhatWasWrong {
+    Hint("What went wrong?")
+        -> Feedback(Msg("Feedback:"))
+        -> StartsWith("<form class=\"chat-feedback\" data-msg-form=\"Feedback:\"><input id=\"chat-feedback\" autocomplete=\"off\" placeholder=\"What went wrong?\">")
+        -> TestResult
+}
+
+FileTreeNestsFoldersAndFiles = TestResult
+
+Unit => FileTreeNestsFoldersAndFiles {
+    Name("src")
+        -> TreeFolder(Msg("Open:main") -> TreeFile(Name("main.can")))
+        -> FileTree
+        -> Eq("<div class=\"chat-tree\"><details class=\"chat-tree-folder\" open><summary>src</summary><div><button class=\"chat-tree-file\" data-msg=\"Open:main\">main.can</button></div></details></div>")
         -> TestResult
 }
 
@@ -332,6 +473,42 @@ Unit => HeaderTopsTheThread {
         -> TestResult
 }
 
+LauncherFloatsOverAnyPage = TestResult
+
+Unit => LauncherFloatsOverAnyPage {
+    Label("Chat")
+        -> Launcher(Msg("Open"))
+        -> StartsWith("<button class=\"chat-shell chat-launcher\" title=\"Chat\" data-msg=\"Open\"><svg")
+        -> TestResult
+}
+
+LightboxClosesOnAPress = TestResult
+
+Unit => LightboxClosesOnAPress {
+    Alt("Dawn")
+        -> Lightbox(Link("dawn.svg") * Msg("Close"))
+        -> Eq("<button class=\"chat-lightbox\" data-msg=\"Close\"><img src=\"dawn.svg\" alt=\"Dawn\"></button>")
+        -> TestResult
+}
+
+MentionIsAChipInTheText = TestResult
+
+Unit => MentionIsAChipInTheText {
+    Mention("@ada")
+        -> Eq("<span class=\"chat-mention\">@ada</span>")
+        -> TestResult
+}
+
+MenuItemNamesACommand = TestResult
+
+Unit => MenuItemNamesACommand {
+    Name("/clear")
+        -> MenuItem(Detail("Start over") * Msg("Clear"))
+        -> Menu
+        -> Eq("<div class=\"chat-menu\"><button class=\"chat-menu-item\" type=\"button\" data-msg=\"Clear\"><b>/clear</b><small>Start over</small></button></div>")
+        -> TestResult
+}
+
 MessagesStayPinnedToTheLatest = TestResult
 
 Unit => MessagesStayPinnedToTheLatest {
@@ -374,6 +551,15 @@ Unit => ModelPickerSendsThePickedSlug {
     Msg("Model:")
         -> ModelPicker("")
         -> Eq("<select class=\"chat-model\" data-msg-input=\"Model:\"></select>")
+        -> TestResult
+}
+
+MoreHidesActionsBehindDots = TestResult
+
+Unit => MoreHidesActionsBehindDots {
+    Label("More")
+        -> More("")
+        -> Eq("<details class=\"chat-more\"><summary title=\"More\">&#8943;</summary><div class=\"chat-menu\"></div></details>")
         -> TestResult
 }
 
@@ -444,6 +630,15 @@ Unit => PillRunningBlinks {
         -> TestResult
 }
 
+PopupHoldsAThreadOverThePage = TestResult
+
+Unit => PopupHoldsAThreadOverThePage {
+    Title("Help")
+        -> Popup(Msg("Close") * "")
+        -> Eq("<div class=\"chat-shell chat-popup\"><div class=\"chat-panel-head\"><b>Help</b><button class=\"chat-action\" data-msg=\"Close\">&#215;</button></div></div>")
+        -> TestResult
+}
+
 PressedMarksAnActionAlreadyTaken = TestResult
 
 Unit => PressedMarksAnActionAlreadyTaken {
@@ -485,6 +680,48 @@ Unit => QuestionAsksWithLetteredChoices {
     Title("Ship today?")
         -> Question("")
         -> Eq("<div class=\"chat-question\"><b>Ship today?</b><div class=\"chat-choices\"></div></div>")
+        -> TestResult
+}
+
+QueueHoldsMessagesNotSentYet = TestResult
+
+Unit => QueueHoldsMessagesNotSentYet {
+    Queue("")
+        -> Eq("<div class=\"chat-queue\"></div>")
+        -> TestResult
+}
+
+QueuedCanBeRemoved = TestResult
+
+Unit => QueuedCanBeRemoved {
+    Msg("Drop:1")
+        -> Queued("And then deploy")
+        -> StartsWith("<div class=\"chat-queued\"><span>And then deploy</span><button class=\"chat-remove\" type=\"button\" data-msg=\"Drop:1\">")
+        -> TestResult
+}
+
+QuoteCitesInAMessage = TestResult
+
+Unit => QuoteCitesInAMessage {
+    Quote("as said")
+        -> Eq("<blockquote class=\"chat-quote\">as said</blockquote>")
+        -> TestResult
+}
+
+QuotedWaitsInTheTray = TestResult
+
+Unit => QuotedWaitsInTheTray {
+    Msg("Unquote")
+        -> Quoted("as said")
+        -> StartsWith("<div class=\"chat-quoted\"><span>as said</span><button class=\"chat-remove\" type=\"button\" data-msg=\"Unquote\">")
+        -> TestResult
+}
+
+ReactionsCountUnderAMessage = TestResult
+
+Unit => ReactionsCountUnderAMessage {
+    Reactions(`{Msg("Up") -> Reacted("+1 2")}{Msg("Down") -> Reaction("-1")}`)
+        -> Eq("<div class=\"chat-reactions\"><button class=\"chat-reaction chat-reacted\" data-msg=\"Up\">+1 2</button><button class=\"chat-reaction\" data-msg=\"Down\">-1</button></div>")
         -> TestResult
 }
 
@@ -539,7 +776,7 @@ Unit => ShellHoldsTheListAndTheThread {
     ThreadList("")
         -> Joined(Thread(""))
         -> Shell
-        -> Eq("<div class=\"chat-shell\"><nav class=\"chat-threads\"></nav><main class=\"chat-thread\"></main></div>")
+        -> StartsWith("<div class=\"chat-shell\"><div class=\"chat-drawer\" id=\"chat-drawer\" role=\"button\" tabindex=\"0\"><svg")
         -> TestResult
 }
 
@@ -604,11 +841,39 @@ Unit => SourcesFoldUnderTheirLabel {
         -> TestResult
 }
 
+SpeakReadsTheMessageAloud = TestResult
+
+Unit => SpeakReadsTheMessageAloud {
+    Label("Read aloud")
+        -> Speak
+        -> StartsWith("<button class=\"chat-action\" title=\"Read aloud\" onclick=\"speechSynthesis.cancel()")
+        -> TestResult
+}
+
 SpinnerTurns = TestResult
 
 Unit => SpinnerTurns {
     Spinner()
         -> Eq("<span class=\"chat-spinner\"></span>")
+        -> TestResult
+}
+
+StackTraceFoldsUnderItsError = TestResult
+
+Unit => StackTraceFoldsUnderItsError {
+    Title("Panic")
+        -> StackTrace(Detail("at <main>"))
+        -> Eq("<details class=\"chat-fold chat-trace\"><summary>Panic</summary><pre>at &lt;main&gt;</pre></details>")
+        -> TestResult
+}
+
+StatsSayWhatAReplyCost = TestResult
+
+Unit => StatsSayWhatAReplyCost {
+    Name("tokens")
+        -> Stat(Detail("1 204"))
+        -> Stats
+        -> Eq("<div class=\"chat-stats\"><span class=\"chat-stat\"><b>1 204</b> tokens</span></div>")
         -> TestResult
 }
 
@@ -660,6 +925,15 @@ Unit => StylesheetIsOneStyleElement {
         -> TestResult
 }
 
+SubagentFoldsItsWork = TestResult
+
+Unit => SubagentFoldsItsWork {
+    Name("Reviewer")
+        -> Subagent(Detail("running") * "")
+        -> Eq("<details class=\"chat-fold chat-subagent\"><summary><b>Reviewer</b><small>running</small></summary><div class=\"chat-fold-body\"></div></details>")
+        -> TestResult
+}
+
 SuggestionSendsItsMsg = TestResult
 
 Unit => SuggestionSendsItsMsg {
@@ -684,6 +958,23 @@ TabsHoldThePanelTabs = TestResult
 Unit => TabsHoldThePanelTabs {
     Tabs("")
         -> Eq("<div class=\"chat-tabs\"></div>")
+        -> TestResult
+}
+
+TaggedLabelsAThing = TestResult
+
+Unit => TaggedLabelsAThing {
+    Tagged("beta")
+        -> Eq("<span class=\"chat-tag\">beta</span>")
+        -> TestResult
+}
+
+TerminalShowsACommandAndItsOutput = TestResult
+
+Unit => TerminalShowsACommandAndItsOutput {
+    Code("ls <src>")
+        -> Terminal(Outcome("main.can"))
+        -> Eq("<div class=\"chat-terminal\"><pre class=\"chat-terminal-command\">ls &lt;src&gt;</pre><pre>main.can</pre></div>")
         -> TestResult
 }
 
@@ -714,12 +1005,56 @@ Unit => ThreadItemOpensAnotherThread {
         -> TestResult
 }
 
+ThreadListOpensAsADrawerOnAPhone = TestResult
+
+Unit => ThreadListOpensAsADrawerOnAPhone {
+    ThreadList("")
+        -> StartsWith("<div class=\"chat-drawer\" id=\"chat-drawer\" role=\"button\" tabindex=\"0\">")
+        -> TestResult
+}
+
 ThreadSearchSendsWhatIsTyped = TestResult
 
 Unit => ThreadSearchSendsWhatIsTyped {
     Hint("Search")
         -> ThreadSearch(Msg("Find:"))
         -> Eq("<input class=\"chat-search\" id=\"chat-search\" type=\"search\" autocomplete=\"off\" data-msg-input=\"Find:\" placeholder=\"Search\">")
+        -> TestResult
+}
+
+ThumbnailOpensItsPicture = TestResult
+
+Unit => ThumbnailOpensItsPicture {
+    Alt("Dawn")
+        -> Thumbnail(Link("dawn.svg") * Msg("Zoom"))
+        -> Eq("<button class=\"chat-thumbnail\" data-msg=\"Zoom\"><img src=\"dawn.svg\" alt=\"Dawn\" loading=\"lazy\"></button>")
+        -> TestResult
+}
+
+TimelineListsMilestones = TestResult
+
+Unit => TimelineListsMilestones {
+    Title("Merged")
+        -> Milestone(Detail("2 min ago"))
+        -> Timeline
+        -> Eq("<ol class=\"chat-timeline\"><li class=\"chat-milestone\"><b>Merged</b><small>2 min ago</small></li></ol>")
+        -> TestResult
+}
+
+ToBottomScrollsToTheLatestMessage = TestResult
+
+Unit => ToBottomScrollsToTheLatestMessage {
+    Label("Latest")
+        -> ToBottom
+        -> StartsWith("<button class=\"chat-to-bottom\" title=\"Latest\" onclick=")
+        -> TestResult
+}
+
+ToastFloatsAShortNotice = TestResult
+
+Unit => ToastFloatsAShortNotice {
+    Toast("Copied")
+        -> Eq("<div class=\"chat-toast\" role=\"status\">Copied</div>")
         -> TestResult
 }
 
@@ -771,6 +1106,15 @@ Unit => VideoPlaysWithControls {
     Link("/clip.mp4")
         -> Video
         -> Eq("<video class=\"chat-video\" src=\"/clip.mp4\" controls preload=\"metadata\"></video>")
+        -> TestResult
+}
+
+VoiceCoversTheThreadWhileListening = TestResult
+
+Unit => VoiceCoversTheThreadWhileListening {
+    Label("Listening")
+        -> Voice(Msg("Stop"))
+        -> Eq("<div class=\"chat-voice\"><div class=\"chat-orb\"></div><p>Listening</p><button class=\"chat-voice-stop\" data-msg=\"Stop\">&#215;</button></div>")
         -> TestResult
 }
 

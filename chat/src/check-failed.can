@@ -1,0 +1,5 @@
+CheckFailed = Html
+
+Detail * Name => CheckFailed {
+    Html(`<li class="chat-check chat-check-failed">{Name -> Escaped}<pre>{Detail -> Escaped}</pre></li>`)
+}

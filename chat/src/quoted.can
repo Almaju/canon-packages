@@ -1,0 +1,5 @@
+Quoted = Html
+
+Msg * String => Quoted {
+    Html(`<div class="chat-quoted"><span>{String}</span><button class="chat-remove" type="button" data-msg="{Msg}">&#215;</button></div>`)
+}

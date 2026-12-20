@@ -63,9 +63,32 @@ prelude's `Escaped`, and a reply through the `markdown` package.
 | `Flowchart`, `FlowNode`, `FlowDecision`, `FlowEnd`, `FlowArrow`, `FlowBranches`, `FlowBranch` | content, except `FlowArrow`: `Label` | a flowchart, top to bottom, its branches side by side, drawn without a script |
 | `Sequence`, `Actor`, `Signal` | `Lanes` and content; content; `Destination * Origin` and a label | a sequence diagram: a lane per actor, a signal from lane to lane, dashed when it goes back |
 | `Bars`, `Bar` | content; `Label * Percent` | a bar chart |
+| `Approval`, `Approve`, `Deny`, `Approved`, `Denied` | `Detail * Title` and content; `Msg` and a label; the same; content; content | a tool asking before it runs: what it will do, the two buttons, then the line the answer leaves |
+| `Checkpoint` | `Msg` and a label | a line across the thread whose button goes back to that point |
+| `Queue`, `Queued` | content; `Msg` and content | messages written during a run, above the composer, each with its cross |
+| `Subagent`, `Author` | `Detail * Name` and content; `Detail * Name` | another agent's work, folded under its name and state; who wrote a message |
+| `Terminal` | `Code * Outcome` | a command and what it printed, escaped |
+| `Checks`, `CheckPassed`, `CheckFailed`, `CheckSkipped` | `Label` and content; content; `Detail * Name`; content | test results under their summary, a failure with its reason |
+| `StackTrace` | `Detail * Title` | an error, its trace folded under it, escaped |
+| `FileTree`, `TreeFolder`, `TreeFile` | content; `Name` and content; `Msg * Name` | files and folders, a file sending its `Msg` |
+| `Diff`, `DiffAdded`, `DiffRemoved`, `DiffKept` | `Name` and content; a line | a file's changes, line by line, escaped |
+| `Compare`, `Side` | content; `Label` and content | two or more results side by side (stacked on a phone): before and after, one agent and another |
+| `Quote`, `Quoted`, `Mention` | content; `Msg` and content; content | a passage cited in a message; the same waiting in the `Tray`, with its cross; a name in the text |
+| `Menu`, `MenuItem`, `More` | content; `Detail * Msg * Name`; `Label` and content | a list of commands or mentions over the field; the three dots that hide the rarer `Action`s |
+| `Reactions`, `Reaction`, `Reacted` | content; `Msg` and a label | emoji counts under a message, the ones already given outlined |
+| `Stats`, `Stat` | content; `Detail * Name` | what a reply cost: tokens, seconds |
+| `Speak`, `Feedback` | `Label`; `Hint * Msg` | an action that reads the message above aloud; a field that sends what was wrong |
+| `ToBottom` | `Label` | last in `Messages`: an arrow back to the latest message, shown once the thread is scrolled up |
+| `Breadcrumbs`, `Crumb`, `CurrentCrumb` | content; `Msg` and a label; content | where the thread sits, each level a button |
+| `Chips`, `Chip`, `ChipOn`, `Tagged` | content; `Msg` and a label; the same; content | filters, the active one filled; a small label |
+| `Timeline`, `Milestone` | content; `Detail * Title` | what happened, in order |
+| `Thumbnail`, `Lightbox` | `Alt * Link * Msg` | a picture that sends its `Msg` when pressed; the same picture over the whole page, closed by a press |
+| `Voice` | `Label * Msg` | voice mode: an orb over the page, a status, a button that leaves |
+| `Launcher`, `Popup` | `Label * Msg`; `Msg * Title` and content | a round button at the bottom right of any page, and the chat it opens over it; neither needs a `Shell` |
+| `Toast` | content | a short notice at the top of the page |
 | `Welcome`, `Suggestions`, `Suggestion` | content; content; `Msg` and a label | an empty thread and its ready-made questions |
 | `ThreadGroup`, `ThreadSearch`, `ThreadEntry`, `Renaming`, `Badge` | `Label`; `Hint * Msg`; `Msg * Title` and its tools; `Draft * Msg`; content | a period's heading, a search field, a thread with tools on hover, its title being renamed, a count |
-| `ThreadList`, `NewThread`, `ThreadItem`, `CurrentThread` | content; `Msg` and a label; the same; a label | the other threads: a side column, a strip on a phone |
+| `ThreadList`, `NewThread`, `ThreadItem`, `CurrentThread` | content; `Msg` and a label; the same; a label | the other threads: a side column; on a phone a drawer behind a menu button at the top left |
 
 The page gives `Shell` its height (`#app{height:100dvh}`). Colours are
 the `--chat-*` custom properties on `.chat-shell`: override them in a
@@ -74,5 +97,8 @@ prefixed string or the JSON of a typed message. A reply streams by
 polling: the demo renders `Streaming` beside a `data-load` refetched
 with `data-every` (`Load` and `Every` of the `ui` package) until it
 is whole. `Copy` and `CodeBlock` copy through the browser's clipboard;
+`Speak` reads through its speech synthesis and `ToBottom` hides at the
+bottom where the browser has scroll-driven animations (elsewhere it
+is not shown);
 `Dictate` only sends its `Msg`, recording is the page's. `demo/` is
 the demo's source, a web app of this package.

@@ -1,0 +1,5 @@
+Diff = Html
+
+Name * String => Diff {
+    Html(`<div class="chat-diff"><div class="chat-diff-name">{Name -> Escaped}</div><pre>{String}</pre></div>`)
+}

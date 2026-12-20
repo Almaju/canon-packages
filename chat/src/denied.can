@@ -1,0 +1,5 @@
+Denied = Html
+
+String => Denied {
+    Html(`<div class="chat-settled chat-denied">{String}</div>`)
+}
