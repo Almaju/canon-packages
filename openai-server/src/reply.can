@@ -1,0 +1,8 @@
+Reply = Response
+
+Answer * Chat => Reply {
+    Chat -> Streams -> (
+        * False { Answer -> Completion(Chat.Model) }
+        * True { Answer -> Streamed(Chat.Model) }
+    )
+}

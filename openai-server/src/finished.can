@@ -1,0 +1,7 @@
+Finished = String
+
+Model => Finished {
+    `data: {{"id":"chatcmpl-0","object":"chat.completion.chunk","created":0,"model":{
+        Model -> Encoded
+    },"choices":[{{"index":0,"delta":{{}},"finish_reason":"stop"}}]}}\n\ndata: [DONE]\n\n`
+}
