@@ -29,7 +29,8 @@ wkg oci pull ghcr.io/almaju/canon-packages/ansi:0.1.0 -o ansi.wasm
 ```
 <name>/
   VERSION         # the package's version, like 0.1.0
-  README.md       # line 3 is the description; the first ```canon block is the example
+  README.md       # line 3 is the description; the first ```canon block is the example,
+                  # its output shown on the index when fenced ```canon,run
   src/            # Canon sources, and its tests as *_test.can
   wit/            # optional: the WIT its bindings import
   components/     # optional: components exporting that WIT, linked at build
@@ -53,4 +54,6 @@ fragment that is not a whole program is fenced ```` ```text ````.
 or a new tag, `site/build.sh` rebuilds the index and GitHub Pages
 publishes it: `site/` is a Canon program that writes a page per package
 (its README rendered by `markdown`, examples highlighted, beside its
-`canon doc` API reference) and a searchable index.
+`canon doc` API reference) and an index grouped by usage (the `Usage`
+table in `site/src/main.can`; a new package goes there), searchable by
+package and by type.

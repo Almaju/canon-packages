@@ -102,7 +102,7 @@ Progress * Redis => Result<Parsed, RedisError> {
                 * Err<RedisError> { RedisError -> Err }
                 * Ok<Parsed> {
                     Progress.Collected
-                        -> Appended(Parsed.Reply)
+                        -> Append(Parsed.Reply)
                         -> Collected
                         -> Progress(Progress.Outstanding -> Difference(1) -> Outstanding)
                         -> Parsed(Parsed.Redis)

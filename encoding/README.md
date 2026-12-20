@@ -6,7 +6,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 
 ## Example
 
-```canon
+```canon,run
 Base64 * Base64Decoded * Base64Encoded * HexEncoded <- encoding
 
 Unit => Program {

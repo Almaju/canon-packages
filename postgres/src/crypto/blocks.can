@@ -3,6 +3,6 @@ Blocks = List<Chunk>
 Padded => Blocks {
     Padded -> Length -> (
         * 0 { List() }
-        * Int { List(Padded -> Taken(64)) -> Joined(Padded -> Skipped(64) -> Padded -> Blocks) }
+        * Int { List(Padded -> Take(64)) -> Joined(Padded -> Skip(64) -> Padded -> Blocks) }
     )
 }
