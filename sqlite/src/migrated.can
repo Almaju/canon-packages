@@ -1,0 +1,90 @@
+Integer * Text * Value <- spin.sqlite.sqlite.value
+
+Applied = Unit
+
+Migrated = Unit
+
+Pending = Steps
+
+Step = Int
+
+Stepped = Unit
+
+Database * Schema => Result<Applied, String> {
+    Database -> Ran(Parameters() * Statement("BEGIN IMMEDIATE"))?
+    Database -> Pending(Schema) -> (
+        * Err<String> {
+            Database -> Ran(Parameters() * Statement("ROLLBACK"))?
+            String -> Err
+        }
+        * Ok<Pending> {
+            Database
+                -> Stepped(
+                    Schema.Name
+                    * Schema.Steps
+                        -> Length
+                        -> Difference(Pending -> Length)
+                        -> Sum(1)
+                        -> Step
+                    * Pending -> Steps
+                ) -> (
+                * Err<String> {
+                    Database -> Ran(Parameters() * Statement("ROLLBACK"))?
+                    String -> Err
+                }
+                * Ok<Stepped> {
+                    Database -> Ran(Parameters() * Statement("COMMIT"))?
+                    Ok()
+                }
+            )
+        }
+    )
+}
+
+Database * Schema => Result<Migrated, String> {
+    Database
+        -> Ran(
+            Parameters()
+            * Statement("CREATE TABLE IF NOT EXISTS migration (schema TEXT NOT NULL, step INTEGER NOT NULL, at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (schema, step))")
+        )?
+    Database -> Pending(Schema)? -> Length -> (
+        * 0 { Ok() }
+        * Int {
+            Database -> Applied(Schema)?
+            Ok()
+        }
+    )
+}
+
+Database * Schema => Result<Pending, String> {
+    Schema.Steps
+        -> Skip(
+            Database
+                -> Ran(
+                    List(Schema.Name -> Text -> Value) -> Parameters
+                    * Statement("SELECT count(*) FROM migration WHERE schema = ?")
+                )?
+                -> Whole
+        )
+        -> Pending
+        -> Ok
+}
+
+Database * Name * Step * Steps => Result<Stepped, String> {
+    Steps -> First -> (
+        * None { Ok() }
+        * Some<Statement> {
+            Database -> Ran(Parameters() * Statement) -> (
+                * Err<String> { Err(`{Name}, step {Step}: {String}`) }
+                * Ok<Ran> {
+                    Database
+                        -> Ran(
+                            List(Name -> Text -> Value * Step -> Integer -> Value) -> Parameters
+                            * Statement("INSERT INTO migration (schema, step) VALUES (?, ?)")
+                        )?
+                    Database -> Stepped(Name * Step -> Sum(1) * Steps -> Skip(1))
+                }
+            )
+        }
+    )
+}

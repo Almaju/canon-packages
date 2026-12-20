@@ -1,0 +1,12 @@
+Execute <- spin.sqlite.sqlite
+Error <- spin.sqlite.sqlite.error
+Rows <- spin.sqlite.sqlite.query-result
+
+Ran = Rows
+
+Database * Parameters * Statement => Result<Ran, String> {
+    Database -> Execute(Parameters * Statement) -> (
+        * Err<Error> { Error -> Reason -> Err }
+        * Ok<Execute> { Execute.QueryResult.Rows -> Ran -> Ok }
+    )
+}
