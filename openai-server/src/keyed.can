@@ -1,8 +1,8 @@
 Keyed = Bool
 
-Key * Request => Keyed {
+ApiKey * Request => Keyed {
     Request.header("authorization") -> (
         * None { False() }
-        * Some<String> { String -> Eq(`Bearer {Key}`) }
+        * Some<String> { String -> Eq(`Bearer {ApiKey}`) }
     )
 }

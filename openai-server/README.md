@@ -52,7 +52,7 @@ Reading the request: its body read as a `Chat` holds the `Messages`
 whether it wants a stream (`chat -> Streams`). `chat -> Asked` is the
 text of the last user message, and `content -> Said` the text of any
 message, its text parts joined when the client sent a list.
-`Key("…") -> Keyed(Request)` says whether the request carries that key
+`ApiKey("…") -> Keyed(Request)` says whether the request carries that key
 as its bearer token.
 
 Answering: `Model("echo") -> Models` is the model list (a `Catalog`
