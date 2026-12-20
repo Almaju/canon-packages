@@ -1,0 +1,1 @@
+Attempt<T, E> = (Unit) => Result<T, E>
