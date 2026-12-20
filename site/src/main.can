@@ -143,7 +143,7 @@ String => Escape {
 Usage => Heading {
     Usage -> (
         * "data" {
-            <header><h2>Data</h2><p class="blurb">Databases, encodings and reproducible randomness.</p></header>
+            <header><h2>Data</h2><p class="blurb">Databases, encodings, lists and reproducible randomness.</p></header>
         }
         * "services" {
             <header><h2>AI and services</h2><p class="blurb">Clients for the APIs a program talks to.</p></header>
@@ -348,7 +348,7 @@ Name => Usage {
     Name -> (
         * "ansi" + "go" + "javascript" + "python" + "rust" { "source" }
         * "anthropic" + "github" + "openai" + "slack" + "stripe" { "services" }
-        * "encoding" + "postgres" + "prng" + "redis" + "sqlite" { "data" }
+        * "encoding" + "lists" + "postgres" + "prng" + "redis" + "sqlite" { "data" }
         * "markdown" + "router" + "ui" { "web" }
         * String { "other" }
     )
