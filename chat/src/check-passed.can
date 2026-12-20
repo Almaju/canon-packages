@@ -1,0 +1,5 @@
+CheckPassed = Html
+
+String => CheckPassed {
+    Html(`<li class="chat-check chat-check-passed">{String}</li>`)
+}

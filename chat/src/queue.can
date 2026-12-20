@@ -1,0 +1,5 @@
+Queue = Html
+
+String => Queue {
+    Html(`<div class="chat-queue">{String}</div>`)
+}

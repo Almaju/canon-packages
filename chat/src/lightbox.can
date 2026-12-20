@@ -1,0 +1,7 @@
+Lightbox = Html
+
+Alt * Link * Msg => Lightbox {
+    Html(`<button class="chat-lightbox" data-msg="{Msg}"><img src="{Link -> Escaped}" alt="{
+        Alt -> Escaped
+    }"></button>`)
+}

@@ -1,0 +1,5 @@
+TreeFile = Html
+
+Msg * Name => TreeFile {
+    Html(`<button class="chat-tree-file" data-msg="{Msg}">{Name -> Escaped}</button>`)
+}

@@ -1,0 +1,7 @@
+Subagent = Html
+
+Detail * Name * String => Subagent {
+    Html(`<details class="chat-fold chat-subagent"><summary><b>{Name -> Escaped}</b><small>{
+        Detail -> Escaped
+    }</small></summary><div class="chat-fold-body">{String}</div></details>`)
+}

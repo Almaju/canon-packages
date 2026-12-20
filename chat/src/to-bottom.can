@@ -1,0 +1,5 @@
+ToBottom = Html
+
+Label => ToBottom {
+    Html(`<button class="chat-to-bottom" title="{Label -> Escaped}" onclick="this.closest('.chat-messages').scrollTop=0">&#8595;</button>`)
+}

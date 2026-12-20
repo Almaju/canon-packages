@@ -1,0 +1,5 @@
+Chip = Html
+
+Msg * String => Chip {
+    Html(`<button class="chat-chip" data-msg="{Msg}">{String}</button>`)
+}

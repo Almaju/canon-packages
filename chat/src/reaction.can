@@ -1,0 +1,5 @@
+Reaction = Html
+
+Msg * String => Reaction {
+    Html(`<button class="chat-reaction" data-msg="{Msg}">{String}</button>`)
+}

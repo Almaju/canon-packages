@@ -1,0 +1,5 @@
+Tagged = Html
+
+String => Tagged {
+    Html(`<span class="chat-tag">{String}</span>`)
+}

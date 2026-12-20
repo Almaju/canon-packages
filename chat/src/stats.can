@@ -1,0 +1,5 @@
+Stats = Html
+
+String => Stats {
+    Html(`<div class="chat-stats">{String}</div>`)
+}

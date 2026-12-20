@@ -1,0 +1,5 @@
+Queued = Html
+
+Msg * String => Queued {
+    Html(`<div class="chat-queued"><span>{String}</span><button class="chat-remove" type="button" data-msg="{Msg}">&#215;</button></div>`)
+}
