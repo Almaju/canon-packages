@@ -1,0 +1,5 @@
+LaunchBody = Json
+
+Brief => LaunchBody {
+    {"text":Brief}
+}

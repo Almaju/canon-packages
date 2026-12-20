@@ -354,9 +354,9 @@ Folder => Types {
 Name => Usage {
     Name -> (
         * "ansi" + "go" + "javascript" + "python" + "rust" { "source" }
-        * "anthropic" + "github" + "openai" + "slack" + "stripe" { "services" }
+        * "anthropic" + "cloud-agents" + "github" + "openai" + "slack" + "stripe" { "services" }
+        * "chat" + "markdown" + "morph" + "openai-server" + "router" + "trace" + "ui" { "web" }
         * "encoding" + "lists" + "postgres" + "prng" + "redis" + "sqlite" { "data" }
-        * "markdown" + "morph" + "router" + "trace" + "ui" { "web" }
         * String { "other" }
     )
 }

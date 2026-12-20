@@ -1,0 +1,184 @@
+ActionSendsItsMsg = TestResult
+
+Unit => ActionSendsItsMsg {
+    Msg("Retry")
+        -> Action("Retry")
+        -> Eq("<button class=\"chat-action\" data-msg=\"Retry\">Retry</button>")
+        -> TestResult
+}
+
+ActionsLineUpUnderAMessage = TestResult
+
+Unit => ActionsLineUpUnderAMessage {
+    Msg("Copy")
+        -> Action("Copy")
+        -> Actions
+        -> StartsWith("<div class=\"chat-actions\"><button")
+        -> TestResult
+}
+
+AssistantMessageKeepsRenderedHtml = TestResult
+
+Unit => AssistantMessageKeepsRenderedHtml {
+    AssistantMessage("<p>Hello</p>")
+        -> Eq("<div class=\"chat-assistant\"><p>Hello</p></div>")
+        -> TestResult
+}
+
+BranchPickerSendsTheNeighbourBranches = TestResult
+
+Unit => BranchPickerSendsTheNeighbourBranches {
+    Branch(2)
+        -> BranchPicker(Branches(3) * Msg("Branch:"))
+        -> Eq("<span class=\"chat-branches\"><button class=\"chat-action\" data-msg=\"Branch:1\">&#8249;</button>2 / 3<button class=\"chat-action\" data-msg=\"Branch:3\">&#8250;</button></span>")
+        -> TestResult
+}
+
+BranchPickerStopsAtTheLastBranch = TestResult
+
+Unit => BranchPickerStopsAtTheLastBranch {
+    Branch(3)
+        -> BranchPicker(Branches(3) * Msg("Branch:"))
+        -> EndsWith("3 / 3<button class=\"chat-action\" disabled>&#8250;</button></span>")
+        -> TestResult
+}
+
+ComposerSendsTheTypedText = TestResult
+
+Unit => ComposerSendsTheTypedText {
+    Hint("Ask \"anything\"")
+        -> Composer(Msg("Send:"))
+        -> Eq("<form class=\"chat-composer\" data-msg-form=\"Send:\"><input id=\"chat-input\" autocomplete=\"off\" placeholder=\"Ask &quot;anything&quot;\"><button class=\"chat-send\">&#8593;</button></form>")
+        -> TestResult
+}
+
+CurrentThreadIsNotAButtonToPress = TestResult
+
+Unit => CurrentThreadIsNotAButtonToPress {
+    CurrentThread("Trip to Lisbon")
+        -> Eq("<button class=\"chat-item chat-item-current\" disabled>Trip to Lisbon</button>")
+        -> TestResult
+}
+
+FailedShowsWhatWentWrong = TestResult
+
+Unit => FailedShowsWhatWentWrong {
+    Failed("The model did not answer.")
+        -> Eq("<div class=\"chat-failed\">The model did not answer.</div>")
+        -> TestResult
+}
+
+MessagesStayPinnedToTheLatest = TestResult
+
+Unit => MessagesStayPinnedToTheLatest {
+    UserMessage("Hi")
+        -> Messages
+        -> Eq("<div class=\"chat-messages\"><div class=\"chat-column\"><div class=\"chat-user\">Hi</div></div></div>")
+        -> TestResult
+}
+
+NewThreadSendsItsMsg = TestResult
+
+Unit => NewThreadSendsItsMsg {
+    Msg("New")
+        -> NewThread("New chat")
+        -> Eq("<button class=\"chat-new\" data-msg=\"New\">New chat</button>")
+        -> TestResult
+}
+
+ReasoningFoldsUnderItsLabel = TestResult
+
+Unit => ReasoningFoldsUnderItsLabel {
+    Label("Thought for 4 s")
+        -> Reasoning("The user wants a date.")
+        -> Eq("<details class=\"chat-fold\"><summary>Thought for 4 s</summary><div class=\"chat-fold-body\">The user wants a date.</div></details>")
+        -> TestResult
+}
+
+ShellHoldsTheListAndTheThread = TestResult
+
+Unit => ShellHoldsTheListAndTheThread {
+    ThreadList("")
+        -> Joined(Thread(""))
+        -> Shell
+        -> Eq("<div class=\"chat-shell\"><nav class=\"chat-threads\"></nav><main class=\"chat-thread\"></main></div>")
+        -> TestResult
+}
+
+StylesheetIsOneStyleElement = TestResult
+
+Unit => StylesheetIsOneStyleElement {
+    Stylesheet()
+        -> StartsWith("<style>.chat-shell{")
+        -> TestResult
+}
+
+SuggestionSendsItsMsg = TestResult
+
+Unit => SuggestionSendsItsMsg {
+    Msg("Send:What is Canon?")
+        -> Suggestion("What is Canon?")
+        -> Suggestions
+        -> Eq("<div class=\"chat-suggestions\"><button class=\"chat-suggestion\" data-msg=\"Send:What is Canon?\">What is Canon?</button></div>")
+        -> TestResult
+}
+
+ThreadItemOpensAnotherThread = TestResult
+
+Unit => ThreadItemOpensAnotherThread {
+    Msg("Open:2")
+        -> ThreadItem("Bread recipe")
+        -> Eq("<button class=\"chat-item\" data-msg=\"Open:2\">Bread recipe</button>")
+        -> TestResult
+}
+
+ToolCallEscapesWhatTheToolSaid = TestResult
+
+Unit => ToolCallEscapesWhatTheToolSaid {
+    Tool("search")
+        -> ToolCall(Arguments("{\"q\":\"a<b\"}") * Outcome("3 results"))
+        -> Eq("<details class=\"chat-fold chat-tool\"><summary>search</summary><pre>{&quot;q&quot;:&quot;a&lt;b&quot;}</pre><pre>3 results</pre></details>")
+        -> TestResult
+}
+
+ToolRunningHasNoOutcomeYet = TestResult
+
+Unit => ToolRunningHasNoOutcomeYet {
+    Tool("search")
+        -> ToolRunning(Arguments("{}"))
+        -> Eq("<details class=\"chat-fold chat-tool chat-running\"><summary>search</summary><pre>{}</pre></details>")
+        -> TestResult
+}
+
+TypingIsThreeDots = TestResult
+
+Unit => TypingIsThreeDots {
+    Typing()
+        -> Eq("<div class=\"chat-typing\"><i></i><i></i><i></i></div>")
+        -> TestResult
+}
+
+UserMessageIsABubble = TestResult
+
+Unit => UserMessageIsABubble {
+    UserMessage("Hi")
+        -> Eq("<div class=\"chat-user\">Hi</div>")
+        -> TestResult
+}
+
+WaitingOffersToStop = TestResult
+
+Unit => WaitingOffersToStop {
+    Hint("Ask anything")
+        -> Waiting(Msg("Stop"))
+        -> EndsWith("<button class=\"chat-send chat-stop\" type=\"button\" data-msg=\"Stop\"></button></form>")
+        -> TestResult
+}
+
+WelcomeGreetsAnEmptyThread = TestResult
+
+Unit => WelcomeGreetsAnEmptyThread {
+    Welcome("<h1>How can I help?</h1>")
+        -> Eq("<div class=\"chat-welcome\"><h1>How can I help?</h1></div>")
+        -> TestResult
+}

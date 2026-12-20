@@ -1,0 +1,10 @@
+Entry = String
+
+Entries * Model => Entry {
+    Entries -> (
+        * "" {
+            `{{"id":{Model -> Encoded},"object":"model","created":0,"owned_by":{Model -> Encoded}}}`
+        }
+        * String { `{Entries},{Entries("") -> Entry(Model)}` }
+    )
+}

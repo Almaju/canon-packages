@@ -1,0 +1,5 @@
+Shell = Html
+
+String => Shell {
+    Html(`<div class="chat-shell">{String}</div>`)
+}

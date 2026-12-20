@@ -1,0 +1,5 @@
+Actions = Html
+
+String => Actions {
+    Html(`<div class="chat-actions">{String}</div>`)
+}
