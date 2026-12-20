@@ -1,0 +1,5 @@
+Badge = Html
+
+String => Badge {
+    Html(`<span class="chat-badge">{String}</span>`)
+}

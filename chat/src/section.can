@@ -1,0 +1,5 @@
+Section = Html
+
+Label * String => Section {
+    Html(`<section class="chat-section"><h3>{Label -> Escaped}</h3>{String}</section>`)
+}

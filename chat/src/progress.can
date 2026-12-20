@@ -1,0 +1,5 @@
+Progress = Html
+
+Percent => Progress {
+    Html(`<div class="chat-progress"><i style="width:{Percent}%"></i></div>`)
+}

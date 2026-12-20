@@ -1,0 +1,5 @@
+PillFailed = Html
+
+String => PillFailed {
+    Html(`<span class="chat-pill chat-pill-failed">{String}</span>`)
+}

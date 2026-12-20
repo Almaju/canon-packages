@@ -17,6 +17,14 @@ Unit => ActionsLineUpUnderAMessage {
         -> TestResult
 }
 
+ActorHeadsALane = TestResult
+
+Unit => ActorHeadsALane {
+    Actor("Browser")
+        -> Eq("<div class=\"chat-actor\">Browser</div>")
+        -> TestResult
+}
+
 AnsweredKeepsTheChosenLetter = TestResult
 
 Unit => AnsweredKeepsTheChosenLetter {
@@ -74,6 +82,39 @@ AttachmentsSitAboveTheirMessage = TestResult
 Unit => AttachmentsSitAboveTheirMessage {
     Attachments("")
         -> Eq("<div class=\"chat-attachments\"></div>")
+        -> TestResult
+}
+
+BadgeCountsWhatIsUnread = TestResult
+
+Unit => BadgeCountsWhatIsUnread {
+    Badge("3")
+        -> Eq("<span class=\"chat-badge\">3</span>")
+        -> TestResult
+}
+
+BannerSpansTheThread = TestResult
+
+Unit => BannerSpansTheThread {
+    Banner("Offline")
+        -> Eq("<div class=\"chat-banner\">Offline</div>")
+        -> TestResult
+}
+
+BarDrawsItsPercent = TestResult
+
+Unit => BarDrawsItsPercent {
+    Label("Canon")
+        -> Bar(Percent(40))
+        -> Eq("<div class=\"chat-bar\"><span>Canon</span><i style=\"width:40%\"></i><b>40</b></div>")
+        -> TestResult
+}
+
+BarsStackIntoAChart = TestResult
+
+Unit => BarsStackIntoAChart {
+    Bars("")
+        -> Eq("<div class=\"chat-bars\"></div>")
         -> TestResult
 }
 
@@ -149,6 +190,14 @@ Unit => CopyCopiesTheMessageAboveIt {
         -> TestResult
 }
 
+CurrentTabIsTheOneShown = TestResult
+
+Unit => CurrentTabIsTheOneShown {
+    CurrentTab("Details")
+        -> Eq("<span class=\"chat-tab chat-tab-current\">Details</span>")
+        -> TestResult
+}
+
 CurrentThreadIsNotAButtonToPress = TestResult
 
 Unit => CurrentThreadIsNotAButtonToPress {
@@ -201,6 +250,63 @@ Unit => FailedShowsWhatWentWrong {
         -> TestResult
 }
 
+FlowArrowCarriesALabel = TestResult
+
+Unit => FlowArrowCarriesALabel {
+    Label("yes")
+        -> FlowArrow
+        -> Eq("<div class=\"chat-flow-arrow\"><span>yes</span></div>")
+        -> TestResult
+}
+
+FlowBranchIsOneWayOutOfADecision = TestResult
+
+Unit => FlowBranchIsOneWayOutOfADecision {
+    FlowBranch("")
+        -> Eq("<div class=\"chat-flow chat-flow-branch\"></div>")
+        -> TestResult
+}
+
+FlowBranchesSitSideBySide = TestResult
+
+Unit => FlowBranchesSitSideBySide {
+    FlowBranches("")
+        -> Eq("<div class=\"chat-flow-branches\"></div>")
+        -> TestResult
+}
+
+FlowDecisionAsksAQuestion = TestResult
+
+Unit => FlowDecisionAsksAQuestion {
+    FlowDecision("Green?")
+        -> Eq("<div class=\"chat-flow-node chat-flow-decision\">Green?</div>")
+        -> TestResult
+}
+
+FlowEndClosesThePath = TestResult
+
+Unit => FlowEndClosesThePath {
+    FlowEnd("Done")
+        -> Eq("<div class=\"chat-flow-node chat-flow-end\">Done</div>")
+        -> TestResult
+}
+
+FlowNodeIsOneStep = TestResult
+
+Unit => FlowNodeIsOneStep {
+    FlowNode("Build")
+        -> Eq("<div class=\"chat-flow-node\">Build</div>")
+        -> TestResult
+}
+
+FlowchartRunsTopToBottom = TestResult
+
+Unit => FlowchartRunsTopToBottom {
+    Flowchart("")
+        -> Eq("<div class=\"chat-flow\"></div>")
+        -> TestResult
+}
+
 FrameShowsAPageInASandbox = TestResult
 
 Unit => FrameShowsAPageInASandbox {
@@ -232,6 +338,15 @@ Unit => MessagesStayPinnedToTheLatest {
     UserMessage("Hi")
         -> Messages
         -> Eq("<div class=\"chat-messages\"><div class=\"chat-column\"><div class=\"chat-user\">Hi</div></div></div>")
+        -> TestResult
+}
+
+MeterShowsHowFullTheContextIs = TestResult
+
+Unit => MeterShowsHowFullTheContextIs {
+    Label("Context")
+        -> Meter(Percent(62))
+        -> Eq("<div class=\"chat-meter\"><span>Context</span><div class=\"chat-progress\"><i style=\"width:62%\"></i></div><span>62%</span></div>")
         -> TestResult
 }
 
@@ -297,11 +412,52 @@ Unit => PictureEscapesItsAlt {
         -> TestResult
 }
 
+PillDoneIsGreen = TestResult
+
+Unit => PillDoneIsGreen {
+    PillDone("Done")
+        -> Eq("<span class=\"chat-pill chat-pill-done\">Done</span>")
+        -> TestResult
+}
+
+PillFailedIsRed = TestResult
+
+Unit => PillFailedIsRed {
+    PillFailed("Failed")
+        -> Eq("<span class=\"chat-pill chat-pill-failed\">Failed</span>")
+        -> TestResult
+}
+
+PillQueuedWaitsItsTurn = TestResult
+
+Unit => PillQueuedWaitsItsTurn {
+    PillQueued("Queued")
+        -> Eq("<span class=\"chat-pill chat-pill-queued\">Queued</span>")
+        -> TestResult
+}
+
+PillRunningBlinks = TestResult
+
+Unit => PillRunningBlinks {
+    PillRunning("Running")
+        -> Eq("<span class=\"chat-pill chat-pill-running\">Running</span>")
+        -> TestResult
+}
+
 PressedMarksAnActionAlreadyTaken = TestResult
 
 Unit => PressedMarksAnActionAlreadyTaken {
     Pressed("Liked")
         -> Eq("<span class=\"chat-action chat-pressed\">Liked</span>")
+        -> TestResult
+}
+
+ProgressFillsToItsPercent = TestResult
+
+Unit => ProgressFillsToItsPercent {
+    Percent(30)
+        -> Progress
+        -> Eq("<div class=\"chat-progress\"><i style=\"width:30%\"></i></div>")
         -> TestResult
 }
 
@@ -311,6 +467,15 @@ Unit => PromptBoxHoldsATrayAndAToolbar {
     Hint("Ask anything")
         -> PromptBox(Msg("Send:") * Toolbar("") * Tray(""))
         -> Eq("<form class=\"chat-prompt\" data-msg-form=\"Send:\"><div class=\"chat-tray\"></div><input id=\"chat-input\" autocomplete=\"off\" placeholder=\"Ask anything\"><div class=\"chat-prompt-bar\"><div class=\"chat-toolbar\"></div><button class=\"chat-send\">&#8593;</button></div></form>")
+        -> TestResult
+}
+
+PropertyPairsANameAndItsValue = TestResult
+
+Unit => PropertyPairsANameAndItsValue {
+    Name("Model")
+        -> Property(Detail("Smart"))
+        -> Eq("<div class=\"chat-property\"><span>Model</span><b>Smart</b></div>")
         -> TestResult
 }
 
@@ -341,6 +506,33 @@ Unit => RecommendedIsTheChoiceToTake {
         -> TestResult
 }
 
+RenamingSendsTheNewTitle = TestResult
+
+Unit => RenamingSendsTheNewTitle {
+    Draft("Trip")
+        -> Renaming(Msg("Rename:"))
+        -> Eq("<form class=\"chat-renaming\" data-msg-form=\"Rename:\"><input id=\"chat-rename\" autocomplete=\"off\" value=\"Trip\"></form>")
+        -> TestResult
+}
+
+SectionTitlesAPartOfThePanel = TestResult
+
+Unit => SectionTitlesAPartOfThePanel {
+    Label("Files")
+        -> Section("")
+        -> Eq("<section class=\"chat-section\"><h3>Files</h3></section>")
+        -> TestResult
+}
+
+SequenceSetsItsLanes = TestResult
+
+Unit => SequenceSetsItsLanes {
+    Lanes(3)
+        -> Sequence("")
+        -> Eq("<div class=\"chat-sequence\" style=\"--chat-lanes:3\"></div>")
+        -> TestResult
+}
+
 ShellHoldsTheListAndTheThread = TestResult
 
 Unit => ShellHoldsTheListAndTheThread {
@@ -359,6 +551,41 @@ Unit => ShimmerSaysWorkIsUnderWay {
         -> TestResult
 }
 
+SidePanelClosesWithItsMsg = TestResult
+
+Unit => SidePanelClosesWithItsMsg {
+    Title("Details")
+        -> SidePanel(Msg("Close") * "")
+        -> Eq("<aside class=\"chat-side\"><div class=\"chat-panel-head\"><b>Details</b><button class=\"chat-action\" data-msg=\"Close\">&#215;</button></div><div class=\"chat-side-body\"></div></aside>")
+        -> TestResult
+}
+
+SignalGoesFromOneLaneToAnother = TestResult
+
+Unit => SignalGoesFromOneLaneToAnother {
+    Origin(1)
+        -> Signal(Destination(3) * "GET /")
+        -> Eq("<div class=\"chat-signal\" style=\"grid-column:1/span 3;--chat-span:3\">GET /</div>")
+        -> TestResult
+}
+
+SignalReturnsDashed = TestResult
+
+Unit => SignalReturnsDashed {
+    Origin(3)
+        -> Signal(Destination(1) * "200")
+        -> Eq("<div class=\"chat-signal chat-signal-back\" style=\"grid-column:1/span 3;--chat-span:3\">200</div>")
+        -> TestResult
+}
+
+SkeletonStandsInForLoadingText = TestResult
+
+Unit => SkeletonStandsInForLoadingText {
+    Skeleton()
+        -> Eq("<div class=\"chat-skeleton\"><i></i><i></i><i></i></div>")
+        -> TestResult
+}
+
 SourceLinksATitledPage = TestResult
 
 Unit => SourceLinksATitledPage {
@@ -374,6 +601,14 @@ Unit => SourcesFoldUnderTheirLabel {
     Label("2 sources")
         -> Sources("")
         -> Eq("<details class=\"chat-fold chat-sources\"><summary>2 sources</summary><div class=\"chat-source-list\"></div></details>")
+        -> TestResult
+}
+
+SpinnerTurns = TestResult
+
+Unit => SpinnerTurns {
+    Spinner()
+        -> Eq("<span class=\"chat-spinner\"></span>")
         -> TestResult
 }
 
@@ -435,12 +670,56 @@ Unit => SuggestionSendsItsMsg {
         -> TestResult
 }
 
+TabSwitchesThePanel = TestResult
+
+Unit => TabSwitchesThePanel {
+    Msg("Tab:files")
+        -> Tab("Files")
+        -> Eq("<button class=\"chat-tab\" data-msg=\"Tab:files\">Files</button>")
+        -> TestResult
+}
+
+TabsHoldThePanelTabs = TestResult
+
+Unit => TabsHoldThePanelTabs {
+    Tabs("")
+        -> Eq("<div class=\"chat-tabs\"></div>")
+        -> TestResult
+}
+
+ThreadEntryShowsItsToolsOnHover = TestResult
+
+Unit => ThreadEntryShowsItsToolsOnHover {
+    Title("Trip")
+        -> ThreadEntry(Msg("Open:1") * "")
+        -> Eq("<div class=\"chat-entry\"><button class=\"chat-item\" data-msg=\"Open:1\">Trip</button><span class=\"chat-entry-tools\"></span></div>")
+        -> TestResult
+}
+
+ThreadGroupNamesAPeriod = TestResult
+
+Unit => ThreadGroupNamesAPeriod {
+    Label("Today")
+        -> ThreadGroup
+        -> Eq("<div class=\"chat-group\">Today</div>")
+        -> TestResult
+}
+
 ThreadItemOpensAnotherThread = TestResult
 
 Unit => ThreadItemOpensAnotherThread {
     Msg("Open:2")
         -> ThreadItem("Bread recipe")
         -> Eq("<button class=\"chat-item\" data-msg=\"Open:2\">Bread recipe</button>")
+        -> TestResult
+}
+
+ThreadSearchSendsWhatIsTyped = TestResult
+
+Unit => ThreadSearchSendsWhatIsTyped {
+    Hint("Search")
+        -> ThreadSearch(Msg("Find:"))
+        -> Eq("<input class=\"chat-search\" id=\"chat-search\" type=\"search\" autocomplete=\"off\" data-msg-input=\"Find:\" placeholder=\"Search\">")
         -> TestResult
 }
 
@@ -478,6 +757,14 @@ Unit => UserMessageIsABubble {
         -> TestResult
 }
 
+VacantSaysNothingIsThereYet = TestResult
+
+Unit => VacantSaysNothingIsThereYet {
+    Vacant("No files yet")
+        -> Eq("<div class=\"chat-empty\">No files yet</div>")
+        -> TestResult
+}
+
 VideoPlaysWithControls = TestResult
 
 Unit => VideoPlaysWithControls {
@@ -493,6 +780,14 @@ Unit => WaitingOffersToStop {
     Hint("Ask anything")
         -> Waiting(Msg("Stop"))
         -> EndsWith("<button class=\"chat-send chat-stop\" type=\"button\" data-msg=\"Stop\"></button></form>")
+        -> TestResult
+}
+
+WarningIsABannerThatAlerts = TestResult
+
+Unit => WarningIsABannerThatAlerts {
+    Warning("Rate limited")
+        -> Eq("<div class=\"chat-banner chat-warning\">Rate limited</div>")
         -> TestResult
 }
 

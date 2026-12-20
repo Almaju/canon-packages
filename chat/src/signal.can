@@ -1,0 +1,20 @@
+Signal = Html
+
+Destination * Origin * String => Signal {
+    Destination -> Gt(Origin) -> (
+        * False {
+            Html(`<div class="chat-signal chat-signal-back" style="grid-column:{Destination}/span {
+                Origin
+                    -> Difference(Destination)
+                    -> Sum(1)
+            };--chat-span:{Origin -> Difference(Destination) -> Sum(1)}">{String}</div>`)
+        }
+        * True {
+            Html(`<div class="chat-signal" style="grid-column:{Origin}/span {
+                Destination
+                    -> Difference(Origin)
+                    -> Sum(1)
+            };--chat-span:{Destination -> Difference(Origin) -> Sum(1)}">{String}</div>`)
+        }
+    )
+}

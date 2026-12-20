@@ -1,0 +1,5 @@
+FlowNode = Html
+
+String => FlowNode {
+    Html(`<div class="chat-flow-node">{String}</div>`)
+}

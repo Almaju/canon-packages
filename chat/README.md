@@ -54,7 +54,17 @@ prelude's `Escaped`, and a reply through the `markdown` package.
 | `Picture`, `Video`, `Gallery` | `Alt * Link`; `Link`; content | an image, a player, a grid of pictures |
 | `Artifact`, `Panel`, `Frame` | `Detail * Msg * Title`; `Msg * Title` and content; `Link * Title` | a card that opens a document; the pane beside the thread, with its close `Msg`; a sandboxed page inside it |
 | `Question`, `Choice`, `Recommended`, `Answered` | `Title` and content; `Msg` and a label; the same; content | a question with lettered choices, the one to take outlined, the one taken kept |
+| `SidePanel`, `Tabs`, `Tab`, `CurrentTab` | `Msg * Title` and content; content; `Msg` and a label; content | the pane right of the thread (under it on a phone), with its close `Msg` and its tabs |
+| `Section`, `Property` | `Label` and content; `Detail * Name` | a titled part of a panel; a name and its value on one row |
+| `PillQueued`, `PillRunning`, `PillDone`, `PillFailed` | content | the state of a run, as a pill with its dot |
+| `Banner`, `Warning` | content | a line across the top of the thread; the same, alerting |
+| `Progress`, `Meter` | `Percent`; `Label * Percent` | a bar filled to a percent; the same with its label and number |
+| `Skeleton`, `Spinner`, `Vacant` | nothing; nothing; content | text still loading; work under way; nothing here yet |
+| `Flowchart`, `FlowNode`, `FlowDecision`, `FlowEnd`, `FlowArrow`, `FlowBranches`, `FlowBranch` | content, except `FlowArrow`: `Label` | a flowchart, top to bottom, its branches side by side, drawn without a script |
+| `Sequence`, `Actor`, `Signal` | `Lanes` and content; content; `Destination * Origin` and a label | a sequence diagram: a lane per actor, a signal from lane to lane, dashed when it goes back |
+| `Bars`, `Bar` | content; `Label * Percent` | a bar chart |
 | `Welcome`, `Suggestions`, `Suggestion` | content; content; `Msg` and a label | an empty thread and its ready-made questions |
+| `ThreadGroup`, `ThreadSearch`, `ThreadEntry`, `Renaming`, `Badge` | `Label`; `Hint * Msg`; `Msg * Title` and its tools; `Draft * Msg`; content | a period's heading, a search field, a thread with tools on hover, its title being renamed, a count |
 | `ThreadList`, `NewThread`, `ThreadItem`, `CurrentThread` | content; `Msg` and a label; the same; a label | the other threads: a side column, a strip on a phone |
 
 The page gives `Shell` its height (`#app{height:100dvh}`). Colours are
