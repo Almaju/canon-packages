@@ -1,0 +1,20 @@
+Digest * Hmac * HmacMessage * Octets * Sha256 * Text <- crypto
+
+Signature = String
+
+Secret => HmacKey {
+    Secret -> Length -> Gt(64) -> (
+        * False { Secret -> Text -> Octets }
+        * True { Secret -> Text -> Octets -> Digest -> Sha256 -> Octets }
+    )
+}
+
+Payload * Secret => Signature {
+    Secret
+        -> HmacKey
+        -> Hmac(Payload -> Text -> Octets -> HmacMessage)
+        -> Octets
+        -> Base64Url
+        -> String
+        -> Signature
+}

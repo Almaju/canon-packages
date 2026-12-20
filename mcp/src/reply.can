@@ -1,0 +1,142 @@
+Declared = Bool
+
+Envelope = Id * Json
+
+Initialized = Outcome
+
+Listed = Outcome
+
+Procedure = String
+
+Protocol = String
+
+Reply = Answer
+  + Invocation
+  + Notified
+
+Wanted = String
+
+Tools * Wanted => Declared {
+    Tools -> Filter((Tool) => Bool { Tool.Name -> Eq(Wanted) }) -> Length -> Gt(0) -> (
+        * False { False() }
+        * True { True() }
+    )
+}
+
+Json * Server => Initialized {
+    {"protocolVersion":Json -> Protocol,"capabilities":{"tools":{}},"serverInfo":{"name":Server.Name,"version":Server.Version},"instructions":Server.Instructions}
+}
+
+Tools => Listed {
+    {"tools":Tools -> List((Tool) => Json { Tool -> Encoded }) -> Json -> Raw}
+}
+
+Json => Procedure {
+    Json -> Field("method") -> (
+        * Err<MalformedJson> { "" }
+        * Ok<Field> {
+            Field -> Decoded -> (
+                * Err<MalformedJson> { "" }
+                * Ok<Decoded> { Decoded -> String -> Procedure }
+            )
+        }
+    )
+}
+
+Json => Protocol {
+    Json -> Field("params") -> (
+        * Err<MalformedJson> { "2025-06-18" }
+        * Ok<Field> {
+            Field -> Field("protocolVersion") -> (
+                * Err<MalformedJson> { "2025-06-18" }
+                * Ok<Field> {
+                    Field -> Decoded -> (
+                        * Err<MalformedJson> { "2025-06-18" }
+                        * Ok<Decoded> { Decoded -> String -> Protocol }
+                    )
+                }
+            )
+        }
+    )
+}
+
+Envelope * Server => Reply {
+    Envelope.Json -> Procedure -> (
+        * "" {
+            0
+                -> Difference(32600)
+                -> FaultCode
+                -> Fault(Reason("Invalid Request"))
+                -> Rejected(Envelope.Id)
+                -> Answer
+        }
+        * "initialize" {
+            Envelope.Id
+                -> Success(Envelope.Json -> Initialized(Server) -> Outcome)
+                -> Answer
+        }
+        * "ping" { Envelope.Id -> Success({} -> Outcome) -> Answer }
+        * "tools/call" {
+            Server.Tools -> Declared(Envelope.Json -> Wanted) -> (
+                * False {
+                    0
+                        -> Difference(32602)
+                        -> FaultCode
+                        -> Fault(Reason(`Unknown tool: {Envelope.Json -> Wanted}`))
+                        -> Rejected(Envelope.Id)
+                        -> Answer
+                }
+                * True {
+                    Envelope.Json
+                        -> Arguments
+                        -> Invocation(Envelope.Id * Envelope.Json -> Wanted -> String -> Name)
+                }
+            )
+        }
+        * "tools/list" { Envelope.Id -> Success(Server.Tools -> Listed -> Outcome) -> Answer }
+        * Procedure {
+            0
+                -> Difference(32601)
+                -> FaultCode
+                -> Fault(Reason(`Method not found: {Procedure}`))
+                -> Rejected(Envelope.Id)
+                -> Answer
+        }
+    )
+}
+
+Rpc * Server => Reply {
+    Rpc -> Json -> (
+        * Err<MalformedJson> {
+            0
+                -> Difference(32700)
+                -> FaultCode
+                -> Fault(Reason("Parse error"))
+                -> Rejected(Raw("null") -> Id)
+                -> Answer
+        }
+        * Ok<Json> {
+            Json -> Field("id") -> (
+                * Err<MalformedJson> { Notified() }
+                * Ok<Field> { Field.Json -> Raw -> Id -> Envelope(Json) -> Reply(Server) }
+            )
+        }
+    )
+}
+
+Json => Wanted {
+    Json -> Field("params") -> (
+        * Err<MalformedJson> { "" }
+        * Ok<Field> {
+            Field -> Field("name") -> (
+                * Err<MalformedJson> { "" }
+                * Ok<Field> {
+                    Field -> Decoded -> (
+                        * Err<MalformedJson> { "" }
+                        * Ok<Decoded> { Decoded -> String -> Wanted }
+                    )
+                }
+            )
+        }
+    )
+}

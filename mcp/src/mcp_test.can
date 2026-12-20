@@ -1,0 +1,320 @@
+AuthorizedRefusesACodeUsedAsAToken = TestResult
+
+AuthorizedRefusesATamperedToken = TestResult
+
+Unit => AuthorizedRefusesACodeUsedAsAToken {
+    Bearer(`Bearer {Challenge("x") -> Code(Secret("s3cret") * Unix(1000))}`)
+        -> Authorized(Secret("s3cret") * Unix(1100))
+        -> Not
+        -> TestResult
+}
+
+Unit => AuthorizedRefusesATamperedToken {
+    Bearer(`Bearer token.99999999999.{Payload("token.31537000") -> Signature(Secret("s3cret"))}`)
+        -> Authorized(Secret("s3cret") * Unix(1100))
+        -> Not
+        -> TestResult
+}
+
+Unit => AuthorizedRefusesATokenAfterAYear {
+    Bearer(`Bearer {Secret("s3cret") -> AccessToken(Unix(1000))}`)
+        -> Authorized(Secret("s3cret") * Unix(31537001))
+        -> Not
+        -> TestResult
+}
+
+AuthorizedRefusesATokenAfterAYear = TestResult
+
+Unit => ChallengeIsTheRfc7636Example {
+    Verifier("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk")
+        -> Challenge
+        -> Eq("E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
+        -> TestResult
+}
+
+ChallengeIsTheRfc7636Example = TestResult
+
+Unit => Demo {
+    Instructions("Say hello.")
+        -> Server(
+            List(
+                Description("Greets someone.")
+                    -> Tool(
+                        Name("greet")
+                        * {"type":"object","properties":{"who":{"type":"string"}}} -> InputSchema
+                    )
+            )
+            * Name("demo")
+            * Version("1")
+        )
+}
+
+Demo = Server
+
+Unit => FailedMarksTheResultAsAnError {
+    Rpc("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"greet\"}}")
+        -> Reply(Demo().Server) -> (
+        * Answer { Answer -> String -> Err }
+        * Invocation {
+            Failure("no such person")
+                -> Failed(Invocation)
+                -> Eq("{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"no such person\"}],\"isError\":true}}")
+                -> TestResult
+        }
+        * Notified { Err("a notification") }
+    )
+}
+
+FailedMarksTheResultAsAnError = TestResult
+
+Unit => GrantedRedirectsWithACodeAndTheState {
+    Authorization("/authorize?response_type=code&client_id=mcp&redirect_uri=https%3A%2F%2Fclaude.ai%2Fapi%2Fmcp%2Fauth_callback&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256&state=xy%3Dz")
+        -> Granted(ClaudeCallbacks() * Secret("s3cret") * Unix(1000)) -> (
+        * Err<String> { String -> Err }
+        * Ok<Granted> {
+            Granted
+                -> StartsWith("https://claude.ai/api/mcp/auth_callback?code=code.1600.E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM.")
+                -> And(Granted -> EndsWith("&state=xy%3Dz"))
+                -> TestResult
+        }
+    )
+}
+
+GrantedRedirectsWithACodeAndTheState = TestResult
+
+Unit => GrantedRefusesAPlainChallenge {
+    Authorization("/authorize?response_type=code&redirect_uri=https%3A%2F%2Fclaude.ai%2Fapi%2Fmcp%2Fauth_callback&code_challenge=abc&code_challenge_method=plain")
+        -> Granted(ClaudeCallbacks() * Secret("s3cret") * Unix(1000)) -> (
+        * Err<String> { String -> Eq("code_challenge_method must be S256") -> TestResult }
+        * Ok<Granted> { Err("granted") }
+    )
+}
+
+GrantedRefusesAPlainChallenge = TestResult
+
+Unit => GrantedRefusesAnUnknownRedirect {
+    Authorization("/authorize?response_type=code&redirect_uri=https%3A%2F%2Fevil.example%2Fcb&code_challenge=abc&code_challenge_method=S256&state=1")
+        -> Granted(ClaudeCallbacks() * Secret("s3cret") * Unix(1000)) -> (
+        * Err<String> { String -> Eq("redirect_uri is not allowed") -> TestResult }
+        * Ok<Granted> { Err("granted") }
+    )
+}
+
+GrantedRefusesAnUnknownRedirect = TestResult
+
+Unit => RegisteredEchoesTheRedirectUris {
+    Registration("{\"client_name\":\"Claude\",\"redirect_uris\":[\"https://claude.ai/api/mcp/auth_callback\"]}")
+        -> Registered
+        -> Field("redirect_uris")?
+        -> Eq("[\"https://claude.ai/api/mcp/auth_callback\"]")
+        -> TestResult
+}
+
+RegisteredEchoesTheRedirectUris = TestResult
+
+Unit => ReplyHandsADeclaredToolToTheProgram {
+    Rpc("{\"jsonrpc\":\"2.0\",\"id\":\"a\",\"method\":\"tools/call\",\"params\":{\"name\":\"greet\",\"arguments\":{\"who\":\"Ada\"}}}")
+        -> Reply(Demo().Server) -> (
+        * Answer { Answer -> String -> Err }
+        * Invocation {
+            Invocation
+                -> Returned(Output(`hello {Invocation.Arguments -> Field("who")? -> Decoded?}`))
+                -> Eq("{\"jsonrpc\":\"2.0\",\"id\":\"a\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"hello Ada\"}],\"isError\":false}}")
+                -> TestResult
+        }
+        * Notified { Err("a notification") }
+    )
+}
+
+ReplyHandsADeclaredToolToTheProgram = TestResult
+
+Unit => ReplyListsTheDeclaredTools {
+    Rpc("{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/list\"}") -> Reply(Demo().Server) -> (
+        * Answer {
+            Answer
+                -> Eq("{\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"tools\":[{\"name\":\"greet\",\"description\":\"Greets someone.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"who\":{\"type\":\"string\"}}}}]}}")
+                -> TestResult
+        }
+        * Invocation { Err("an invocation") }
+        * Notified { Err("a notification") }
+    )
+}
+
+ReplyListsTheDeclaredTools = TestResult
+
+Unit => ReplyRejectsAnUndeclaredTool {
+    Rpc("{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"rm\"}}")
+        -> Reply(Demo().Server) -> (
+        * Answer {
+            Answer
+                -> Eq("{\"jsonrpc\":\"2.0\",\"id\":2,\"error\":{\"code\":-32602,\"message\":\"Unknown tool: rm\"}}")
+                -> TestResult
+        }
+        * Invocation { Err("an invocation") }
+        * Notified { Err("a notification") }
+    )
+}
+
+ReplyRejectsAnUndeclaredTool = TestResult
+
+Unit => ReplyRejectsAnUnknownMethod {
+    Rpc("{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"resources/list\"}") -> Reply(Demo().Server) -> (
+        * Answer {
+            Answer
+                -> Eq("{\"jsonrpc\":\"2.0\",\"id\":3,\"error\":{\"code\":-32601,\"message\":\"Method not found: resources/list\"}}")
+                -> TestResult
+        }
+        * Invocation { Err("an invocation") }
+        * Notified { Err("a notification") }
+    )
+}
+
+ReplyRejectsAnUnknownMethod = TestResult
+
+Unit => ReplyToANotificationIsNotified {
+    Rpc("{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}") -> Reply(Demo().Server) -> (
+        * Answer { Answer -> String -> Err }
+        * Invocation { Err("an invocation") }
+        * Notified { Ok() }
+    )
+}
+
+ReplyToANotificationIsNotified = TestResult
+
+Unit => ReplyToInitializeEchoesTheProtocolVersion {
+    Rpc("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-03-26\"}}")
+        -> Reply(Demo().Server) -> (
+        * Answer {
+            Answer
+                -> Eq("{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"demo\",\"version\":\"1\"},\"instructions\":\"Say hello.\"}}")
+                -> TestResult
+        }
+        * Invocation { Err("an invocation") }
+        * Notified { Err("a notification") }
+    )
+}
+
+ReplyToInitializeEchoesTheProtocolVersion = TestResult
+
+Unit => ReplyToMalformedJsonIsAParseError {
+    Rpc("{oops") -> Reply(Demo().Server) -> (
+        * Answer {
+            Answer
+                -> Eq("{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error\"}}")
+                -> TestResult
+        }
+        * Invocation { Err("an invocation") }
+        * Notified { Err("a notification") }
+    )
+}
+
+ReplyToMalformedJsonIsAParseError = TestResult
+
+Unit => ResourceMetadataNamesTheIssuer {
+    Endpoint("https://example.com/mcp")
+        -> ResourceMetadata(Issuer("https://example.com"))
+        -> Eq("{\"resource\":\"https://example.com/mcp\",\"authorization_servers\":[\"https://example.com\"]}")
+        -> TestResult
+}
+
+ResourceMetadataNamesTheIssuer = TestResult
+
+Unit => ServerMetadataNamesTheEndpoints {
+    Issuer("https://example.com")
+        -> ServerMetadata
+        -> Field("token_endpoint")?
+        -> Decoded?
+        -> Eq("https://example.com/token")
+        -> TestResult
+}
+
+ServerMetadataNamesTheEndpoints = TestResult
+
+Unit => SignatureIsHmacSha256 {
+    Payload("The quick brown fox jumps over the lazy dog")
+        -> Signature(Secret("key"))
+        -> Eq("97yD9DBThCSxMpjmqm-xQ-9NWaFJRhdZl0edvC0aPNg")
+        -> TestResult
+}
+
+SignatureIsHmacSha256 = TestResult
+
+Unit => TokenIsIssuedForTheRightVerifier {
+    Secret("s3cret")
+        -> Token(
+            TokenRequest(`grant_type=authorization_code&code={
+                Challenge("E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
+                    -> Code(Secret("s3cret") * Unix(1000))
+            }&code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk`)
+            * Unix(1500)
+        ) -> (
+        * Err<String> { String -> Err }
+        * Ok<Token> {
+            Bearer(`Bearer {Token -> Field("access_token")? -> Decoded?}`)
+                -> Authorized(Secret("s3cret") * Unix(2000))
+                -> TestResult
+        }
+    )
+}
+
+TokenIsIssuedForTheRightVerifier = TestResult
+
+Unit => TokenIsRefusedForACodeSignedWithAnotherSecret {
+    Secret("s3cret")
+        -> Token(
+            TokenRequest(`grant_type=authorization_code&code={
+                Challenge("E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
+                    -> Code(Secret("other") * Unix(1000))
+            }&code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk`)
+            * Unix(1500)
+        ) -> (
+        * Err<String> { String -> Eq("the code was not issued here") -> TestResult }
+        * Ok<Token> { Err("a token was issued") }
+    )
+}
+
+TokenIsRefusedForACodeSignedWithAnotherSecret = TestResult
+
+Unit => TokenIsRefusedForAnotherVerifier {
+    Secret("s3cret")
+        -> Token(
+            TokenRequest(`grant_type=authorization_code&code={
+                Challenge("E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
+                    -> Code(Secret("s3cret") * Unix(1000))
+            }&code_verifier=another-verifier-another-verifier-another-ver`)
+            * Unix(1500)
+        ) -> (
+        * Err<String> {
+            String
+                -> Eq("code_verifier does not match the code_challenge")
+                -> TestResult
+        }
+        * Ok<Token> { Err("a token was issued") }
+    )
+}
+
+TokenIsRefusedForAnotherVerifier = TestResult
+
+Unit => TokenIsRefusedOnceTheCodeHasExpired {
+    Secret("s3cret")
+        -> Token(
+            TokenRequest(`grant_type=authorization_code&code={
+                Challenge("E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
+                    -> Code(Secret("s3cret") * Unix(1000))
+            }&code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk`)
+            * Unix(1601)
+        ) -> (
+        * Err<String> { String -> Eq("the code has expired") -> TestResult }
+        * Ok<Token> { Err("a token was issued") }
+    )
+}
+
+TokenIsRefusedOnceTheCodeHasExpired = TestResult
+
+Unit => UnescapedDecodesPercentEscapes {
+    Unescaped("https%3A%2F%2Fclaude.ai%2Fcb")
+        -> Eq("https://claude.ai/cb")
+        -> TestResult
+}
+
+UnescapedDecodesPercentEscapes = TestResult

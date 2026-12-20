@@ -1,0 +1,10 @@
+Allowed = Bool
+
+Redirect = String
+
+Redirect * Redirects => Allowed {
+    Redirects -> Filter((String) => Bool { String -> Eq(Redirect) }) -> Length -> Gt(0) -> (
+        * False { False() }
+        * True { True() }
+    )
+}

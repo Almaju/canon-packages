@@ -1,0 +1,5 @@
+Tool = Description * InputSchema * Name
+
+Tool => Encoded {
+    {"name":Tool.Name,"description":Tool.Description,"inputSchema":Tool.InputSchema}
+}

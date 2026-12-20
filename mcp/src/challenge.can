@@ -1,0 +1,15 @@
+Digest * Octets * Sha256 * Text <- crypto
+
+Challenge = String
+
+Verifier => Challenge {
+    Verifier
+        -> Text
+        -> Octets
+        -> Digest
+        -> Sha256
+        -> Octets
+        -> Base64Url
+        -> String
+        -> Challenge
+}

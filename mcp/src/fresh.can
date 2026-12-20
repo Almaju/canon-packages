@@ -1,0 +1,13 @@
+Fresh = Bool
+
+Opened * Unix => Fresh {
+    Opened -> Split(Separator(".")) -> At(2) -> (
+        * None { False() }
+        * Some<String> {
+            String -> Int -> (
+                * Err<MalformedInt> { False() }
+                * Ok<Int> { Int -> Gt(Unix) }
+            )
+        }
+    )
+}

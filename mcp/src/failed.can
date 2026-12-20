@@ -1,0 +1,5 @@
+Failed = Answer
+
+Failure * Invocation => Failed {
+    {"jsonrpc":"2.0","id":Invocation.Id,"result":{"content":[{"type":"text","text":Failure}],"isError":true}}
+}

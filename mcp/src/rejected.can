@@ -1,0 +1,11 @@
+Fault = FaultCode * Reason
+
+FaultCode = Int
+
+Reason = String
+
+Rejected = Answer
+
+Fault * Id => Rejected {
+    {"jsonrpc":"2.0","id":Id,"error":{"code":Fault.FaultCode,"message":Fault.Reason}}
+}

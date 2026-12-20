@@ -1,0 +1,18 @@
+Parameter = String
+
+Form * Named => Parameter {
+    Form
+        -> Split(Separator("&"))
+        -> Folded(
+            Parameter("")
+            * (Parameter * String) => Parameter {
+                String -> StartsWith(`{Named}=`) -> (
+                    * False { Parameter }
+                    * True {
+                        String
+                            -> Substring(Named -> Length -> Sum(2) -> From * String -> Length -> To)
+                    }
+                )
+            }
+        )
+}
