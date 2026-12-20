@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Check every package against the `canon` on PATH: its tests pass, and
 # every Canon example in its README checks — and runs, when fenced
-# ```canon,run — as a program that vendored the package.
+# ```canon,run — as a program that vendored the package and the
+# packages it imports.
 # Usage: .github/check.sh [package...]   (default: every package)
 set -euo pipefail
 
@@ -25,9 +26,12 @@ for pkg in "${packages[@]}"; do
         echo "$pkg: VERSION must hold one version, like 0.1.0"
         ok=0
     fi
+    rm -rf "$dir/deps"
+    "$root/.github/deps.sh" "$pkg" "$dir"
     if compgen -G "$dir/src/*_test.can" >/dev/null; then
         canon test "$dir/src" || ok=0
     fi
+    rm -rf "$dir/deps"
     examples="$work/$pkg-examples"
     mkdir -p "$examples"
     awk -v out="$examples" '
@@ -46,6 +50,7 @@ for pkg in "${packages[@]}"; do
         for extra in wit components; do
             [ -d "$dir/$extra" ] && cp -R "$dir/$extra" "$dep/"
         done
+        "$root/.github/deps.sh" "$pkg" "$project"
         cp "$examples/$example" "$project/src/main.can"
         echo "example $example"
         canon check "$project" || { ok=0; continue; }

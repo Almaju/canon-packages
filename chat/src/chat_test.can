@@ -245,7 +245,7 @@ CodeBlockEscapesItsCode = TestResult
 Unit => CodeBlockEscapesItsCode {
     Code("a < b")
         -> CodeBlock(Language("canon"))
-        -> EndsWith("<pre data-info=\"canon\"><code>a &lt; b</code></pre></div>")
+        -> EndsWith("<pre><code>a &lt; b</code></pre></div>")
         -> TestResult
 }
 
