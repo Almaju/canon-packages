@@ -50,7 +50,7 @@ prelude's `Escaped`, and a reply through the `markdown` package.
 | `ToolCall`, `ToolRunning` | `Arguments * Outcome * Tool`; `Arguments * Tool` | a tool's call, folded, escaped; without outcome while it runs |
 | `Steps`, `StepDone`, `StepActive`, `StepPending` | content | a plan and where the run is in it |
 | `Citation`, `Sources`, `Source` | `Index * Link`; `Label` and content; `Detail * Link * Title` | a numbered chip in the text; the folded list of pages it points to |
-| `CodeBlock` | `Code * Language` | code, escaped, under its language and a copy button |
+| `CodeBlock` | `Code * Language` | code, escaped, under its language and a copy button; `data-info` names the language, so the `highlight` package's `Colored` paints it |
 | `Picture`, `Video`, `Gallery` | `Alt * Link`; `Link`; content | an image, a player, a grid of pictures |
 | `Artifact`, `Panel`, `Frame` | `Detail * Msg * Title`; `Msg * Title` and content; `Link * Title` | a card that opens a document; the pane beside the thread, with its close `Msg`; a sandboxed page inside it |
 | `Question`, `Choice`, `Recommended`, `Answered` | `Title` and content; `Msg` and a label; the same; content | a question with lettered choices, the one to take outlined, the one taken kept |
@@ -99,6 +99,9 @@ with `data-every` (`Load` and `Every` of the `ui` package) until it
 is whole. `Copy` and `CodeBlock` copy through the browser's clipboard;
 `Speak` reads through its speech synthesis and `ToBottom` hides at the
 bottom where the browser has scroll-driven animations (elsewhere it
-is not shown);
+is not shown).
+Code is colored by the `highlight` package: put its `Palette()` beside
+`Stylesheet()` and pipe the page through `Colored`, which paints every
+`CodeBlock` and every fenced block of a Markdown reply.
 `Dictate` only sends its `Msg`, recording is the page's. `demo/` is
 the demo's source, a web app of this package.

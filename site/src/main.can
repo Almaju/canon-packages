@@ -357,7 +357,9 @@ Name => Usage {
         * "anthropic" + "cloud-agents" + "github" + "mcp" + "openai" + "slack" + "stripe" {
             "services"
         }
-        * "chat" + "markdown" + "morph" + "openai-server" + "router" + "trace" + "ui" { "web" }
+        * "chat" + "highlight" + "markdown" + "morph" + "openai-server" + "router" + "trace" + "ui" {
+            "web"
+        }
         * "encoding" + "lists" + "postgres" + "prng" + "redis" + "sqlite" { "data" }
         * String { "other" }
     )
