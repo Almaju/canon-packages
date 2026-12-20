@@ -14,7 +14,7 @@ is how the Canon docs site renders itself.
 
 `Markdown` is a `String` newtype. Piping it to `Html` runs the renderer:
 
-```canon
+```canon,run
 Markdown <- markdown
 
 Unit => Program {

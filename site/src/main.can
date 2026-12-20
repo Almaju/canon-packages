@@ -10,13 +10,19 @@ Chunks = List<String>
 
 Description = String
 
+Escape = Html
+
+Heading = Html
+
 Kept = String
 
 Link = Html
 
 Name = String
 
-Package = Api * Name * Readme * Tags * Wit
+Output = String
+
+Package = Api * Name * Output * Readme * Tags * Types * Wit
 
 Page = Html
 
@@ -24,19 +30,33 @@ Pull = Html
 
 Readme = String
 
+Rendered = Html
+
 Rows = Html
 
 Script = String
 
+Section = Html
+
 Segment = Html
 
+Sgr = Html
+
 Sheet = Html
+
+Snippet = Html
 
 Style = String
 
 Tab = Html
 
 Tags = List<String>
+
+Terminal = Html
+
+Types = String
+
+Usage = String
 
 Version = String
 
@@ -47,7 +67,7 @@ Wit = String
 Readme => Body {
     Readme
         -> Lines
-        -> Skipped(6)
+        -> Skip(6)
         -> Folded(Kept("") * (Kept * String) => Kept { `{Kept}{String}\n` })
         -> Split(Separator("```canon"))
         -> Chunks
@@ -58,7 +78,7 @@ Chunks => Body {
     Chunks -> First -> (
         * None => Body { Body("") }
         * Some<String> => Body { String -> Markdown -> Html -> Body }
-    ) -> Joined(Chunks -> Skipped(1) -> Mapped((String) => Segment { String -> Segment }) -> Folded(Body("") * (Body * Segment) => Body { Body -> Joined(Segment) }))
+    ) -> Joined(Chunks -> Skip(1) -> List((String) => Segment { String -> Segment }) -> Folded(Body("") * (Body * Segment) => Body { Body -> Joined(Segment) }))
 }
 
 Package => Card {
@@ -69,9 +89,14 @@ Package => Card {
                 Package.Readme
                     -> Description
                     -> Escaped
-            }"><a href="{Package.Name}/">{Package.Name}</a> <span class="meta">{
+            }" data-types="{Package.Types}"><div class="head"><a href="{Package.Name}/">{Package.Name}</a> <span class="meta">{
                 Package.Name -> Version(Package.Tags)
-            }</span><p>{Package.Readme -> Description -> Escaped}</p></li>`)
+            }</span></div><p>{Package.Readme -> Description -> Escaped}</p><p class="hits" hidden></p>{
+                Package.Readme -> Split(Separator("```canon")) -> At(2) -> (
+                    * None => Snippet { Snippet("") }
+                    * Some<String> => Snippet { String -> Snippet }
+                )
+            }{Package -> Rendered}</li>`)
         }
     )
 }
@@ -83,7 +108,7 @@ Folder * Tags => Card {
             Folder(`{Folder}/src`) -> Listed -> (
                 * Err<IoError> => Bool { False() }
                 * Ok<Listed> => Bool { True() }
-            ) -> Api -> Package(Folder -> Substring(From(3) * Folder -> Length -> To) -> Name * Read -> String -> Readme * Tags * Folder -> Wit) -> Card
+            ) -> Api -> Package(Folder -> Substring(From(3) * Folder -> Length -> To) -> Name * Folder -> Output * Read -> String -> Readme * Tags * Folder -> Types * Folder -> Wit) -> Card
         }
     )
 }
@@ -95,6 +120,44 @@ Readme => Description {
     )
 }
 
+String => Escape {
+    Html(`{
+        String
+            -> Substring(From(1) * String -> SplitAt(Separator("m")) -> Difference(1) -> To)
+            -> Sgr
+    }{
+        String
+            -> Substring(
+                String
+                    -> SplitAt(Separator("m"))
+                    -> Sum(1)
+                    -> From
+                * String
+                    -> Length
+                    -> To
+            )
+            -> Escaped
+    }`)
+}
+
+Usage => Heading {
+    Usage -> (
+        * "data" {
+            <header><h2>Data</h2><p class="blurb">Databases, encodings and reproducible randomness.</p></header>
+        }
+        * "services" {
+            <header><h2>AI and services</h2><p class="blurb">Clients for the APIs a program talks to.</p></header>
+        }
+        * "source" {
+            <header><h2>Source code</h2><p class="blurb">Read other languages as tokens, and style what a program prints.</p></header>
+        }
+        * "web" {
+            <header><h2>Web</h2><p class="blurb">Pages, routes and Markdown, for servers and the browser.</p></header>
+        }
+        * String { <header><h2>More</h2></header> }
+    )
+}
+
 Package => Link {
     Package.Api -> (
         * False { "" }
@@ -102,17 +165,25 @@ Package => Link {
     )
 }
 
+Folder => Output {
+    File(`_site/{Folder}/output.txt`) -> Read -> (
+        * Err<IoError> { Output("") }
+        * Ok<Read> { Read -> String -> Output }
+    )
+}
+
 Listed * Tags => Page {
-    Listed.Folders
-        -> Mapped((Folder) => Card { Folder -> Card(Tags) })
-        -> Folded(Rows("") * (Card * Rows) => Rows { Rows -> Joined(Card) })
+    Html(`{Usage("web") -> Section(Listed * Tags)}{Usage("data") -> Section(Listed * Tags)}{
+        Usage("services") -> Section(Listed * Tags)
+    }{Usage("source") -> Section(Listed * Tags)}{Usage("other") -> Section(Listed * Tags)}`)
+        -> Rows
         -> Page
 }
 
 Rows => Page {
     Html(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Canon packages</title><style>{
         Style()
-    }</style></head><body><aside class="side"><a class="brand" href="./"><b>&#10033;</b> canon packages</a><input id="search" class="search" type="search" placeholder="Search packages…" aria-label="Search packages" autofocus><div class="sec">Links</div><ul class="tree"><li><a href="https://almaju.github.io/canon/doc/">Canon docs</a></li><li><a href="https://almaju.github.io/canon/doc/api/">Prelude reference</a></li><li><a href="https://github.com/Almaju/canon-packages">Source</a></li></ul></aside><main class="main"><h1><span class="kind">canon</span> packages</h1><p class="lead">Packages for <a href="https://github.com/Almaju/canon">Canon</a>, each a folder of <a href="https://github.com/Almaju/canon-packages">canon-packages</a> released by its own tag.</p><ul class="pkgs">{Rows}</ul></main><script>{
+    }</style></head><body><aside class="side"><a class="brand" href="./"><b>&#10033;</b> canon packages</a><input id="search" class="search" type="search" placeholder="Search packages and types…" aria-label="Search packages and types" autofocus><div class="sec">Links</div><ul class="tree"><li><a href="https://almaju.github.io/canon/doc/">Canon docs</a></li><li><a href="https://almaju.github.io/canon/doc/api/">Prelude reference</a></li><li><a href="https://github.com/Almaju/canon-packages">Source</a></li></ul></aside><main class="main"><h1><span class="kind">canon</span> packages</h1><p class="lead">Packages for <a href="https://github.com/Almaju/canon">Canon</a>, each a folder of <a href="https://github.com/Almaju/canon-packages">canon-packages</a> released by its own tag.</p>{Rows}<p class="none" hidden>No package or type matches.</p></main><script>{
         Script()
     }</script></body></html>`)
 }
@@ -128,27 +199,60 @@ Package => Pull {
     )
 }
 
+Package => Rendered {
+    Package.Output -> Eq("") -> (
+        * False {
+            Package.Name -> (
+                * "markdown" + "ui" {
+                    Html(`<div class="out render">{Package.Output -> Html}</div>`)
+                }
+                * String { Html(`<pre class="out">{Package.Output -> Terminal}</pre>`) }
+            )
+        }
+        * True { "" }
+    )
+}
+
 Unit => Script {
-    "document.querySelectorAll('button.tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('button.tab').forEach(function(u){u.classList.toggle('on',u===t)});document.querySelectorAll('.install[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.pane})})});document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})})});var s=document.getElementById('search');if(s){s.addEventListener('input',function(){var q=s.value.toLowerCase();document.querySelectorAll('li.pkg').forEach(function(li){li.hidden=li.dataset.search.toLowerCase().indexOf(q)<0})})}"
+    "document.querySelectorAll('button.tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('button.tab').forEach(function(u){u.classList.toggle('on',u===t)});document.querySelectorAll('.install[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.pane})})});document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})})});var s=document.getElementById('search');if(s){s.addEventListener('input',function(){var q=s.value.trim().toLowerCase(),any=false;document.querySelectorAll('li.pkg').forEach(function(li){var name=li.querySelector('.head a').getAttribute('href'),types=q?li.dataset.types.split(' ').filter(function(t){return t&&t.toLowerCase().indexOf(q)>=0}):[],hits=li.querySelector('.hits');hits.hidden=!types.length;hits.innerHTML=types.length?'Types: '+types.slice(0,8).map(function(t){return '<a href='+name+'api/type/'+t+'.html><code>'+t+'</code></a>'}).join(' ')+(types.length>8?' …':''):'';li.hidden=!types.length&&li.dataset.search.toLowerCase().indexOf(q)<0;any=any||!li.hidden});document.querySelectorAll('section.group').forEach(function(g){g.hidden=!g.querySelector('li.pkg:not([hidden])')});document.querySelector('.none').hidden=any})}"
+}
+
+Unit => Program {
+    Folder(".")
+        -> Listed?
+        -> Page(Args() -> Tags)
+        -> Contents
+        -> Written(Path("_site/index.html"))?
+    Ok()
+}
+
+Usage * Listed * Tags => Section {
+    Listed.Folders
+        -> Filter(
+            (Folder) => Bool {
+                Folder
+                    -> Substring(From(3) * Folder -> Length -> To)
+                    -> Name
+                    -> Usage
+                    -> Eq(Usage)
+            }
+        )
+        -> List((Folder) => Card { Folder -> Card(Tags) })
+        -> Folded(Rows("") * (Card * Rows) => Rows { Rows -> Joined(Card) })
+        -> Section(Usage)
+}
+
+Rows * Usage => Section {
+    Rows -> Eq("") -> (
+        * False {
+            Html(`<section class="group">{Usage -> Heading}<ul class="pkgs">{Rows}</ul></section>`)
+        }
+        * True { "" }
+    )
 }
 
 String => Segment {
-    Html(`<pre><code>{
-        String
-            -> Substring(
-                String
-                    -> SplitAt(Separator("\n"))
-                    -> Sum(1)
-                    -> From
-                * String
-                    -> SplitAt(Separator("\n```"))
-                    -> Difference(1)
-                    -> To
-            )
-            -> Source
-            -> Cursor(Position(1))
-            -> Highlighted
-    }</code></pre>{
+    Html(`{String -> Snippet}{
         String
             -> Substring(
                 String
@@ -162,6 +266,13 @@ String => Segment {
             -> Markdown
             -> Html
     }`)
+}
+
+String => Sgr {
+    String -> (
+        * "0" { Html("</span>") }
+        * String { Html(`<span class="a{String}">`) }
+    )
 }
 
 Package => Sheet {
@@ -180,8 +291,27 @@ Package => Sheet {
     }</p>{Package.Readme -> Body}{Package -> Wasi}</main><script>{Script()}</script></body></html>`)
 }
 
+String => Snippet {
+    Html(`<pre><code>{
+        String
+            -> Substring(
+                String
+                    -> SplitAt(Separator("\n"))
+                    -> Sum(1)
+                    -> From
+                * String
+                    -> SplitAt(Separator("\n```"))
+                    -> Difference(1)
+                    -> To
+            )
+            -> Source
+            -> Cursor(Position(1))
+            -> Highlighted
+    }</code></pre>`)
+}
+
 Unit => Style {
-    ":root{--bg:#0a0a0a;--panel:#0e0e0f;--fg:#ededed;--body:#c9c9cf;--dim:#63636b;--line:#1e1e21;--line-hi:#2c2c31;--accent:#e8a24b;--t:#8ad4c0;--s:#a9c181;--n:#d699b6;--o:#e8a24b;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace}@media (prefers-color-scheme:light){:root{--bg:#fdfdfc;--panel:#f5f5f2;--fg:#16161a;--body:#33333a;--dim:#77777f;--line:#e4e4e0;--line-hi:#d4d4cf;--accent:#9a6a10;--t:#1f7a64;--s:#4d7a1f;--n:#9a3f84;--o:#9a6a10}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased;display:grid;grid-template-columns:17rem minmax(0,1fr)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}code,pre{font-family:var(--mono)}.side{border-right:1px solid var(--line);padding:22px 14px 40px;height:100vh;position:sticky;top:0;overflow-y:auto;scrollbar-width:thin}.brand{display:block;font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.04em;color:var(--fg);padding:4px 10px 16px}.brand b{color:var(--accent);margin-right:.4em}.up{display:block;padding:0 10px 8px;font-size:12.5px;color:var(--dim)}.search{width:100%;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font:13px/1.4 var(--sans);outline:none}.search::placeholder{color:var(--dim)}.search:focus{border-color:var(--accent)}.sec{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:18px 0 5px;padding:0 10px}.tree{list-style:none;margin:0;padding:0}.tree li{margin:1px 0}.tree a{display:block;border-radius:6px;padding:5px 10px;color:var(--dim);font-size:13.5px}.tree a:hover{color:var(--fg);background:rgba(127,127,127,.12);text-decoration:none}.side-text{margin:0;padding:0 10px;color:var(--fg);font-size:13.5px}.install{display:flex;align-items:center;gap:8px;margin:0 2px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 8px 7px 10px}.install code{flex:1;word-break:break-all;font-size:11.5px;color:var(--fg);line-height:1.5}button.copy{font:12px/1 var(--mono);color:var(--dim);border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:5px 9px;cursor:pointer}button.copy:hover{color:var(--fg);border-color:var(--line-hi)}.tabs{display:flex;gap:4px;margin:0 2px 6px}button.tab{font:12px/1 var(--mono);color:var(--dim);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer}button.tab.on{color:var(--fg);border-color:var(--accent)}.install[hidden]{display:none}.main{padding:56px 40px 96px;max-width:62rem;min-width:0}h1{font-size:30px;font-weight:700;letter-spacing:-.03em;margin:0 0 .4em;color:var(--fg)}.kind{color:var(--dim);font-weight:400}h2{font-size:22px;font-weight:650;letter-spacing:-.02em;margin:2.2em 0 .4em;color:var(--fg)}h3{font-size:17px;font-weight:650;margin:2em 0 .3em;color:var(--fg)}strong{color:var(--fg)}.lead{color:var(--dim);font-size:16px;margin-top:0}.meta{color:var(--dim);font-size:13px}pre{margin:1.4em 0;padding:16px 20px;border:1px solid var(--line-hi);border-radius:12px;background:var(--panel);overflow-x:auto}pre code{color:var(--fg);font-size:13.5px;line-height:1.7}p code,li code,td code{font-size:.86em;color:var(--fg);background:rgba(127,127,127,.1);border:1px solid var(--line);border-radius:5px;padding:1.5px 6px}table{border-collapse:collapse;font-size:14px}td,th{border:1px solid var(--line);padding:6px 12px;text-align:left}th{color:var(--fg)}ul.pkgs{list-style:none;margin:2em 0 0;padding:0}li.pkg{padding:12px 2px;border-top:1px solid var(--line)}li.pkg:first-child{border-top:0}li.pkg>a{font-size:16px;font-weight:600}li.pkg p{margin:2px 0 0;font-size:14px}.t{color:var(--t)}.s{color:var(--s)}.n{color:var(--n)}.o{color:var(--o)}@media (max-width:52rem){body{grid-template-columns:1fr}.side{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:14px 12px}.main{padding:32px 22px 72px}h1{font-size:26px}}"
+    ":root{--bg:#0a0a0a;--panel:#0e0e0f;--fg:#ededed;--body:#c9c9cf;--dim:#63636b;--line:#1e1e21;--line-hi:#2c2c31;--accent:#e8a24b;--t:#8ad4c0;--s:#a9c181;--n:#d699b6;--o:#e8a24b;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace}@media (prefers-color-scheme:light){:root{--bg:#fdfdfc;--panel:#f5f5f2;--fg:#16161a;--body:#33333a;--dim:#77777f;--line:#e4e4e0;--line-hi:#d4d4cf;--accent:#9a6a10;--t:#1f7a64;--s:#4d7a1f;--n:#9a3f84;--o:#9a6a10}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased;display:grid;grid-template-columns:17rem minmax(0,1fr)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}code,pre{font-family:var(--mono)}.side{border-right:1px solid var(--line);padding:22px 14px 40px;height:100vh;position:sticky;top:0;overflow-y:auto;scrollbar-width:thin}.brand{display:block;font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.04em;color:var(--fg);padding:4px 10px 16px}.brand b{color:var(--accent);margin-right:.4em}.up{display:block;padding:0 10px 8px;font-size:12.5px;color:var(--dim)}.search{width:100%;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font:13px/1.4 var(--sans);outline:none}.search::placeholder{color:var(--dim)}.search:focus{border-color:var(--accent)}.sec{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:18px 0 5px;padding:0 10px}.tree{list-style:none;margin:0;padding:0}.tree li{margin:1px 0}.tree a{display:block;border-radius:6px;padding:5px 10px;color:var(--dim);font-size:13.5px}.tree a:hover{color:var(--fg);background:rgba(127,127,127,.12);text-decoration:none}.side-text{margin:0;padding:0 10px;color:var(--fg);font-size:13.5px}.install{display:flex;align-items:center;gap:8px;margin:0 2px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 8px 7px 10px}.install code{flex:1;word-break:break-all;font-size:11.5px;color:var(--fg);line-height:1.5}button.copy{font:12px/1 var(--mono);color:var(--dim);border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:5px 9px;cursor:pointer}button.copy:hover{color:var(--fg);border-color:var(--line-hi)}.tabs{display:flex;gap:4px;margin:0 2px 6px}button.tab{font:12px/1 var(--mono);color:var(--dim);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer}button.tab.on{color:var(--fg);border-color:var(--accent)}.install[hidden]{display:none}.main{padding:56px 40px 96px;max-width:62rem;min-width:0}h1{font-size:30px;font-weight:700;letter-spacing:-.03em;margin:0 0 .4em;color:var(--fg)}.kind{color:var(--dim);font-weight:400}h2{font-size:22px;font-weight:650;letter-spacing:-.02em;margin:2.2em 0 .4em;color:var(--fg)}h3{font-size:17px;font-weight:650;margin:2em 0 .3em;color:var(--fg)}strong{color:var(--fg)}.lead{color:var(--dim);font-size:16px;margin-top:0}.meta{color:var(--dim);font-size:13px}pre{margin:1.4em 0;padding:16px 20px;border:1px solid var(--line-hi);border-radius:12px;background:var(--panel);overflow-x:auto}pre code{color:var(--fg);font-size:13.5px;line-height:1.7}p code,li code,td code{font-size:.86em;color:var(--fg);background:rgba(127,127,127,.1);border:1px solid var(--line);border-radius:5px;padding:1.5px 6px}table{border-collapse:collapse;font-size:14px}td,th{border:1px solid var(--line);padding:6px 12px;text-align:left}th{color:var(--fg)}section.group h2{margin:1.8em 0 .1em}.blurb{color:var(--dim);margin:0 0 .6em}ul.pkgs{list-style:none;margin:0;padding:0}li.pkg{padding:16px 2px 6px;border-top:1px solid var(--line)}li.pkg:first-child{border-top:0}.head a{font-size:16px;font-weight:600}li.pkg p{margin:2px 0 0;font-size:14px}li.pkg pre{margin:.8em 0 0;max-height:20rem}li.pkg pre code{background:none;border:0;padding:0;font-size:13px}.hits code{margin-right:2px}.out{position:relative;margin:0 0 .6em;padding:14px 20px;border:1px dashed var(--line-hi);border-top:0;border-radius:0 0 12px 12px;background:var(--bg);font:13px/1.6 var(--mono);color:var(--fg);white-space:pre-wrap}li.pkg pre:has(+.out){border-radius:12px 12px 0 0}.out::before{content:'output';position:absolute;top:6px;right:12px;font:10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}.render{font-family:var(--sans);white-space:normal}.render::before{content:'rendered'}.render h1,.render h2{margin:0 0 .3em;font-size:19px}.render p{margin:0 0 .4em}.render>:last-child>:last-child{margin-bottom:0}.a1{font-weight:700}.a2{opacity:.6}.a3{font-style:italic}.a4{text-decoration:underline}.a30{color:var(--dim)}.a31{color:#e5534b}.a32{color:var(--s)}.a33{color:var(--o)}.a34{color:#6cb6ff}.a35{color:var(--n)}.a36{color:var(--t)}.a37{color:var(--fg)}.none{color:var(--dim)}[hidden]{display:none!important}.t{color:var(--t)}.s{color:var(--s)}.n{color:var(--n)}.o{color:var(--o)}@media (max-width:52rem){body{grid-template-columns:1fr}.side{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:14px 12px}.main{padding:32px 22px 72px}h1{font-size:26px}}"
 }
 
 Package => Tab {
@@ -193,17 +323,39 @@ Package => Tab {
     )
 }
 
-Unit => Program {
-    Folder(".")
-        -> Listed?
-        -> Page(Args() -> Tags)
-        -> Contents
-        -> Written(Path("_site/index.html"))?
-    Ok()
+Output => Terminal {
+    Output
+        -> Split(Separator("\u001B["))
+        -> Chunks
+        -> Terminal
+}
+
+Chunks => Terminal {
+    Chunks -> First -> (
+        * None => Terminal { Terminal("") }
+        * Some<String> => Terminal { String -> Escaped -> Terminal }
+    ) -> Joined(Chunks -> Skip(1) -> List((String) => Escape { String -> Escape }) -> Folded(Terminal("") * (Escape * Terminal) => Terminal { Terminal -> Joined(Escape) }))
+}
+
+Folder => Types {
+    File(`_site/{Folder}/types.txt`) -> Read -> (
+        * Err<IoError> { Types("") }
+        * Ok<Read> { Read -> String -> Types }
+    )
+}
+
+Name => Usage {
+    Name -> (
+        * "ansi" + "go" + "javascript" + "python" + "rust" { "source" }
+        * "anthropic" + "github" + "openai" + "slack" + "stripe" { "services" }
+        * "encoding" + "postgres" + "prng" + "redis" + "sqlite" { "data" }
+        * "markdown" + "router" + "ui" { "web" }
+        * String { "other" }
+    )
 }
 
 Name * Tags => Version {
-    Tags -> Filtered((String) => Bool { String -> StartsWith(`{Name}@v`) }) -> Reversed -> First -> (
+    Tags -> Filter((String) => Bool { String -> StartsWith(`{Name}@v`) }) -> Reverse -> First -> (
         * None { "unreleased" }
         * Some<String> {
             String -> Substring(Name -> Length -> Sum(3) -> From * String -> Length -> To)

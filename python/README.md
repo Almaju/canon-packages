@@ -6,7 +6,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 
 ## Example
 
-```canon
+```canon,run
 Label * Token * Tokens <- python
 
 Unit => Program {

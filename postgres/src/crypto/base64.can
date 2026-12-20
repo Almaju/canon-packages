@@ -6,11 +6,11 @@ Octets => Base64 {
         * Int {
             Octets
                 -> Joined(List(0 * 0))
-                -> Taken(3)
+                -> Take(3)
                 -> Folded(0 * (Int * Sextet) => Sextet { Sextet -> ShiftedLeft(8) -> BitOr(Int) })
                 -> Sextet
                 -> Quartet(Octets -> Length -> Minimum(3) -> Filled)
-                -> Joined(Octets -> Skipped(3) -> Octets -> Base64)
+                -> Joined(Octets -> Skip(3) -> Octets -> Base64)
         }
     )
 }
