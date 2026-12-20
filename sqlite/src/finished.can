@@ -1,0 +1,12 @@
+Integer * Value <- spin.sqlite.sqlite.value
+
+Finished = Unit
+
+Database * JobId => Result<Finished, String> {
+    Database
+        -> Ran(
+            List(JobId -> Integer -> Value) -> Parameters
+            * Statement("UPDATE job SET state = 'finished' WHERE id = ?")
+        )?
+    Ok()
+}

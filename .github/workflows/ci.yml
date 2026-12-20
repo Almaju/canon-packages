@@ -22,6 +22,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/almaju/canon/main/install.sh | CANON_CHANNEL=nightly sh
           echo "$HOME/.canon/bin" >> "$GITHUB_PATH"
       - run: canon --version
+      - name: Every page script is the one its script.js writes
+        run: .github/script.sh && git diff --exit-code
       - name: Every package passes its tests and README examples
         run: .github/check.sh
       - name: The package index builds

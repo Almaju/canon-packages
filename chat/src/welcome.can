@@ -1,0 +1,5 @@
+Welcome = Html
+
+String => Welcome {
+    Html(`<div class="chat-welcome">{String}</div>`)
+}

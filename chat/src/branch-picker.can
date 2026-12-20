@@ -1,0 +1,10 @@
+BranchPicker = Html
+
+Branch * Branches * Msg => BranchPicker {
+    Html(`<span class="chat-branches">{
+        Branch
+            -> Difference(1)
+            -> Branch
+            -> Step(Branches * Msg * "&#8249;")
+    }{Branch} / {Branches}{Branch -> Sum(1) -> Branch -> Step(Branches * Msg * "&#8250;")}</span>`)
+}

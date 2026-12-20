@@ -1,0 +1,5 @@
+Thread = Html
+
+String => Thread {
+    Html(`<main class="chat-thread">{String}</main>`)
+}

@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# The bridge between a host server and the Claude and Codex command lines,
+# which a Canon program cannot run itself. Every session works in the
+# provider's cloud: this script only starts sessions and writes to them.
+# The contract is in README.md. Needs AGENTS_URL, AGENTS_TOKEN, curl and jq.
+set -u -o pipefail
+auth="Authorization: Bearer $AGENTS_TOKEN"
+
+report() {
+    curl -sS -o /dev/null -H "$auth" --data-binary @- "$AGENTS_URL/$1"
+}
+
+codex_events() {
+    while IFS= read -r event; do
+        thread=$(jq -r 'select(.type == "thread.started") | .thread_id' <<<"$event")
+        answer=$(jq -r 'select(.type == "item.completed") | .item | select(.phase == "final_answer") | .text' <<<"$event")
+        [ -n "$thread" ] && [ "$1" = launch ] && printf %s "$thread" | report "session/$2"
+        [ -n "$answer" ] && printf %s "$answer" | report "answer/$2"
+    done
+    return 0
+}
+
+codex_launch() {
+    codex exec --cloud --json "$3" 2>"/tmp/codex-$1.err" | codex_events launch "$2" ||
+        tail -c 2000 "/tmp/codex-$1.err" | report "failed/$1"
+}
+
+codex_write() {
+    codex exec resume --cloud --json "$3" "$4" 2>"/tmp/codex-m$1.err" | codex_events write "$2" &&
+        report "sent/$1" </dev/null ||
+        tail -c 2000 "/tmp/codex-m$1.err" | report "unsent/$1"
+}
+
+claude_write() {
+    if out=$(claude -p "$4" --cloud "$3" --output-format json 2>&1); then
+        report "sent/$1" </dev/null
+    else
+        printf %s "$out" | report "unsent/$1"
+    fi
+}
+
+while sleep "${AGENTS_EVERY:-5}"; do
+    job=$(curl -sS -H "$auth" "$AGENTS_URL/next") || continue
+    [ -n "$job" ] || continue
+    read -r kind id agent session run <<<"${job%%$'\n'*}"
+    text=${job#*$'\n'}
+    case "$kind $agent" in
+    "run codex") codex_launch "$id" "$run" "$text" & ;;
+    "message codex") codex_write "$id" "$run" "$session" "$text" & ;;
+    "message claude") claude_write "$id" "$run" "$session" "$text" ;;
+    esac
+done

@@ -1,0 +1,14 @@
+Asked = String
+
+Chat => Asked {
+    Chat.Messages
+        -> Folded(
+            Asked("")
+            * (Asked * Message) => Asked {
+                Message.Role -> (
+                    * "user" { Message.Content -> Said -> Asked }
+                    * String { Asked }
+                )
+            }
+        )
+}

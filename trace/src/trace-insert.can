@@ -1,0 +1,5 @@
+TraceInsert = String
+
+Unit => TraceInsert {
+    "INSERT INTO trace (kind, page, what, ms, wide) SELECT substr(json_extract(value, '$.k'), 1, 10), substr(json_extract(value, '$.p'), 1, 80), substr(coalesce(json_extract(value, '$.w'), ''), 1, 80), CAST(coalesce(json_extract(value, '$.ms'), 0) AS INTEGER), CAST(coalesce(json_extract(value, '$.v'), 0) AS INTEGER) FROM json_each(?1) WHERE json_extract(value, '$.k') IN ('view', 'stay', 'click', 'send', 'key') LIMIT 200"
+}
