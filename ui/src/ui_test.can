@@ -1,5 +1,7 @@
 ALinksHref = TestResult
 
+ButtonFetchesEndpoint = TestResult
+
 ButtonWiresMsg = TestResult
 
 ClassInsertsIntoOpeningTag = TestResult
@@ -12,6 +14,8 @@ ElAttrAddsAttribute = TestResult
 
 ElWrapsInTag = TestResult
 
+FormPostsToEndpoint = TestResult
+
 FormWiresMsg = TestResult
 
 H1WrapsHeading = TestResult
@@ -21,6 +25,10 @@ ImgEscapesAlt = TestResult
 InputWiresMsg = TestResult
 
 LiWrapsItem = TestResult
+
+LoadFetchesOnRender = TestResult
+
+LoadRefetchesEveryPeriod = TestResult
 
 SpanWrapsContent = TestResult
 
@@ -32,6 +40,13 @@ Unit => ALinksHref {
     Href("/x?a=1&b=2")
         -> A("go")
         -> Eq("<a href=\"/x?a=1&amp;b=2\">go</a>")
+        -> TestResult
+}
+
+Unit => ButtonFetchesEndpoint {
+    Endpoint("/todos?a=1&b=2")
+        -> Button(Msg("Load:") * "load")
+        -> Eq("<button data-fetch=\"/todos?a=1&amp;b=2\" data-fetch-msg=\"Load:\">load</button>")
         -> TestResult
 }
 
@@ -77,6 +92,13 @@ Unit => ElWrapsInTag {
         -> TestResult
 }
 
+Unit => FormPostsToEndpoint {
+    Endpoint("/todos")
+        -> Form(Msg("Saved:") * "f")
+        -> Eq("<form data-fetch=\"/todos\" data-fetch-msg=\"Saved:\">f</form>")
+        -> TestResult
+}
+
 Unit => FormWiresMsg {
     Msg("Add:")
         -> Form("f")
@@ -107,6 +129,21 @@ Unit => InputWiresMsg {
 Unit => LiWrapsItem {
     Li("item")
         -> Eq("<li>item</li>")
+        -> TestResult
+}
+
+Unit => LoadFetchesOnRender {
+    Endpoint("/inbox")
+        -> Load(Msg("Inbox:"))
+        -> Eq("<div data-fetch-msg=\"Inbox:\" data-load=\"/inbox\"></div>")
+        -> TestResult
+}
+
+Unit => LoadRefetchesEveryPeriod {
+    Endpoint("/inbox")
+        -> Load(Msg("Inbox:"))
+        -> Every(5000)
+        -> Eq("<div data-every=\"5000\" data-fetch-msg=\"Inbox:\" data-load=\"/inbox\"></div>")
         -> TestResult
 }
 

@@ -34,4 +34,8 @@ attribute newtypes (`Href`, `Src`, `Alt`, `Placeholder`) escape
 themselves. `Class` is a message: `-> Class("card")` adds a class to
 any element's opening tag. The [web target](https://github.com/Almaju/canon/blob/main/docs/src/reference/web-target.md#events)'s wiring is built in:
 `Button` and `Form` take the `Msg` they send, `Input` takes one to
-report its value.
+report its value. Its network effects take an `Endpoint` (escaped like
+`Href`) and the `Msg` prefix the response body arrives under:
+`Button` fetches it on click, `Form` posts its fields to it, `Load`
+fetches it when rendered, and `-> Every(5000)` refetches a `Load`
+every 5000 ms.
