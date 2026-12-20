@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
-# Build the package index into _site/: one page per package (its README
-# rendered by the `markdown` package of this repository, its examples
-# highlighted), its API reference from `canon doc` under <name>/api/,
-# and the index grouped by usage, each card with its first example and,
-# when that example is fenced ```canon,run, what it prints; the search
-# finds packages by name, description and type, versions read from the
-# `<name>@v*` tags.
+# Build the package index into _site/: the index, every package as a
+# tile, searchable by name, description and type; one page per package
+# (its README rendered by the `markdown` package of this repository,
+# its first example followed by what it prints when fenced
+# ```canon,run), its API reference from `canon doc` under <name>/api/,
+# versions read from the `<name>@v*` tags.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
