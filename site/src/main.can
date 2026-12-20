@@ -169,10 +169,11 @@ String => Escape {
 
 Usage => Label {
     Usage -> (
+        * "backend" { "Backend" }
         * "data" { "Data" }
+        * "frontend" { "Frontend" }
         * "services" { "AI and services" }
         * "source" { "Source code" }
-        * "web" { "Web" }
         * String { "More" }
     )
 }
@@ -185,9 +186,9 @@ Package => Link {
 }
 
 Listed => Nav {
-    Html(`{Usage("web") -> Entries(Listed)}{Usage("data") -> Entries(Listed)}{
-        Usage("services") -> Entries(Listed)
-    }{Usage("source") -> Entries(Listed)}`)
+    Html(`{Usage("frontend") -> Entries(Listed)}{Usage("backend") -> Entries(Listed)}{
+        Usage("data") -> Entries(Listed)
+    }{Usage("services") -> Entries(Listed)}{Usage("source") -> Entries(Listed)}`)
 }
 
 Folder => Output {
@@ -207,7 +208,7 @@ Listed * Tags => Page {
 Rows => Page {
     Html(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Canon packages</title><style>{
         Style()
-    }</style></head><body class="home">{Top("./")}<main class="index"><div class="find"><input id="search" class="search" type="search" placeholder="Search packages and types…" aria-label="Search packages and types" autofocus><div class="chips"><button class="chip on" data-usage="">All <span id="count"></span></button><button class="chip" data-usage="web">Web</button><button class="chip" data-usage="data">Data</button><button class="chip" data-usage="services">AI and services</button><button class="chip" data-usage="source">Source code</button></div></div><ul class="pkgs">{Rows}</ul><p class="none" hidden>No package or type matches.</p></main><script>{
+    }</style></head><body class="home">{Top("./")}<main class="index"><div class="find"><input id="search" class="search" type="search" placeholder="Search packages and types…" aria-label="Search packages and types" autofocus><div class="chips"><button class="chip on" data-usage="">All <span id="count"></span></button><button class="chip" data-usage="frontend">Frontend</button><button class="chip" data-usage="backend">Backend</button><button class="chip" data-usage="data">Data</button><button class="chip" data-usage="services">AI and services</button><button class="chip" data-usage="source">Source code</button></div></div><ul class="pkgs">{Rows}</ul><p class="none" hidden>No package or type matches.</p></main><script>{
         Script()
     }</script></body></html>`)
 }
@@ -354,13 +355,10 @@ Folder => Types {
 Name => Usage {
     Name -> (
         * "ansi" + "go" + "javascript" + "python" + "rust" { "source" }
-        * "anthropic" + "cloud-agents" + "github" + "mcp" + "openai" + "slack" + "stripe" {
-            "services"
-        }
-        * "chat" + "highlight" + "markdown" + "morph" + "openai-server" + "router" + "trace" + "ui" {
-            "web"
-        }
+        * "anthropic" + "cloud-agents" + "github" + "openai" + "slack" + "stripe" { "services" }
+        * "chat" + "highlight" + "markdown" + "morph" + "ui" { "frontend" }
         * "encoding" + "lists" + "postgres" + "prng" + "redis" + "sqlite" { "data" }
+        * "mcp" + "openai-server" + "router" + "trace" { "backend" }
         * String { "other" }
     )
 }
