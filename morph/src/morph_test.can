@@ -1,0 +1,8 @@
+MorphScriptDefinesMorphAndTwin = TestResult
+
+Unit => MorphScriptDefinesMorphAndTwin {
+    MorphScript()
+        -> Contains("const twin = ")
+        -> And(MorphScript() -> Contains("const morph = "))
+        -> TestResult
+}

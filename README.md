@@ -34,6 +34,8 @@ wkg oci pull ghcr.io/almaju/canon-packages/ansi:0.1.0 -o ansi.wasm
   src/            # Canon sources, and its tests as *_test.can
   wit/            # optional: the WIT its bindings import
   components/     # optional: components exporting that WIT, linked at build
+  script.js       # optional: a page script, written into src/<name>-script.can
+                  # as `Unit => <Name>Script` by .github/script.sh
 ```
 
 Releasing is raising `VERSION` in a pull request: once it merges, CI

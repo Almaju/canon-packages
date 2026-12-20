@@ -1,0 +1,23 @@
+TraceInsertReadsOneJsonParameter = TestResult
+
+TraceScriptPostsToTrace = TestResult
+
+TraceTableIsCreatedOnce = TestResult
+
+Unit => TraceInsertReadsOneJsonParameter {
+    TraceInsert()
+        -> Contains("json_each(?1)")
+        -> TestResult
+}
+
+Unit => TraceScriptPostsToTrace {
+    TraceScript()
+        -> Contains("'/trace'")
+        -> TestResult
+}
+
+Unit => TraceTableIsCreatedOnce {
+    TraceTable()
+        -> StartsWith("CREATE TABLE IF NOT EXISTS trace ")
+        -> TestResult
+}
