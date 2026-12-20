@@ -1,0 +1,124 @@
+Colored * Highlighted * Palette * Syntax <- highlight
+
+Current = String
+
+Draft = String
+
+Init = Model
+
+Label = String
+
+Model = Draft * Picked
+
+Picked = String
+
+Sample = String
+
+Tab = Html
+
+Model => Html {
+    Html(`{Palette()}<style>html{{color-scheme:light dark}}body{{margin:0;font:16px/1.5 system-ui,sans-serif}}main{{max-width:56rem;margin:0 auto;padding:1.5rem 1rem 3rem}}h1{{margin:0 0 .25rem;font-size:1.5rem}}p{{margin:.25rem 0 1rem;opacity:.75}}nav{{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}}nav button{{padding:.3rem .7rem;border:1px solid #8885;border-radius:1rem;background:none;color:inherit;font:inherit;font-size:.875rem;cursor:pointer}}nav button:disabled{{background:CanvasText;color:Canvas;border-color:CanvasText;cursor:default}}pre,textarea{{box-sizing:border-box;width:100%;margin:0 0 1rem;padding:.9rem 1rem;border:1px solid #8885;border-radius:.75rem;font:.875rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4}}pre{{overflow-x:auto;background:#8881}}textarea{{display:block;min-height:11rem;background:none;color:inherit;resize:vertical}}h2{{margin:1.5rem 0 .5rem;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;opacity:.6}}</style><main><h1>highlight</h1><p>Syntax highlighting in pure Canon: this page is a Canon program, and no script colors the code.</p><nav>{
+        Picked("canon") -> Tab(Label("Canon") * Model.Picked -> Current)
+    }{Picked("typescript") -> Tab(Label("TypeScript") * Model.Picked -> Current)}{
+        Picked("python") -> Tab(Label("Python") * Model.Picked -> Current)
+    }{Picked("rust") -> Tab(Label("Rust") * Model.Picked -> Current)}{
+        Picked("shell") -> Tab(Label("Shell") * Model.Picked -> Current)
+    }{Picked("json") -> Tab(Label("JSON") * Model.Picked -> Current)}{
+        Picked("html") -> Tab(Label("HTML") * Model.Picked -> Current)
+    }{Picked("css") -> Tab(Label("CSS") * Model.Picked -> Current)}{
+        Picked("sql") -> Tab(Label("SQL") * Model.Picked -> Current)
+    }{Picked("go") -> Tab(Label("Go") * Model.Picked -> Current)}{
+        Picked("c") -> Tab(Label("C") * Model.Picked -> Current)
+    }{Picked("yaml") -> Tab(Label("YAML") * Model.Picked -> Current)}{
+        Picked("toml") -> Tab(Label("TOML") * Model.Picked -> Current)
+    }{Picked("diff") -> Tab(Label("Diff") * Model.Picked -> Current)}</nav><pre><code>{
+        Model.Draft -> Highlighted(Model.Picked -> Syntax)
+    }</code></pre><h2>Try it: edit, then click outside the box</h2><textarea spellcheck="false" data-msg-input="Code:">{
+        Model.Draft -> Escaped
+    }</textarea><h2>A whole page at once</h2><p>Colored takes rendered HTML, as the markdown package writes it, and paints every fenced block by the language its fence names.</p>{
+        Html("<pre data-info=\"python\"><code>def double(n):\n    return n * 2  # twice</code></pre><pre data-info=\"sql\"><code>SELECT name FROM package WHERE usage = &quot;web&quot;;</code></pre>")
+            -> Colored
+    }</main>`)
+}
+
+Unit => Init {
+    Picked("canon")
+        -> Sample
+        -> Draft
+        -> Model(Picked("canon"))
+}
+
+Model * Msg => Model {
+    Msg -> Substring(From(1) * To(5)) -> (
+        * "Code:" {
+            Msg
+                -> Substring(From(6) * Msg -> Length -> To)
+                -> Draft
+                -> Model(Model.Picked)
+        }
+        * "Lang:" {
+            Msg
+                -> Substring(From(6) * Msg -> Length -> To)
+                -> Picked
+                -> Sample
+                -> Draft
+                -> Model(Msg -> Substring(From(6) * Msg -> Length -> To) -> Picked)
+        }
+        * String { Model }
+    )
+}
+
+Picked => Sample {
+    Picked -> (
+        * "c" {
+            "#include <stdio.h>\n\n/* entry */\nint main(int argc, char **argv) {\n    const char *s = \"hi\"; char c = 'x';\n    for (int i = 0; i < 10; i++) printf(\"%d\\n\", i); // loop\n    return 0;\n}"
+        }
+        * "canon" {
+            "Greeting <- greet\n\nBool = False + True\n\nGreeting => Loud {\n    Greeting -> Joined(\"!\")\n}\n\nUnit => Program {\n    `count is {3 -> Sum(4)}` -> Print\n    List(1 * 2 * 3) -> List((Int) => Int { Int -> Product(2) })\n    Ok()\n}"
+        }
+        * "css" {
+            "/* card */\n@media (min-width: 48rem) {\n  .card > a:hover, #main {\n    color: #0a3069;\n    margin: 0 auto 1.5rem;\n    font-family: \"Inter\", sans-serif;\n    background: url(https://x.test/a.png) no-repeat;\n  }\n}"
+        }
+        * "diff" {
+            "--- a/src/main.rs\n+++ b/src/main.rs\n@@ -1,3 +1,3 @@\n fn main() {\n-    println!(\"old <b>\");\n+    println!(\"new\");\n }"
+        }
+        * "go" {
+            "package main\n\nimport \"fmt\"\n\n// Add adds.\nfunc Add(a, b int) int { return a + b }\n\nfunc main() {\n\ts := `raw\nstring`\n\tfmt.Println(Add(1, 2), s, nil)\n}"
+        }
+        * "html" {
+            "<!DOCTYPE html>\n<!-- a page -->\n<html lang=\"en\">\n  <body class='main' data-x=1>\n    <h1>Don't \"panic\" &amp; carry on</h1>\n    <img src=\"a.png\" alt=\"A < B\"/>\n  </body>\n</html>"
+        }
+        * "json" {
+            "{\n  \"name\": \"highlight\",\n  \"version\": \"0.1.0\",\n  \"tags\": [\"a\", \"b\"],\n  \"private\": true, \"count\": 42, \"ratio\": -1.5e3, \"none\": null\n}"
+        }
+        * "python" {
+            "\"\"\"Module docstring.\"\"\"\nimport os\nfrom dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: float = 0.0\n\n    def norm(self) -> float:  # it's a comment\n        return (self.x ** 2) ** 0.5 if self.x is not None else 'n/a'\n\nprint(f\"{Point(3).norm():.2f}\", len(os.environ), True)"
+        }
+        * "rust" {
+            "use std::collections::HashMap;\n\n/// A cache.\npub struct Cache<'a> { map: HashMap<&'a str, u64> }\n\nimpl<'a> Cache<'a> {\n    pub fn get(&self, key: &'a str) -> Option<u64> {\n        let c = '\\n'; let d = 'x';\n        self.map.get(key).copied().filter(|v| *v > 1_000) // big only\n    }\n}"
+        }
+        * "shell" {
+            "#!/usr/bin/env bash\nset -euo pipefail\nname=\"${1:-world}\" # the name\nfor f in *.txt; do\n  echo \"hello $name: $f\" | grep -v 'don'\"'\"'t' >> out-$#.log\ndone\nif [ -z \"$HOME\" ]; then exit 1; fi"
+        }
+        * "sql" {
+            "-- top customers\nSELECT c.name, COUNT(*) AS orders\nFROM customer c JOIN \"order\" o ON o.customer_id = c.id\nWHERE o.total > 100 AND c.city = 'Lyon' /* big */\nGROUP BY c.name ORDER BY orders DESC LIMIT 10;"
+        }
+        * "toml" {
+            "# package\n[package]\nname = \"canon\"\nversion = \"0.4.1\"\nedition = 2021\ndefault-features = false"
+        }
+        * "typescript" {
+            "// Fetch a user, or fail.\nimport { z } from \"zod\";\n\ninterface User { id: number; name?: string }\n\nexport async function load(id: number): Promise<User | null> {\n  const res = await fetch(`/api/users/${id}`);\n  if (!res.ok) return null; /* not found */\n  return new User(await res.json(), 0x1f, 1.5e3, true);\n}"
+        }
+        * "yaml" {
+            "# deploy\nname: ci\non:\n  push:\n    branches: [main]\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"don't panic\"\n        timeout-minutes: 5\n        enabled: true"
+        }
+        * String { "" }
+    )
+}
+
+Current * Label * Picked => Tab {
+    Picked -> Eq(Current) -> (
+        * False { Html(`<button data-msg="Lang:{Picked}">{Label}</button>`) }
+        * True { Html(`<button disabled>{Label}</button>`) }
+    )
+}

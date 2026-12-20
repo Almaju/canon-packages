@@ -1,4 +1,5 @@
 Action * Actions * Actor * Alt * Answered * Arguments * Artifact * AssistantMessage * Attach * Attached * Attachment * Attachments * Badge * Banner * Bar * Bars * Branch * BranchPicker * Branches * Choice * Citation * Code * CodeBlock * Composer * Copy * CurrentTab * CurrentThread * Destination * Detail * Dictate * Dictating * Divider * Draft * Editing * Failed * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Frame * Gallery * Header * Hint * Index * Label * Lanes * Language * Link * Messages * Meter * ModelChoice * ModelChosen * ModelPicker * Name * NewThread * Next * Note * Origin * Outcome * Panel * Percent * Picture * PillDone * PillFailed * PillQueued * PillRunning * Pressed * Previous * Progress * PromptBox * Property * Question * Reasoning * Recommended * Renaming * Section * Sequence * Shell * Shimmer * SidePanel * Signal * Skeleton * Slug * Source * Sources * Spinner * StepActive * StepDone * StepPending * Steps * Streaming * Stylesheet * Suggestion * Suggestions * Tab * Tabs * Thread * ThreadEntry * ThreadGroup * ThreadItem * ThreadList * ThreadSearch * Title * Tool * ToolCall * ToolRunning * Toolbar * Tray * Typing * UserMessage * Vacant * Video * Waiting * Warning * Welcome <- chat
+Colored * Palette <- highlight
 Markdown <- markdown
 
 Answer = String
@@ -44,7 +45,7 @@ View = Html
 Variant => Answer {
     Variant -> (
         * 1 {
-            "Nothing answers here: this reply is canned. It arrives a few characters at a time, the way a model streams, as a `Streaming` message with its caret.\n\n- Once whole, it becomes an `AssistantMessage` with its row of `Actions`.\n- The arrows walk the three branches of this reply, and **Again** streams the next one.\n\n> The model of this page is plain values: the turns shown, the latest question, how much of the reply has arrived."
+            "Nothing answers here: this reply is canned. It arrives a few characters at a time, the way a model streams, as a `Streaming` message with its caret.\n\n- Once whole, it becomes an `AssistantMessage` with its row of `Actions`.\n- The arrows walk the three branches of this reply, and **Again** streams the next one.\n\n> The model of this page is plain values: the turns shown, the latest question, how much of the reply has arrived.\n\n```python\ndef greet(name):\n    return f\"Hello, {name}!\"  # colored by the highlight package\n```"
         }
         * 2 {
             "A second take, streamed again.\n\n| Element | What it shows |\n|---|---|\n| `Streaming` | a reply still arriving |\n| `Waiting` | the composer with its stop button |\n\nPress the square in the composer to stop a reply and show it whole."
@@ -146,9 +147,11 @@ Label * Page * Target => Entry {
 }
 
 Model => Html {
-    Shell(`{Stylesheet()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}</style>{
+    Shell(`{Stylesheet()}{Palette()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}</style>{
         Model.Page -> Sidebar
     }{Model -> View}`)
+        -> Html
+        -> Colored
 }
 
 Unit => Init {
