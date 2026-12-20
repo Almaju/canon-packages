@@ -1,0 +1,8 @@
+Endpoint = String
+
+Unit => Endpoint {
+    EnvironmentVariable("OTEL_EXPORTER_OTLP_ENDPOINT") -> (
+        * None { Endpoint("http://localhost:4318") }
+        * Some<String> { String -> Endpoint }
+    )
+}

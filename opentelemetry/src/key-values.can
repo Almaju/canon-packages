@@ -1,0 +1,16 @@
+KeyValues = Json
+
+Attributes => KeyValues {
+    `[{
+        Attributes
+            -> Folded(
+                ""
+                * (Attribute * String) => String {
+                    String -> Eq("") -> (
+                        * False { `{String},{Attribute -> KeyValue}` }
+                        * True { Attribute -> KeyValue }
+                    )
+                }
+            )
+    }]`
+}

@@ -1,0 +1,8 @@
+Status = Json
+
+Failure => Status {
+    Failure -> (
+        * None { {"code":0} }
+        * Some<Failed> { {"code":2,"message":Failed} }
+    )
+}

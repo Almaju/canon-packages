@@ -1,0 +1,13 @@
+Payload = Json
+
+End * Service * Span => Payload {
+    `{{"resourceSpans":[{{"resource":{{"attributes":[{
+        "service.name"
+            -> Attribute(Service)
+            -> KeyValue
+    }]}},"scopeSpans":[{{"scope":{{"name":"canon"}},"spans":[{{"attributes":{
+        Span.Attributes -> KeyValues
+    },"endTimeUnixNano":"{End}","kind":1,"name":{Span.Name -> Encoded},"parentSpanId":"{Span.Parent}","spanId":"{Span.SpanId}","startTimeUnixNano":"{Span.Start}","status":{
+        Span.Failure -> Status
+    },"traceId":"{Span.TraceId}"}}]}}]}}]}}`
+}

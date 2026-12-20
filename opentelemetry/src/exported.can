@@ -1,0 +1,13 @@
+Exported = Unit
+
+Span => Result<Exported, String> {
+    Span
+        -> Payload(End() * Service())
+        -> Body
+        -> Fetched(
+            Method("POST")
+            * RequestHeaders("content-type: application/json")
+            * Url(`{Endpoint()}/v1/traces`)?
+        )?
+    Ok()
+}
