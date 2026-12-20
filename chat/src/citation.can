@@ -1,0 +1,5 @@
+Citation = Html
+
+Index * Link => Citation {
+    Html(`<a class="chat-cite" href="{Link -> Escaped}" target="_blank" rel="noreferrer">{Index}</a>`)
+}

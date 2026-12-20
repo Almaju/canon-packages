@@ -1,0 +1,8 @@
+BranchStep = Html
+
+Branch * Branches * Msg * String => BranchStep {
+    Branch -> Ge(1) -> And(Branch -> Le(Branches)) -> (
+        * False { Html(`<button class="chat-action" disabled>{String}</button>`) }
+        * True { Html(`<button class="chat-action" data-msg="{Msg}">{String}</button>`) }
+    )
+}

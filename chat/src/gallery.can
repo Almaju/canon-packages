@@ -1,0 +1,5 @@
+Gallery = Html
+
+String => Gallery {
+    Html(`<div class="chat-gallery">{String}</div>`)
+}

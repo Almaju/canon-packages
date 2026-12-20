@@ -1,0 +1,5 @@
+Choice = Html
+
+Msg * String => Choice {
+    Html(`<button class="chat-choice" data-msg="{Msg}"><span>{String}</span></button>`)
+}

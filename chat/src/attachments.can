@@ -1,0 +1,5 @@
+Attachments = Html
+
+String => Attachments {
+    Html(`<div class="chat-attachments">{String}</div>`)
+}

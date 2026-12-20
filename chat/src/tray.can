@@ -1,0 +1,5 @@
+Tray = Html
+
+String => Tray {
+    Html(`<div class="chat-tray">{String}</div>`)
+}

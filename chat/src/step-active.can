@@ -1,0 +1,5 @@
+StepActive = Html
+
+String => StepActive {
+    Html(`<li class="chat-step chat-step-active">{String}</li>`)
+}
