@@ -66,5 +66,6 @@ for pkg in chat markdown; do
 done
 canon build chat/demo >/dev/null
 mv chat/demo/build _site/chat/demo
+cp chat/demo/assets/* _site/chat/demo/
 
 canon run site $(git tag --list '*@v*' --sort=version:refname)

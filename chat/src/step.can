@@ -1,8 +1,0 @@
-Step = Html
-
-Branch * Branches * Msg * String => Step {
-    Branch -> Ge(1) -> And(Branch -> Le(Branches)) -> (
-        * False { Html(`<button class="chat-action" disabled>{String}</button>`) }
-        * True { Html(`<button class="chat-action" data-msg="{Msg}{Branch}">{String}</button>`) }
-    )
-}

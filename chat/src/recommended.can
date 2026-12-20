@@ -1,0 +1,5 @@
+Recommended = Html
+
+Msg * String => Recommended {
+    Html(`<button class="chat-choice chat-recommended" data-msg="{Msg}"><span>{String}</span></button>`)
+}

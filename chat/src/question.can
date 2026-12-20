@@ -1,0 +1,5 @@
+Question = Html
+
+String * Title => Question {
+    Html(`<div class="chat-question"><b>{Title -> Escaped}</b><div class="chat-choices">{String}</div></div>`)
+}

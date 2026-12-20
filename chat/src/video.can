@@ -1,0 +1,5 @@
+Video = Html
+
+Link => Video {
+    Html(`<video class="chat-video" src="{Link -> Escaped}" controls preload="metadata"></video>`)
+}

@@ -1,0 +1,5 @@
+Attached = Html
+
+Detail * Msg * Name => Attached {
+    Html(`<span class="chat-attachment"><b>{Name -> Escaped}</b><small>{Detail -> Escaped}</small><button class="chat-remove" type="button" data-msg="{Msg}">&#215;</button></span>`)
+}

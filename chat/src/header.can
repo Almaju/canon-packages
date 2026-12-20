@@ -1,0 +1,5 @@
+Header = Html
+
+String => Header {
+    Html(`<header class="chat-header">{String}</header>`)
+}

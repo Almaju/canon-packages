@@ -1,0 +1,7 @@
+Editing = Html
+
+Draft * Msg * String => Editing {
+    Html(`<form class="chat-editing" data-msg-form="{Msg}"><input id="chat-edit" autocomplete="off" value="{
+        Draft -> Escaped
+    }"><div class="chat-actions">{String}<button class="chat-action chat-save">&#8593;</button></div></form>`)
+}

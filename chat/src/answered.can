@@ -1,0 +1,5 @@
+Answered = Html
+
+String => Answered {
+    Html(`<div class="chat-choice chat-answered"><span>{String}</span></div>`)
+}

@@ -1,5 +1,11 @@
-Action * Actions * Arguments * AssistantMessage * Branch * BranchPicker * Branches * Composer * CurrentThread * Failed * Hint * Label * Messages * NewThread * Outcome * Reasoning * Shell * Stylesheet * Suggestion * Suggestions * Thread * ThreadItem * ThreadList * Tool * ToolCall * ToolRunning * Typing * UserMessage * Waiting * Welcome <- chat
+Action * Actions * Alt * Answered * Arguments * Artifact * AssistantMessage * Attach * Attached * Attachment * Attachments * Branch * BranchPicker * Branches * Choice * Citation * Code * CodeBlock * Composer * Copy * CurrentThread * Detail * Dictate * Dictating * Divider * Draft * Editing * Failed * Frame * Gallery * Header * Hint * Index * Label * Language * Link * Messages * ModelChoice * ModelChosen * ModelPicker * Name * NewThread * Next * Note * Outcome * Panel * Picture * Pressed * Previous * PromptBox * Question * Reasoning * Recommended * Shell * Shimmer * Slug * Source * Sources * StepActive * StepDone * StepPending * Steps * Streaming * Stylesheet * Suggestion * Suggestions * Thread * ThreadItem * ThreadList * Title * Tool * ToolCall * ToolRunning * Toolbar * Tray * Typing * UserMessage * Video * Waiting * Welcome <- chat
 Markdown <- markdown
+
+Answer = String
+
+Arriving = Html
+
+Composing = Html
 
 Earlier = Html
 
@@ -7,13 +13,17 @@ Init = Model
 
 Latest = String
 
-Model = Earlier * Latest * Page * Variant
+Model = Earlier * Latest * Page * Picked * Shown * Variant
+
+Models = Html
 
 Page = String
 
+Picked = String
+
 Prefix = String
 
-Reply = Html
+Shown = Int
 
 Sidebar = Html
 
@@ -27,6 +37,63 @@ Variant = Int
 
 View = Html
 
+Variant => Answer {
+    Variant -> (
+        * 1 {
+            "Nothing answers here: this reply is canned. It arrives a few characters at a time, the way a model streams, as a `Streaming` message with its caret.\n\n- Once whole, it becomes an `AssistantMessage` with its row of `Actions`.\n- The arrows walk the three branches of this reply, and **Again** streams the next one.\n\n> The model of this page is plain values: the turns shown, the latest question, how much of the reply has arrived."
+        }
+        * 2 {
+            "A second take, streamed again.\n\n| Element | What it shows |\n|---|---|\n| `Streaming` | a reply still arriving |\n| `Waiting` | the composer with its stop button |\n\nPress the square in the composer to stop a reply and show it whole."
+        }
+        * Int {
+            "Third and last branch. The `BranchPicker` stops here: its right arrow is disabled."
+        }
+    )
+}
+
+Model => Arriving {
+    Model.Shown -> (
+        * 0 { Typing() -> Html -> Arriving }
+        * Int {
+            Model.Variant
+                -> Answer
+                -> Substring(From(1) * Int -> To)
+                -> Markdown
+                -> Html
+                -> Streaming
+                -> Html
+                -> Arriving
+        }
+    )
+}
+
+Page => Composing {
+    Page -> (
+        * "composer-mic" {
+            Hint("Listening…")
+                -> PromptBox(
+                    Msg("Send:")
+                    * Toolbar(`{Msg("Open:composer") -> Attach}{Msg("Open:composer") -> Dictating}`)
+                    * Tray("")
+                )
+                -> Html
+                -> Composing
+        }
+        * String {
+            Hint("Ask anything")
+                -> PromptBox(
+                    Msg("Send:")
+                    * Toolbar(`{Msg("Open:composer") -> Attach}{Msg("Open:composer-mic") -> Dictate}`)
+                    * Tray(`{Name("brief.pdf") -> Attached(Detail("240 kB") * Msg("Open:composer"))}{
+                        Name("dawn.svg") -> Attached(Detail("image") * Msg("Open:composer"))
+                    }`)
+                )
+                -> Html
+                -> Composing
+        }
+    )
+}
+
 Model => Html {
     Shell(`{Stylesheet()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}</style>{
         Model.Page -> Sidebar
@@ -34,35 +101,70 @@ Model => Html {
 }
 
 Unit => Init {
-    Earlier("") -> Model(Latest("") * Page("live") * Variant(1))
+    Earlier("") -> Model(Latest("") * Page("live") * Picked("smart") * Shown(0) * Variant(1))
 }
 
 Model * Msg => Model {
     Msg -> Substring(From(1) * To(4)) -> Prefix -> (
         * "Agai" {
             Model.Variant -> (
-                * 1 { Model.Earlier -> Model(Model.Latest * Model.Page * Variant(2)) }
-                * 2 { Model.Earlier -> Model(Model.Latest * Model.Page * Variant(3)) }
-                * Int { Model.Earlier -> Model(Model.Latest * Model.Page * Variant(1)) }
+                * 1 {
+                    Model.Earlier
+                        -> Model(Model.Latest * Model.Page * Model.Picked * Shown(0) * Variant(2))
+                }
+                * 2 {
+                    Model.Earlier
+                        -> Model(Model.Latest * Model.Page * Model.Picked * Shown(0) * Variant(3))
+                }
+                * Int {
+                    Model.Earlier
+                        -> Model(Model.Latest * Model.Page * Model.Picked * Shown(0) * Variant(1))
+                }
             )
         }
         * "Bran" {
             Msg -> Substring(From(8) * Msg -> Length -> To) -> Int -> (
                 * Err<MalformedInt> { Model }
-                * Ok<Int> { Int -> Variant -> Model(Model.Earlier * Model.Latest * Model.Page) }
+                * Ok<Int> {
+                    Int
+                        -> Variant
+                        -> Model(
+                            Model.Earlier
+                            * Model.Latest
+                            * Model.Page
+                            * Model.Picked
+                            * Shown(100000)
+                        )
+                }
             )
+        }
+        * "Mode" {
+            Model.Earlier
+                -> Model(
+                    Model.Latest
+                    * Model.Page
+                    * Model.Shown
+                    * Model.Variant
+                    * Msg
+                        -> Substring(From(7) * Msg -> Length -> To)
+                        -> Picked
+                )
         }
         * "Open" {
             Model.Earlier
                 -> Model(
                     Model.Latest
+                    * Model.Picked
+                    * Model.Shown
                     * Model.Variant
                     * Msg
                         -> Substring(From(6) * Msg -> Length -> To)
                         -> Page
                 )
         }
-        * "Rese" { Earlier("") -> Model(Latest("") * Page("live") * Variant(1)) }
+        * "Rese" {
+            Earlier("") -> Model(Latest("") * Model.Picked * Page("live") * Shown(0) * Variant(1))
+        }
         * "Send" {
             Msg -> Substring(From(6) * Msg -> Length -> To) -> (
                 * "" { Model }
@@ -70,30 +172,47 @@ Model * Msg => Model {
                     Model
                         -> Turn
                         -> Earlier
-                        -> Model(Page("live") * String -> Latest * Variant(1))
+                        -> Model(
+                            Model.Picked
+                            * Page("live")
+                            * Shown(0)
+                            * String -> Latest
+                            * Variant(1)
+                        )
                 }
             )
+        }
+        * "Stop" {
+            Model.Earlier
+                -> Model(Model.Latest * Model.Page * Model.Picked * Model.Variant * Shown(100000))
+        }
+        * "Tick" {
+            Model.Earlier
+                -> Model(
+                    Model.Latest
+                    * Model.Page
+                    * Model.Picked
+                    * Model.Shown
+                        -> Sum(9)
+                        -> Shown
+                    * Model.Variant
+                )
         }
         * Prefix { Model }
     )
 }
 
-Latest * Variant => Reply {
-    Variant -> (
-        * 1 {
-            Markdown(`You wrote **{Latest}**. Nothing answers here: this reply is canned, written in Markdown and rendered by the \`markdown\` package inside an \`AssistantMessage\`.\n\n- Press the arrows below to walk the three branches of this reply.\n- **Again** asks for the next one.`)
-                -> Html
-                -> Reply
+Picked => Models {
+    Picked -> (
+        * "fast" {
+            Models(`{Label("Smart") -> ModelChoice(Slug("smart"))}{
+                Label("Fast") -> ModelChosen(Slug("fast"))
+            }`)
         }
-        * 2 {
-            Markdown(`A second take on **{Latest}**.\n\nThe model of this page is four values: the turns already shown, the latest question, the open thread and the branch of the last reply.`)
-                -> Html
-                -> Reply
-        }
-        * Int {
-            Markdown(`Third and last branch for **{Latest}**. The \`BranchPicker\` stops here: its right arrow is disabled.`)
-                -> Html
-                -> Reply
+        * String {
+            Models(`{Label("Smart") -> ModelChosen(Slug("smart"))}{
+                Label("Fast") -> ModelChoice(Slug("fast"))
+            }`)
         }
     )
 }
@@ -101,6 +220,10 @@ Latest * Variant => Reply {
 Page => Sidebar {
     ThreadList(`{Msg("Reset") -> NewThread("New chat")}{
         Page -> Tab(Label("Live thread") * Target("live"))
+    }{Page -> Tab(Label("Composer") * Target("composer"))}{
+        Page -> Tab(Label("Messages") * Target("messages"))
+    }{Page -> Tab(Label("Sources, code, media") * Target("sources"))}{
+        Page -> Tab(Label("Questions, steps, artifacts") * Target("cards"))
     }{Page -> Tab(Label("Tools and reasoning") * Target("tools"))}{
         Page -> Tab(Label("Waiting and errors") * Target("states"))
     }`)
@@ -109,7 +232,7 @@ Page => Sidebar {
 }
 
 Label * Page * Target => Tab {
-    Page -> Eq(Target) -> (
+    Page -> StartsWith(Target) -> (
         * False { Msg(`Open:{Target}`) -> ThreadItem(Label) }
         * True { Label -> CurrentThread }
     )
@@ -120,8 +243,10 @@ Model => Turn {
         * "" { Turn("") }
         * String {
             Turn(`{Model.Earlier}{String -> Escaped -> UserMessage}{
-                Model.Latest
-                    -> Reply(Model.Variant)
+                Model.Variant
+                    -> Answer
+                    -> Markdown
+                    -> Html
                     -> AssistantMessage
             }`)
         }
@@ -130,6 +255,137 @@ Model => Turn {
 
 Model => View {
     Model.Page -> (
+        * "cards" {
+            Thread(`{
+                Messages(`{UserMessage("Plan the release.")}{Shimmer("Planning the release…")}{
+                    Steps(`{StepDone("Read the changelog: <code>StepDone</code>")}{
+                        StepActive("Run the checks: <code>StepActive</code>")
+                    }{StepPending("Tag the version: <code>StepPending</code>")}`)
+                }{
+                    Title("Ship today or wait for the review?")
+                        -> Question(
+                            `{
+                                Msg("Open:cards-a")
+                                    -> Recommended("Ship today (a <code>Recommended</code> choice)")
+                            }{
+                                Msg("Open:cards-b")
+                                    -> Choice("Wait for the review (a <code>Choice</code>)")
+                            }`
+                        )
+                }{
+                    Title("Release notes")
+                        -> Artifact(
+                            Detail("An Artifact: press to open its Panel")
+                            * Msg("Open:cards-open")
+                        )
+                }`)
+            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+        }
+        * "cards-a" {
+            Thread(`{
+                Messages(`{UserMessage("Plan the release.")}{
+                    Title("Ship today or wait for the review?")
+                        -> Question(
+                            Answered("Ship today: once picked, the question keeps only its <code>Answered</code> choice")
+                        )
+                }{Msg("Open:cards") -> Action("Ask again") -> Actions}`)
+            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+        }
+        * "cards-b" {
+            Thread(`{
+                Messages(`{UserMessage("Plan the release.")}{
+                    Title("Ship today or wait for the review?")
+                        -> Question(Answered("Wait for the review"))
+                }{Msg("Open:cards") -> Action("Ask again") -> Actions}`)
+            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+        }
+        * "cards-open" {
+            `{
+                Thread(`{
+                    Messages(`{UserMessage("Plan the release.")}{
+                        Title("Release notes")
+                            -> Artifact(Detail("Open beside the thread") * Msg("Open:cards"))
+                    }`)
+                }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+            }{
+                Title("Release notes")
+                    -> Panel(
+                        Msg("Open:cards")
+                        * Link("preview.html") -> Frame(Title("Release notes"))
+                    )
+            }`
+        }
+        * "composer" + "composer-mic" {
+            Thread(`{Header(`Composer{Msg("Model:") -> ModelPicker(Model.Picked -> Models)}`)}{
+                Messages(`{
+                    AssistantMessage("<p>A <code>PromptBox</code> is the composer with two more slots: a <code>Tray</code> of <code>Attached</code> files, each with its cross, and a <code>Toolbar</code> holding <code>Attach</code> and <code>Dictate</code>. Press the microphone: it becomes <code>Dictating</code>. Above, a <code>Header</code> holds a <code>ModelPicker</code>.</p>")
+                }{Note(`Model picked: {Model.Picked}`)}`)
+            }{Model.Page -> Composing}`)
+        }
+        * "messages" {
+            Thread(`{
+                Messages(`{Label("Yesterday") -> Divider}{
+                    Attachments(`{Name("brief.pdf") -> Attachment(Detail("240 kB"))}{
+                        Name("dawn.svg") -> Attachment(Detail("image"))
+                    }`)
+                }{
+                    UserMessage("Summarise the brief. These two files are <code>Attachment</code>s, under a <code>Divider</code>.")
+                }{Msg("Open:messages-edit") -> Action("Edit") -> Actions}{
+                    AssistantMessage("<p>The brief asks for a chat kit. Under this reply: <code>Copy</code> puts it in the clipboard, a <code>Pressed</code> action shows a choice already made, and a <code>Note</code> says which model wrote it.</p>")
+                }{
+                    Actions(`{Label("Copy") -> Copy}{Pressed("&#128077;")}{
+                        Msg("Noop") -> Action("&#128078;")
+                    }{Msg("Noop") -> Action("Again")}`)
+                }{Note("Smart · 3 s")}`)
+            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+        }
+        * "messages-edit" {
+            Thread(`{
+                Messages(`{Label("Yesterday") -> Divider}{
+                    Draft("Summarise the brief.")
+                        -> Editing(Msg("Open:messages") * Msg("Open:messages") -> Action("Cancel"))
+                }{
+                    AssistantMessage("<p><code>Editing</code> turns the bubble into a field: Enter or the arrow sends the new text, Cancel is an <code>Action</code>.</p>")
+                }`)
+            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+        }
+        * "sources" {
+            Thread(`{
+                Messages(`{UserMessage("What is Canon, with sources?")}{
+                    AssistantMessage(`<p>Canon compiles to WebAssembly components{
+                        Index(1) -> Citation(Link("https://github.com/Almaju/canon"))
+                    } and its packages live in one repository{
+                        Index(2) -> Citation(Link("https://github.com/Almaju/canon-packages"))
+                    }. Those two chips are <code>Citation</code>s.</p>`)
+                }{
+                    Label("2 sources")
+                        -> Sources(
+                            `{
+                                Title("Canon")
+                                    -> Source(
+                                        Detail("github.com")
+                                        * Link("https://github.com/Almaju/canon")
+                                    )
+                            }{
+                                Title("canon-packages")
+                                    -> Source(
+                                        Detail("github.com")
+                                        * Link("https://github.com/Almaju/canon-packages")
+                                    )
+                            }`
+                        )
+                }{
+                    Code("Unit => Program {\n    \"hello\" -> Print\n    Ok()\n}")
+                        -> CodeBlock(Language("canon"))
+                }{
+                    Gallery(`{Alt("Dawn") -> Picture(Link("dawn.svg"))}{
+                        Alt("Dusk") -> Picture(Link("dusk.svg"))
+                    }`)
+                }{Link("clip.mp4") -> Video}{
+                    Note("A CodeBlock with its copy button, a Gallery of two Pictures, a Video.")
+                }`)
+            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+        }
         * "states" {
             Thread(`{
                 Messages(`{UserMessage("What does a thread look like while it waits?")}{
@@ -137,7 +393,7 @@ Model => View {
                 }{Typing()}{UserMessage("And when the run fails?")}{
                     Failed("The model did not answer. <code>Failed</code> says why; an <code>Action</code> under it retries.")
                 }{Msg("Retry") -> Action("Retry") -> Actions}`)
-            }{Hint("Waiting for the reply…") -> Waiting(Msg("Stop"))}`)
+            }{Hint("Waiting for the reply…") -> Waiting(Msg("Noop"))}`)
         }
         * "tools" {
             Thread(`{
@@ -159,10 +415,10 @@ Model => View {
             Model.Latest -> (
                 * "" {
                     Thread(`{
-                        Welcome(`<h1>chat</h1><p>Every element of a chat thread, as a Canon package. Pick a thread on the side, or write here.</p>{
+                        Welcome(`<h1>chat</h1><p>Every element of a chat with an assistant, as a Canon package. Write here to see a reply stream in, or pick a thread to see the other elements.</p>{
                             Suggestions(`{
-                                Msg("Send:What is in this package?")
-                                    -> Suggestion("What is in this package?")
+                                Msg("Send:Show me a reply that streams")
+                                    -> Suggestion("Show me a reply that streams")
                             }{
                                 Msg("Send:Show me a reply with branches")
                                     -> Suggestion("Show me a reply with branches")
@@ -172,15 +428,30 @@ Model => View {
                     }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
                 }
                 * String {
-                    Thread(`{
-                        Messages(`{Model -> Turn}{
-                            Actions(`{
-                                Model.Variant
-                                    -> Branch
-                                    -> BranchPicker(Branches(3) * Msg("Branch:"))
-                            }{Msg("Again") -> Action("Again")}`)
-                        }`)
-                    }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+                    Model.Shown -> Ge(Model.Variant -> Answer -> Length) -> (
+                        * False {
+                            Thread(`{
+                                Messages(`{Model.Earlier}{Model.Latest -> Escaped -> UserMessage}{
+                                    Model -> Arriving
+                                }<div data-every="40" data-load="tick.txt" data-fetch-msg="Tick:"></div>`)
+                            }{Hint("Streaming…") -> Waiting(Msg("Stop"))}`)
+                        }
+                        * True {
+                            Thread(`{
+                                Messages(`{Model -> Turn}{
+                                    Actions(`{Label("Copy") -> Copy}{
+                                        Model.Variant
+                                            -> Branch
+                                            -> BranchPicker(
+                                                Branches(3)
+                                                * Next(`Branch:{Model.Variant -> Sum(1)}`)
+                                                * Previous(`Branch:{Model.Variant -> Difference(1)}`)
+                                            )
+                                    }{Msg("Again") -> Action("Again")}`)
+                                }`)
+                            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+                        }
+                    )
                 }
             )
         }

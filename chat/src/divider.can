@@ -1,0 +1,5 @@
+Divider = Html
+
+Label => Divider {
+    Html(`<div class="chat-divider"><span>{Label -> Escaped}</span></div>`)
+}

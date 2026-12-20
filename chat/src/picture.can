@@ -1,0 +1,5 @@
+Picture = Html
+
+Alt * Link => Picture {
+    Html(`<img class="chat-picture" src="{Link -> Escaped}" alt="{Alt -> Escaped}" loading="lazy">`)
+}

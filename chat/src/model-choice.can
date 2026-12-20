@@ -1,0 +1,5 @@
+ModelChoice = Html
+
+Label * Slug => ModelChoice {
+    Html(`<option value="{Slug -> Escaped}">{Label -> Escaped}</option>`)
+}

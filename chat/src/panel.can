@@ -1,0 +1,5 @@
+Panel = Html
+
+Msg * String * Title => Panel {
+    Html(`<aside class="chat-panel"><div class="chat-panel-head"><b>{Title -> Escaped}</b><button class="chat-action" data-msg="{Msg}">&#215;</button></div><div class="chat-panel-body">{String}</div></aside>`)
+}
