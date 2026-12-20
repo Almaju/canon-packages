@@ -52,8 +52,9 @@ a program that vendored it (```` ```canon,run ```` blocks also run). A
 fragment that is not a whole program is fenced ```` ```text ````.
 `.github/check.sh [name...]` runs the same locally. After a push to `main`
 or a new tag, `site/build.sh` rebuilds the index and GitHub Pages
-publishes it: `site/` is a Canon program that writes a page per package
-(its README rendered by `markdown`, examples highlighted, beside its
-`canon doc` API reference) and an index grouped by usage (the `Usage`
-table in `site/src/main.can`; a new package goes there), searchable by
-package and by type.
+publishes it: `site/` is a Canon program that writes an index of every package
+(searchable by package and by type, filtered by usage: the `Usage`
+table in `site/src/main.can`, where a new package goes) and a page per
+package (its README rendered by `markdown`, its first example followed
+by what it prints, beside its `canon doc` API reference), every page
+listing all the packages to move between them.
