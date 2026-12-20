@@ -9,15 +9,15 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 rm -rf _site site/deps
-dep=site/deps/almaju/markdown@0.0.0
-mkdir -p "$dep"
-find markdown/src -name '*.can' ! -name '*_test.can' -exec cp {} "$dep/" \;
+.github/deps.sh site site
 
 for dir in */; do
     pkg=${dir%/}
     [ -f "$pkg/README.md" ] && [ "$pkg" != site ] || continue
     mkdir -p "_site/$pkg"
     if [ -d "$pkg/src" ]; then
+        rm -rf "$pkg/deps"
+        .github/deps.sh "$pkg" "$pkg"
         canon doc "$pkg" >/dev/null
         cp -R "$pkg/build/doc" "_site/$pkg/api"
         # The interface its component exports, for a host not in Canon:
@@ -28,7 +28,7 @@ for dir in */; do
             on && $0 == "}" { on = 0; next }
             on { sub(/^  /, ""); print }
         ' "$pkg/build/$pkg.wit" > "_site/$pkg/interface.wit"
-        rm -rf "$pkg/build"
+        rm -rf "$pkg/build" "$pkg/deps"
         # One site, not two: every reference page leads back to its
         # package page, and installs the way this repository does.
         find "_site/$pkg/api" -name '*.html' -exec sed -i \
@@ -45,6 +45,7 @@ for dir in */; do
         for extra in wit components; do
             [ -d "$pkg/$extra" ] && cp -R "$pkg/$extra" "$dep/"
         done
+        .github/deps.sh "$pkg" "$project"
         awk '/^```canon/ { n++; next } n == 1 && /^```$/ { exit } n == 1' "$pkg/README.md" > "$project/src/main.can"
         (cd "$project" && canon run .) > "_site/$pkg/output.txt"
         rm -rf "$project"
@@ -57,32 +58,14 @@ for wit in */wit/*.wit; do
     [ -d "$pkg/components" ] && [ -d "_site/$pkg" ] && cp "$wit" "_site/$pkg/interface.wit"
 done
 
-# The chat package's demo, a web app of the package, under chat/demo/.
-rm -rf chat/demo/deps
-for pkg in chat highlight kit markdown; do
-    dep=chat/demo/deps/almaju/$pkg@0.0.0
-    mkdir -p "$dep"
-    find "$pkg/src" -name '*.can' ! -name '*_test.can' -exec cp {} "$dep/" \;
+# A package's demo, a web app of the package, under <name>/demo/.
+for demo in */demo; do
+    pkg=${demo%/demo}
+    rm -rf "$demo/deps"
+    .github/deps.sh "$demo" "$demo"
+    canon build "$demo" >/dev/null
+    mv "$demo/build" "_site/$demo"
+    [ -d "$demo/assets" ] && cp "$demo"/assets/* "_site/$demo/"
 done
-canon build chat/demo >/dev/null
-mv chat/demo/build _site/chat/demo
-cp chat/demo/assets/* _site/chat/demo/
-
-# The highlight package's demo, every language colored, under highlight/demo/.
-rm -rf highlight/demo/deps
-dep=highlight/demo/deps/almaju/highlight@0.0.0
-mkdir -p "$dep"
-find highlight/src -name '*.can' ! -name '*_test.can' -exec cp {} "$dep/" \;
-canon build highlight/demo >/dev/null
-mv highlight/demo/build _site/highlight/demo
-
-# The kit package's demo, every component on one page, under kit/demo/.
-rm -rf kit/demo/deps
-dep=kit/demo/deps/almaju/kit@0.0.0
-mkdir -p "$dep"
-find kit/src -name '*.can' ! -name '*_test.can' -exec cp {} "$dep/" \;
-canon build kit/demo >/dev/null
-mv kit/demo/build _site/kit/demo
-cp chat/demo/assets/dawn.svg _site/kit/demo/
 
 canon run site $(git tag --list '*@v*' --sort=version:refname)

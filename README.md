@@ -38,6 +38,11 @@ wkg oci pull ghcr.io/almaju/canon-packages/ansi:0.1.0 -o ansi.wasm
                   # as `Unit => <Name>Script` by .github/script.sh
 ```
 
+A package may import another of this repository (`Highlighted <- highlight`
+in `markdown`). `canon add` vendors one package, not what it imports: a
+program adds both, and the package's README says so. CI vendors them
+with `.github/deps.sh`.
+
 Releasing is raising `VERSION` in a pull request: once it merges, CI
 tags that commit `<name>@v<version>`, the tag `canon add` clones, and
 `.github/publish.sh` pushes the tag's component to

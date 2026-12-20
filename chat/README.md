@@ -55,7 +55,7 @@ two are made to be used together: put `kit`'s `Theme()` beside
 | `Reasoning` | `Label` and content | thinking, folded under its label |
 | `ToolCall`, `ToolRunning` | `Arguments * Outcome * Tool`; `Arguments * Tool` | a tool's call, folded, escaped; without outcome while it runs |
 | `Citation`, `Sources`, `Source` | `Index * Link`; `Label` and content; `Detail * Link * Title` | a numbered chip in the text; the folded list of pages it points to |
-| `CodeBlock` | `Code * Language` | code, escaped, under its language and a copy button; `data-info` names the language, so the `highlight` package's `Colored` paints it |
+| `CodeBlock` | `Code * Language` | code, escaped and colored by its language, under a copy button |
 | `Picture`, `Video`, `Gallery` | `Alt * Link`; `Link`; content | an image, a player, a grid of pictures |
 | `Artifact`, `Panel`, `Frame` | `Detail * Msg * Title`; `Msg * Title` and content; `Link * Title` | a card that opens a document; the pane beside the thread, with its close `Msg`; a sandboxed page inside it |
 | `Question`, `Choice`, `Recommended`, `Answered` | `Title` and content; `Msg` and a label; the same; content | a question with lettered choices, the one to take outlined, the one taken kept |
@@ -85,8 +85,7 @@ is whole. `Copy` and `CodeBlock` copy through the browser's clipboard;
 `Speak` reads through its speech synthesis and `ToBottom` hides at the
 bottom where the browser has scroll-driven animations (elsewhere it
 is not shown).
-Code is colored by the `highlight` package: put its `Palette()` beside
-`Stylesheet()` and pipe the page through `Colored`, which paints every
-`CodeBlock` and every fenced block of a Markdown reply.
+`CodeBlock` colors its code with the `highlight` package: add it
+beside this one, and put its `Palette()` after `Stylesheet()`.
 `Dictate` only sends its `Msg`, recording is the page's. `demo/` is
 the demo's source, a web app of this package.

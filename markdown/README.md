@@ -2,7 +2,7 @@
 
 Markdown to HTML, rendered in pure Canon.
 
-Install it with the command and version on [the package index](https://almaju.github.io/canon-packages/#markdown).
+Install it with the command and version on [the package index](https://almaju.github.io/canon-packages/#markdown), and [highlight](https://almaju.github.io/canon-packages/#highlight) with it: a fenced block is colored by that package, in `hl-*` spans its `Palette()` styles.
 
 The package renders Markdown to HTML entirely in
 Canon -- no external parser, no build plugin. The renderer is an
@@ -116,7 +116,7 @@ The renderer is a practical subset, not a full CommonMark implementation:
 | `- item` lines | `<ul><li>...</li></ul>` (one level of `  - ` nesting) |
 | `1. item` lines | `<ol><li>...</li></ol>` |
 | `> quote` lines | `<blockquote>...</blockquote>` (consecutive lines joined) |
-| ` ``` ` fenced block | `<pre><code>...</code></pre>` (raw, escaped, no inline pass) |
+| ` ``` ` fenced block | `<pre data-info="…"><code>...</code></pre>` (escaped, no inline pass, colored by the language its fence names) |
 | `**bold**` | `<strong>...</strong>` (inner text formatted) |
 | `*italic*` | `<em>...</em>` (inner text formatted) |
 | `` `code` `` | `<code>...</code>` (contents escaped) |

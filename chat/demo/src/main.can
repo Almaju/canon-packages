@@ -1,5 +1,5 @@
 Action * Actions * Alt * Answered * Approval * Approve * Approved * Arguments * Artifact * AssistantMessage * Attach * Attached * Attachment * Attachments * Author * Branch * BranchPicker * Branches * Checkpoint * Choice * Citation * Code * CodeBlock * Composer * Copy * CurrentThread * Denied * Deny * Detail * Dictate * Dictating * Divider * Draft * Editing * Failed * Feedback * Frame * Gallery * Header * Hint * Index * Label * Language * Launcher * Link * Mention * Messages * ModelChoice * ModelChosen * ModelPicker * Name * NewThread * Next * Note * Outcome * Panel * Picture * Popup * Pressed * Previous * PromptBox * Question * Queue * Queued * Quote * Quoted * Reacted * Reaction * Reactions * Reasoning * Recommended * Renaming * Shell * Shimmer * SidePanel * Slug * Source * Sources * Speak * Stat * Stats * Streaming * Stylesheet * Subagent * Suggestion * Suggestions * Thread * ThreadEntry * ThreadGroup * ThreadItem * ThreadList * ThreadSearch * Title * ToBottom * Tool * ToolCall * ToolRunning * Toolbar * Tray * Typing * UserMessage * Video * Voice * Waiting * Welcome <- chat
-Colored * Palette <- highlight
+Palette <- highlight
 Actor * Address * Badge * Banner * Bar * Bars * Breadcrumbs * Caption * CheckFailed * CheckPassed * CheckSkipped * Checks * Chip * ChipOn * Chips * Compare * Crumb * CurrentCrumb * CurrentTab * Diff * DiffAdded * DiffKept * DiffRemoved * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Lightbox * Menu * MenuItem * Meter * Milestone * More * PillDone * PillFailed * PillQueued * PillRunning * Portion * Printout * Progress * Property * Receiver * Section * Sender * Sequence * Side * Signal * Skeleton * Spinner * StackTrace * StepActive * StepDone * StepPending * Steps * Summary * Tab * Tabs * Tagged * Terminal * Theme * Thumbnail * Timeline * Toast * Tracks * TreeFile * TreeFolder * Vacant * Warning <- kit
 Markdown <- markdown
 
@@ -181,8 +181,6 @@ Model => Html {
     Shell(`{Theme()}{Stylesheet()}{Palette()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}</style>{
         Model.Page -> Sidebar
     }{Model -> View}`)
-        -> Html
-        -> Colored
 }
 
 Unit => Init {
