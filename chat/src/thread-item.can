@@ -1,0 +1,5 @@
+ThreadItem = Html
+
+Msg * String => ThreadItem {
+    Html(`<button class="chat-item" data-msg="{Msg}">{String}</button>`)
+}

@@ -1,0 +1,5 @@
+UserMessage = Html
+
+String => UserMessage {
+    Html(`<div class="chat-user">{String}</div>`)
+}

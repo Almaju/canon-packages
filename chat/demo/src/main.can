@@ -1,0 +1,188 @@
+Action * Actions * Arguments * AssistantMessage * Branch * BranchPicker * Branches * Composer * CurrentThread * Failed * Hint * Label * Messages * NewThread * Outcome * Reasoning * Shell * Stylesheet * Suggestion * Suggestions * Thread * ThreadItem * ThreadList * Tool * ToolCall * ToolRunning * Typing * UserMessage * Waiting * Welcome <- chat
+Markdown <- markdown
+
+Earlier = Html
+
+Init = Model
+
+Latest = String
+
+Model = Earlier * Latest * Page * Variant
+
+Page = String
+
+Prefix = String
+
+Reply = Html
+
+Sidebar = Html
+
+Tab = Html
+
+Target = String
+
+Turn = Html
+
+Variant = Int
+
+View = Html
+
+Model => Html {
+    Shell(`{Stylesheet()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}</style>{
+        Model.Page -> Sidebar
+    }{Model -> View}`)
+}
+
+Unit => Init {
+    Earlier("") -> Model(Latest("") * Page("live") * Variant(1))
+}
+
+Model * Msg => Model {
+    Msg -> Substring(From(1) * To(4)) -> Prefix -> (
+        * "Agai" {
+            Model.Variant -> (
+                * 1 { Model.Earlier -> Model(Model.Latest * Model.Page * Variant(2)) }
+                * 2 { Model.Earlier -> Model(Model.Latest * Model.Page * Variant(3)) }
+                * Int { Model.Earlier -> Model(Model.Latest * Model.Page * Variant(1)) }
+            )
+        }
+        * "Bran" {
+            Msg -> Substring(From(8) * Msg -> Length -> To) -> Int -> (
+                * Err<MalformedInt> { Model }
+                * Ok<Int> { Int -> Variant -> Model(Model.Earlier * Model.Latest * Model.Page) }
+            )
+        }
+        * "Open" {
+            Model.Earlier
+                -> Model(
+                    Model.Latest
+                    * Model.Variant
+                    * Msg
+                        -> Substring(From(6) * Msg -> Length -> To)
+                        -> Page
+                )
+        }
+        * "Rese" { Earlier("") -> Model(Latest("") * Page("live") * Variant(1)) }
+        * "Send" {
+            Msg -> Substring(From(6) * Msg -> Length -> To) -> (
+                * "" { Model }
+                * String {
+                    Model
+                        -> Turn
+                        -> Earlier
+                        -> Model(Page("live") * String -> Latest * Variant(1))
+                }
+            )
+        }
+        * Prefix { Model }
+    )
+}
+
+Latest * Variant => Reply {
+    Variant -> (
+        * 1 {
+            Markdown(`You wrote **{Latest}**. Nothing answers here: this reply is canned, written in Markdown and rendered by the \`markdown\` package inside an \`AssistantMessage\`.\n\n- Press the arrows below to walk the three branches of this reply.\n- **Again** asks for the next one.`)
+                -> Html
+                -> Reply
+        }
+        * 2 {
+            Markdown(`A second take on **{Latest}**.\n\nThe model of this page is four values: the turns already shown, the latest question, the open thread and the branch of the last reply.`)
+                -> Html
+                -> Reply
+        }
+        * Int {
+            Markdown(`Third and last branch for **{Latest}**. The \`BranchPicker\` stops here: its right arrow is disabled.`)
+                -> Html
+                -> Reply
+        }
+    )
+}
+
+Page => Sidebar {
+    ThreadList(`{Msg("Reset") -> NewThread("New chat")}{
+        Page -> Tab(Label("Live thread") * Target("live"))
+    }{Page -> Tab(Label("Tools and reasoning") * Target("tools"))}{
+        Page -> Tab(Label("Waiting and errors") * Target("states"))
+    }`)
+        -> Html
+        -> Sidebar
+}
+
+Label * Page * Target => Tab {
+    Page -> Eq(Target) -> (
+        * False { Msg(`Open:{Target}`) -> ThreadItem(Label) }
+        * True { Label -> CurrentThread }
+    )
+}
+
+Model => Turn {
+    Model.Latest -> (
+        * "" { Turn("") }
+        * String {
+            Turn(`{Model.Earlier}{String -> Escaped -> UserMessage}{
+                Model.Latest
+                    -> Reply(Model.Variant)
+                    -> AssistantMessage
+            }`)
+        }
+    )
+}
+
+Model => View {
+    Model.Page -> (
+        * "states" {
+            Thread(`{
+                Messages(`{UserMessage("What does a thread look like while it waits?")}{
+                    AssistantMessage("<p><code>Typing</code> stands in for the reply that has not started, and <code>Waiting</code> replaces the composer: its button sends the message that stops the run.</p>")
+                }{Typing()}{UserMessage("And when the run fails?")}{
+                    Failed("The model did not answer. <code>Failed</code> says why; an <code>Action</code> under it retries.")
+                }{Msg("Retry") -> Action("Retry") -> Actions}`)
+            }{Hint("Waiting for the reply…") -> Waiting(Msg("Stop"))}`)
+        }
+        * "tools" {
+            Thread(`{
+                Messages(`{UserMessage("What is the weather in Lisbon?")}{
+                    Label("Thought for 2 seconds")
+                        -> Reasoning("The user wants today's weather. <code>Reasoning</code> folds this away under its label.")
+                }{
+                    Tool("weather")
+                        -> ToolCall(
+                            Arguments("{\"city\":\"Lisbon\"}")
+                            * Outcome("{\"sky\":\"clear\",\"celsius\":17}")
+                        )
+                }{
+                    AssistantMessage("<p>Clear sky and 17 °C in Lisbon. The folded line above is a <code>ToolCall</code>: open it to read what was sent and what came back. Below, a <code>ToolRunning</code> has no outcome yet.</p>")
+                }{Tool("forecast") -> ToolRunning(Arguments("{\"city\":\"Lisbon\",\"days\":3}"))}`)
+            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+        }
+        * String {
+            Model.Latest -> (
+                * "" {
+                    Thread(`{
+                        Welcome(`<h1>chat</h1><p>Every element of a chat thread, as a Canon package. Pick a thread on the side, or write here.</p>{
+                            Suggestions(`{
+                                Msg("Send:What is in this package?")
+                                    -> Suggestion("What is in this package?")
+                            }{
+                                Msg("Send:Show me a reply with branches")
+                                    -> Suggestion("Show me a reply with branches")
+                            }`)
+                        }`)
+                            -> Messages
+                    }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+                }
+                * String {
+                    Thread(`{
+                        Messages(`{Model -> Turn}{
+                            Actions(`{
+                                Model.Variant
+                                    -> Branch
+                                    -> BranchPicker(Branches(3) * Msg("Branch:"))
+                            }{Msg("Again") -> Action("Again")}`)
+                        }`)
+                    }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+                }
+            )
+        }
+    )
+}

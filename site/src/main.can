@@ -355,8 +355,8 @@ Name => Usage {
     Name -> (
         * "ansi" + "go" + "javascript" + "python" + "rust" { "source" }
         * "anthropic" + "github" + "openai" + "slack" + "stripe" { "services" }
+        * "chat" + "markdown" + "router" + "ui" { "web" }
         * "encoding" + "lists" + "postgres" + "prng" + "redis" + "sqlite" { "data" }
-        * "markdown" + "router" + "ui" { "web" }
         * String { "other" }
     )
 }

@@ -57,4 +57,14 @@ for wit in */wit/*.wit; do
     [ -d "$pkg/components" ] && [ -d "_site/$pkg" ] && cp "$wit" "_site/$pkg/interface.wit"
 done
 
+# The chat package's demo, a web app of the package, under chat/demo/.
+rm -rf chat/demo/deps
+for pkg in chat markdown; do
+    dep=chat/demo/deps/almaju/$pkg@0.0.0
+    mkdir -p "$dep"
+    find "$pkg/src" -name '*.can' ! -name '*_test.can' -exec cp {} "$dep/" \;
+done
+canon build chat/demo >/dev/null
+mv chat/demo/build _site/chat/demo
+
 canon run site $(git tag --list '*@v*' --sort=version:refname)

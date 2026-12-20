@@ -1,0 +1,5 @@
+Suggestions = Html
+
+String => Suggestions {
+    Html(`<div class="chat-suggestions">{String}</div>`)
+}
