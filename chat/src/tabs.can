@@ -1,0 +1,5 @@
+Tabs = Html
+
+String => Tabs {
+    Html(`<div class="chat-tabs">{String}</div>`)
+}

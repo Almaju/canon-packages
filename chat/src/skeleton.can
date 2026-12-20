@@ -1,0 +1,5 @@
+Skeleton = Html
+
+Unit => Skeleton {
+    <div class="chat-skeleton"><i></i><i></i><i></i></div>
+}

@@ -1,0 +1,5 @@
+ThreadEntry = Html
+
+Msg * String * Title => ThreadEntry {
+    Html(`<div class="chat-entry"><button class="chat-item" data-msg="{Msg}">{Title -> Escaped}</button><span class="chat-entry-tools">{String}</span></div>`)
+}

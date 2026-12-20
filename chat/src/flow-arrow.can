@@ -1,0 +1,5 @@
+FlowArrow = Html
+
+Label => FlowArrow {
+    Html(`<div class="chat-flow-arrow"><span>{Label -> Escaped}</span></div>`)
+}

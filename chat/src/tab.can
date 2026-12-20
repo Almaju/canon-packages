@@ -1,0 +1,5 @@
+Tab = Html
+
+Msg * String => Tab {
+    Html(`<button class="chat-tab" data-msg="{Msg}">{String}</button>`)
+}

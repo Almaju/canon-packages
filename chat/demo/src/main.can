@@ -1,4 +1,4 @@
-Action * Actions * Alt * Answered * Arguments * Artifact * AssistantMessage * Attach * Attached * Attachment * Attachments * Branch * BranchPicker * Branches * Choice * Citation * Code * CodeBlock * Composer * Copy * CurrentThread * Detail * Dictate * Dictating * Divider * Draft * Editing * Failed * Frame * Gallery * Header * Hint * Index * Label * Language * Link * Messages * ModelChoice * ModelChosen * ModelPicker * Name * NewThread * Next * Note * Outcome * Panel * Picture * Pressed * Previous * PromptBox * Question * Reasoning * Recommended * Shell * Shimmer * Slug * Source * Sources * StepActive * StepDone * StepPending * Steps * Streaming * Stylesheet * Suggestion * Suggestions * Thread * ThreadItem * ThreadList * Title * Tool * ToolCall * ToolRunning * Toolbar * Tray * Typing * UserMessage * Video * Waiting * Welcome <- chat
+Action * Actions * Actor * Alt * Answered * Arguments * Artifact * AssistantMessage * Attach * Attached * Attachment * Attachments * Badge * Banner * Bar * Bars * Branch * BranchPicker * Branches * Choice * Citation * Code * CodeBlock * Composer * Copy * CurrentTab * CurrentThread * Destination * Detail * Dictate * Dictating * Divider * Draft * Editing * Failed * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Frame * Gallery * Header * Hint * Index * Label * Lanes * Language * Link * Messages * Meter * ModelChoice * ModelChosen * ModelPicker * Name * NewThread * Next * Note * Origin * Outcome * Panel * Percent * Picture * PillDone * PillFailed * PillQueued * PillRunning * Pressed * Previous * Progress * PromptBox * Property * Question * Reasoning * Recommended * Renaming * Section * Sequence * Shell * Shimmer * SidePanel * Signal * Skeleton * Slug * Source * Sources * Spinner * StepActive * StepDone * StepPending * Steps * Streaming * Stylesheet * Suggestion * Suggestions * Tab * Tabs * Thread * ThreadEntry * ThreadGroup * ThreadItem * ThreadList * ThreadSearch * Title * Tool * ToolCall * ToolRunning * Toolbar * Tray * Typing * UserMessage * Vacant * Video * Waiting * Warning * Welcome <- chat
 Markdown <- markdown
 
 Answer = String
@@ -7,7 +7,11 @@ Arriving = Html
 
 Composing = Html
 
+Details = Html
+
 Earlier = Html
+
+Entry = Html
 
 Init = Model
 
@@ -23,11 +27,11 @@ Picked = String
 
 Prefix = String
 
+Renamed = Html
+
 Shown = Int
 
 Sidebar = Html
-
-Tab = Html
 
 Target = String
 
@@ -91,6 +95,53 @@ Page => Composing {
                 -> Html
                 -> Composing
         }
+    )
+}
+
+Page => Details {
+    Page -> (
+        * "panel-files" {
+            Title("Thread details")
+                -> SidePanel(
+                    Msg("Open:panel-closed")
+                    * `{Tabs(`{Msg("Open:panel") -> Tab("Details")}{CurrentTab("Files")}`)}{
+                        Label("Files")
+                            -> Section(Vacant("No files yet: this is a <code>Vacant</code>."))
+                    }`
+                )
+                -> Html
+                -> Details
+        }
+        * String {
+            Title("Thread details")
+                -> SidePanel(
+                    Msg("Open:panel-closed")
+                    * `{Tabs(`{CurrentTab("Details")}{Msg("Open:panel-files") -> Tab("Files")}`)}{
+                        Label("Run")
+                            -> Section(
+                                `{Name("Status") -> Property(Detail("Running"))}{
+                                    Name("Model") -> Property(Detail("Smart"))
+                                }{Name("Started") -> Property(Detail("2 min ago"))}`
+                            )
+                    }{Label("Context") -> Section(Label("Used") -> Meter(Percent(62)))}{
+                        Label("Plan")
+                            -> Section(
+                                Steps(`{StepDone("Read the brief")}{StepActive("Draft the answer")}{
+                                    StepPending("Check the sources")
+                                }`)
+                            )
+                    }`
+                )
+                -> Html
+                -> Details
+        }
+    )
+}
+
+Label * Page * Target => Entry {
+    Page -> StartsWith(Target) -> (
+        * False { Msg(`Open:{Target}`) -> ThreadItem(Label) }
+        * True { Label -> CurrentThread }
     )
 }
 
@@ -217,25 +268,43 @@ Picked => Models {
     )
 }
 
-Page => Sidebar {
-    ThreadList(`{Msg("Reset") -> NewThread("New chat")}{
-        Page -> Tab(Label("Live thread") * Target("live"))
-    }{Page -> Tab(Label("Composer") * Target("composer"))}{
-        Page -> Tab(Label("Messages") * Target("messages"))
-    }{Page -> Tab(Label("Sources, code, media") * Target("sources"))}{
-        Page -> Tab(Label("Questions, steps, artifacts") * Target("cards"))
-    }{Page -> Tab(Label("Tools and reasoning") * Target("tools"))}{
-        Page -> Tab(Label("Waiting and errors") * Target("states"))
-    }`)
-        -> Html
-        -> Sidebar
+Page => Renamed {
+    Page -> (
+        * "live" {
+            Title("Live thread")
+                -> ThreadEntry(
+                    Msg("Open:live")
+                    * `{Badge("1")}{Msg("Open:rename") -> Action("&#9998;")}`
+                )
+                -> Html
+                -> Renamed
+        }
+        * "rename" { Draft("Live thread") -> Renaming(Msg("Open:live")) -> Html -> Renamed }
+        * String {
+            Title("Live thread")
+                -> ThreadEntry(Msg("Open:live") * Msg("Open:rename") -> Action("&#9998;"))
+                -> Html
+                -> Renamed
+        }
+    )
 }
 
-Label * Page * Target => Tab {
-    Page -> StartsWith(Target) -> (
-        * False { Msg(`Open:{Target}`) -> ThreadItem(Label) }
-        * True { Label -> CurrentThread }
-    )
+Page => Sidebar {
+    ThreadList(`{Msg("Reset") -> NewThread("New chat")}{
+        Hint("Search") -> ThreadSearch(Msg("Find:"))
+    }{Label("Try it") -> ThreadGroup}{Page -> Renamed}{Label("Elements") -> ThreadGroup}{
+        Page -> Entry(Label("Long thread") * Target("long"))
+    }{Page -> Entry(Label("Composer") * Target("composer"))}{
+        Page -> Entry(Label("Messages") * Target("messages"))
+    }{Page -> Entry(Label("Sources, code, media") * Target("sources"))}{
+        Page -> Entry(Label("Diagrams") * Target("diagrams"))
+    }{Page -> Entry(Label("Questions, steps, artifacts") * Target("cards"))}{
+        Page -> Entry(Label("Side panel") * Target("panel"))
+    }{Page -> Entry(Label("States") * Target("status"))}{
+        Page -> Entry(Label("Tools and reasoning") * Target("tools"))
+    }{Page -> Entry(Label("Waiting and errors") * Target("states"))}`)
+        -> Html
+        -> Sidebar
 }
 
 Model => Turn {
@@ -322,6 +391,49 @@ Model => View {
                 }{Note(`Model picked: {Model.Picked}`)}`)
             }{Model.Page -> Composing}`)
         }
+        * "diagrams" {
+            Thread(`{
+                Messages(`{UserMessage("How does a pull request ship?")}{
+                    AssistantMessage("<p>A <code>Flowchart</code>, drawn by the package without any script: <code>FlowNode</code>, <code>FlowArrow</code>, <code>FlowDecision</code>, two <code>FlowBranch</code>es, <code>FlowEnd</code>.</p>")
+                }{
+                    Flowchart(`{FlowNode("Open a pull request")}{Label("") -> FlowArrow}{
+                        FlowDecision("Checks green?")
+                    }{
+                        FlowBranches(`{
+                            FlowBranch(`{Label("yes") -> FlowArrow}{FlowNode("Squash and merge")}{
+                                Label("") -> FlowArrow
+                            }{FlowEnd("Deployed")}`)
+                        }{FlowBranch(`{Label("no") -> FlowArrow}{FlowNode("Fix and push")}`)}`)
+                    }`)
+                }{
+                    AssistantMessage("<p>A <code>Sequence</code> of three lanes: an <code>Actor</code> heads each, a <code>Signal</code> goes from one lane to another and comes back dashed.</p>")
+                }{
+                    Lanes(3)
+                        -> Sequence(
+                            `{Actor("Browser")}{Actor("Server")}{Actor("Model")}{
+                                Origin(1) -> Signal(Destination(2) * "POST /chat")
+                            }{Origin(2) -> Signal(Destination(3) * "prompt")}{
+                                Origin(3) -> Signal(Destination(2) * "tokens")
+                            }{Origin(2) -> Signal(Destination(1) * "stream")}`
+                        )
+                }{AssistantMessage("<p>And <code>Bars</code>, a chart of <code>Bar</code>s.</p>")}{
+                    Bars(`{Label("Elements") -> Bar(Percent(96))}{
+                        Label("Tests") -> Bar(Percent(93))
+                    }{Label("Scripts") -> Bar(Percent(0))}`)
+                }`)
+            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+        }
+        * "long" {
+            Thread(`{
+                Messages(`{UserMessage("Tell me a long story.")}{
+                    AssistantMessage("<p>Scroll this thread: the text fades out above the composer instead of being cut by its edge, and the composer casts a soft shadow.</p><p>Once upon a time a compiler refused every program that could be written two ways. Its authors kept removing choices until only one shape was left for each idea.</p><p>The programs grew dull to write and easy to read, which was the point: most of them would be written by machines and read by people.</p>")
+                }{UserMessage("And then?")}{
+                    AssistantMessage("<p>Then came the packages. Each one was a folder, its tests were its documentation, and its version was a single line in a file.</p><p>One package drew a chat: a thread, a composer, the small buttons under a reply. It had no script of its own; the page it lived in was a pure function of a model.</p><p>People asked for more elements, so it grew: attachments, sources, code, diagrams, a panel on the side.</p>")
+                }{UserMessage("Does it end well?")}{
+                    AssistantMessage("<p>It ends with a demo, which is where you are. Every element is on one of these threads.</p><p>The last lines of a long reply are the ones under the fade right now, unless you have scrolled to the very end.</p><p>That is all. Scroll up and down to watch the edge.</p>")
+                }`)
+            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+        }
         * "messages" {
             Thread(`{
                 Messages(`{Label("Yesterday") -> Divider}{
@@ -346,6 +458,22 @@ Model => View {
                         -> Editing(Msg("Open:messages") * Msg("Open:messages") -> Action("Cancel"))
                 }{
                     AssistantMessage("<p><code>Editing</code> turns the bubble into a field: Enter or the arrow sends the new text, Cancel is an <code>Action</code>.</p>")
+                }`)
+            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+        }
+        * "panel" + "panel-files" {
+            `{
+                Thread(`{Header(`Release plan{PillRunning("Running")}`)}{
+                    Messages(`{UserMessage("Plan the release.")}{
+                        AssistantMessage("<p>A <code>SidePanel</code> sits to the right of the thread (under it on a phone). It holds <code>Tabs</code>, <code>Section</code>s, <code>Property</code> rows, a <code>Meter</code>. Its cross sends the message that closes it.</p>")
+                    }`)
+                }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
+            }{Model.Page -> Details}`
+        }
+        * "panel-closed" {
+            Thread(`{Header(`Release plan{Msg("Open:panel") -> Action("Details")}`)}{
+                Messages(`{UserMessage("Plan the release.")}{
+                    AssistantMessage("<p>The panel is closed. The <code>Action</code> in the <code>Header</code> opens it again.</p>")
                 }`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
@@ -394,6 +522,21 @@ Model => View {
                     Failed("The model did not answer. <code>Failed</code> says why; an <code>Action</code> under it retries.")
                 }{Msg("Retry") -> Action("Retry") -> Actions}`)
             }{Hint("Waiting for the reply…") -> Waiting(Msg("Noop"))}`)
+        }
+        * "status" {
+            Thread(`{
+                Warning("A <code>Warning</code>: you are offline, replies will be sent when you are back.")
+            }{Banner("A <code>Banner</code>: this thread is shared, read only.")}{
+                Messages(`{UserMessage("Which states can a run be in?")}{
+                    AssistantMessage(`<p>Four pills: {PillQueued("PillQueued")} {
+                        PillRunning("PillRunning")
+                    } {PillDone("PillDone")} {PillFailed("PillFailed")}</p><p>A <code>Spinner</code> {
+                        Spinner()
+                    } turns beside a line of text, a <code>Skeleton</code> stands in for text still loading:</p>`)
+                }{Skeleton()}{Note("Progress, at 40 %")}{Percent(40) -> Progress}{
+                    Label("Context (a Meter)") -> Meter(Percent(62))
+                }{Vacant("A <code>Vacant</code> says nothing is here yet.")}`)
+            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
         * "tools" {
             Thread(`{
