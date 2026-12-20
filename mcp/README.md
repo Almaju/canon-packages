@@ -61,8 +61,10 @@ message and is one of three things:
   `Failure("…") -> Failed(Invocation)` when the tool failed;
 - `Notified`, a notification, which takes no answer.
 
-`-> Replied` is the `200` response of an `Answer`, a `Returned` or a
-`Failed`, and `Accepted()` the `202` of a notification.
+`-> Replied` is the `200` response of any JSON the package builds (an
+`Answer`, a `Returned`, a `Failed`, a metadata document, a `Token`),
+`Accepted()` the `202` of a notification, and `String -> Denied` the
+`400` of a refused token request.
 
 ## Behind OAuth
 
@@ -214,8 +216,8 @@ The six routes are the whole flow:
   `endpoint -> ResourceMetadata(issuer)` and `issuer -> ServerMetadata`,
   the two `/.well-known` documents, which name `/authorize`, `/token` and
   `/register` under the issuer.
-- `Registration(body) -> Registered` answers dynamic client
-  registration. Nothing is stored: the redirect a client may use is
+- `Registration(body) -> Registered -> Created` answers dynamic client
+  registration with a `201`. Nothing is stored: the redirect a client may use is
   decided by the `Redirects` handed to `Granted`.
 - `Authorization(path) -> Granted(redirects * secret * Unix())` is where
   the browser goes back to, a code in its query, or an `Err` saying what
