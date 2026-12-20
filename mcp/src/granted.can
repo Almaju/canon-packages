@@ -22,7 +22,7 @@ Authorization * Redirects * Secret * Unix => Result<Granted, String> {
         -> Parameter(Named("redirect_uri"))
         -> Unescaped
         -> String
-        -> Redirect
+        -> Callback
         -> Allowed(Redirects)
         -> Proven("redirect_uri is not allowed")?
     Authorization
