@@ -19,7 +19,9 @@ for tag in $(git tag --list '*@v*'); do
     fi
     work=$(mktemp -d)
     git archive "$tag" "$pkg" | tar -x -C "$work"
-    if [ -d "$work/$pkg/src" ]; then
+    if [ -d "$work/$pkg/components" ]; then
+        wasm=$(ls "$work/$pkg"/components/*.wasm)
+    else
         if ! canon build "$work/$pkg"; then
             latest=$(git tag --list "$pkg@v*" --sort=-v:refname | head -n 1)
             [ "$tag" != "$latest" ] || exit 1
@@ -27,8 +29,6 @@ for tag in $(git tag --list '*@v*'); do
             continue
         fi
         wasm=$work/$pkg/build/$pkg.wasm
-    else
-        wasm=$(ls "$work/$pkg"/components/*.wasm)
     fi
     wkg oci push "$ref" "$wasm" \
         --annotation "org.opencontainers.image.source=https://github.com/Almaju/canon-packages"
