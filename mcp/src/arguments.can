@@ -1,0 +1,13 @@
+Arguments = Json
+
+Json => Arguments {
+    Json -> Field("params") -> (
+        * Err<MalformedJson> { {} }
+        * Ok<Field> {
+            Field -> Field("arguments") -> (
+                * Err<MalformedJson> { {} }
+                * Ok<Field> { Field.Json }
+            )
+        }
+    )
+}

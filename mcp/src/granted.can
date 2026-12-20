@@ -1,0 +1,42 @@
+Granted = String
+
+Authorization * Redirects * Secret * Unix => Result<Granted, String> {
+    Authorization
+        -> Form
+        -> Parameter(Named("response_type"))
+        -> Eq("code")
+        -> Proven("response_type must be code")?
+    Authorization
+        -> Form
+        -> Parameter(Named("code_challenge_method"))
+        -> Eq("S256")
+        -> Proven("code_challenge_method must be S256")?
+    Authorization
+        -> Form
+        -> Parameter(Named("code_challenge"))
+        -> Length
+        -> Gt(0)
+        -> Proven("code_challenge is missing")?
+    Authorization
+        -> Form
+        -> Parameter(Named("redirect_uri"))
+        -> Unescaped
+        -> String
+        -> Callback
+        -> Allowed(Redirects)
+        -> Proven("redirect_uri is not allowed")?
+    Authorization
+        -> Form
+        -> Parameter(Named("code_challenge"))
+        -> String
+        -> Challenge
+        -> Code(Secret * Unix)
+        -> Granted(Authorization -> Form)
+        -> Ok
+}
+
+Code * Form => Granted {
+    `{Form -> Parameter(Named("redirect_uri")) -> Unescaped}?code={Code}&state={
+        Form -> Parameter(Named("state"))
+    }`
+}

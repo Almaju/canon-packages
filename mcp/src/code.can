@@ -1,0 +1,8 @@
+Code = String
+
+Challenge * Secret * Unix => Code {
+    Payload(`code.{Unix -> Sum(600)}.{Challenge}`)
+        -> Sealed(Secret)
+        -> String
+        -> Code
+}

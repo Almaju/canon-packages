@@ -1,0 +1,5 @@
+Success = Answer
+
+Id * Outcome => Success {
+    {"jsonrpc":"2.0","id":Id,"result":Outcome}
+}

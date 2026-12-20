@@ -1,0 +1,40 @@
+Octets <- crypto
+
+Base64Url = String
+
+Sextets = Int
+
+UrlChar = String
+
+UrlQuartet = String
+
+Octets => Base64Url {
+    Octets -> Length -> (
+        * 0 { "" }
+        * Int {
+            Octets
+                -> Joined(List(0 * 0))
+                -> Take(3)
+                -> Folded(
+                    Sextets(0)
+                    * (Int * Sextets) => Sextets { Sextets -> ShiftedLeft(8) -> BitOr(Int) }
+                )
+                -> UrlQuartet
+                -> Substring(From(1) * Octets -> Length -> Minimum(3) -> Sum(1) -> To)
+                -> Joined(Octets -> Skip(3) -> Octets -> Base64Url)
+        }
+    )
+}
+
+Int => UrlChar {
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+        -> Substring(Int -> BitAnd(63) -> Sum(1) -> From * Int -> BitAnd(63) -> Sum(1) -> To)
+}
+
+Sextets => UrlQuartet {
+    `{Sextets -> ShiftedRight(18) -> UrlChar}{Sextets -> ShiftedRight(12) -> UrlChar}{
+        Sextets
+            -> ShiftedRight(6)
+            -> UrlChar
+    }{Sextets -> UrlChar}`
+}

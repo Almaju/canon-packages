@@ -1,0 +1,8 @@
+Proven = Unit
+
+Bool * String => Result<Proven, String> {
+    Bool -> (
+        * False { String -> Err }
+        * True { Ok() }
+    )
+}

@@ -1,0 +1,13 @@
+Unauthorized = Response
+
+Issuer => Unauthorized {
+    Body("")
+        -> Response(
+            Headers()
+                .set(
+                    "www-authenticate"
+                    * `Bearer resource_metadata="{Issuer}/.well-known/oauth-protected-resource"`
+                )
+            * Status(401)
+        )
+}

@@ -1,0 +1,5 @@
+ClaudeCallbacks = Redirects
+
+Unit => ClaudeCallbacks {
+    List("https://claude.ai/api/mcp/auth_callback" * "https://claude.com/api/mcp/auth_callback")
+}

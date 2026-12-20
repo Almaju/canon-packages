@@ -1,0 +1,13 @@
+Replied = Response
+
+Json => Replied {
+    Json
+        -> String
+        -> Body
+        -> Response(
+            Headers()
+                .set("content-type" * "application/json")
+                .set("cache-control" * "no-store")
+            * Status(200)
+        )
+}

@@ -1,0 +1,13 @@
+Authorized = Bool
+
+Bearer * Secret * Unix => Authorized {
+    Bearer -> StartsWith("Bearer ") -> (
+        * False { False() }
+        * True {
+            Bearer -> Substring(From(8) * Bearer -> Length -> To) -> Sealed -> Opened(Secret) -> (
+                * None { False() }
+                * Some<Opened> { Opened -> StartsWith("token.") -> And(Opened -> Fresh(Unix)) }
+            )
+        }
+    )
+}
