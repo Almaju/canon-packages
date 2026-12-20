@@ -1,5 +1,0 @@
-Banner = Html
-
-String => Banner {
-    Html(`<div class="chat-banner">{String}</div>`)
-}

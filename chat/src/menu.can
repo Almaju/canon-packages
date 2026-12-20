@@ -1,5 +1,0 @@
-Menu = Html
-
-String => Menu {
-    Html(`<div class="chat-menu">{String}</div>`)
-}

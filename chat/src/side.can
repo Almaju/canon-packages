@@ -1,5 +1,0 @@
-Side = Html
-
-Label * String => Side {
-    Html(`<div class="chat-compare-side"><small>{Label -> Escaped}</small>{String}</div>`)
-}

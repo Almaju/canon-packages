@@ -1,7 +1,0 @@
-Thumbnail = Html
-
-Alt * Link * Msg => Thumbnail {
-    Html(`<button class="chat-thumbnail" data-msg="{Msg}"><img src="{Link -> Escaped}" alt="{
-        Alt -> Escaped
-    }" loading="lazy"></button>`)
-}

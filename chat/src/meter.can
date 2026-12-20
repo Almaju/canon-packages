@@ -1,5 +1,0 @@
-Meter = Html
-
-Label * Percent => Meter {
-    Html(`<div class="chat-meter"><span>{Label -> Escaped}</span><div class="chat-progress"><i style="width:{Percent}%"></i></div><span>{Percent}%</span></div>`)
-}

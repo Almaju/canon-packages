@@ -1,5 +1,0 @@
-Breadcrumbs = Html
-
-String => Breadcrumbs {
-    Html(`<nav class="chat-crumbs">{String}</nav>`)
-}

@@ -1,0 +1,5 @@
+Primary = Html
+
+Msg * String => Primary {
+    Html(`<button class="kit-button kit-button-primary" data-msg="{Msg}">{String}</button>`)
+}

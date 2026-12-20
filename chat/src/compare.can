@@ -1,5 +1,0 @@
-Compare = Html
-
-String => Compare {
-    Html(`<div class="chat-compare">{String}</div>`)
-}

@@ -1,5 +1,0 @@
-Spinner = Html
-
-Unit => Spinner {
-    <span class="chat-spinner"></span>
-}

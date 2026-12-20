@@ -1,5 +1,0 @@
-Milestone = Html
-
-Detail * Title => Milestone {
-    Html(`<li class="chat-milestone"><b>{Title -> Escaped}</b><small>{Detail -> Escaped}</small></li>`)
-}

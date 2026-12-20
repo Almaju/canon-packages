@@ -1,5 +1,0 @@
-FileTree = Html
-
-String => FileTree {
-    Html(`<div class="chat-tree">{String}</div>`)
-}

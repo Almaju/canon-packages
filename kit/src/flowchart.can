@@ -1,0 +1,5 @@
+Flowchart = Html
+
+String => Flowchart {
+    Html(`<div class="kit-flow">{String}</div>`)
+}

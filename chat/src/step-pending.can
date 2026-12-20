@@ -1,5 +1,0 @@
-StepPending = Html
-
-String => StepPending {
-    Html(`<li class="chat-step chat-step-pending">{String}</li>`)
-}

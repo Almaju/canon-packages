@@ -1,5 +1,0 @@
-Toast = Html
-
-String => Toast {
-    Html(`<div class="chat-toast" role="status">{String}</div>`)
-}

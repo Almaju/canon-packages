@@ -1,0 +1,5 @@
+Danger = Html
+
+Msg * String => Danger {
+    Html(`<button class="kit-button kit-button-danger" data-msg="{Msg}">{String}</button>`)
+}

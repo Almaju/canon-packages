@@ -1,5 +1,0 @@
-FlowBranches = Html
-
-String => FlowBranches {
-    Html(`<div class="chat-flow-branches">{String}</div>`)
-}

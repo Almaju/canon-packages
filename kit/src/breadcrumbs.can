@@ -1,0 +1,5 @@
+Breadcrumbs = Html
+
+String => Breadcrumbs {
+    Html(`<nav class="kit-crumbs">{String}</nav>`)
+}

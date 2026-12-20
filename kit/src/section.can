@@ -1,0 +1,5 @@
+Section = Html
+
+Caption * String => Section {
+    Html(`<section class="kit-section"><h3>{Caption -> Escaped}</h3>{String}</section>`)
+}

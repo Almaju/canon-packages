@@ -1,0 +1,5 @@
+Bar = Html
+
+Caption * Portion => Bar {
+    Html(`<div class="kit-bar"><span>{Caption -> Escaped}</span><i style="width:{Portion}%"></i><b>{Portion}</b></div>`)
+}

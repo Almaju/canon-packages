@@ -1,5 +1,0 @@
-Chips = Html
-
-String => Chips {
-    Html(`<div class="chat-chips">{String}</div>`)
-}

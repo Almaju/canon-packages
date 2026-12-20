@@ -1,5 +1,0 @@
-TreeFolder = Html
-
-Name * String => TreeFolder {
-    Html(`<details class="chat-tree-folder" open><summary>{Name -> Escaped}</summary><div>{String}</div></details>`)
-}

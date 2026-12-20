@@ -1,0 +1,5 @@
+Sequence = Html
+
+String * Tracks => Sequence {
+    Html(`<div class="kit-sequence" style="--kit-lanes:{Tracks}">{String}</div>`)
+}

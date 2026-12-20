@@ -1,0 +1,5 @@
+FlowArrow = Html
+
+Caption => FlowArrow {
+    Html(`<div class="kit-flow-arrow"><span>{Caption -> Escaped}</span></div>`)
+}

@@ -1,5 +1,0 @@
-Property = Html
-
-Detail * Name => Property {
-    Html(`<div class="chat-property"><span>{Name -> Escaped}</span><b>{Detail -> Escaped}</b></div>`)
-}

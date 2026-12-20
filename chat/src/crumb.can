@@ -1,5 +1,0 @@
-Crumb = Html
-
-Msg * String => Crumb {
-    Html(`<button class="chat-crumb" data-msg="{Msg}">{String}</button>`)
-}

@@ -1,7 +1,0 @@
-MenuItem = Html
-
-Detail * Msg * Name => MenuItem {
-    Html(`<button class="chat-menu-item" type="button" data-msg="{Msg}"><b>{Name -> Escaped}</b><small>{
-        Detail -> Escaped
-    }</small></button>`)
-}

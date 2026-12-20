@@ -1,5 +1,0 @@
-CurrentCrumb = Html
-
-String => CurrentCrumb {
-    Html(`<b class="chat-crumb">{String}</b>`)
-}

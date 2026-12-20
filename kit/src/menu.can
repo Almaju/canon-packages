@@ -1,0 +1,5 @@
+Menu = Html
+
+String => Menu {
+    Html(`<div class="kit-menu">{String}</div>`)
+}

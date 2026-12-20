@@ -1,5 +1,0 @@
-StepDone = Html
-
-String => StepDone {
-    Html(`<li class="chat-step chat-step-done">{String}</li>`)
-}
