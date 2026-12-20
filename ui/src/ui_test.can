@@ -30,6 +30,8 @@ LoadFetchesOnRender = TestResult
 
 LoadRefetchesEveryPeriod = TestResult
 
+NavLinksWithoutReload = TestResult
+
 SpanWrapsContent = TestResult
 
 TableNestsRows = TestResult
@@ -144,6 +146,13 @@ Unit => LoadRefetchesEveryPeriod {
         -> Load(Msg("Inbox:"))
         -> Every(5000)
         -> Eq("<div data-every=\"5000\" data-fetch-msg=\"Inbox:\" data-load=\"/inbox\"></div>")
+        -> TestResult
+}
+
+Unit => NavLinksWithoutReload {
+    Href("/done?a=1&b=2")
+        -> NavLink(Msg("Path:") * "done")
+        -> Eq("<a data-nav=\"Path:\" href=\"/done?a=1&amp;b=2\">done</a>")
         -> TestResult
 }
 
