@@ -1,4 +1,6 @@
-ColoredPaintsEveryFencedBlockOfAPage = TestResult
+FencedKeepsPlainTextAndPaintsItsFences = TestResult
+
+FencedPaintsAFenceStillOpen = TestResult
 
 HighlightedEscapesAnUnknownLanguage = TestResult
 
@@ -18,10 +20,17 @@ PaletteIsAStylesheet = TestResult
 
 SyntaxKnowsALanguageByItsShortNames = TestResult
 
-Unit => ColoredPaintsEveryFencedBlockOfAPage {
-    Html("<p>a</p><pre data-info=\"js\"><code>a &lt; &quot;b&quot;</code></pre><p>&lt;</p>")
-        -> Colored
-        -> Eq("<p>a</p><pre data-info=\"js\"><code>a &lt; <span class=\"hl-string\">&quot;b&quot;</span></code></pre><p>&lt;</p>")
+SyntaxReadsOnlyTheFirstWordOfAFence = TestResult
+
+Unit => FencedKeepsPlainTextAndPaintsItsFences {
+    Fenced("a < b\n```js\nlet x\n```\ndone")
+        -> Eq("a &lt; b<pre data-info=\"js\"><code><span class=\"hl-keyword\">let</span> x</code></pre>done")
+        -> TestResult
+}
+
+Unit => FencedPaintsAFenceStillOpen {
+    Fenced("```sql\nSELECT")
+        -> Eq("<pre data-info=\"sql\"><code><span class=\"hl-keyword\">SELECT</span></code></pre>")
         -> TestResult
 }
 
@@ -83,5 +92,11 @@ Unit => PaletteIsAStylesheet {
 Unit => SyntaxKnowsALanguageByItsShortNames {
     Syntax("TS")
         -> Eq(Syntax("javascript"))
+        -> TestResult
+}
+
+Unit => SyntaxReadsOnlyTheFirstWordOfAFence {
+    Syntax("canon,run")
+        -> Eq(Syntax("canon"))
         -> TestResult
 }

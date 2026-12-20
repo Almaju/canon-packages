@@ -1,7 +1,16 @@
+Leading = String
+
 Syntax = String
 
+Separator * String => Leading {
+    Separator -> SplitAt(String) -> (
+        * 0 { String }
+        * Int { String -> Substring(From(1) * Int -> Difference(1) -> To) }
+    )
+}
+
 String => Syntax {
-    String -> Lowercased -> (
+    String -> Lowercased -> Leading(Separator(",")) -> Leading(Separator(" ")) -> (
         * "bash" { "shell" }
         * "c" { "c" }
         * "c#" { "c" }

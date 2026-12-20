@@ -18,10 +18,11 @@ for tag in $(git tag --list '*@v*'); do
         continue
     fi
     work=$(mktemp -d)
-    git archive "$tag" "$pkg" | tar -x -C "$work"
+    git archive "$tag" | tar -x -C "$work"
     if [ -d "$work/$pkg/components" ]; then
         wasm=$(ls "$work/$pkg"/components/*.wasm)
     else
+        .github/deps.sh "$pkg" "$work/$pkg" "$work"
         if ! canon build "$work/$pkg"; then
             latest=$(git tag --list "$pkg@v*" --sort=-v:refname | head -n 1)
             [ "$tag" != "$latest" ] || exit 1

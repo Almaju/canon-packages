@@ -1,4 +1,4 @@
-Colored * Highlighted * Palette * Syntax <- highlight
+Fenced * Highlighted * Palette * Syntax <- highlight
 
 Current = String
 
@@ -35,10 +35,9 @@ Model => Html {
         Model.Draft -> Highlighted(Model.Picked -> Syntax)
     }</code></pre><h2>Try it: edit, then click outside the box</h2><textarea spellcheck="false" data-msg-input="Code:">{
         Model.Draft -> Escaped
-    }</textarea><h2>A whole page at once</h2><p>Colored takes rendered HTML, as the markdown package writes it, and paints every fenced block by the language its fence names.</p>{
-        Html("<pre data-info=\"python\"><code>def double(n):\n    return n * 2  # twice</code></pre><pre data-info=\"sql\"><code>SELECT name FROM package WHERE usage = &quot;web&quot;;</code></pre>")
-            -> Colored
-    }</main>`)
+    }</textarea><h2>Plain text with fences</h2><p>Fenced escapes a text and paints each fenced block by the language its fence names.</p><div style="white-space:pre-wrap">{
+        Fenced("An agent reports in plain text, and its code arrives colored:\n```python\ndef double(n):\n    return n * 2  # twice\n```\nThe text around the block stays as it was written.")
+    }</div></main>`)
 }
 
 Unit => Init {

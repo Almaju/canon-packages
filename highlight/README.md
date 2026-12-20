@@ -2,7 +2,9 @@
 
 Syntax highlighting: source code to colored HTML, in pure Canon.
 
-Install it with the command and version on [the package index](https://almaju.github.io/canon-packages/#highlight). See every language colored on [the demo](https://almaju.github.io/canon-packages/highlight/demo/).
+Install it with the command and version on [the package index](https://almaju.github.io/canon-packages/#highlight).
+
+Every language, colored live: [the demo](https://almaju.github.io/canon-packages/highlight/demo/).
 
 ## Example
 
@@ -33,24 +35,26 @@ Unit => Program {
 }
 ```
 
-A page already rendered goes through `Colored`: it paints the code of
-every `<pre data-info="language"><code>` block, the shape the
-`markdown` package gives a fenced block and the `chat` package its
-`CodeBlock`, and leaves the rest of the page alone.
+Plain text that carries fenced blocks, as an agent or a model writes
+it, goes through `Fenced`: the text is escaped and left as it is, and
+each ` ``` ` block becomes a `<pre data-info="language"><code>` with
+its code colored, even while its closing fence has not arrived.
 
 ```canon
-Colored <- highlight
+Fenced <- highlight
 
 Unit => Program {
-    Html("<p>Run it:</p><pre data-info=\"sh\"><code>echo &quot;hi&quot; # greet</code></pre>")
-        -> Colored
-        -> Print
+    Fenced("Run it:\n```sh\necho \"hi\" # greet\n```") -> Print
     Ok()
 }
 ```
 
+The `markdown` package colors its fenced blocks with this package, and
+the `chat` package its `CodeBlock`.
+
 `Syntax("…")` takes a language by any of its usual names, in any case,
-as a Markdown fence spells them:
+as a Markdown fence spells them; only the first word of a fence counts
+(`canon,run` is `canon`):
 
 | Language | Names |
 |---|---|

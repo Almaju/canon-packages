@@ -1,5 +1,5 @@
 Action * Actions * Actor * Alt * Answered * Approval * Approve * Approved * Arguments * Artifact * AssistantMessage * Attach * Attached * Attachment * Attachments * Author * Badge * Banner * Bar * Bars * Branch * BranchPicker * Branches * Breadcrumbs * CheckFailed * CheckPassed * CheckSkipped * Checkpoint * Checks * Chip * ChipOn * Chips * Choice * Citation * Code * CodeBlock * Compare * Composer * Copy * Crumb * CurrentCrumb * CurrentTab * CurrentThread * Denied * Deny * Destination * Detail * Dictate * Dictating * Diff * DiffAdded * DiffKept * DiffRemoved * Divider * Draft * Editing * Failed * Feedback * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Frame * Gallery * Header * Hint * Index * Label * Lanes * Language * Launcher * Lightbox * Link * Mention * Menu * MenuItem * Messages * Meter * Milestone * ModelChoice * ModelChosen * ModelPicker * More * Name * NewThread * Next * Note * Origin * Outcome * Panel * Percent * Picture * PillDone * PillFailed * PillQueued * PillRunning * Popup * Pressed * Previous * Progress * PromptBox * Property * Question * Queue * Queued * Quote * Quoted * Reacted * Reaction * Reactions * Reasoning * Recommended * Renaming * Section * Sequence * Shell * Shimmer * Side * SidePanel * Signal * Skeleton * Slug * Source * Sources * Speak * Spinner * StackTrace * Stat * Stats * StepActive * StepDone * StepPending * Steps * Streaming * Stylesheet * Subagent * Suggestion * Suggestions * Tab * Tabs * Tagged * Terminal * Thread * ThreadEntry * ThreadGroup * ThreadItem * ThreadList * ThreadSearch * Thumbnail * Timeline * Title * ToBottom * Toast * Tool * ToolCall * ToolRunning * Toolbar * Tray * TreeFile * TreeFolder * Typing * UserMessage * Vacant * Video * Voice * Waiting * Warning * Welcome <- chat
-Colored * Palette <- highlight
+Palette <- highlight
 Markdown <- markdown
 
 Answer = String
@@ -180,8 +180,6 @@ Model => Html {
     Shell(`{Stylesheet()}{Palette()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}</style>{
         Model.Page -> Sidebar
     }{Model -> View}`)
-        -> Html
-        -> Colored
 }
 
 Unit => Init {
