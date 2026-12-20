@@ -1,5 +1,5 @@
 FileTree = Html
 
 String => FileTree {
-    Html(`<div class="chat-tree">{String}</div>`)
+    Html(`<div class="kit-tree">{String}</div>`)
 }

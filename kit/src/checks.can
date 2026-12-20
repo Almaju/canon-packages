@@ -1,5 +1,5 @@
 Checks = Html
 
-Label * String => Checks {
-    Html(`<details class="chat-fold chat-checks" open><summary>{Label -> Escaped}</summary><ul>{String}</ul></details>`)
+Caption * String => Checks {
+    Html(`<details class="kit-fold kit-checks" open><summary>{Caption -> Escaped}</summary><ul>{String}</ul></details>`)
 }

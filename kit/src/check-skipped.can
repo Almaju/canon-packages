@@ -1,5 +1,5 @@
 CheckSkipped = Html
 
 String => CheckSkipped {
-    Html(`<li class="chat-check chat-check-skipped">{String}</li>`)
+    Html(`<li class="kit-check kit-check-skipped">{String}</li>`)
 }

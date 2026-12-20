@@ -1,5 +1,5 @@
 Flowchart = Html
 
 String => Flowchart {
-    Html(`<div class="chat-flow">{String}</div>`)
+    Html(`<div class="kit-flow">{String}</div>`)
 }

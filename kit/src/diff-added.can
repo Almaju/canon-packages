@@ -1,5 +1,5 @@
 DiffAdded = Html
 
 String => DiffAdded {
-    Html(`<span class="chat-diff-added">{String -> Escaped}</span>`)
+    Html(`<span class="kit-diff-added">{String -> Escaped}</span>`)
 }

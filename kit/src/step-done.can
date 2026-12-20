@@ -1,5 +1,5 @@
 StepDone = Html
 
 String => StepDone {
-    Html(`<li class="chat-step chat-step-done">{String}</li>`)
+    Html(`<li class="kit-step kit-step-done">{String}</li>`)
 }

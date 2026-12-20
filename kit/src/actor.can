@@ -1,5 +1,5 @@
 Actor = Html
 
 String => Actor {
-    Html(`<div class="chat-actor">{String}</div>`)
+    Html(`<div class="kit-actor">{String}</div>`)
 }

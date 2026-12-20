@@ -1,5 +1,5 @@
 Breadcrumbs = Html
 
 String => Breadcrumbs {
-    Html(`<nav class="chat-crumbs">{String}</nav>`)
+    Html(`<nav class="kit-crumbs">{String}</nav>`)
 }

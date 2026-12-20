@@ -1,5 +1,5 @@
 Milestone = Html
 
-Detail * Title => Milestone {
-    Html(`<li class="chat-milestone"><b>{Title -> Escaped}</b><small>{Detail -> Escaped}</small></li>`)
+Caption * Summary => Milestone {
+    Html(`<li class="kit-milestone"><b>{Caption -> Escaped}</b><small>{Summary -> Escaped}</small></li>`)
 }

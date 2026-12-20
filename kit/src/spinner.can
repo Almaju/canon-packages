@@ -1,5 +1,5 @@
 Spinner = Html
 
 Unit => Spinner {
-    <span class="chat-spinner"></span>
+    <span class="kit-spinner"></span>
 }

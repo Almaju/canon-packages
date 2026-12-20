@@ -1,5 +1,5 @@
 Crumb = Html
 
 Msg * String => Crumb {
-    Html(`<button class="chat-crumb" data-msg="{Msg}">{String}</button>`)
+    Html(`<button class="kit-crumb" data-msg="{Msg}">{String}</button>`)
 }

@@ -1,0 +1,5 @@
+Ghost = Html
+
+Msg * String => Ghost {
+    Html(`<button class="kit-button kit-button-ghost" data-msg="{Msg}">{String}</button>`)
+}

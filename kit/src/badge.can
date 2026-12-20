@@ -1,5 +1,5 @@
 Badge = Html
 
 String => Badge {
-    Html(`<span class="chat-badge">{String}</span>`)
+    Html(`<span class="kit-badge">{String}</span>`)
 }

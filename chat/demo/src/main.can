@@ -1,5 +1,6 @@
-Action * Actions * Actor * Alt * Answered * Approval * Approve * Approved * Arguments * Artifact * AssistantMessage * Attach * Attached * Attachment * Attachments * Author * Badge * Banner * Bar * Bars * Branch * BranchPicker * Branches * Breadcrumbs * CheckFailed * CheckPassed * CheckSkipped * Checkpoint * Checks * Chip * ChipOn * Chips * Choice * Citation * Code * CodeBlock * Compare * Composer * Copy * Crumb * CurrentCrumb * CurrentTab * CurrentThread * Denied * Deny * Destination * Detail * Dictate * Dictating * Diff * DiffAdded * DiffKept * DiffRemoved * Divider * Draft * Editing * Failed * Feedback * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Frame * Gallery * Header * Hint * Index * Label * Lanes * Language * Launcher * Lightbox * Link * Mention * Menu * MenuItem * Messages * Meter * Milestone * ModelChoice * ModelChosen * ModelPicker * More * Name * NewThread * Next * Note * Origin * Outcome * Panel * Percent * Picture * PillDone * PillFailed * PillQueued * PillRunning * Popup * Pressed * Previous * Progress * PromptBox * Property * Question * Queue * Queued * Quote * Quoted * Reacted * Reaction * Reactions * Reasoning * Recommended * Renaming * Section * Sequence * Shell * Shimmer * Side * SidePanel * Signal * Skeleton * Slug * Source * Sources * Speak * Spinner * StackTrace * Stat * Stats * StepActive * StepDone * StepPending * Steps * Streaming * Stylesheet * Subagent * Suggestion * Suggestions * Tab * Tabs * Tagged * Terminal * Thread * ThreadEntry * ThreadGroup * ThreadItem * ThreadList * ThreadSearch * Thumbnail * Timeline * Title * ToBottom * Toast * Tool * ToolCall * ToolRunning * Toolbar * Tray * TreeFile * TreeFolder * Typing * UserMessage * Vacant * Video * Voice * Waiting * Warning * Welcome <- chat
+Action * Actions * Alt * Answered * Approval * Approve * Approved * Arguments * Artifact * AssistantMessage * Attach * Attached * Attachment * Attachments * Author * Branch * BranchPicker * Branches * Checkpoint * Choice * Citation * Code * CodeBlock * Composer * Copy * CurrentThread * Denied * Deny * Detail * Dictate * Dictating * Divider * Draft * Editing * Failed * Feedback * Frame * Gallery * Header * Hint * Index * Label * Language * Launcher * Link * Mention * Messages * ModelChoice * ModelChosen * ModelPicker * Name * NewThread * Next * Note * Outcome * Panel * Picture * Popup * Pressed * Previous * PromptBox * Question * Queue * Queued * Quote * Quoted * Reacted * Reaction * Reactions * Reasoning * Recommended * Renaming * Shell * Shimmer * SidePanel * Slug * Source * Sources * Speak * Stat * Stats * Streaming * Stylesheet * Subagent * Suggestion * Suggestions * Thread * ThreadEntry * ThreadGroup * ThreadItem * ThreadList * ThreadSearch * Title * ToBottom * Tool * ToolCall * ToolRunning * Toolbar * Tray * Typing * UserMessage * Video * Voice * Waiting * Welcome <- chat
 Colored * Palette <- highlight
+Actor * Address * Badge * Banner * Bar * Bars * Breadcrumbs * Caption * CheckFailed * CheckPassed * CheckSkipped * Checks * Chip * ChipOn * Chips * Compare * Crumb * CurrentCrumb * CurrentTab * Diff * DiffAdded * DiffKept * DiffRemoved * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Lightbox * Menu * MenuItem * Meter * Milestone * More * PillDone * PillFailed * PillQueued * PillRunning * Portion * Printout * Progress * Property * Receiver * Section * Sender * Sequence * Side * Signal * Skeleton * Spinner * StackTrace * StepActive * StepDone * StepPending * Steps * Summary * Tab * Tabs * Tagged * Terminal * Theme * Thumbnail * Timeline * Toast * Tracks * TreeFile * TreeFolder * Vacant * Warning <- kit
 Markdown <- markdown
 
 Answer = String
@@ -136,7 +137,7 @@ Page => Details {
                 -> SidePanel(
                     Msg("Open:panel-closed")
                     * `{Tabs(`{Msg("Open:panel") -> Tab("Details")}{CurrentTab("Files")}`)}{
-                        Label("Files")
+                        Caption("Files")
                             -> Section(Vacant("No files yet: this is a <code>Vacant</code>."))
                     }`
                 )
@@ -148,14 +149,14 @@ Page => Details {
                 -> SidePanel(
                     Msg("Open:panel-closed")
                     * `{Tabs(`{CurrentTab("Details")}{Msg("Open:panel-files") -> Tab("Files")}`)}{
-                        Label("Run")
+                        Caption("Run")
                             -> Section(
-                                `{Name("Status") -> Property(Detail("Running"))}{
-                                    Name("Model") -> Property(Detail("Smart"))
-                                }{Name("Started") -> Property(Detail("2 min ago"))}`
+                                `{Caption("Status") -> Property(Summary("Running"))}{
+                                    Caption("Model") -> Property(Summary("Smart"))
+                                }{Caption("Started") -> Property(Summary("2 min ago"))}`
                             )
-                    }{Label("Context") -> Section(Label("Used") -> Meter(Percent(62)))}{
-                        Label("Plan")
+                    }{Caption("Context") -> Section(Caption("Used") -> Meter(Portion(62)))}{
+                        Caption("Plan")
                             -> Section(
                                 Steps(`{StepDone("Read the brief")}{StepActive("Draft the answer")}{
                                     StepPending("Check the sources")
@@ -177,7 +178,7 @@ Label * Page * Target => Entry {
 }
 
 Model => Html {
-    Shell(`{Stylesheet()}{Palette()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}</style>{
+    Shell(`{Theme()}{Stylesheet()}{Palette()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}</style>{
         Model.Page -> Sidebar
     }{Model -> View}`)
         -> Html
@@ -327,8 +328,8 @@ Page => Overlay {
                 -> Overlay
         }
         * "overlays-zoom" {
-            Alt("Dawn")
-                -> Lightbox(Link("dawn.svg") * Msg("Open:overlays"))
+            Caption("Dawn")
+                -> Lightbox(Address("dawn.svg") * Msg("Open:overlays"))
                 -> Html
                 -> Overlay
         }
@@ -496,40 +497,40 @@ Model => View {
                 Messages(`{UserMessage("Run the tests and fix what fails.")}{
                     AssistantMessage("<p>A <code>Terminal</code> shows a command and what it printed; <code>Checks</code> list the results as <code>CheckPassed</code>, <code>CheckFailed</code> and <code>CheckSkipped</code>; a <code>StackTrace</code> folds under its error.</p>")
                 }{
-                    Code("canon test chat/src")
+                    Entered("canon test chat/src")
                         -> Terminal(
-                            Outcome("running 131 test(s) from src/chat_test.can\n[ ok ] ActionSendsItsMsg\n[FAIL] TabKeepsItsSize")
+                            Printout("running 131 test(s) from src/chat_test.can\n[ ok ] ActionSendsItsMsg\n[FAIL] TabKeepsItsSize")
                         )
                 }{
-                    Label("129 passed, 1 failed, 1 skipped")
+                    Caption("129 passed, 1 failed, 1 skipped")
                         -> Checks(
                             `{CheckPassed("ActionSendsItsMsg")}{
-                                Name("TabKeepsItsSize")
-                                    -> CheckFailed(Detail("expected 14px, got 16px"))
+                                Caption("TabKeepsItsSize")
+                                    -> CheckFailed(Summary("expected 14px, got 16px"))
                             }{CheckSkipped("SlowNetwork")}`
                         )
                 }{
-                    Title("Error: unknown type Tag")
+                    Caption("Error: unknown type Tag")
                         -> StackTrace(
-                            Detail("at chat/src/tagged.can:1\nat chat/src/chat_test.can:412")
+                            Summary("at chat/src/tagged.can:1\nat chat/src/chat_test.can:412")
                         )
                 }{
                     AssistantMessage("<p>A <code>FileTree</code> of <code>TreeFolder</code>s and <code>TreeFile</code>s, then a <code>Diff</code> with its <code>DiffKept</code>, <code>DiffRemoved</code> and <code>DiffAdded</code> lines.</p>")
                 }{
-                    Name("chat")
+                    Caption("chat")
                         -> TreeFolder(
                             `{
-                                Name("src")
+                                Caption("src")
                                     -> TreeFolder(
-                                        `{Msg("Noop") -> TreeFile(Name("stylesheet.can"))}{
-                                            Msg("Noop") -> TreeFile(Name("tab.can"))
+                                        `{Msg("Noop") -> TreeFile(Caption("stylesheet.can"))}{
+                                            Msg("Noop") -> TreeFile(Caption("tab.can"))
                                         }`
                                     )
-                            }{Msg("Noop") -> TreeFile(Name("README.md"))}`
+                            }{Msg("Noop") -> TreeFile(Caption("README.md"))}`
                         )
                         -> FileTree
                 }{
-                    Name("chat/stylesheet.css")
+                    Caption("chat/stylesheet.css")
                         -> Diff(
                             `{DiffKept(".chat-tab")}{DiffRemoved("    font-size: 16px")}{
                                 DiffAdded("    font-size: .875rem")
@@ -539,12 +540,12 @@ Model => View {
                     AssistantMessage("<p>And <code>Compare</code> puts two <code>Side</code>s next to each other: before and after, or two agents on the same task.</p>")
                 }{
                     Compare(`{
-                        Label("Before")
+                        Caption("Before")
                             -> Side(
                                 `{PillFailed("1 failed")}<p>The selected tab was drawn smaller than the others.</p>`
                             )
                     }{
-                        Label("After")
+                        Caption("After")
                             -> Side(`{PillDone("131 passed")}<p>Every tab keeps the same size.</p>`)
                     }`)
                 }`)
@@ -562,37 +563,37 @@ Model => View {
                 Messages(`{UserMessage("How does a pull request ship?")}{
                     AssistantMessage("<p>A <code>Flowchart</code>, drawn by the package without any script: <code>FlowNode</code>, <code>FlowArrow</code>, <code>FlowDecision</code>, two <code>FlowBranch</code>es, <code>FlowEnd</code>.</p>")
                 }{
-                    Flowchart(`{FlowNode("Open a pull request")}{Label("") -> FlowArrow}{
+                    Flowchart(`{FlowNode("Open a pull request")}{Caption("") -> FlowArrow}{
                         FlowDecision("Checks green?")
                     }{
                         FlowBranches(`{
-                            FlowBranch(`{Label("yes") -> FlowArrow}{FlowNode("Squash and merge")}{
-                                Label("") -> FlowArrow
+                            FlowBranch(`{Caption("yes") -> FlowArrow}{FlowNode("Squash and merge")}{
+                                Caption("") -> FlowArrow
                             }{FlowEnd("Deployed")}`)
-                        }{FlowBranch(`{Label("no") -> FlowArrow}{FlowNode("Fix and push")}`)}`)
+                        }{FlowBranch(`{Caption("no") -> FlowArrow}{FlowNode("Fix and push")}`)}`)
                     }`)
                 }{
                     AssistantMessage("<p>A <code>Sequence</code> of three lanes: an <code>Actor</code> heads each, a <code>Signal</code> goes from one lane to another and comes back dashed.</p>")
                 }{
-                    Lanes(3)
+                    Tracks(3)
                         -> Sequence(
                             `{Actor("Browser")}{Actor("Server")}{Actor("Model")}{
-                                Origin(1) -> Signal(Destination(2) * "POST /chat")
-                            }{Origin(2) -> Signal(Destination(3) * "prompt")}{
-                                Origin(3) -> Signal(Destination(2) * "tokens")
-                            }{Origin(2) -> Signal(Destination(1) * "stream")}`
+                                Sender(1) -> Signal(Receiver(2) * "POST /chat")
+                            }{Sender(2) -> Signal(Receiver(3) * "prompt")}{
+                                Sender(3) -> Signal(Receiver(2) * "tokens")
+                            }{Sender(2) -> Signal(Receiver(1) * "stream")}`
                         )
                 }{AssistantMessage("<p>And <code>Bars</code>, a chart of <code>Bar</code>s.</p>")}{
-                    Bars(`{Label("Elements") -> Bar(Percent(96))}{
-                        Label("Tests") -> Bar(Percent(93))
-                    }{Label("Scripts") -> Bar(Percent(0))}`)
+                    Bars(`{Caption("Elements") -> Bar(Portion(96))}{
+                        Caption("Tests") -> Bar(Portion(93))
+                    }{Caption("Scripts") -> Bar(Portion(0))}`)
                 }`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
         * "extras" {
             Thread(`{
                 Header(`Menus, quotes, reactions{
-                    Label("More")
+                    Caption("More")
                         -> More(
                             `{Msg("Noop") -> Action("Rename")}{Msg("Noop") -> Action("Archive")}`
                         )
@@ -610,7 +611,7 @@ Model => View {
                     AssistantMessage(`<p>Yes {Tagged("0.4.0")}. Above: <code>Chips</code> to filter, a <code>Quote</code> and a <code>Mention</code> in the message, an <code>Author</code> over this reply and a <code>Tagged</code> label in it. The dots in the header are a <code>More</code> menu. Under this reply: <code>Speak</code> reads it aloud, then <code>Reactions</code>, <code>Stats</code> and a <code>Feedback</code> field.</p>`)
                 }{
                     Actions(`{Label("Copy") -> Copy}{Label("Read aloud") -> Speak}{
-                        Label("More")
+                        Caption("More")
                             -> More(
                                 `{Msg("Noop") -> Action("Share")}{Msg("Noop") -> Action("Report")}`
                             )
@@ -626,9 +627,9 @@ Model => View {
                 }{Hint("What went wrong?") -> Feedback(Msg("Noop:"))}{
                     AssistantMessage("<p>A <code>Timeline</code> of <code>Milestone</code>s. In the composer: a <code>Quoted</code> passage with its cross and a <code>Menu</code> of commands, each a <code>MenuItem</code>.</p>")
                 }{
-                    Timeline(`{Title("Asked") -> Milestone(Detail("12:03"))}{
-                        Title("Reviewed by a subagent") -> Milestone(Detail("12:04"))
-                    }{Title("Merged") -> Milestone(Detail("12:06"))}`)
+                    Timeline(`{Caption("Asked") -> Milestone(Summary("12:03"))}{
+                        Caption("Reviewed by a subagent") -> Milestone(Summary("12:04"))
+                    }{Caption("Merged") -> Milestone(Summary("12:06"))}`)
                 }`)
             }{
                 Hint("Type / for commands")
@@ -637,11 +638,14 @@ Model => View {
                         * Toolbar(`{Msg("Noop") -> Attach}`)
                         * Tray(`{Msg("Noop") -> Quoted("One constructor per element.")}{
                             Menu(`{
-                                Name("/clear")
-                                    -> MenuItem(Detail("Start a new thread") * Msg("Reset"))
+                                Caption("/clear")
+                                    -> MenuItem(Summary("Start a new thread") * Msg("Reset"))
                             }{
-                                Name("/model")
-                                    -> MenuItem(Detail("Pick another model") * Msg("Open:composer"))
+                                Caption("/model")
+                                    -> MenuItem(
+                                        Summary("Pick another model")
+                                        * Msg("Open:composer")
+                                    )
                             }`)
                         }`)
                     )
@@ -689,7 +693,7 @@ Model => View {
             Thread(`{
                 Messages(`{UserMessage("What can float over the thread?")}{
                     AssistantMessage("<p>A <code>Thumbnail</code> opens a <code>Lightbox</code>: press the picture, press again to close.</p>")
-                }{Alt("Dawn") -> Thumbnail(Link("dawn.svg") * Msg("Open:overlays-zoom"))}{
+                }{Caption("Dawn") -> Thumbnail(Address("dawn.svg") * Msg("Open:overlays-zoom"))}{
                     AssistantMessage("<p><code>Voice</code> covers the thread while listening, a <code>Toast</code> is a short notice, and the round <code>Launcher</code> at the bottom right opens a <code>Popup</code>: a whole chat over any page.</p>")
                 }{
                     Actions(`{Msg("Open:overlays-voice") -> Action("Voice mode")}{
@@ -770,8 +774,8 @@ Model => View {
                     } {PillDone("PillDone")} {PillFailed("PillFailed")}</p><p>A <code>Spinner</code> {
                         Spinner()
                     } turns beside a line of text, a <code>Skeleton</code> stands in for text still loading:</p>`)
-                }{Skeleton()}{Note("Progress, at 40 %")}{Percent(40) -> Progress}{
-                    Label("Context (a Meter)") -> Meter(Percent(62))
+                }{Skeleton()}{Note("Progress, at 40 %")}{Portion(40) -> Progress}{
+                    Caption("Context (a Meter)") -> Meter(Portion(62))
                 }{Vacant("A <code>Vacant</code> says nothing is here yet.")}`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }

@@ -8,3 +8,4 @@ chat/demo/deps/
 highlight/demo/deps/
 *.db
 *.db.lock/
+kit/demo/deps/

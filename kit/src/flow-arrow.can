@@ -1,5 +1,5 @@
 FlowArrow = Html
 
-Label => FlowArrow {
-    Html(`<div class="chat-flow-arrow"><span>{Label -> Escaped}</span></div>`)
+Caption => FlowArrow {
+    Html(`<div class="kit-flow-arrow"><span>{Caption -> Escaped}</span></div>`)
 }

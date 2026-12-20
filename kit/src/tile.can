@@ -1,0 +1,5 @@
+Tile = Html
+
+Caption * String => Tile {
+    Html(`<div class="kit-tile"><b>{Caption -> Escaped}</b>{String}</div>`)
+}

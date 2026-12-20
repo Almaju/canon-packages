@@ -1,5 +1,5 @@
 PillQueued = Html
 
 String => PillQueued {
-    Html(`<span class="chat-pill chat-pill-queued">{String}</span>`)
+    Html(`<span class="kit-pill kit-pill-queued">{String}</span>`)
 }

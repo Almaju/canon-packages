@@ -1,7 +1,7 @@
 Thumbnail = Html
 
-Alt * Link * Msg => Thumbnail {
-    Html(`<button class="chat-thumbnail" data-msg="{Msg}"><img src="{Link -> Escaped}" alt="{
-        Alt -> Escaped
+Address * Caption * Msg => Thumbnail {
+    Html(`<button class="kit-thumbnail" data-msg="{Msg}"><img src="{Address -> Escaped}" alt="{
+        Caption -> Escaped
     }" loading="lazy"></button>`)
 }

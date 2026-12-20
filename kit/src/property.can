@@ -1,5 +1,5 @@
 Property = Html
 
-Detail * Name => Property {
-    Html(`<div class="chat-property"><span>{Name -> Escaped}</span><b>{Detail -> Escaped}</b></div>`)
+Caption * Summary => Property {
+    Html(`<div class="kit-property"><span>{Caption -> Escaped}</span><b>{Summary -> Escaped}</b></div>`)
 }

@@ -1,7 +1,7 @@
 Terminal = Html
 
-Code * Outcome => Terminal {
-    Html(`<div class="chat-terminal"><pre class="chat-terminal-command">{Code -> Escaped}</pre><pre>{
-        Outcome -> Escaped
+Entered * Printout => Terminal {
+    Html(`<div class="kit-terminal"><pre class="kit-terminal-command">{Entered -> Escaped}</pre><pre>{
+        Printout -> Escaped
     }</pre></div>`)
 }

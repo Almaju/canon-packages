@@ -1,5 +1,5 @@
 DiffKept = Html
 
 String => DiffKept {
-    Html(`<span class="chat-diff-kept">{String -> Escaped}</span>`)
+    Html(`<span class="kit-diff-kept">{String -> Escaped}</span>`)
 }

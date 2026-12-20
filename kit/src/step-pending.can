@@ -1,5 +1,5 @@
 StepPending = Html
 
 String => StepPending {
-    Html(`<li class="chat-step chat-step-pending">{String}</li>`)
+    Html(`<li class="kit-step kit-step-pending">{String}</li>`)
 }

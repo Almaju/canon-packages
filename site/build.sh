@@ -59,7 +59,7 @@ done
 
 # The chat package's demo, a web app of the package, under chat/demo/.
 rm -rf chat/demo/deps
-for pkg in chat highlight markdown; do
+for pkg in chat highlight kit markdown; do
     dep=chat/demo/deps/almaju/$pkg@0.0.0
     mkdir -p "$dep"
     find "$pkg/src" -name '*.can' ! -name '*_test.can' -exec cp {} "$dep/" \;
@@ -75,5 +75,14 @@ mkdir -p "$dep"
 find highlight/src -name '*.can' ! -name '*_test.can' -exec cp {} "$dep/" \;
 canon build highlight/demo >/dev/null
 mv highlight/demo/build _site/highlight/demo
+
+# The kit package's demo, every component on one page, under kit/demo/.
+rm -rf kit/demo/deps
+dep=kit/demo/deps/almaju/kit@0.0.0
+mkdir -p "$dep"
+find kit/src -name '*.can' ! -name '*_test.can' -exec cp {} "$dep/" \;
+canon build kit/demo >/dev/null
+mv kit/demo/build _site/kit/demo
+cp chat/demo/assets/dawn.svg _site/kit/demo/
 
 canon run site $(git tag --list '*@v*' --sort=version:refname)

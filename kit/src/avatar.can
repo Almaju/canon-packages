@@ -1,0 +1,5 @@
+Avatar = Html
+
+String => Avatar {
+    Html(`<span class="kit-avatar">{String}</span>`)
+}

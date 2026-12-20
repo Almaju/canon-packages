@@ -1,5 +1,5 @@
 Sequence = Html
 
-Lanes * String => Sequence {
-    Html(`<div class="chat-sequence" style="--chat-lanes:{Lanes}">{String}</div>`)
+String * Tracks => Sequence {
+    Html(`<div class="kit-sequence" style="--kit-lanes:{Tracks}">{String}</div>`)
 }

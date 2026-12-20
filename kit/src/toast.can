@@ -1,5 +1,5 @@
 Toast = Html
 
 String => Toast {
-    Html(`<div class="chat-toast" role="status">{String}</div>`)
+    Html(`<div class="kit-toast" role="status">{String}</div>`)
 }
