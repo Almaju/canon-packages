@@ -38,6 +38,8 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Switch`, `SwitchOn` | `Msg` and a label | a switch, off and on: each sends the `Msg` that flips it |
 | `Dialog`, `Tooltip` | `Caption * Msg` and content; `Caption` and content | a question over the page, with its close `Msg`; a hint shown on hover |
 | `Steps`, `StepDone`, `StepActive`, `StepPending` | content | a plan and where the run is in it |
+| `Tabs`, `Tab`, `CurrentTab` | content; `Msg` and a label; content | a row of tabs, the current one raised |
+| `Badge` | content | a count beside a label |
 | `Section`, `Property` | `Caption` and content; `Caption * Summary` | a titled part of a panel; a name and its value on one row |
 | `PillQueued`, `PillRunning`, `PillDone`, `PillFailed` | content | the state of a run, as a pill with its dot |
 | `Banner`, `Warning` | content | a line across the top of the thread; the same, alerting |
