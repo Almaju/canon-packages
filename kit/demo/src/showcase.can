@@ -1,0 +1,339 @@
+AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * Brand * Breadcrumbs * Canvas * Caption * Cell * Chart * Crumb * CurrentCrumb * DataRow * DataTable * Donut * Footer * Ghost * Grid * HeadCell * HeadRow * Hue * ItemList * Layout * Least * ListItem * Main * Meter * Metric * Milestone * Most * NavCurrent * NavGroup * NavItem * NumberBox * Pill * Portion * Presence * Primary * Progress * Property * Prose * Rating * Rule * Secondary * Section * Sidebar * Spacer * Sparkline * Step * StepActive * StepDone * StepPending * Stepper * Summary * Tag * TextBox * Tile * Timeline * Trend * Typed <- kit
+
+Showcase = Html
+
+Shown => Showcase {
+    Shown -> (
+        * "dashboard" {
+            Html(`<div class="demo-app">{
+                Layout(`{
+                    Sidebar(`{Brand(`{Avatar("O")}Orbit`)}{NavCurrent("Overview")}{
+                        Msg("Noop") -> NavItem("Deployments")
+                    }{Msg("Noop") -> NavItem("Incidents")}{Msg("Noop") -> NavItem("Team")}{
+                        Caption("Projects") -> NavGroup
+                    }{Msg("Noop") -> NavItem("Canon")}{Msg("Noop") -> NavItem("Coulisse")}{
+                        Msg("Noop") -> NavItem("Encore")
+                    }`)
+                }{
+                    Main(`{
+                        AppBar(`{
+                            Breadcrumbs(`{Msg("Noop") -> Crumb("Orbit")}{CurrentCrumb("Overview")}`)
+                        }{Spacer()}{Avatars(`{Avatar("AL")}{Avatar("GH")}{Avatar("LT")}`)}{
+                            Msg("Noop") -> Primary("Deploy")
+                        }`)
+                    }{
+                        Canvas(`{
+                            Hue("yellow")
+                                -> Banner("Maintenance on Sunday at 2 AM: deploys pause for an hour.")
+                        }<h2>Overview</h2>{
+                            Grid(`{
+                                Caption("Requests")
+                                    -> Tile(
+                                        `<b class="demo-big">1.2 M</b>{
+                                            List(40 * 44 * 42 * 50 * 56 * 54 * 63) -> Sparkline
+                                        }{Portion(18) -> Trend}`
+                                    )
+                            }{
+                                Caption("Errors")
+                                    -> Tile(
+                                        `<b class="demo-big">0.3%</b>{
+                                            List(30 * 26 * 28 * 20 * 18 * 14 * 12) -> Sparkline
+                                        }{0 -> Difference(40) -> Portion -> Trend}`
+                                    )
+                            }{
+                                Caption("Latency")
+                                    -> Tile(
+                                        `<b class="demo-big">84 ms</b>{
+                                            List(50 * 48 * 52 * 47 * 45 * 46 * 44) -> Sparkline
+                                        }{0 -> Difference(6) -> Portion -> Trend}`
+                                    )
+                            }`)
+                        }{
+                            Caption("Deploying canon 0.42")
+                                -> Tile(
+                                    `{
+                                        Stepper(`{StepDone("Build")}{StepDone("Test")}{
+                                            StepActive("Roll out")
+                                        }{StepPending("Verify")}`)
+                                    }{Caption("Rolled out") -> Meter(Portion(64))}`
+                                )
+                        }{
+                            Grid(`{
+                                Caption("Activity")
+                                    -> Tile(
+                                        `{
+                                            Timeline(`{
+                                                Caption("Ada deployed Coulisse")
+                                                    -> Milestone(Summary("2 min ago"))
+                                            }{
+                                                Caption("Incident resolved")
+                                                    -> Milestone(Summary("1 h ago"))
+                                            }{
+                                                Caption("Grace merged #472")
+                                                    -> Milestone(Summary("3 h ago"))
+                                            }`)
+                                        }`
+                                    )
+                            }{
+                                Caption("On call")
+                                    -> Tile(
+                                        `{
+                                            ItemList(`{
+                                                Caption("Ada")
+                                                    -> ListItem(
+                                                        Summary("Primary")
+                                                        * `{Avatar("AL") -> Presence(Hue("green"))}`
+                                                    )
+                                            }{
+                                                Caption("Grace")
+                                                    -> ListItem(
+                                                        Summary("Backup")
+                                                        * `{Avatar("GH") -> Presence(Hue("yellow"))}`
+                                                    )
+                                            }`)
+                                        }`
+                                    )
+                            }{
+                                Caption("Uptime this month")
+                                    -> Tile(
+                                        `<div class="demo-center">{
+                                            Caption("99.9%") -> Donut(Portion(99))
+                                        }</div>`
+                                    )
+                            }`)
+                        }`)
+                    }`)
+                }`)
+            }</div>`)
+        }
+        * "finance" {
+            Html(`<div class="demo-app">{
+                Layout(`{
+                    Sidebar(`{Brand(`{Avatar("L")}Ledger`)}{NavCurrent("Overview")}{
+                        Msg("Noop") -> NavItem("Accounts")
+                    }{Msg("Noop") -> NavItem("Cards")}{Msg("Noop") -> NavItem("Transfers")}{
+                        Msg("Noop") -> NavItem("Reports")
+                    }`)
+                }{
+                    Main(`{
+                        AppBar(`<b>December 2026</b>{Spacer()}{Msg("Noop") -> Secondary("Export")}{
+                            Msg("Noop") -> Primary("New transfer")
+                        }`)
+                    }{
+                        Canvas(`<h2>Overview</h2>{
+                            Grid(`{
+                                Caption("Balance")
+                                    -> Metric(Summary("across 3 accounts") * "$24,310")
+                            }{Caption("Income") -> Metric(Summary("+4% on November") * "$8,200")}{
+                                Caption("Spending") -> Metric(Summary("62% of budget") * "$5,140")
+                            }`)
+                        }{
+                            Caption("Cash flow")
+                                -> Chart(
+                                    List(32 * 40 * 36 * 48 * 44 * 58 * 52 * 66 * 61 * 70 * 74 * 82)
+                                )
+                        }{
+                            Grid(`{
+                                Caption("Spending by category")
+                                    -> Tile(
+                                        `{
+                                            Bars(`{Caption("Rent") -> Bar(Portion(80))}{
+                                                Caption("Groceries") -> Bar(Portion(46))
+                                            }{Caption("Transport") -> Bar(Portion(22))}{
+                                                Caption("Leisure") -> Bar(Portion(18))
+                                            }`)
+                                        }`
+                                    )
+                            }{
+                                Caption("Monthly budget")
+                                    -> Tile(
+                                        `<div class="demo-center">{
+                                            Caption("62%") -> Donut(Portion(62))
+                                        }</div>`
+                                    )
+                            }{
+                                Caption("Savings goal")
+                                    -> Tile(
+                                        `<b class="demo-big">$6,400</b><small>of $10,000 for the summer</small>{
+                                            Portion(64) -> Progress
+                                        }`
+                                    )
+                            }`)
+                        }{
+                            DataTable(`{
+                                HeadRow(`{HeadCell("Date")}{HeadCell("Description")}{
+                                    HeadCell("State")
+                                }{HeadCell("Amount")}`)
+                            }{
+                                DataRow(`{Cell("Dec 20")}{Cell("Salary")}{
+                                    Caption("Received")
+                                        -> Pill(Hue("green"))
+                                        -> Cell
+                                }{Cell("+$4,100.00")}`)
+                            }{
+                                DataRow(`{Cell("Dec 19")}{Cell("Market Street Grocer")}{
+                                    Caption("Pending")
+                                        -> Pill(Hue("yellow"))
+                                        -> Cell
+                                }{Cell("−$86.40")}`)
+                            }{
+                                DataRow(`{Cell("Dec 18")}{Cell("City transit pass")}{
+                                    Caption("Paid")
+                                        -> Pill(Hue(""))
+                                        -> Cell
+                                }{Cell("−$94.00")}`)
+                            }{
+                                DataRow(`{Cell("Dec 17")}{Cell("Refund, Studio Lamp")}{
+                                    Caption("Refunded")
+                                        -> Pill(Hue("blue"))
+                                        -> Cell
+                                }{Cell("+$129.00")}`)
+                            }`)
+                        }`)
+                    }`)
+                }`)
+            }</div>`)
+        }
+        * "mail" {
+            Html(`<div class="demo-app">{
+                Layout(`{
+                    Sidebar(`{Brand(`{Avatar("P")}Post`)}{Msg("Noop") -> Primary("Compose")}{
+                        NavCurrent(`Inbox{Badge("3")}`)
+                    }{Msg("Noop") -> NavItem("Starred")}{Msg("Noop") -> NavItem("Sent")}{
+                        Msg("Noop") -> NavItem("Drafts")
+                    }{Msg("Noop") -> NavItem("Archive")}{Caption("Labels") -> NavGroup}{
+                        Msg("Noop") -> NavItem("Work")
+                    }{Msg("Noop") -> NavItem("Family")}`)
+                }{
+                    Main(`{
+                        AppBar(`{Caption("Search mail") -> TextBox(Msg("Noop") * Typed(""))}{
+                            Spacer()
+                        }{Avatar("AL")}`)
+                    }{
+                        Canvas(`<div class="demo-split">{
+                            ItemList(`{
+                                Caption("Grace Hopper")
+                                    -> ListItem(Summary("Notes from the compiler review") * "9:41")
+                            }{
+                                Caption("Linus")
+                                    -> ListItem(Summary("Re: kit 0.14 showcases") * "Yesterday")
+                            }{
+                                Caption("Ada")
+                                    -> ListItem(
+                                        Summary("Dinner on Friday?")
+                                        * `{Caption("Family") -> Tag(Hue("pink"))}`
+                                    )
+                            }{
+                                Caption("Studio Lamp")
+                                    -> ListItem(Summary("Your order has shipped") * "Dec 17")
+                            }`)
+                        }{
+                            Caption("Notes from the compiler review")
+                                -> Tile(
+                                    `{Caption("From") -> Property(Summary("Grace Hopper"))}{
+                                        Caption("To") -> Property(Summary("Alexandre, Linus"))
+                                    }{Rule()}{
+                                        Prose("<p>Hi both,</p><p>The review went well. The checker now accepts constructors of different arities, so Tile can take its actions. Two small things are left before the next nightly.</p><p>Grace</p>")
+                                    }{
+                                        Footer(`{Msg("Noop") -> Ghost("Forward")}{
+                                            Msg("Noop") -> Primary("Reply")
+                                        }`)
+                                    }`
+                                )
+                        }</div>`)
+                    }`)
+                }`)
+            }</div>`)
+        }
+        * "shop" {
+            Html(`<div class="demo-app">{
+                Layout(`{
+                    Sidebar(`{Brand(`{Avatar("M")}Maison`)}{Caption("Catalogue") -> NavGroup}{
+                        NavCurrent("Lamps")
+                    }{Msg("Noop") -> NavItem("Chairs")}{Msg("Noop") -> NavItem("Tables")}{
+                        Msg("Noop") -> NavItem("Rugs")
+                    }{Caption("Account") -> NavGroup}{Msg("Noop") -> NavItem("Orders")}{
+                        Msg("Noop") -> NavItem("Wishlist")
+                    }`)
+                }{
+                    Main(`{
+                        AppBar(`{
+                            Breadcrumbs(`{Msg("Noop") -> Crumb("Maison")}{CurrentCrumb("Lamps")}`)
+                        }{Spacer()}{Caption("Search") -> TextBox(Msg("Noop") * Typed(""))}{
+                            Msg("Noop") -> Secondary(`Cart {Badge("2")}`)
+                        }`)
+                    }{
+                        Beside(`{
+                            Canvas(`<h2>Lamps</h2>{
+                                Grid(`{
+                                    Caption("Studio Lamp")
+                                        -> Tile(
+                                            `<div class="demo-shot kit-hue-orange"></div><b>$129</b>{
+                                                Msg("Noop") -> Rating(4)
+                                            }{Footer(`{Msg("Noop") -> Primary("Add to cart")}`)}`
+                                        )
+                                }{
+                                    Caption("Arc Floor Lamp")
+                                        -> Tile(
+                                            `<div class="demo-shot kit-hue-teal"></div><b>$249</b>{
+                                                Msg("Noop") -> Rating(5)
+                                            }{Footer(`{Msg("Noop") -> Primary("Add to cart")}`)}`
+                                        )
+                                }{
+                                    Caption("Paper Pendant")
+                                        -> Tile(
+                                            `<div class="demo-shot kit-hue-yellow"></div><b>$89</b>{
+                                                Msg("Noop") -> Rating(3)
+                                            }{Footer(`{Msg("Noop") -> Secondary("Notify me")}`)}`
+                                        )
+                                }`)
+                            }`)
+                        }{
+                            Aside(`{
+                                Caption("Cart")
+                                    -> Section(
+                                        `{
+                                            ItemList(`{
+                                                Caption("Studio Lamp")
+                                                    -> ListItem(
+                                                        Summary("$129")
+                                                        * `{
+                                                            Msg("Noop")
+                                                                -> NumberBox(
+                                                                    Least(1)
+                                                                    * Most(9)
+                                                                    * Step(1)
+                                                                    * Typed("1")
+                                                                )
+                                                        }`
+                                                    )
+                                            }{
+                                                Caption("Linen Shade")
+                                                    -> ListItem(
+                                                        Summary("$34")
+                                                        * `{
+                                                            Msg("Noop")
+                                                                -> NumberBox(
+                                                                    Least(1)
+                                                                    * Most(9)
+                                                                    * Step(1)
+                                                                    * Typed("2")
+                                                                )
+                                                        }`
+                                                    )
+                                            }`)
+                                        }`
+                                    )
+                            }{Caption("Subtotal") -> Property(Summary("$197"))}{
+                                Caption("Shipping") -> Property(Summary("Free"))
+                            }{Caption("Total") -> Property(Summary("$197"))}{
+                                Msg("Noop") -> Primary("Check out")
+                            }`)
+                        }`)
+                    }`)
+                }`)
+            }</div>`)
+        }
+        * String { Html("") }
+    )
+}

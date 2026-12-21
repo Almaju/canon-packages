@@ -914,6 +914,14 @@ Unit => PopoverOpensUnderItsButton {
         -> TestResult
 }
 
+PopoverPastASpacerOpensInward = TestResult
+
+Unit => PopoverPastASpacerOpensInward {
+    Theme()
+        -> Contains(".kit-spacer~.kit-popover>.kit-popover-body{left:auto;right:0}")
+        -> TestResult
+}
+
 PresenceDotsAnAvatar = TestResult
 
 Unit => PresenceDotsAnAvatar {
