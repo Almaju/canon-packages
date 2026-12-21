@@ -58,6 +58,7 @@ two are made to be used together: put `kit`'s `Theme()` beside
 | `CodeBlock` | `Code * Language` | code, escaped and colored by its language, under a copy button |
 | `Picture`, `Video`, `Gallery` | `Alt * Link`; `Link`; content | an image, a player, a grid of pictures |
 | `Artifact`, `Panel`, `Frame` | `Detail * Msg * Title`; `Msg * Title` and content; `Link * Title` | a card that opens a document; the pane beside the thread, with its close `Msg`; a sandboxed page inside it |
+| `Postbox`, `Plain` | `Hint * Link * Name`; content | a composer that posts its text to an address as `text/plain` (`name=value`), for a page a server renders; a reply in plain text, its line breaks kept |
 | `Question`, `Choice`, `Recommended`, `Answered` | `Title` and content; `Msg` and a label; the same; content | a question with lettered choices, the one to take outlined, the one taken kept |
 | `SidePanel` | `Msg * Title` and content | the pane right of the thread (under it on a phone), with its close `Msg` |
 | `Approval`, `Approve`, `Deny`, `Approved`, `Denied` | `Detail * Title` and content; `Msg` and a label; the same; content; content | a tool asking before it runs: what it will do, the two buttons, then the line the answer leaves |
@@ -74,6 +75,10 @@ two are made to be used together: put `kit`'s `Theme()` beside
 | `Welcome`, `Suggestions`, `Suggestion` | content; content; `Msg` and a label | an empty thread and its ready-made questions |
 | `ThreadGroup`, `ThreadSearch`, `ThreadEntry`, `Renaming` | `Label`; `Hint * Msg`; `Msg * Title` and its tools; `Draft * Msg` | a period's heading, a search field, a thread with tools on hover, its title being renamed |
 | `ThreadList`, `NewThread`, `ThreadItem`, `CurrentThread` | content; `Msg` and a label; the same; a label | the other threads: a side column; on a phone a drawer behind a menu button at the top left |
+
+Given `Label * Name` in place of a `Msg`, `Choice` and `Recommended` are
+submit buttons that send `name=label` from the form around the
+`Question`.
 
 The page gives `Shell` its height (`#app{height:100dvh}`). Colours are
 the `--chat-*` custom properties on `.chat-shell`: override them in a

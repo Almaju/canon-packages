@@ -1,5 +1,9 @@
 Choice = Html
 
+Label * Name * String => Choice {
+    Html(`<button class="chat-choice" name="{Name -> Escaped}" value="{Label -> Escaped}"><span>{String}</span></button>`)
+}
+
 Msg * String => Choice {
     Html(`<button class="chat-choice" data-msg="{Msg}"><span>{String}</span></button>`)
 }

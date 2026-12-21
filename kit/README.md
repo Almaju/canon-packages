@@ -42,6 +42,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Tile`, `Fold` | `Caption` and content | a card under its caption; content folded under it |
 | `Avatar`, `Rule` | content; nothing | initials in a circle; a line between two parts |
 | `ButtonGroup`, `IconButton`, `Toggle`, `ToggleOn` | content; `Caption * Msg` and content; `Msg` and a label | buttons joined in one bar; a square button named by its caption; a button that stays pressed |
+| `Form`, `Fill`, `Memo`, `Submit` | `Address` and content; `Caption * Named * Typed`; the same; a label, or `Named * Typed` and a label | a form that posts its named fields to an address as `text/plain` (`name=value` per line), for a page a server renders: a line, several lines, the button that sends, and a button that sends its own value |
 | `Anchor`, `Shortcut` | `Address` and content; content | a link in the text; a key to press |
 | `Labelled` | `Caption * Summary` and a control | a control under its label and over its hint |
 | `TextBox`, `TextArea`, `DateBox` | `Caption * Msg * Typed`; the same; `Msg * Typed` | a line, several lines, a day: each sends `Msg` + its value on change, `Caption` being the placeholder |
@@ -79,9 +80,13 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Menu`, `MenuItem`, `More` | content; `Caption * Msg * Summary`; `Caption` and content | a list of commands or mentions over the field; the three dots that hide the rarer `Action`s |
 | `Breadcrumbs`, `Crumb`, `CurrentCrumb` | content; `Msg` and a label; content | where the thread sits, each level a button |
 | `Chips`, `Chip`, `ChipOn`, `Tagged` | content; `Msg` and a label; the same; content | filters, the active one filled; a small label |
-| `Timeline`, `Milestone` | content; `Caption * Summary` | what happened, in order |
+| `Timeline`, `Milestone`, `MilestoneLink` | content; `Caption * Summary`; `Address * Caption * Summary` | what happened, in order; a milestone whose caption is a link |
 | `Thumbnail`, `Lightbox` | `Address * Caption * Msg` | a picture that sends its `Msg` when pressed; the same picture over the whole page, closed by a press |
 | `Toast` | content | a short notice at the top of the page, gone after four seconds |
+
+Given an `Address` in place of a `Msg`, `NavItem`, `BottomItem`, `Crumb`,
+`Chip`, `Primary`, `Secondary`, `Ghost` and `Danger` are links with the
+same look: `Address("/inbox") -> NavItem("Inbox")`.
 
 Classes are `kit-*`. Override the `--kit-*` custom properties in a
 `<style>` after `Theme()` to change the colours. The text takes the
