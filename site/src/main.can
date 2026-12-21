@@ -18,6 +18,8 @@ Content = Html
 
 Current = String
 
+Demo = Html
+
 Description = String
 
 Entries = Html
@@ -173,6 +175,13 @@ Chunks * Opening => Colored {
     )
 }
 
+Package => Demo {
+    Folder(`{Package.Name}/demo`) -> Listed -> (
+        * Err<IoError> { "" }
+        * Ok<Listed> { Address("demo/") -> Ghost("Demo") }
+    )
+}
+
 Readme => Description {
     Readme -> Lines -> At(3) -> (
         * None { "" }
@@ -249,19 +258,6 @@ String => Inside {
         )
 }
 
-Package => Install {
-    Package.Name -> (
-        * "canon" {
-            <div class="install"><code>Comes with every Canon toolchain: nothing to add.</code></div>
-        }
-        * String {
-            <div class="install" data-pane="canon"><code>canon add https://github.com/Almaju/canon-packages//{Package.Name}@v{
-                Package.Name -> Version(Package.Tags)
-            }</code><button class="kit-button copy">Copy</button></div>
-        }
-    )
-}
-
 Unit => Program {
     Args() -> First -> (
         * None { Ok() }
@@ -286,6 +282,21 @@ Unit => Program {
     )
 }
 
+Package => Install {
+    Package.Name -> (
+        * "canon" {
+            <div class="install"><code>Comes with every Canon toolchain: nothing to add.</code></div>
+        }
+        * String {
+            <div class="install" data-pane="canon"><code>canon add https://github.com/Almaju/canon-packages//{Package.Name}@v{
+                Package.Name -> Version(Package.Tags)
+            }</code><button class="kit-button copy">Copy</button></div>
+        }
+    )
+}
+
+Recolored = Html
+
 Usage => Label {
     Usage -> (
         * "backend" { "Backend" }
@@ -297,8 +308,6 @@ Usage => Label {
         * String { "More" }
     )
 }
-
-Recolored = Html
 
 Package => Link {
     Package.Api -> (
@@ -398,9 +407,9 @@ Package => Page {
                     -> Tag(Hue(""))
             }</div><p class="lead">{Package.Readme -> Description -> Escaped}</p><div class="get">{
                 Package -> Tab
-            }{Package -> Install}{Package -> Pull}</div><p class="links">{Package -> Link}{
-                Package -> Source
-            }</p>{Html(`{Package -> Body}{Package -> Wasi}`) -> Prose}`)
+            }{Package -> Install}{Package -> Pull}</div><p class="links">{Package -> Demo}{
+                Package -> Link
+            }{Package -> Source}</p>{Html(`{Package -> Body}{Package -> Wasi}`) -> Prose}`)
                 -> Content
             * Package -> Bar(Root("./"))
             * Package -> Side(Root("./"))
