@@ -7,7 +7,9 @@ Address * Caption * String => Dialog {
 }
 
 Caption * Msg * String => Dialog {
-    Html(`<div class="kit-dialog"><button class="kit-sheet-shade" data-msg="{Msg -> Escaped}" aria-label="Close" tabindex="-1"></button><div role="dialog"><div class="kit-dialog-head">{
+    Html(`<div class="kit-dialog" data-msg-escape="{Msg -> Escaped}"><button class="kit-sheet-shade" data-msg="{
+        Msg -> Escaped
+    }" aria-label="Close" tabindex="-1"></button><div role="dialog"><div class="kit-dialog-head">{
         Caption -> Escaped
     }<button data-msg="{Msg -> Escaped}">&#215;</button></div>{String}</div></div>`)
 }
