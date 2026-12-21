@@ -63,6 +63,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Steps`, `StepDone`, `StepActive`, `StepPending` | content | a plan and where the run is in it |
 | `Tabs`, `Tab`, `CurrentTab` | content; `Msg` and a label; content | a row of tabs, the current one raised |
 | `Badge` | content | a count beside a label |
+| `Swatch` | a tone (`orange`, `green`, `blue`, `purple`, `red`, `pink`, `yellow`, `teal`) | a small coloured square before a label, to tell the entries of a list apart |
 | `Section`, `Property` | `Caption` and content; `Caption * Summary` | a titled part of a panel; a name and its value on one row |
 | `PillQueued`, `PillRunning`, `PillDone`, `PillFailed` | content | the state of a run, as a pill with its dot |
 | `Banner`, `Warning` | content | a line across the top of the thread; the same, alerting |
