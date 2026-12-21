@@ -1,0 +1,76 @@
+Syntax <- highlight
+
+Code = String
+
+Fence = Code * Info * Rest
+
+FenceAt = Int
+
+Info = String
+
+Language = String
+
+Rest = Markdown
+
+Language * Markdown => Fence {
+    1
+        -> FenceAt(Language * Markdown)
+        -> Fence(Markdown)
+}
+
+FenceAt * Markdown => Fence {
+    FenceAt -> Eq(0) -> (
+        * False {
+            FenceAt
+                -> FenceInfo(Markdown)
+                -> Info
+                -> Fence(
+                    FenceAt
+                        -> LineEnd(Markdown)
+                        -> Sum(1)
+                        -> FenceBody(Markdown)
+                        -> Code
+                    * Markdown
+                        -> Substring(From(1) * FenceAt -> Difference(1) -> To)
+                        -> Joined(
+                            Markdown
+                                -> Substring(
+                                    FenceAt
+                                        -> LineEnd(Markdown)
+                                        -> Sum(1)
+                                        -> FenceEnd(Markdown)
+                                        -> From
+                                    * Markdown
+                                        -> Length
+                                        -> To
+                                )
+                        )
+                        -> Rest
+                )
+        }
+        * True { Code("") -> Fence(Info("") * Markdown -> Rest) }
+    )
+}
+
+Int * Language * Markdown => FenceAt {
+    Int -> Gt(Markdown -> Length) -> (
+        * False {
+            Int -> IsFence(Markdown) -> (
+                * False { Int -> LineEnd(Markdown) -> Sum(1) -> FenceAt(Language * Markdown) }
+                * True {
+                    Int -> FenceInfo(Markdown) -> Syntax -> Eq(Language -> Syntax) -> (
+                        * False {
+                            Int
+                                -> LineEnd(Markdown)
+                                -> Sum(1)
+                                -> FenceEnd(Markdown)
+                                -> FenceAt(Language * Markdown)
+                        }
+                        * True { Int }
+                    )
+                }
+            )
+        }
+        * True { 0 }
+    )
+}

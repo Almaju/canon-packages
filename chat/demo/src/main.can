@@ -178,7 +178,7 @@ Label * Page * Target => Entry {
 }
 
 Model => Html {
-    Shell(`{Theme()}{Stylesheet()}{Palette()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}</style>{
+    Shell(`{Theme()}{Stylesheet()}{Palette()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}pre{{position:relative}}.md-copy{{position:absolute;top:.4rem;right:.5rem;padding:.1rem .45rem;border:0;border-radius:.4rem;background:var(--kit-hover);color:var(--kit-muted);font:.7rem ui-monospace,monospace;cursor:pointer;opacity:0}}pre:hover .md-copy{{opacity:1}}</style>{
         Model.Page -> Sidebar
     }{Model -> View}`)
 }

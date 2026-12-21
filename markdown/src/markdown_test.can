@@ -1,3 +1,29 @@
+FenceLeavesADocumentWithoutOneWhole = TestResult
+
+Unit => FenceLeavesADocumentWithoutOneWhole {
+    Markdown("Just prose.")
+        -> Fence(Language("canon"))
+        -> Lifted
+        -> Eq("||Just prose.")
+        -> TestResult
+}
+
+FenceLiftsTheFirstBlockInALanguage = TestResult
+
+Unit => FenceLiftsTheFirstBlockInALanguage {
+    Markdown("Intro.\n\n```text\nnot this\n```\n\n```canon,run\nUnit => Program {\n}\n```\n\nAfter.")
+        -> Fence(Language("canon"))
+        -> Lifted
+        -> Eq("Unit => Program {\n}\n|canon,run|Intro.\n\n```text\nnot this\n```\n\n\nAfter.")
+        -> TestResult
+}
+
+Lifted = String
+
+Fence => Lifted {
+    `{Fence.Code}|{Fence.Info}|{Fence.Rest}`
+}
+
 MarkdownEscapesInline = TestResult
 
 Unit => MarkdownEscapesInline {
@@ -39,7 +65,7 @@ MarkdownRendersFencedCode = TestResult
 Unit => MarkdownRendersFencedCode {
     Markdown("```\ncode line\n```")
         -> Html
-        -> Eq("<pre data-info=\"\"><code>code line\n</code></pre>")
+        -> Eq("<pre data-info=\"\"><button class=\"md-copy\" type=\"button\" onclick=\"navigator.clipboard.writeText(this.nextElementSibling.innerText)\">copy</button><code>code line\n</code></pre>")
         -> TestResult
 }
 

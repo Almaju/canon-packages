@@ -105,6 +105,33 @@ See `examples/markdown-web` for the full triple: nav messages switch the
 page held in the model, and each page is its own imported `.md` file,
 rendered to HTML entirely in Canon with no JavaScript and no bundler.
 
+## Lifting a code block out
+
+`Language * Markdown => Fence` finds the first fenced block whose
+language (the first word of its info string, aliases folded as
+[highlight](https://almaju.github.io/canon-packages/#highlight) folds them) is the one asked, and gives its
+`Code`, its `Info` string and the `Rest` of the document without it,
+so a page can show the code beside its prose. A document without one
+gives empty `Code` and `Info`, and itself as `Rest`.
+
+```canon,run
+Fence * Language * Markdown <- markdown
+
+Unit => Program {
+    Markdown("A step.\n\n```canon\nUnit => Program {\n}\n```\n")
+        -> Fence(Language("canon"))
+        -> Shown
+        -> Print
+    Ok()
+}
+
+Shown = String
+
+Fence => Shown {
+    `{Fence.Code}{Fence.Rest -> Html}`
+}
+```
+
 ## What it renders
 
 The renderer is a practical subset, not a full CommonMark implementation:
@@ -116,7 +143,7 @@ The renderer is a practical subset, not a full CommonMark implementation:
 | `- item` lines | `<ul><li>...</li></ul>` (one level of `  - ` nesting) |
 | `1. item` lines | `<ol><li>...</li></ol>` |
 | `> quote` lines | `<blockquote>...</blockquote>` (consecutive lines joined) |
-| ` ``` ` fenced block | `<pre data-info="…"><code>...</code></pre>` (escaped, no inline pass, colored by the language its fence names) |
+| ` ``` ` fenced block | `<pre data-info="…"><button class="md-copy">copy</button><code>...</code></pre>` (escaped, no inline pass, colored by the language its fence names; the button copies the code, styled by the page) |
 | `**bold**` | `<strong>...</strong>` (inner text formatted) |
 | `*italic*` | `<em>...</em>` (inner text formatted) |
 | `` `code` `` | `<code>...</code>` (contents escaped) |
