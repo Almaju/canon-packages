@@ -1,4 +1,4 @@
-Accordion * Actor * Address * Affixed * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Callout * Canvas * Caption * Carousel * Cell * CheckFailed * CheckPassed * CheckSkipped * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * Failure * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * Hue * Hued * IconButton * ItemList * Labelled * Layout * Least * Lightbox * ListItem * Main * Menu * MenuBar * MenuItem * Meter * Metric * Milestone * More * Most * NavCurrent * NavGroup * NavItem * NumberBox * PageCurrent * PageLink * Pages * Pick * Picked * Picker * PillDone * PillFailed * PillQueued * PillRunning * Popover * Portion * Presence * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Rating * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Skin * Slide * Slider * Spacer * Sparkline * Spinner * Stack * StackTrace * Step * StepActive * StepDone * StepPending * Stepper * Steps * Success * Suggest * Summary * Swatch * Switch * SwitchOn * Tab * Tabs * Tagged * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Trend * Typed * Vacant * Warning <- kit
+Accordion * Actor * Address * Affixed * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Callout * Canvas * Caption * Carousel * Cell * CheckFailed * CheckPassed * CheckSkipped * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * Failure * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * Hue * Hued * IconButton * Invalid * ItemList * Labelled * Layout * Least * Lightbox * ListItem * Main * Menu * MenuBar * MenuItem * Meter * Metric * Milestone * More * Most * NavCurrent * NavGroup * NavItem * NumberBox * PageCurrent * PageLink * Pages * Pick * Picked * Picker * PillDone * PillFailed * PillQueued * PillRunning * Popover * Portion * Presence * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Rating * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Skin * Slide * Slider * Spacer * Sparkline * Spinner * Stack * StackTrace * Step * StepActive * StepDone * StepPending * Stepper * Steps * Success * Suggest * Summary * Swatch * Switch * SwitchOn * Tab * Tabs * Tagged * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Trend * Typed * Vacant * Warning <- kit
 
 Choice = Html
 
@@ -123,7 +123,7 @@ Overlay => Floating {
 }
 
 Model => Html {
-    Html(`{Theme()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}h2{{margin:0;font-size:1.25rem}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
+    Html(`{Theme()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}h2{{margin:0;font-size:1.75rem;letter-spacing:-.02em}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
         Layout(`{
             Sidebar(`{Brand(`{Avatar("K")}kit`)}{Caption("Actions and inputs") -> NavGroup}{
                 Model.Shown -> NavRow(Label("Buttons") * Target("buttons"))
@@ -143,7 +143,7 @@ Model => Html {
                 Model.Shown -> NavRow(Label("Code and files") * Target("code"))
             }{Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))}`)
         }{
-            Main(`{AppBar(`kit{Tagged("0.9.0")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
+            Main(`{AppBar(`kit{Tagged("0.10.0")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
                 BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
                     Model.Shown -> Thumb(Label("Forms") * Target("forms"))
                 }{Model.Shown -> Thumb(Label("Data") * Target("data"))}{
@@ -552,6 +552,13 @@ Model => Pane {
                             * Msg("Type:") -> NumberBox(Least(1) * Most(50) * Step(1) * Typed("5"))
                         )
                 }{
+                    Caption("Email")
+                        -> Invalid(
+                            Summary("An email needs an @")
+                            * Caption("ada@example.com")
+                                -> TextBox(Msg("Type:") * Typed("ada.example.com"))
+                        )
+                }{
                     Caption("Your rating")
                         -> Labelled(
                             Summary("A Rating sends the star pressed")
@@ -583,9 +590,11 @@ Model => Pane {
                     Row(`{Msg("Noop") -> Secondary("Back")}{Spacer()}{Msg("Noop") -> Ghost("Skip")}{
                         Msg("Noop") -> Primary("Next")
                     }`)
-                }<p>A <code>Stack</code> piles:</p>{Stack(`{Banner("First")}{Banner("Second")}`)}{
-                    Footer("A Footer ends the page.")
-                }`)
+                }<p>A <code>Stack</code> piles:</p>{
+                    Stack(`{Caption("First") -> Tile("<p>A Tile.</p>")}{
+                        Caption("Second") -> Tile("<p>A Tile.</p>")
+                    }`)
+                }{Footer("A Footer ends the page.")}`)
             }{
                 Aside(`{
                     Caption("An Aside")
@@ -639,13 +648,13 @@ Model => Pane {
         }
         * "over" {
             Canvas(`<h2>Over the page</h2>{
-                Row(`{Caption("Dawn") -> Thumbnail(Address("dawn.svg") * Msg("Over:zoom"))}{
-                    Msg("Over:dialog") -> Secondary("Open a dialog")
-                }{Msg("Over:toast") -> Secondary("Show a toast")}{
-                    Msg("Over:sheet") -> Secondary("Open a sheet")
-                }{Msg("Over:drawer") -> Secondary("Open a bottom sheet")}{
-                    Msg("Over:commands") -> Secondary(`Commands {Shortcut("K")}`)
-                }`)
+                Caption("Dawn") -> Thumbnail(Address("dawn.svg") * Msg("Over:zoom"))
+            }{
+                Row(`{Msg("Over:dialog") -> Secondary("Open a dialog")}{
+                    Msg("Over:toast") -> Secondary("Show a toast")
+                }{Msg("Over:sheet") -> Secondary("Open a sheet")}{
+                    Msg("Over:drawer") -> Secondary("Open a bottom sheet")
+                }{Msg("Over:commands") -> Secondary(`Commands {Shortcut("K")}`)}`)
             }{
                 Row(`{
                     Caption("A Popover")
@@ -749,6 +758,8 @@ Model => Pane {
                 Row(`{Msg("Noop") -> Primary("Primary")}{Msg("Noop") -> Secondary("Secondary")}{
                     Msg("Noop") -> Ghost("Ghost")
                 }{Msg("Noop") -> Danger("Danger")}`)
+            }{
+                Row(`{Primary("Disabled")}{Secondary(`{Spinner()} Saving`)}<span>A button with no message is disabled; a Spinner in it says it is busy.</span>`)
             }{
                 Row(`{
                     Caption("A Tooltip, shown on hover")

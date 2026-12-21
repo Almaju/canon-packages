@@ -7,3 +7,7 @@ Address * String => Primary {
 Msg * String => Primary {
     Html(`<button class="kit-button kit-button-primary" data-msg="{Msg}">{String}</button>`)
 }
+
+String => Primary {
+    Html(`<button class="kit-button kit-button-primary" disabled>{String}</button>`)
+}

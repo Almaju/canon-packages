@@ -39,13 +39,14 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Aside`, `Beside` | content | a pane right of the canvas, under it on a phone: beside `Main` in the `Layout`, or beside the `Canvas` inside a `Beside` to keep the `AppBar` across both |
 | `BottomBar`, `BottomItem`, `BottomCurrent` | content; `Msg` and a label; a label | the navigation at the bottom of a phone, hidden on a wider screen |
 | `Stack`, `Row`, `Grid`, `Spacer` | content; content; content; nothing | content piled, lined up, or in as many columns as fit; a gap that pushes the rest of a row or bar to the end |
-| `Primary`, `Secondary`, `Ghost`, `Danger` | `Msg` and a label | a button, in four weights |
+| `Primary`, `Secondary`, `Ghost`, `Danger` | `Msg` and a label, or a label alone | a button, in four weights; with no `Msg` it is disabled (put a `Spinner` in its label while a request runs) |
 | `Tile`, `Fold` | `Caption` and content | a card under its caption; content folded under it |
 | `Avatar`, `Rule` | content; nothing | initials in a circle; a line between two parts |
 | `ButtonGroup`, `IconButton`, `Toggle`, `ToggleOn` | content; `Caption * Msg` and content; `Msg` and a label | buttons joined in one bar; a square button named by its caption; a button that stays pressed |
 | `Form`, `Fill`, `Memo`, `Submit` | `Address` and content; `Caption * Named * Typed`; the same; a label, or `Named * Typed` and a label | a form that posts its named fields to an address as `text/plain` (`name=value` per line), for a page a server renders: a line, several lines, the button that sends, and a button that sends its own value |
 | `Anchor`, `Shortcut` | `Address` and content; content | a link in the text; a key to press |
 | `Labelled` | `Caption * Summary` and a control | a control under its label and over its hint |
+| `Invalid` | `Caption * Summary` and a control | a `Labelled` in error: the hint, in red, says what is wrong |
 | `TextBox`, `TextArea`, `DateBox` | `Caption * Msg * Typed`; the same; `Msg * Typed` | a line, several lines, a day: each sends `Msg` + its value on change, `Caption` being the placeholder |
 | `Affixed`, `Suggest`, `NumberBox` | content; `Caption * Msg * Typed` and `Pick`s; `Least * Most * Msg * Step * Typed` | a field with text or an icon beside it (what isn't the input is an affix); a line that offers the `Pick`s as you type; a number between two bounds: each sends `Msg` + its value |
 | `Picker`, `Pick`, `Picked` | `Msg` and options; `Caption` | a select that sends `Msg` + the option picked; an option, and the one shown |

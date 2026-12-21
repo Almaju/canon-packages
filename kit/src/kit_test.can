@@ -154,6 +154,14 @@ Unit => ButtonHasNoEdgeInsideItsShadow {
         -> TestResult
 }
 
+ButtonWithoutAMessageIsDisabled = TestResult
+
+Unit => ButtonWithoutAMessageIsDisabled {
+    Primary("Save")
+        -> Eq("<button class=\"kit-button kit-button-primary\" disabled>Save</button>")
+        -> TestResult
+}
+
 CalendarLaysAMonthOnSevenColumns = TestResult
 
 Unit => CalendarLaysAMonthOnSevenColumns {
@@ -267,6 +275,14 @@ Unit => CurrentTabIsTheOneShown {
         -> TestResult
 }
 
+DangerIsTintedNotSolid = TestResult
+
+Unit => DangerIsTintedNotSolid {
+    Theme()
+        -> Contains(":root .kit-button-danger{background:color-mix(in srgb,var(--kit-red) 14%,var(--kit-bg));color:var(--kit-red)")
+        -> TestResult
+}
+
 DangerWarnsBeforeAPress = TestResult
 
 Unit => DangerWarnsBeforeAPress {
@@ -334,6 +350,14 @@ Unit => DayPickedIsTheDayChosen {
         -> TestResult
 }
 
+DiagramNodeRestsOnAShadow = TestResult
+
+Unit => DiagramNodeRestsOnAShadow {
+    Theme()
+        -> Contains(".kit-flow-node{padding:.5rem 1rem;border-radius:.5rem;background:var(--kit-bg);box-shadow:var(--kit-shadow)")
+        -> TestResult
+}
+
 DialogAsksOverThePage = TestResult
 
 Unit => DialogAsksOverThePage {
@@ -358,6 +382,14 @@ Unit => DonutIsARingFilledToAPercent {
     Caption("62%")
         -> Donut(Portion(62))
         -> Eq("<div class=\"kit-donut\" style=\"--kit-portion:62\"><span>62%</span></div>")
+        -> TestResult
+}
+
+EveryControlShowsItsFocus = TestResult
+
+Unit => EveryControlShowsItsFocus {
+    Theme()
+        -> Contains("[class*='kit-']:is(a,button,input,select,textarea,summary):focus-visible")
         -> TestResult
 }
 
@@ -527,6 +559,15 @@ Unit => IconButtonIsNamedByItsCaption {
     Caption("Close")
         -> IconButton(Msg("Shut") * "x")
         -> Eq("<button class=\"kit-button kit-button-icon\" title=\"Close\" aria-label=\"Close\" data-msg=\"Shut\">x</button>")
+        -> TestResult
+}
+
+InvalidFieldSaysWhatIsWrong = TestResult
+
+Unit => InvalidFieldSaysWhatIsWrong {
+    Caption("Email")
+        -> Invalid(Summary("Needs an @") * "<input>")
+        -> Eq("<label class=\"kit-field kit-field-invalid\"><span>Email</span><input><small>Needs an @</small></label>")
         -> TestResult
 }
 
