@@ -978,6 +978,14 @@ Unit => ProgressFillsToItsPercent {
         -> TestResult
 }
 
+ProgressStaysThinInAColumn = TestResult
+
+Unit => ProgressStaysThinInAColumn {
+    Theme()
+        -> Contains(".kit-progress{flex:1;height:.4rem;max-height:.4rem;")
+        -> TestResult
+}
+
 PropertyPairsANameAndItsValue = TestResult
 
 Unit => PropertyPairsANameAndItsValue {
@@ -1441,6 +1449,22 @@ Unit => TimelineListsMilestones {
         -> Milestone(Summary("2 min ago"))
         -> Timeline
         -> Eq("<ol class=\"kit-timeline\"><li class=\"kit-milestone\"><b>Merged</b><small>2 min ago</small></li></ol>")
+        -> TestResult
+}
+
+TitlesAndButtonsStandOutFromText = TestResult
+
+Unit => TitlesAndButtonsStandOutFromText {
+    Theme()
+        -> Contains("--kit-fg:light-dark(#1f1e1d,#c3c0b7);--kit-strong:light-dark(#141413,#faf9f5)")
+        -> And(
+            Theme()
+                -> Contains(".kit-layout :is(h1,h2,h3,h4),.kit-prose :is(h1,h2,h3,h4){color:var(--kit-strong)}")
+        )
+        -> And(
+            Theme()
+                -> Contains("background:var(--kit-bg);color:var(--kit-strong);box-shadow:var(--kit-shadow)")
+        )
         -> TestResult
 }
 
