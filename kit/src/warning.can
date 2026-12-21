@@ -1,5 +1,0 @@
-Warning = Html
-
-String => Warning {
-    Html(`<div class="kit-banner kit-warning">{String}</div>`)
-}

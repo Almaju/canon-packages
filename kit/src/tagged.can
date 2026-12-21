@@ -1,5 +1,0 @@
-Tagged = Html
-
-String => Tagged {
-    Html(`<span class="kit-tag">{String}</span>`)
-}

@@ -1,0 +1,5 @@
+Pill = Html
+
+Caption * Hue => Pill {
+    Html(`<span class="kit-pill kit-hue-{Hue -> Escaped}">{Caption -> Escaped}</span>`)
+}

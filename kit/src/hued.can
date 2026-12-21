@@ -1,7 +1,0 @@
-Hue = String
-
-Hued = Html
-
-Caption * Hue => Hued {
-    Html(`<span class="kit-tag kit-hued kit-hue-{Hue -> Escaped}">{Caption -> Escaped}</span>`)
-}
