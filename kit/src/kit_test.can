@@ -976,6 +976,14 @@ Unit => PillShowsAStateInAHue {
         -> TestResult
 }
 
+PopoverClosesOnAClickOutside = TestResult
+
+Unit => PopoverClosesOnAClickOutside {
+    Theme()
+        -> Contains(".kit-popover[open]>summary::before,.kit-more[open]>summary::before{content:'';position:fixed;inset:0;z-index:4;cursor:default}")
+        -> TestResult
+}
+
 PopoverOpensUnderItsButton = TestResult
 
 Unit => PopoverOpensUnderItsButton {
@@ -1493,7 +1501,7 @@ ThemeLayersPageCanvasAndCards = TestResult
 
 Unit => ThemeLayersPageCanvasAndCards {
     Theme()
-        -> Contains(".kit-layout>.kit-main{position:relative;z-index:1;margin:.5rem;border-radius:.9rem;box-shadow:0 0 0 1px")
+        -> Contains(".kit-layout>.kit-main{position:relative;margin:.5rem;border-radius:.9rem;box-shadow:0 0 0 1px")
         -> And(Theme() -> Contains("--kit-canvas:light-dark(#f4f2eb,#201f1d)"))
         -> TestResult
 }
