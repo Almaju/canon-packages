@@ -1,0 +1,14 @@
+Tail = String
+
+Separator * String => Tail {
+    String
+        -> Substring(
+            Separator
+                -> SplitAt(String)
+                -> Sum(Separator -> Length)
+                -> From
+            * String
+                -> Length
+                -> To
+        )
+}
