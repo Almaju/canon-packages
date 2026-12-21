@@ -129,7 +129,7 @@ BottomSheetRisesFromTheBottom = TestResult
 Unit => BottomSheetRisesFromTheBottom {
     Caption("Share")
         -> BottomSheet(Msg("Shut") * "<p>Copy the link.</p>")
-        -> Eq("<div class=\"kit-sheet kit-sheet-bottom\"><button class=\"kit-sheet-shade\" data-msg=\"Shut\" aria-label=\"Close\" tabindex=\"-1\"></button><div role=\"dialog\"><div class=\"kit-dialog-head\">Share<button data-msg=\"Shut\">&#215;</button></div><p>Copy the link.</p></div></div>")
+        -> Eq("<div class=\"kit-sheet kit-sheet-bottom\" data-msg-escape=\"Shut\"><button class=\"kit-sheet-shade\" data-msg=\"Shut\" aria-label=\"Close\" tabindex=\"-1\"></button><div role=\"dialog\"><div class=\"kit-dialog-head\">Share<button data-msg=\"Shut\">&#215;</button></div><p>Copy the link.</p></div></div>")
         -> TestResult
 }
 
@@ -301,7 +301,7 @@ Unit => CommandsListWhatCanBeDone {
             Msg("Shut")
             * `{Caption("New file") -> MenuItem(Msg("New") * Summary("Ctrl N"))}`
         )
-        -> Eq("<div class=\"kit-dialog kit-commands\"><button class=\"kit-sheet-shade\" data-msg=\"Shut\" aria-label=\"Close\" tabindex=\"-1\"></button><div role=\"dialog\"><div class=\"kit-commands-head\"><input class=\"kit-input\" placeholder=\"Search\"><button data-msg=\"Shut\">esc</button></div><div class=\"kit-commands-list\"><button class=\"kit-menu-item\" type=\"button\" data-msg=\"New\"><b>New file</b><small>Ctrl N</small></button></div></div></div>")
+        -> Eq("<div class=\"kit-dialog kit-commands\" data-msg-escape=\"Shut\"><button class=\"kit-sheet-shade\" data-msg=\"Shut\" aria-label=\"Close\" tabindex=\"-1\"></button><div role=\"dialog\"><div class=\"kit-commands-head\"><input class=\"kit-input\" placeholder=\"Search\"><button data-msg=\"Shut\">esc</button></div><div class=\"kit-commands-list\"><button class=\"kit-menu-item\" type=\"button\" data-msg=\"New\"><b>New file</b><small>Ctrl N</small></button></div></div></div>")
         -> TestResult
 }
 
@@ -416,7 +416,7 @@ Unit => DialogAsksOverThePage {
             Msg("Close")
             * `<p>The file goes for good.</p>{Msg("Delete") -> Danger("Delete")}`
         )
-        -> Eq("<div class=\"kit-dialog\"><button class=\"kit-sheet-shade\" data-msg=\"Close\" aria-label=\"Close\" tabindex=\"-1\"></button><div role=\"dialog\"><div class=\"kit-dialog-head\">Sure?<button data-msg=\"Close\">&#215;</button></div><p>The file goes for good.</p><button class=\"kit-button kit-button-danger\" data-msg=\"Delete\">Delete</button></div></div>")
+        -> Eq("<div class=\"kit-dialog\" data-msg-escape=\"Close\"><button class=\"kit-sheet-shade\" data-msg=\"Close\" aria-label=\"Close\" tabindex=\"-1\"></button><div role=\"dialog\"><div class=\"kit-dialog-head\">Sure?<button data-msg=\"Close\">&#215;</button></div><p>The file goes for good.</p><button class=\"kit-button kit-button-danger\" data-msg=\"Delete\">Delete</button></div></div>")
         -> TestResult
 }
 
@@ -426,6 +426,15 @@ Unit => DiffMarksAddedAndRemovedLines {
     Caption("a.can")
         -> Diff(`{DiffKept("x")}{DiffRemoved("a < b")}{DiffAdded("a > b")}`)
         -> Eq("<div class=\"kit-diff\"><div class=\"kit-diff-name\">a.can</div><pre><span class=\"kit-diff-kept\">x</span><span class=\"kit-diff-removed\">a &lt; b</span><span class=\"kit-diff-added\">a &gt; b</span></pre></div>")
+        -> TestResult
+}
+
+DockedOpensBesideTheMainColumn = TestResult
+
+Unit => DockedOpensBesideTheMainColumn {
+    Address("/inbox")
+        -> Docked(Caption("Thread") * "<p>The messages.</p>")
+        -> Eq("<aside class=\"kit-docked\"><div class=\"kit-dialog-head\">Thread<a href=\"/inbox\" aria-label=\"Close\">&#215;</a></div><div class=\"kit-docked-body\"><p>The messages.</p></div></aside>")
         -> TestResult
 }
 
@@ -819,6 +828,15 @@ Unit => NavCurrentIsWhereYouAre {
         -> TestResult
 }
 
+NavFoldHidesItsEntriesUntilOpened = TestResult
+
+Unit => NavFoldHidesItsEntriesUntilOpened {
+    Caption("Paused")
+        -> NavFold("x")
+        -> Eq("<details class=\"kit-nav-fold\"><summary class=\"kit-nav-group\">Paused</summary>x</details>")
+        -> TestResult
+}
+
 NavGroupNamesAPartOfTheSidebar = TestResult
 
 Unit => NavGroupNamesAPartOfTheSidebar {
@@ -940,6 +958,15 @@ Unit => PickedIsTheOptionShown {
         -> TestResult
 }
 
+PickerInAFormPostsOnChange = TestResult
+
+Unit => PickerInAFormPostsOnChange {
+    Named("t")
+        -> Picker(`{"Dark" -> Choose(Typed("dark"))}{"Light" -> Chosen(Typed("light"))}`)
+        -> Eq("<select class=\"kit-input kit-picker\" name=\"t\" onchange=\"this.form.requestSubmit()\"><option value=\"dark\">Dark</option><option value=\"light\" selected>Light</option></select>")
+        -> TestResult
+}
+
 PickerSendsTheOptionPicked = TestResult
 
 Unit => PickerSendsTheOptionPicked {
@@ -980,6 +1007,15 @@ PopoverPastASpacerOpensInward = TestResult
 Unit => PopoverPastASpacerOpensInward {
     Theme()
         -> Contains(".kit-spacer~.kit-popover>.kit-popover-body{left:auto;right:0}")
+        -> TestResult
+}
+
+PreferencesPutsARailBesideItsPanes = TestResult
+
+Unit => PreferencesPutsARailBesideItsPanes {
+    Address("/")
+        -> Preferences(Caption("Settings") * Rail("<a>General</a>") * "<p>Body</p>")
+        -> Eq("<div class=\"kit-dialog kit-preferences\"><a class=\"kit-sheet-shade\" href=\"/\" aria-label=\"Close\"></a><div role=\"dialog\"><div class=\"kit-dialog-head\">Settings<a href=\"/\" aria-label=\"Close\">&#215;</a></div><div class=\"kit-preferences-body\"><nav><a>General</a></nav><div><p>Body</p></div></div></div></div>")
         -> TestResult
 }
 
@@ -1069,6 +1105,15 @@ Unit => RadioSendsItsMsg {
         -> TestResult
 }
 
+RadioSubmitsItsValue = TestResult
+
+Unit => RadioSubmitsItsValue {
+    Named("t")
+        -> Radio("Paused" * Typed("pause"))
+        -> Eq("<button class=\"kit-radio\" role=\"radio\" aria-checked=\"false\" name=\"t\" value=\"pause\">Paused</button>")
+        -> TestResult
+}
+
 RadiosGroupOneChoice = TestResult
 
 Unit => RadiosGroupOneChoice {
@@ -1148,12 +1193,21 @@ Unit => SequenceSetsItsLanes {
         -> TestResult
 }
 
+SettingPutsItsControlOnTheRight = TestResult
+
+Unit => SettingPutsItsControlOnTheRight {
+    Caption("Theme")
+        -> Setting(Summary("How the app looks") * "<select></select>")
+        -> Eq("<div class=\"kit-setting\"><div><span>Theme</span><small>How the app looks</small></div><div><select></select></div></div>")
+        -> TestResult
+}
+
 SheetSlidesInFromTheSide = TestResult
 
 Unit => SheetSlidesInFromTheSide {
     Caption("Edit")
         -> Sheet(Msg("Shut") * "<p>The form.</p>")
-        -> Eq("<div class=\"kit-sheet\"><button class=\"kit-sheet-shade\" data-msg=\"Shut\" aria-label=\"Close\" tabindex=\"-1\"></button><div role=\"dialog\"><div class=\"kit-dialog-head\">Edit<button data-msg=\"Shut\">&#215;</button></div><p>The form.</p></div></div>")
+        -> Eq("<div class=\"kit-sheet\" data-msg-escape=\"Shut\"><button class=\"kit-sheet-shade\" data-msg=\"Shut\" aria-label=\"Close\" tabindex=\"-1\"></button><div role=\"dialog\"><div class=\"kit-dialog-head\">Edit<button data-msg=\"Shut\">&#215;</button></div><p>The form.</p></div></div>")
         -> TestResult
 }
 

@@ -11,7 +11,7 @@ Every element, live: [the demo](https://almaju.github.io/canon-packages/chat/dem
 ```canon,run
 AssistantMessage * Composer * Hint * Messages * Thread * UserMessage <- chat
 
-Unit => Program {
+Unit => Run {
     Thread(`{Messages(`{Escaped("Hi <there>") -> UserMessage}{AssistantMessage("<p>Hello!</p>")}`)}{
         Hint("Ask anything") -> Composer(Msg("Send:"))
     }`)
@@ -65,12 +65,13 @@ two are made to be used together: put `kit`'s `Theme()` beside
 | `Checkpoint` | `Msg` and a label | a line across the thread whose button goes back to that point |
 | `Queue`, `Queued` | content; `Msg` and content | messages written during a run, above the composer, each with its cross |
 | `Subagent`, `Author` | `Detail * Name` and content; `Detail * Name` | another agent's work, folded under its name and state; who wrote a message |
+| `ThreadLink` | `Link * Title * Detail` and a status | a small link to another thread inside a message, with a card on hover or focus: the status, the title and a line such as what it waits for |
 | `Quote`, `Quoted`, `Mention` | content; `Msg` and content; content | a passage cited in a message; the same waiting in the `Tray`, with its cross; a name in the text |
 | `Reactions`, `Reaction`, `Reacted` | content; `Msg` and a label | emoji counts under a message, the ones already given outlined; given a `Link`, `Reactions` is a form and `Label * Name` makes each a button that posts its label |
 | `Inset` | content | a composer, reactions or a question placed inside a page that is not a chat: no fade, no shadow, the width of what holds it |
 | `Stats`, `Stat` | content; `Detail * Name` | what a reply cost: tokens, seconds |
 | `Speak`, `Feedback` | `Label`; `Hint * Msg` | an action that reads the message above aloud; a field that sends what was wrong |
-| `ToBottom` | `Label` | last in `Messages`: an arrow back to the latest message, shown once the thread is scrolled up |
+| `ToBottom` | `Label` | last in `Messages`: an arrow held at the foot of the thread, above the composer, that slides back to the latest message; shown once the thread is scrolled up, hidden while it does not scroll (always shown where the browser lacks scroll-driven animations) |
 | `Voice` | `Label * Msg` | voice mode: an orb over the page, a status, a button that leaves |
 | `Launcher`, `Popup` | `Label * Msg`; `Msg * Title` and content | a round button at the bottom right of any page, and the chat it opens over it; neither needs a `Shell` |
 | `Welcome`, `Suggestions`, `Suggestion` | content; content; `Msg` and a label | an empty thread and its ready-made questions |
@@ -90,7 +91,7 @@ with `data-every` (`Load` and `Every` of the `ui` package) until it
 is whole. `Copy` and `CodeBlock` copy through the browser's clipboard;
 `Speak` reads through its speech synthesis and `ToBottom` hides at the
 bottom where the browser has scroll-driven animations (elsewhere it
-is not shown).
+stays shown).
 `CodeBlock` colors its code with the `highlight` package: add it
 beside this one, and put its `Palette()` after `Stylesheet()`.
 `Dictate` only sends its `Msg`, recording is the page's. `demo/` is

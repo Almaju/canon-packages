@@ -20,6 +20,8 @@ Fence = Int
 
 Found = List<Token>
 
+HashRun = Int
+
 Hashes = Int
 
 Input = String
@@ -55,8 +57,6 @@ Reach = Int
 Remark = Kind
 
 Rest = Int
-
-Run = Int
 
 Scan = Found * Input * Line * Position
 
@@ -161,12 +161,19 @@ Raw => Fence {
     Ahead(0) -> Peek(Raw.Cursor) -> Code -> (
         * 0 { Raw.Cursor.Position -> Difference(1) -> Fence }
         * 34 {
-            Ahead(1) -> Peek(Raw.Cursor) -> Cursor -> Run -> Ge(Raw.Hashes) -> (
+            Ahead(1) -> Peek(Raw.Cursor) -> Cursor -> HashRun -> Ge(Raw.Hashes) -> (
                 * False { Raw -> Raw(Ahead(1) -> Peek(Raw.Cursor) -> Cursor) -> Fence }
                 * True { Raw.Cursor.Position -> Sum(Raw.Hashes.Int) -> Fence }
             )
         }
         * Int { Raw -> Raw(Ahead(1) -> Peek(Raw.Cursor) -> Cursor) -> Fence }
+    )
+}
+
+Cursor => HashRun {
+    Ahead(0) -> Peek(Cursor) -> Code -> (
+        * 35 { Ahead(1) -> Peek(Cursor) -> Cursor -> HashRun -> Sum(1) -> HashRun }
+        * Int { HashRun(0) }
     )
 }
 
@@ -299,9 +306,9 @@ Letter => Next {
                 -> Lexed(Literal() -> Kind)
         }
         * 35 {
-            Ahead(1) -> Peek(Letter.Cursor) -> Cursor -> Run -> (
-                * Run {
-                    Run -> Sum(1) -> Ahead -> Peek(Letter.Cursor) -> Code -> Eq(34) -> (
+            Ahead(1) -> Peek(Letter.Cursor) -> Cursor -> HashRun -> (
+                * HashRun {
+                    HashRun -> Sum(1) -> Ahead -> Peek(Letter.Cursor) -> Code -> Eq(34) -> (
                         * False {
                             Ahead(2)
                                 -> Peek(Letter.Cursor)
@@ -311,12 +318,12 @@ Letter => Next {
                                 -> Lexed(Identifier() -> Kind)
                         }
                         * True {
-                            Run
+                            HashRun
                                 -> Sum(2)
                                 -> Ahead
                                 -> Peek(Letter.Cursor)
                                 -> Cursor
-                                -> Raw(Run -> Hashes)
+                                -> Raw(HashRun -> Hashes)
                                 -> Fence
                                 -> End
                                 -> Lexed(Literal() -> Kind)
@@ -434,13 +441,6 @@ Cursor => Rest {
     Ahead(0) -> Peek(Cursor) -> Code -> (
         * 0 + 10 { Cursor.Position -> Difference(1) -> Rest }
         * Int { Ahead(1) -> Peek(Cursor) -> Cursor -> Rest }
-    )
-}
-
-Cursor => Run {
-    Ahead(0) -> Peek(Cursor) -> Code -> (
-        * 35 { Ahead(1) -> Peek(Cursor) -> Cursor -> Run -> Sum(1) -> Run }
-        * Int { Run(0) }
     )
 }
 

@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Styled <- ansi
 
-Unit => Program {
+Unit => Run {
     "ok"
         -> Styled(Green())
         -> Print

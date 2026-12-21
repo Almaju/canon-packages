@@ -1,0 +1,27 @@
+PressedFindsAHeldKey = TestResult
+
+PressedIgnoresAKeyNotHeld = TestResult
+
+StageAsksForFrames = TestResult
+
+Unit => PressedFindsAHeldKey {
+    Elapsed(16)
+        -> Frame(List("ArrowLeft" * "Space") -> Held)
+        -> Pressed("Space")
+        -> TestResult
+}
+
+Unit => PressedIgnoresAKeyNotHeld {
+    Elapsed(16)
+        -> Frame(List("ArrowLeft") -> Held)
+        -> Pressed("Arrow")
+        -> Not
+        -> TestResult
+}
+
+Unit => StageAsksForFrames {
+    <circle r="4"/>
+        -> Stage(Height(180) * Width(320))
+        -> Eq("<svg viewBox=\"0 0 320 180\" data-msg-frame=\"frame\" style=\"display:block;width:100%;height:100vh\"><circle r=\"4\"/></svg>")
+        -> TestResult
+}

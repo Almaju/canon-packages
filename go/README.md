@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Label * Token * Tokens <- go
 
-Unit => Program {
+Unit => Run {
     Tokens("x := a / 2 // half\ns := `raw // not a comment`")
         -> Folded(
             0
