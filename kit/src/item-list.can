@@ -1,0 +1,5 @@
+ItemList = Html
+
+String => ItemList {
+    Html(`<div class="kit-items">{String}</div>`)
+}

@@ -8,16 +8,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-rm -rf _site site/deps
-.github/deps.sh site site
+rm -rf _site
 
 for dir in */; do
     pkg=${dir%/}
     [ -f "$pkg/README.md" ] && [ "$pkg" != site ] || continue
     mkdir -p "_site/$pkg"
     if [ -d "$pkg/src" ]; then
-        rm -rf "$pkg/deps"
-        .github/deps.sh "$pkg" "$pkg"
         canon doc "$pkg" >/dev/null
         cp -R "$pkg/build/doc" "_site/$pkg/api"
         # The interface its component exports, for a host not in Canon:
@@ -28,7 +25,7 @@ for dir in */; do
             on && $0 == "}" { on = 0; next }
             on { sub(/^  /, ""); print }
         ' "$pkg/build/$pkg.wit" > "_site/$pkg/interface.wit"
-        rm -rf "$pkg/build" "$pkg/deps"
+        rm -rf "$pkg/build"
         # One site, not two: every reference page leads back to its
         # package page, and installs the way this repository does.
         find "_site/$pkg/api" -name '*.html' -exec sed -i \
@@ -39,13 +36,12 @@ for dir in */; do
     # The first example, run the way .github/check.sh runs it.
     if [ "$(grep -m1 '^```canon' "$pkg/README.md")" = '```canon,run' ]; then
         project=$(mktemp -d)
-        dep="$project/deps/almaju/$pkg@0.0.0"
-        mkdir -p "$project/src" "$dep"
+        dep="$project/src/$pkg@0.0.0"
+        mkdir -p "$dep"
         [ -d "$pkg/src" ] && cp -R "$pkg/src/." "$dep/" && rm -f "$dep"/*_test.can
         for extra in wit components; do
             [ -d "$pkg/$extra" ] && cp -R "$pkg/$extra" "$dep/"
         done
-        .github/deps.sh "$pkg" "$project"
         awk '/^```canon/ { n++; next } n == 1 && /^```$/ { exit } n == 1' "$pkg/README.md" > "$project/src/main.can"
         (cd "$project" && canon run .) > "_site/$pkg/output.txt"
         rm -rf "$project"
@@ -58,12 +54,22 @@ for wit in */wit/*.wit; do
     [ -d "$pkg/components" ] && [ -d "_site/$pkg" ] && cp "$wit" "_site/$pkg/interface.wit"
 done
 
-# A package's demo, a web app of the package, under <name>/demo/.
+# A package's demo, a web app of the package, under <name>/demo/: each
+# package of this repository it imports, as this commit holds it, beside
+# its sources at the package's version.
 for demo in */demo; do
     pkg=${demo%/demo}
-    rm -rf "$demo/deps"
-    .github/deps.sh "$demo" "$demo"
+    for dep in $(grep -rhoE '<- [a-z0-9-]+' "$demo/src" --include='*.can' | cut -c4- | sort -u); do
+        [ -d "$dep/src" ] || continue
+        copy="$demo/src/$dep@$(cat "$dep/VERSION")"
+        cp -R "$dep/src" "$copy"
+        rm -f "$copy"/*_test.can
+        for extra in wit components; do
+            [ -d "$dep/$extra" ] && cp -R "$dep/$extra" "$copy/"
+        done
+    done
     canon build "$demo" >/dev/null
+    rm -rf "$demo"/src/*@*/
     mv "$demo/build" "_site/$demo"
     [ -d "$demo/assets" ] && cp "$demo"/assets/* "_site/$demo/"
 done

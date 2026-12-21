@@ -1,0 +1,5 @@
+Rule = Html
+
+Unit => Rule {
+    <hr class="kit-rule">
+}

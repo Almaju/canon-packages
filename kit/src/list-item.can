@@ -1,0 +1,5 @@
+ListItem = Html
+
+Caption * String * Summary => ListItem {
+    Html(`<div class="kit-item"><div><b>{Caption -> Escaped}</b><small>{Summary -> Escaped}</small></div>{String}</div>`)
+}

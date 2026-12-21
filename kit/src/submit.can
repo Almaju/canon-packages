@@ -1,0 +1,9 @@
+Submit = Html
+
+Named * String * Typed => Submit {
+    Html(`<button class="kit-button" name="{Named -> Escaped}" value="{Typed -> Escaped}">{String}</button>`)
+}
+
+String => Submit {
+    Html(`<button class="kit-button kit-button-primary">{String}</button>`)
+}

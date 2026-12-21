@@ -1,0 +1,5 @@
+CurrentCrumb = Html
+
+String => CurrentCrumb {
+    Html(`<b class="kit-crumb">{String}</b>`)
+}

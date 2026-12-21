@@ -1,5 +1,0 @@
-Timeline = Html
-
-String => Timeline {
-    Html(`<ol class="chat-timeline">{String}</ol>`)
-}

@@ -1,0 +1,5 @@
+DataRow = Html
+
+String => DataRow {
+    Html(`<tr>{String}</tr>`)
+}

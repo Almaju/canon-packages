@@ -1,0 +1,5 @@
+CurrentTab = Html
+
+String => CurrentTab {
+    Html(`<span class="kit-tab kit-tab-current">{String}</span>`)
+}

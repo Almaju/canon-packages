@@ -1,0 +1,5 @@
+Compare = Html
+
+String => Compare {
+    Html(`<div class="kit-compare">{String}</div>`)
+}

@@ -1,0 +1,9 @@
+Primary = Html
+
+Address * String => Primary {
+    Html(`<a class="kit-button kit-button-primary" href="{Address -> Escaped}">{String}</a>`)
+}
+
+Msg * String => Primary {
+    Html(`<button class="kit-button kit-button-primary" data-msg="{Msg}">{String}</button>`)
+}

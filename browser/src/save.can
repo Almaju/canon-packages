@@ -1,0 +1,7 @@
+Load <- ui
+
+Save = Key<String> * Value<String>
+
+Save => Load {
+    Html(`<div data-save="{Save.Key -> Escaped}" data-value="{Save.Value -> Escaped}"></div>`)
+}

@@ -1,5 +1,0 @@
-Steps = Html
-
-String => Steps {
-    Html(`<ol class="chat-steps">{String}</ol>`)
-}

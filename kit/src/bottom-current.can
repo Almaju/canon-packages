@@ -1,0 +1,5 @@
+BottomCurrent = Html
+
+String => BottomCurrent {
+    Html(`<button class="kit-bottom-item kit-bottom-current" disabled>{String}</button>`)
+}

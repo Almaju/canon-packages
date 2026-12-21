@@ -1,5 +1,0 @@
-ChipOn = Html
-
-Msg * String => ChipOn {
-    Html(`<button class="chat-chip chat-chip-on" data-msg="{Msg}">{String}</button>`)
-}

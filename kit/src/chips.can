@@ -1,0 +1,5 @@
+Chips = Html
+
+String => Chips {
+    Html(`<div class="kit-chips">{String}</div>`)
+}

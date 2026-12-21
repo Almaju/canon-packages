@@ -1,0 +1,5 @@
+Banner = Html
+
+String => Banner {
+    Html(`<div class="kit-banner">{String}</div>`)
+}

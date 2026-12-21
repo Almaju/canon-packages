@@ -1,0 +1,5 @@
+Plain = Html
+
+String => Plain {
+    Html(`<div class="chat-assistant chat-plain">{String}</div>`)
+}

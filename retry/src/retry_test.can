@@ -1,0 +1,47 @@
+RetriedGivesUpWithTheLastError = TestResult
+
+RetriedReturnsTheFirstSuccess = TestResult
+
+Unit => RetriedGivesUpWithTheLastError {
+    Attempts(3)
+        -> Schedule(Milliseconds(1) -> Backoff)
+        -> Retried((Unit) => Result<Int, String> { Err("down") }) -> (
+        * Err<String> => Bool { String -> Eq("down") }
+        * Ok<Retried<Int>> => Bool { False() }
+    ) -> TestResult
+}
+
+RetriedWaitsLongerAfterEachFailure = TestResult
+
+Unit => RetriedReturnsTheFirstSuccess {
+    Attempts(3)
+        -> Schedule(Milliseconds(1) -> Backoff)
+        -> Retried((Unit) => Result<Int, String> { Ok(7) }) -> (
+        * Err<String> => Bool { False() }
+        * Ok<Retried<Int>> => Bool { Retried -> Eq(7) }
+    ) -> TestResult
+}
+
+Started = Mark
+
+Unit => RetriedWaitsLongerAfterEachFailure {
+    Mark()
+        -> Started
+        -> RetriedWaitsLongerAfterEachFailure
+}
+
+Started => RetriedWaitsLongerAfterEachFailure {
+    Attempts(4)
+        -> Schedule(Milliseconds(10) -> Backoff)
+        -> Retried(
+            (Unit) => Result<Int, String> {
+                Mark() -> Difference(Started) -> Ge(25000000) -> (
+                    * False { Err("too early") }
+                    * True { Ok(3) }
+                )
+            }
+        ) -> (
+        * Err<String> => Bool { False() }
+        * Ok<Retried<Int>> => Bool { Retried -> Eq(3) }
+    ) -> TestResult
+}

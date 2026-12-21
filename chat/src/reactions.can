@@ -3,3 +3,9 @@ Reactions = Html
 String => Reactions {
     Html(`<div class="chat-reactions">{String}</div>`)
 }
+
+Link * String => Reactions {
+    Html(`<form class="chat-reactions" method="post" action="{Link -> Escaped}" enctype="text/plain" data-fetch="{
+        Link -> Escaped
+    }">{String}</form>`)
+}

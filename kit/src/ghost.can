@@ -1,0 +1,9 @@
+Ghost = Html
+
+Address * String => Ghost {
+    Html(`<a class="kit-button kit-button-ghost" href="{Address -> Escaped}">{String}</a>`)
+}
+
+Msg * String => Ghost {
+    Html(`<button class="kit-button kit-button-ghost" data-msg="{Msg}">{String}</button>`)
+}

@@ -3,7 +3,6 @@ bindgen/
 _install.toml
 _site/
 sqlite/component/target/
-/*/deps/
-/*/demo/deps/
+/*/demo/src/*@*/
 *.db
 *.db.lock/

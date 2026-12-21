@@ -1,5 +1,0 @@
-More = Html
-
-Label * String => More {
-    Html(`<details class="chat-more"><summary title="{Label -> Escaped}">&#8943;</summary><div class="chat-menu">{String}</div></details>`)
-}

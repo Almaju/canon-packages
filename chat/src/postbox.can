@@ -1,0 +1,9 @@
+Postbox = Html
+
+Hint * Link * Name => Postbox {
+    Html(`<form class="chat-composer" method="post" action="{Link -> Escaped}" enctype="text/plain" data-fetch="{
+        Link -> Escaped
+    }"><textarea id="chat-input" name="{Name -> Escaped}" rows="1" autocomplete="off" placeholder="{
+        Hint -> Escaped
+    }"></textarea><button class="chat-send">&#8593;</button></form>`)
+}

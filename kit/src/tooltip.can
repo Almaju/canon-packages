@@ -1,0 +1,5 @@
+Tooltip = Html
+
+Caption * String => Tooltip {
+    Html(`<span class="kit-tooltip">{String}<span role="tooltip">{Caption -> Escaped}</span></span>`)
+}

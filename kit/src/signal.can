@@ -1,0 +1,20 @@
+Signal = Html
+
+Receiver * Sender * String => Signal {
+    Receiver -> Gt(Sender) -> (
+        * False {
+            Html(`<div class="kit-signal kit-signal-back" style="grid-column:{Receiver}/span {
+                Sender
+                    -> Difference(Receiver)
+                    -> Sum(1)
+            };--kit-span:{Sender -> Difference(Receiver) -> Sum(1)}">{String}</div>`)
+        }
+        * True {
+            Html(`<div class="kit-signal" style="grid-column:{Sender}/span {
+                Receiver
+                    -> Difference(Sender)
+                    -> Sum(1)
+            };--kit-span:{Receiver -> Difference(Sender) -> Sum(1)}">{String}</div>`)
+        }
+    )
+}

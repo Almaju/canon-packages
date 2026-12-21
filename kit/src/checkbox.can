@@ -1,0 +1,5 @@
+Checkbox = Html
+
+Msg * String => Checkbox {
+    Html(`<button class="kit-checkbox" role="checkbox" aria-checked="false" data-msg="{Msg}">{String}</button>`)
+}

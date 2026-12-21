@@ -1,0 +1,5 @@
+CheckFailed = Html
+
+Caption * Summary => CheckFailed {
+    Html(`<li class="kit-check kit-check-failed">{Caption -> Escaped}<pre>{Summary -> Escaped}</pre></li>`)
+}

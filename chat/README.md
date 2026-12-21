@@ -26,6 +26,12 @@ a view pipes its model into them and the buttons send the `Msg` they
 were given. Content is inserted as written: pipe user text through the
 prelude's `Escaped`, and a reply through the `markdown` package.
 
+What is not about a chat lives in the
+[`kit`](https://almaju.github.io/canon-packages/kit/) package: tabs,
+pills, badges, menus, steps, diagrams, diffs, terminals, toasts. The
+two are made to be used together: put `kit`'s `Theme()` beside
+`Stylesheet()` and the chat takes its colours from it.
+
 | Element | Built from | What it is |
 |---|---|---|
 | `Shell` | content | the root: holds the colours (light and dark), the `ThreadList`, the `Thread` and a `Panel` |
@@ -48,47 +54,32 @@ prelude's `Escaped`, and a reply through the `markdown` package.
 | `BranchPicker` | `Branch * Branches * Next * Previous` | `‹ 2 / 3 ›`: each arrow sends its `Msg`, disabled at the ends |
 | `Reasoning` | `Label` and content | thinking, folded under its label |
 | `ToolCall`, `ToolRunning` | `Arguments * Outcome * Tool`; `Arguments * Tool` | a tool's call, folded, escaped; without outcome while it runs |
-| `Steps`, `StepDone`, `StepActive`, `StepPending` | content | a plan and where the run is in it |
 | `Citation`, `Sources`, `Source` | `Index * Link`; `Label` and content; `Detail * Link * Title` | a numbered chip in the text; the folded list of pages it points to |
 | `CodeBlock` | `Code * Language` | code, escaped and colored by its language, under a copy button |
 | `Picture`, `Video`, `Gallery` | `Alt * Link`; `Link`; content | an image, a player, a grid of pictures |
 | `Artifact`, `Panel`, `Frame` | `Detail * Msg * Title`; `Msg * Title` and content; `Link * Title` | a card that opens a document; the pane beside the thread, with its close `Msg`; a sandboxed page inside it |
+| `Postbox`, `Plain` | `Hint * Link * Name`; content | a composer that posts its text to an address as `text/plain` (`name=value`), for a page a server renders, growing with the lines typed; a reply in plain text, its line breaks kept |
 | `Question`, `Choice`, `Recommended`, `Answered` | `Title` and content; `Msg` and a label; the same; content | a question with lettered choices, the one to take outlined, the one taken kept |
-| `SidePanel`, `Tabs`, `Tab`, `CurrentTab` | `Msg * Title` and content; content; `Msg` and a label; content | the pane right of the thread (under it on a phone), with its close `Msg` and its tabs |
-| `Section`, `Property` | `Label` and content; `Detail * Name` | a titled part of a panel; a name and its value on one row |
-| `PillQueued`, `PillRunning`, `PillDone`, `PillFailed` | content | the state of a run, as a pill with its dot |
-| `Banner`, `Warning` | content | a line across the top of the thread; the same, alerting |
-| `Progress`, `Meter` | `Percent`; `Label * Percent` | a bar filled to a percent; the same with its label and number |
-| `Skeleton`, `Spinner`, `Vacant` | nothing; nothing; content | text still loading; work under way; nothing here yet |
-| `Flowchart`, `FlowNode`, `FlowDecision`, `FlowEnd`, `FlowArrow`, `FlowBranches`, `FlowBranch` | content, except `FlowArrow`: `Label` | a flowchart, top to bottom, its branches side by side, drawn without a script |
-| `Sequence`, `Actor`, `Signal` | `Lanes` and content; content; `Destination * Origin` and a label | a sequence diagram: a lane per actor, a signal from lane to lane, dashed when it goes back |
-| `Bars`, `Bar` | content; `Label * Percent` | a bar chart |
+| `SidePanel` | `Msg * Title` and content | the pane right of the thread (under it on a phone), with its close `Msg` |
 | `Approval`, `Approve`, `Deny`, `Approved`, `Denied` | `Detail * Title` and content; `Msg` and a label; the same; content; content | a tool asking before it runs: what it will do, the two buttons, then the line the answer leaves |
 | `Checkpoint` | `Msg` and a label | a line across the thread whose button goes back to that point |
 | `Queue`, `Queued` | content; `Msg` and content | messages written during a run, above the composer, each with its cross |
 | `Subagent`, `Author` | `Detail * Name` and content; `Detail * Name` | another agent's work, folded under its name and state; who wrote a message |
-| `Terminal` | `Code * Outcome` | a command and what it printed, escaped |
-| `Checks`, `CheckPassed`, `CheckFailed`, `CheckSkipped` | `Label` and content; content; `Detail * Name`; content | test results under their summary, a failure with its reason |
-| `StackTrace` | `Detail * Title` | an error, its trace folded under it, escaped |
-| `FileTree`, `TreeFolder`, `TreeFile` | content; `Name` and content; `Msg * Name` | files and folders, a file sending its `Msg` |
-| `Diff`, `DiffAdded`, `DiffRemoved`, `DiffKept` | `Name` and content; a line | a file's changes, line by line, escaped |
-| `Compare`, `Side` | content; `Label` and content | two or more results side by side (stacked on a phone): before and after, one agent and another |
 | `Quote`, `Quoted`, `Mention` | content; `Msg` and content; content | a passage cited in a message; the same waiting in the `Tray`, with its cross; a name in the text |
-| `Menu`, `MenuItem`, `More` | content; `Detail * Msg * Name`; `Label` and content | a list of commands or mentions over the field; the three dots that hide the rarer `Action`s |
-| `Reactions`, `Reaction`, `Reacted` | content; `Msg` and a label | emoji counts under a message, the ones already given outlined |
+| `Reactions`, `Reaction`, `Reacted` | content; `Msg` and a label | emoji counts under a message, the ones already given outlined; given a `Link`, `Reactions` is a form and `Label * Name` makes each a button that posts its label |
+| `Inset` | content | a composer, reactions or a question placed inside a page that is not a chat: no fade, no shadow, the width of what holds it |
 | `Stats`, `Stat` | content; `Detail * Name` | what a reply cost: tokens, seconds |
 | `Speak`, `Feedback` | `Label`; `Hint * Msg` | an action that reads the message above aloud; a field that sends what was wrong |
 | `ToBottom` | `Label` | last in `Messages`: an arrow back to the latest message, shown once the thread is scrolled up |
-| `Breadcrumbs`, `Crumb`, `CurrentCrumb` | content; `Msg` and a label; content | where the thread sits, each level a button |
-| `Chips`, `Chip`, `ChipOn`, `Tagged` | content; `Msg` and a label; the same; content | filters, the active one filled; a small label |
-| `Timeline`, `Milestone` | content; `Detail * Title` | what happened, in order |
-| `Thumbnail`, `Lightbox` | `Alt * Link * Msg` | a picture that sends its `Msg` when pressed; the same picture over the whole page, closed by a press |
 | `Voice` | `Label * Msg` | voice mode: an orb over the page, a status, a button that leaves |
 | `Launcher`, `Popup` | `Label * Msg`; `Msg * Title` and content | a round button at the bottom right of any page, and the chat it opens over it; neither needs a `Shell` |
-| `Toast` | content | a short notice at the top of the page |
 | `Welcome`, `Suggestions`, `Suggestion` | content; content; `Msg` and a label | an empty thread and its ready-made questions |
-| `ThreadGroup`, `ThreadSearch`, `ThreadEntry`, `Renaming`, `Badge` | `Label`; `Hint * Msg`; `Msg * Title` and its tools; `Draft * Msg`; content | a period's heading, a search field, a thread with tools on hover, its title being renamed, a count |
+| `ThreadGroup`, `ThreadSearch`, `ThreadEntry`, `Renaming` | `Label`; `Hint * Msg`; `Msg * Title` and its tools; `Draft * Msg` | a period's heading, a search field, a thread with tools on hover, its title being renamed |
 | `ThreadList`, `NewThread`, `ThreadItem`, `CurrentThread` | content; `Msg` and a label; the same; a label | the other threads: a side column; on a phone a drawer behind a menu button at the top left |
+
+Given `Label * Name` in place of a `Msg`, `Choice` and `Recommended` are
+submit buttons that send `name=label` from the form around the
+`Question`.
 
 The page gives `Shell` its height (`#app{height:100dvh}`). Colours are
 the `--chat-*` custom properties on `.chat-shell`: override them in a

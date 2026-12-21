@@ -1,0 +1,1153 @@
+AccordionStacksFolds = TestResult
+
+Unit => AccordionStacksFolds {
+    Accordion("")
+        -> Eq("<div class=\"kit-accordion\"></div>")
+        -> TestResult
+}
+
+ActorHeadsALane = TestResult
+
+Unit => ActorHeadsALane {
+    Actor("Browser")
+        -> Eq("<div class=\"kit-actor\">Browser</div>")
+        -> TestResult
+}
+
+AnchorIsALinkInTheText = TestResult
+
+Unit => AnchorIsALinkInTheText {
+    Address("/docs")
+        -> Anchor("Docs")
+        -> Eq("<a class=\"kit-anchor\" href=\"/docs\">Docs</a>")
+        -> TestResult
+}
+
+AsideSitsBesideTheCanvas = TestResult
+
+Unit => AsideSitsBesideTheCanvas {
+    Aside("")
+        -> Eq("<aside class=\"kit-aside\"></aside>")
+        -> TestResult
+}
+
+AvatarShowsInitials = TestResult
+
+Unit => AvatarShowsInitials {
+    Avatar("AL")
+        -> Eq("<span class=\"kit-avatar\">AL</span>")
+        -> TestResult
+}
+
+AvatarsOverlapAsAGroup = TestResult
+
+Unit => AvatarsOverlapAsAGroup {
+    Avatars("")
+        -> Eq("<span class=\"kit-avatars\"></span>")
+        -> TestResult
+}
+
+BadgeCountsWhatIsUnread = TestResult
+
+Unit => BadgeCountsWhatIsUnread {
+    Badge("3")
+        -> Eq("<span class=\"kit-badge\">3</span>")
+        -> TestResult
+}
+
+BannerSpansTheThread = TestResult
+
+Unit => BannerSpansTheThread {
+    Banner("Offline")
+        -> Eq("<div class=\"kit-banner\">Offline</div>")
+        -> TestResult
+}
+
+BarDrawsItsPercent = TestResult
+
+Unit => BarDrawsItsPercent {
+    Caption("Canon")
+        -> Bar(Portion(40))
+        -> Eq("<div class=\"kit-bar\"><span>Canon</span><i style=\"width:40%\"></i><b>40</b></div>")
+        -> TestResult
+}
+
+BarsStackIntoAChart = TestResult
+
+Unit => BarsStackIntoAChart {
+    Bars("")
+        -> Eq("<div class=\"kit-bars\"></div>")
+        -> TestResult
+}
+
+BesidePutsTheAsideNextToTheCanvas = TestResult
+
+Unit => BesidePutsTheAsideNextToTheCanvas {
+    Beside("")
+        -> Eq("<div class=\"kit-beside\"></div>")
+        -> TestResult
+}
+
+BottomBarIsThePhoneNavigation = TestResult
+
+Unit => BottomBarIsThePhoneNavigation {
+    BottomBar(`{Msg("Open:home") -> BottomItem("Home")}{BottomCurrent("Inbox")}`)
+        -> Eq("<nav class=\"kit-bottombar\"><button class=\"kit-bottom-item\" data-msg=\"Open:home\">Home</button><button class=\"kit-bottom-item kit-bottom-current\" disabled>Inbox</button></nav>")
+        -> TestResult
+}
+
+BottomSheetRisesFromTheBottom = TestResult
+
+Unit => BottomSheetRisesFromTheBottom {
+    Caption("Share")
+        -> BottomSheet(Msg("Shut") * "")
+        -> Eq("<div class=\"kit-sheet kit-sheet-bottom\"><div role=\"dialog\"><div class=\"kit-dialog-head\">Share<button data-msg=\"Shut\">&#215;</button></div></div></div>")
+        -> TestResult
+}
+
+BrandHeadsTheSidebar = TestResult
+
+Unit => BrandHeadsTheSidebar {
+    Brand("Acme")
+        -> Eq("<div class=\"kit-brand\">Acme</div>")
+        -> TestResult
+}
+
+BreadcrumbsEndOnTheCurrentPlace = TestResult
+
+Unit => BreadcrumbsEndOnTheCurrentPlace {
+    Breadcrumbs(`{Msg("Open:1") -> Crumb("Project")}{CurrentCrumb("Thread")}`)
+        -> Eq("<nav class=\"kit-crumbs\"><button class=\"kit-crumb\" data-msg=\"Open:1\">Project</button><b class=\"kit-crumb\">Thread</b></nav>")
+        -> TestResult
+}
+
+ButtonGroupJoinsItsButtons = TestResult
+
+Unit => ButtonGroupJoinsItsButtons {
+    ButtonGroup("")
+        -> Eq("<div class=\"kit-group\" role=\"group\"></div>")
+        -> TestResult
+}
+
+CalendarLaysAMonthOnSevenColumns = TestResult
+
+Unit => CalendarLaysAMonthOnSevenColumns {
+    Caption("December")
+        -> Calendar("")
+        -> Eq("<div class=\"kit-calendar\"><b>December</b><div class=\"kit-days\"></div></div>")
+        -> TestResult
+}
+
+CarouselSnapsFromSlideToSlide = TestResult
+
+Unit => CarouselSnapsFromSlideToSlide {
+    Carousel("")
+        -> Eq("<div class=\"kit-carousel\"></div>")
+        -> TestResult
+}
+
+CellHoldsAValue = TestResult
+
+Unit => CellHoldsAValue {
+    Cell("Ada")
+        -> Eq("<td>Ada</td>")
+        -> TestResult
+}
+
+CheckFailedSaysWhy = TestResult
+
+Unit => CheckFailedSaysWhy {
+    Caption("divides")
+        -> CheckFailed(Summary("expected 2, got 3"))
+        -> Eq("<li class=\"kit-check kit-check-failed\">divides<pre>expected 2, got 3</pre></li>")
+        -> TestResult
+}
+
+CheckSkippedIsMuted = TestResult
+
+Unit => CheckSkippedIsMuted {
+    CheckSkipped("slow")
+        -> Eq("<li class=\"kit-check kit-check-skipped\">slow</li>")
+        -> TestResult
+}
+
+CheckboxOnIsTicked = TestResult
+
+Unit => CheckboxOnIsTicked {
+    Msg("Refuse")
+        -> CheckboxOn("Terms")
+        -> Eq("<button class=\"kit-checkbox kit-checkbox-on\" role=\"checkbox\" aria-checked=\"true\" data-msg=\"Refuse\">Terms</button>")
+        -> TestResult
+}
+
+CheckboxSendsItsMsgWhenEmpty = TestResult
+
+Unit => CheckboxSendsItsMsgWhenEmpty {
+    Msg("Agree")
+        -> Checkbox("Terms")
+        -> Eq("<button class=\"kit-checkbox\" role=\"checkbox\" aria-checked=\"false\" data-msg=\"Agree\">Terms</button>")
+        -> TestResult
+}
+
+ChecksListTestResults = TestResult
+
+Unit => ChecksListTestResults {
+    Caption("2 passed")
+        -> Checks(CheckPassed("adds"))
+        -> Eq("<details class=\"kit-fold kit-checks\" open><summary>2 passed</summary><ul><li class=\"kit-check kit-check-passed\">adds</li></ul></details>")
+        -> TestResult
+}
+
+ChipsFilterWithOneOn = TestResult
+
+Unit => ChipsFilterWithOneOn {
+    Chips(`{Msg("All") -> ChipOn("All")}{Msg("Open") -> Chip("Open")}`)
+        -> Eq("<div class=\"kit-chips\"><button class=\"kit-chip kit-chip-on\" data-msg=\"All\">All</button><button class=\"kit-chip\" data-msg=\"Open\">Open</button></div>")
+        -> TestResult
+}
+
+CommandsListWhatCanBeDone = TestResult
+
+Unit => CommandsListWhatCanBeDone {
+    Caption("Search")
+        -> Commands(Msg("Shut") * "")
+        -> Eq("<div class=\"kit-dialog kit-commands\"><div role=\"dialog\"><div class=\"kit-commands-head\"><input class=\"kit-input\" placeholder=\"Search\"><button data-msg=\"Shut\">esc</button></div><div class=\"kit-commands-list\"></div></div></div>")
+        -> TestResult
+}
+
+CompareSetsSidesNextToEachOther = TestResult
+
+Unit => CompareSetsSidesNextToEachOther {
+    Caption("Before")
+        -> Side("<p>old</p>")
+        -> Compare
+        -> Eq("<div class=\"kit-compare\"><div class=\"kit-compare-side\"><small>Before</small><p>old</p></div></div>")
+        -> TestResult
+}
+
+CurrentTabIsTheOneShown = TestResult
+
+Unit => CurrentTabIsTheOneShown {
+    CurrentTab("Details")
+        -> Eq("<span class=\"kit-tab kit-tab-current\">Details</span>")
+        -> TestResult
+}
+
+DangerWarnsBeforeAPress = TestResult
+
+Unit => DangerWarnsBeforeAPress {
+    Msg("Delete")
+        -> Danger("Delete")
+        -> Eq("<button class=\"kit-button kit-button-danger\" data-msg=\"Delete\">Delete</button>")
+        -> TestResult
+}
+
+DataRowIsALineOfCells = TestResult
+
+Unit => DataRowIsALineOfCells {
+    DataRow("")
+        -> Eq("<tr></tr>")
+        -> TestResult
+}
+
+DataTableScrollsSideways = TestResult
+
+Unit => DataTableScrollsSideways {
+    DataTable("")
+        -> Eq("<div class=\"kit-table\"><table></table></div>")
+        -> TestResult
+}
+
+DateBoxPicksADay = TestResult
+
+Unit => DateBoxPicksADay {
+    Msg("Day:")
+        -> DateBox(Typed("2026-12-21"))
+        -> Eq("<input class=\"kit-input\" type=\"date\" value=\"2026-12-21\" data-msg-input=\"Day:\">")
+        -> TestResult
+}
+
+DayLinkSendsItsMsg = TestResult
+
+Unit => DayLinkSendsItsMsg {
+    Msg("Day:21")
+        -> DayLink("21")
+        -> Eq("<button class=\"kit-day\" data-msg=\"Day:21\">21</button>")
+        -> TestResult
+}
+
+DayNameHeadsAColumn = TestResult
+
+Unit => DayNameHeadsAColumn {
+    DayName("Mo")
+        -> Eq("<span class=\"kit-weekday\">Mo</span>")
+        -> TestResult
+}
+
+DayOffBelongsToAnotherMonth = TestResult
+
+Unit => DayOffBelongsToAnotherMonth {
+    DayOff("30")
+        -> Eq("<span class=\"kit-day kit-day-off\">30</span>")
+        -> TestResult
+}
+
+DayPickedIsTheDayChosen = TestResult
+
+Unit => DayPickedIsTheDayChosen {
+    DayPicked("21")
+        -> Eq("<span class=\"kit-day kit-day-picked\">21</span>")
+        -> TestResult
+}
+
+DialogAsksOverThePage = TestResult
+
+Unit => DialogAsksOverThePage {
+    Caption("Sure?")
+        -> Dialog(Msg("Close") * "")
+        -> Eq("<div class=\"kit-dialog\"><div role=\"dialog\"><div class=\"kit-dialog-head\">Sure?<button data-msg=\"Close\">&#215;</button></div></div></div>")
+        -> TestResult
+}
+
+DiffMarksAddedAndRemovedMemo = TestResult
+
+Unit => DiffMarksAddedAndRemovedMemo {
+    Caption("a.can")
+        -> Diff(`{DiffKept("x")}{DiffRemoved("a < b")}{DiffAdded("a > b")}`)
+        -> Eq("<div class=\"kit-diff\"><div class=\"kit-diff-name\">a.can</div><pre><span class=\"kit-diff-kept\">x</span><span class=\"kit-diff-removed\">a &lt; b</span><span class=\"kit-diff-added\">a &gt; b</span></pre></div>")
+        -> TestResult
+}
+
+DonutIsARingFilledToAPercent = TestResult
+
+Unit => DonutIsARingFilledToAPercent {
+    Caption("62%")
+        -> Donut(Portion(62))
+        -> Eq("<div class=\"kit-donut\" style=\"--kit-portion:62\"><span>62%</span></div>")
+        -> TestResult
+}
+
+FailureSaysItWentWrong = TestResult
+
+Unit => FailureSaysItWentWrong {
+    Failure("Lost")
+        -> Eq("<div class=\"kit-banner kit-failure\">Lost</div>")
+        -> TestResult
+}
+
+FileTreeNestsFoldersAndFiles = TestResult
+
+Unit => FileTreeNestsFoldersAndFiles {
+    Caption("src")
+        -> TreeFolder(Msg("Open:main") -> TreeFile(Caption("main.can")))
+        -> FileTree
+        -> Eq("<div class=\"kit-tree\"><details class=\"kit-tree-folder\" open><summary>src</summary><div><button class=\"kit-tree-file\" data-msg=\"Open:main\">main.can</button></div></details></div>")
+        -> TestResult
+}
+
+FlowArrowCarriesALabel = TestResult
+
+Unit => FlowArrowCarriesALabel {
+    Caption("yes")
+        -> FlowArrow
+        -> Eq("<div class=\"kit-flow-arrow\"><span>yes</span></div>")
+        -> TestResult
+}
+
+FlowBranchIsOneWayOutOfADecision = TestResult
+
+Unit => FlowBranchIsOneWayOutOfADecision {
+    FlowBranch("")
+        -> Eq("<div class=\"kit-flow kit-flow-branch\"></div>")
+        -> TestResult
+}
+
+FlowBranchesSitSideBySide = TestResult
+
+Unit => FlowBranchesSitSideBySide {
+    FlowBranches("")
+        -> Eq("<div class=\"kit-flow-branches\"></div>")
+        -> TestResult
+}
+
+FlowDecisionAsksAQuestion = TestResult
+
+Unit => FlowDecisionAsksAQuestion {
+    FlowDecision("Green?")
+        -> Eq("<div class=\"kit-flow-node kit-flow-decision\">Green?</div>")
+        -> TestResult
+}
+
+FlowEndClosesThePath = TestResult
+
+Unit => FlowEndClosesThePath {
+    FlowEnd("Done")
+        -> Eq("<div class=\"kit-flow-node kit-flow-end\">Done</div>")
+        -> TestResult
+}
+
+FlowNodeIsOneStep = TestResult
+
+Unit => FlowNodeIsOneStep {
+    FlowNode("Build")
+        -> Eq("<div class=\"kit-flow-node\">Build</div>")
+        -> TestResult
+}
+
+FlowchartRunsTopToBottom = TestResult
+
+Unit => FlowchartRunsTopToBottom {
+    Flowchart("")
+        -> Eq("<div class=\"kit-flow\"></div>")
+        -> TestResult
+}
+
+FoldHidesContentUnderItsCaption = TestResult
+
+Unit => FoldHidesContentUnderItsCaption {
+    Caption("More")
+        -> Fold("text")
+        -> Eq("<details class=\"kit-fold\"><summary>More</summary><div class=\"kit-fold-body\">text</div></details>")
+        -> TestResult
+}
+
+FooterEndsThePage = TestResult
+
+Unit => FooterEndsThePage {
+    Footer("v1")
+        -> Eq("<footer class=\"kit-footer\">v1</footer>")
+        -> TestResult
+}
+
+FormPostsItsNamedFields = TestResult
+
+Unit => FormPostsItsNamedFields {
+    Address("/notes")
+        -> Form(`{Caption("Title") -> Fill(Named("title") * Typed(""))}{Submit("Add")}`)
+        -> Eq("<form class=\"kit-form\" method=\"post\" action=\"/notes\" enctype=\"text/plain\" data-fetch=\"/notes\"><input class=\"kit-input\" name=\"title\" placeholder=\"Title\" value=\"\" autocomplete=\"off\"><button class=\"kit-button kit-button-primary\">Add</button></form>")
+        -> TestResult
+}
+
+GhostHasNoBorder = TestResult
+
+Unit => GhostHasNoBorder {
+    Msg("Skip")
+        -> Ghost("Skip")
+        -> Eq("<button class=\"kit-button kit-button-ghost\" data-msg=\"Skip\">Skip</button>")
+        -> TestResult
+}
+
+GridFillsColumnsThatFit = TestResult
+
+Unit => GridFillsColumnsThatFit {
+    Grid("")
+        -> Eq("<div class=\"kit-grid\"></div>")
+        -> TestResult
+}
+
+HeadCellNamesAColumn = TestResult
+
+Unit => HeadCellNamesAColumn {
+    HeadCell("Name")
+        -> Eq("<th>Name</th>")
+        -> TestResult
+}
+
+HeadRowNamesTheColumns = TestResult
+
+Unit => HeadRowNamesTheColumns {
+    HeadRow("")
+        -> Eq("<thead><tr></tr></thead>")
+        -> TestResult
+}
+
+HoverCardShowsACardOnHover = TestResult
+
+Unit => HoverCardShowsACardOnHover {
+    Caption("@ada")
+        -> HoverCard("")
+        -> Eq("<span class=\"kit-hover\"><span class=\"kit-hover-on\" tabindex=\"0\">@ada</span><span class=\"kit-hover-card\"></span></span>")
+        -> TestResult
+}
+
+IconButtonIsNamedByItsCaption = TestResult
+
+Unit => IconButtonIsNamedByItsCaption {
+    Caption("Close")
+        -> IconButton(Msg("Shut") * "x")
+        -> Eq("<button class=\"kit-button kit-button-icon\" title=\"Close\" aria-label=\"Close\" data-msg=\"Shut\">x</button>")
+        -> TestResult
+}
+
+ItemListPutsRowsUnderOneBorder = TestResult
+
+Unit => ItemListPutsRowsUnderOneBorder {
+    ItemList("")
+        -> Eq("<div class=\"kit-items\"></div>")
+        -> TestResult
+}
+
+LabelledPutsAControlUnderItsLabelAndOverItsHint = TestResult
+
+Unit => LabelledPutsAControlUnderItsLabelAndOverItsHint {
+    Caption("Email")
+        -> Labelled(Summary("Never shared") * "")
+        -> Eq("<label class=\"kit-field\"><span>Email</span><small>Never shared</small></label>")
+        -> TestResult
+}
+
+LayoutHoldsTheSidebarAndTheMain = TestResult
+
+Unit => LayoutHoldsTheSidebarAndTheMain {
+    Sidebar("")
+        -> Joined(Main(""))
+        -> Layout
+        -> StartsWith("<div class=\"kit-layout\"><div class=\"kit-drawer\" id=\"kit-drawer\" role=\"button\" tabindex=\"0\">")
+        -> TestResult
+}
+
+LightboxClosesOnAPress = TestResult
+
+Unit => LightboxClosesOnAPress {
+    Caption("Dawn")
+        -> Lightbox(Address("dawn.svg") * Msg("Close"))
+        -> Eq("<button class=\"kit-lightbox\" data-msg=\"Close\"><img src=\"dawn.svg\" alt=\"Dawn\"></button>")
+        -> TestResult
+}
+
+ListItemIsARowWithItsControlAtTheEnd = TestResult
+
+Unit => ListItemIsARowWithItsControlAtTheEnd {
+    Caption("Sound")
+        -> ListItem(Summary("Play on reply") * "")
+        -> Eq("<div class=\"kit-item\"><div><b>Sound</b><small>Play on reply</small></div></div>")
+        -> TestResult
+}
+
+MainStacksTheBarAndTheCanvas = TestResult
+
+Unit => MainStacksTheBarAndTheCanvas {
+    AppBar("Home")
+        -> Joined(Canvas(""))
+        -> Main
+        -> Eq("<main class=\"kit-main\"><header class=\"kit-appbar\">Home</header><div class=\"kit-canvas\"><div class=\"kit-canvas-column\"></div></div></main>")
+        -> TestResult
+}
+
+MemoTakesSeveralNamedMemo = TestResult
+
+Unit => MemoTakesSeveralNamedMemo {
+    Caption("Say more")
+        -> Memo(Named("body") * Typed("a<b"))
+        -> Eq("<textarea class=\"kit-input kit-textarea\" name=\"body\" placeholder=\"Say more\">a&lt;b</textarea>")
+        -> TestResult
+}
+
+MenuItemNamesACommand = TestResult
+
+Unit => MenuItemNamesACommand {
+    Caption("/clear")
+        -> MenuItem(Summary("Start over") * Msg("Clear"))
+        -> Menu
+        -> Eq("<div class=\"kit-menu\"><button class=\"kit-menu-item\" type=\"button\" data-msg=\"Clear\"><b>/clear</b><small>Start over</small></button></div>")
+        -> TestResult
+}
+
+MeterShowsHowFullTheContextIs = TestResult
+
+Unit => MeterShowsHowFullTheContextIs {
+    Caption("Context")
+        -> Meter(Portion(62))
+        -> Eq("<div class=\"kit-meter\"><span>Context</span><div class=\"kit-progress\"><i style=\"width:62%\"></i></div><span>62%</span></div>")
+        -> TestResult
+}
+
+MetricIsANumberUnderItsName = TestResult
+
+Unit => MetricIsANumberUnderItsName {
+    Caption("Revenue")
+        -> Metric(Summary("+12%") * "$4k")
+        -> Eq("<div class=\"kit-metric\"><small>Revenue</small><b>$4k</b><span>+12%</span></div>")
+        -> TestResult
+}
+
+MilestoneLinkOpensWhatHappened = TestResult
+
+Unit => MilestoneLinkOpensWhatHappened {
+    Address("/r/3")
+        -> MilestoneLink(Caption("Shipped") * Summary("today"))
+        -> Eq("<li class=\"kit-milestone\"><a class=\"kit-anchor\" href=\"/r/3\"><b>Shipped</b></a><small>today</small></li>")
+        -> TestResult
+}
+
+MoreHidesActionsBehindDots = TestResult
+
+Unit => MoreHidesActionsBehindDots {
+    Caption("More")
+        -> More("")
+        -> Eq("<details class=\"kit-more\"><summary title=\"More\">&#8943;</summary><div class=\"kit-menu\"></div></details>")
+        -> TestResult
+}
+
+NavCurrentIsWhereYouAre = TestResult
+
+Unit => NavCurrentIsWhereYouAre {
+    NavCurrent("Home")
+        -> Eq("<button class=\"kit-nav-item kit-nav-current\" disabled>Home</button>")
+        -> TestResult
+}
+
+NavGroupNamesAPartOfTheSidebar = TestResult
+
+Unit => NavGroupNamesAPartOfTheSidebar {
+    Caption("Team")
+        -> NavGroup
+        -> Eq("<div class=\"kit-nav-group\">Team</div>")
+        -> TestResult
+}
+
+NavItemGivenAnAddressIsALink = TestResult
+
+Unit => NavItemGivenAnAddressIsALink {
+    Address("/inbox")
+        -> NavItem("Inbox")
+        -> Eq("<a class=\"kit-nav-item\" href=\"/inbox\">Inbox</a>")
+        -> TestResult
+}
+
+NavItemSendsItsMsg = TestResult
+
+Unit => NavItemSendsItsMsg {
+    Msg("Open:home")
+        -> NavItem("Home")
+        -> Eq("<button class=\"kit-nav-item\" data-msg=\"Open:home\">Home</button>")
+        -> TestResult
+}
+
+PageCurrentIsThePageShown = TestResult
+
+Unit => PageCurrentIsThePageShown {
+    PageCurrent("1")
+        -> Eq("<span class=\"kit-page kit-page-current\" aria-current=\"page\">1</span>")
+        -> TestResult
+}
+
+PageLinkSendsItsMsg = TestResult
+
+Unit => PageLinkSendsItsMsg {
+    Msg("Page:2")
+        -> PageLink("2")
+        -> Eq("<button class=\"kit-page\" data-msg=\"Page:2\">2</button>")
+        -> TestResult
+}
+
+PagesLineUpThePageLinks = TestResult
+
+Unit => PagesLineUpThePageLinks {
+    Pages("")
+        -> Eq("<nav class=\"kit-pages\"></nav>")
+        -> TestResult
+}
+
+PickIsAnOption = TestResult
+
+Unit => PickIsAnOption {
+    Caption("Small")
+        -> Pick
+        -> Eq("<option>Small</option>")
+        -> TestResult
+}
+
+PickedIsTheOptionShown = TestResult
+
+Unit => PickedIsTheOptionShown {
+    Caption("Large")
+        -> Picked
+        -> Eq("<option selected>Large</option>")
+        -> TestResult
+}
+
+PickerSendsTheOptionPicked = TestResult
+
+Unit => PickerSendsTheOptionPicked {
+    Msg("Size:")
+        -> Picker("")
+        -> Eq("<select class=\"kit-input kit-picker\" data-msg-input=\"Size:\"></select>")
+        -> TestResult
+}
+
+PillDoneIsGreen = TestResult
+
+Unit => PillDoneIsGreen {
+    PillDone("Done")
+        -> Eq("<span class=\"kit-pill kit-pill-done\">Done</span>")
+        -> TestResult
+}
+
+PillFailedIsRed = TestResult
+
+Unit => PillFailedIsRed {
+    PillFailed("Failed")
+        -> Eq("<span class=\"kit-pill kit-pill-failed\">Failed</span>")
+        -> TestResult
+}
+
+PillQueuedWaitsItsTurn = TestResult
+
+Unit => PillQueuedWaitsItsTurn {
+    PillQueued("Queued")
+        -> Eq("<span class=\"kit-pill kit-pill-queued\">Queued</span>")
+        -> TestResult
+}
+
+PillRunningBlinks = TestResult
+
+Unit => PillRunningBlinks {
+    PillRunning("Running")
+        -> Eq("<span class=\"kit-pill kit-pill-running\">Running</span>")
+        -> TestResult
+}
+
+PopoverOpensUnderItsButton = TestResult
+
+Unit => PopoverOpensUnderItsButton {
+    Caption("Filters")
+        -> Popover("")
+        -> Eq("<details class=\"kit-popover\"><summary class=\"kit-button\">Filters</summary><div class=\"kit-popover-body\"></div></details>")
+        -> TestResult
+}
+
+PrimaryGivenAnAddressIsALink = TestResult
+
+Unit => PrimaryGivenAnAddressIsALink {
+    Address("/new")
+        -> Primary("New")
+        -> Eq("<a class=\"kit-button kit-button-primary\" href=\"/new\">New</a>")
+        -> TestResult
+}
+
+PrimaryIsTheButtonToPress = TestResult
+
+Unit => PrimaryIsTheButtonToPress {
+    Msg("Save")
+        -> Primary("Save")
+        -> Eq("<button class=\"kit-button kit-button-primary\" data-msg=\"Save\">Save</button>")
+        -> TestResult
+}
+
+ProgressFillsToItsPercent = TestResult
+
+Unit => ProgressFillsToItsPercent {
+    Portion(30)
+        -> Progress
+        -> Eq("<div class=\"kit-progress\"><i style=\"width:30%\"></i></div>")
+        -> TestResult
+}
+
+PropertyPairsANameAndItsValue = TestResult
+
+Unit => PropertyPairsANameAndItsValue {
+    Caption("Model")
+        -> Property(Summary("Smart"))
+        -> Eq("<div class=\"kit-property\"><span>Model</span><b>Smart</b></div>")
+        -> TestResult
+}
+
+ProseStylesPlainTags = TestResult
+
+Unit => ProseStylesPlainTags {
+    Prose("<p>Hi</p>")
+        -> Eq("<div class=\"kit-prose\"><p>Hi</p></div>")
+        -> TestResult
+}
+
+RadioOnIsTheChoiceMade = TestResult
+
+Unit => RadioOnIsTheChoiceMade {
+    RadioOn("Pro")
+        -> Eq("<span class=\"kit-radio kit-radio-on\" role=\"radio\" aria-checked=\"true\">Pro</span>")
+        -> TestResult
+}
+
+RadioSendsItsMsg = TestResult
+
+Unit => RadioSendsItsMsg {
+    Msg("Plan:pro")
+        -> Radio("Pro")
+        -> Eq("<button class=\"kit-radio\" role=\"radio\" aria-checked=\"false\" data-msg=\"Plan:pro\">Pro</button>")
+        -> TestResult
+}
+
+RadiosGroupOneChoice = TestResult
+
+Unit => RadiosGroupOneChoice {
+    Radios("")
+        -> Eq("<div class=\"kit-radios\" role=\"radiogroup\"></div>")
+        -> TestResult
+}
+
+ResizableIsDraggedWider = TestResult
+
+Unit => ResizableIsDraggedWider {
+    Resizable("")
+        -> Eq("<div class=\"kit-resizable\"></div>")
+        -> TestResult
+}
+
+RowMemoUpItsContent = TestResult
+
+Unit => RowMemoUpItsContent {
+    Row("")
+        -> Eq("<div class=\"kit-row\"></div>")
+        -> TestResult
+}
+
+RuleSeparatesTwoParts = TestResult
+
+Unit => RuleSeparatesTwoParts {
+    Rule()
+        -> Eq("<hr class=\"kit-rule\">")
+        -> TestResult
+}
+
+ScrollKeepsLongContentInABox = TestResult
+
+Unit => ScrollKeepsLongContentInABox {
+    Scroll("")
+        -> Eq("<div class=\"kit-scroll\"></div>")
+        -> TestResult
+}
+
+SecondaryIsAPlainButton = TestResult
+
+Unit => SecondaryIsAPlainButton {
+    Msg("Back")
+        -> Secondary("Back")
+        -> Eq("<button class=\"kit-button\" data-msg=\"Back\">Back</button>")
+        -> TestResult
+}
+
+SectionTitlesAPartOfThePanel = TestResult
+
+Unit => SectionTitlesAPartOfThePanel {
+    Caption("Files")
+        -> Section("")
+        -> Eq("<section class=\"kit-section\"><h3>Files</h3></section>")
+        -> TestResult
+}
+
+SequenceSetsItsLanes = TestResult
+
+Unit => SequenceSetsItsLanes {
+    Tracks(3)
+        -> Sequence("")
+        -> Eq("<div class=\"kit-sequence\" style=\"--kit-lanes:3\"></div>")
+        -> TestResult
+}
+
+SheetSlidesInFromTheSide = TestResult
+
+Unit => SheetSlidesInFromTheSide {
+    Caption("Edit")
+        -> Sheet(Msg("Shut") * "")
+        -> Eq("<div class=\"kit-sheet\"><div role=\"dialog\"><div class=\"kit-dialog-head\">Edit<button data-msg=\"Shut\">&#215;</button></div></div></div>")
+        -> TestResult
+}
+
+ShortcutIsAKeyToPress = TestResult
+
+Unit => ShortcutIsAKeyToPress {
+    Shortcut("K")
+        -> Eq("<kbd class=\"kit-kbd\">K</kbd>")
+        -> TestResult
+}
+
+SidebarOpensAsADrawerOnAPhone = TestResult
+
+Unit => SidebarOpensAsADrawerOnAPhone {
+    Sidebar("x")
+        -> EndsWith("<nav class=\"kit-sidebar\">x</nav>")
+        -> TestResult
+}
+
+SignalGoesFromOneLaneToAnother = TestResult
+
+Unit => SignalGoesFromOneLaneToAnother {
+    Sender(1)
+        -> Signal(Receiver(3) * "GET /")
+        -> Eq("<div class=\"kit-signal\" style=\"grid-column:1/span 3;--kit-span:3\">GET /</div>")
+        -> TestResult
+}
+
+SignalReturnsDashed = TestResult
+
+Unit => SignalReturnsDashed {
+    Sender(3)
+        -> Signal(Receiver(1) * "200")
+        -> Eq("<div class=\"kit-signal kit-signal-back\" style=\"grid-column:1/span 3;--kit-span:3\">200</div>")
+        -> TestResult
+}
+
+SkeletonStandsInForLoadingText = TestResult
+
+Unit => SkeletonStandsInForLoadingText {
+    Skeleton()
+        -> Eq("<div class=\"kit-skeleton\"><i></i><i></i><i></i></div>")
+        -> TestResult
+}
+
+SlideIsOnePanelOfACarousel = TestResult
+
+Unit => SlideIsOnePanelOfACarousel {
+    Slide("")
+        -> Eq("<div class=\"kit-slide\"></div>")
+        -> TestResult
+}
+
+SliderSendsItsPercent = TestResult
+
+Unit => SliderSendsItsPercent {
+    Msg("Vol:")
+        -> Slider(Portion(40))
+        -> Eq("<input class=\"kit-slider\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-msg-input=\"Vol:\">")
+        -> TestResult
+}
+
+SpacerPushesTheRestToTheEnd = TestResult
+
+Unit => SpacerPushesTheRestToTheEnd {
+    Spacer()
+        -> Eq("<span class=\"kit-spacer\"></span>")
+        -> TestResult
+}
+
+SpinnerTurns = TestResult
+
+Unit => SpinnerTurns {
+    Spinner()
+        -> Eq("<span class=\"kit-spinner\"></span>")
+        -> TestResult
+}
+
+StackPilesItsContent = TestResult
+
+Unit => StackPilesItsContent {
+    Stack("")
+        -> Eq("<div class=\"kit-stack\"></div>")
+        -> TestResult
+}
+
+StackTraceFoldsUnderItsError = TestResult
+
+Unit => StackTraceFoldsUnderItsError {
+    Caption("Panic")
+        -> StackTrace(Summary("at <main>"))
+        -> Eq("<details class=\"kit-fold kit-trace\"><summary>Panic</summary><pre>at &lt;main&gt;</pre></details>")
+        -> TestResult
+}
+
+StepActiveIsTheOneRunning = TestResult
+
+Unit => StepActiveIsTheOneRunning {
+    StepActive("Reading the page")
+        -> Eq("<li class=\"kit-step kit-step-active\">Reading the page</li>")
+        -> TestResult
+}
+
+StepDoneIsBehind = TestResult
+
+Unit => StepDoneIsBehind {
+    StepDone("Searched")
+        -> Eq("<li class=\"kit-step kit-step-done\">Searched</li>")
+        -> TestResult
+}
+
+StepPendingIsStillAhead = TestResult
+
+Unit => StepPendingIsStillAhead {
+    StepPending("Write the answer")
+        -> Eq("<li class=\"kit-step kit-step-pending\">Write the answer</li>")
+        -> TestResult
+}
+
+StepsListAPlan = TestResult
+
+Unit => StepsListAPlan {
+    Steps("")
+        -> Eq("<ol class=\"kit-steps\"></ol>")
+        -> TestResult
+}
+
+SubmitCarriesTheValueItSends = TestResult
+
+Unit => SubmitCarriesTheValueItSends {
+    Named("state")
+        -> Submit("Keep" * Typed("kept"))
+        -> Eq("<button class=\"kit-button\" name=\"state\" value=\"kept\">Keep</button>")
+        -> TestResult
+}
+
+SuccessSaysItWentWell = TestResult
+
+Unit => SuccessSaysItWentWell {
+    Success("Saved")
+        -> Eq("<div class=\"kit-banner kit-success\">Saved</div>")
+        -> TestResult
+}
+
+SwitchOnSendsItsMsgWhenOn = TestResult
+
+Unit => SwitchOnSendsItsMsgWhenOn {
+    Msg("Off")
+        -> SwitchOn("Sound")
+        -> Eq("<button class=\"kit-switch kit-switch-on\" role=\"switch\" aria-checked=\"true\" data-msg=\"Off\">Sound</button>")
+        -> TestResult
+}
+
+SwitchSendsItsMsgWhenOff = TestResult
+
+Unit => SwitchSendsItsMsgWhenOff {
+    Msg("On")
+        -> Switch("Sound")
+        -> Eq("<button class=\"kit-switch\" role=\"switch\" aria-checked=\"false\" data-msg=\"On\">Sound</button>")
+        -> TestResult
+}
+
+TabSwitchesThePanel = TestResult
+
+Unit => TabSwitchesThePanel {
+    Msg("Tab:files")
+        -> Tab("Files")
+        -> Eq("<button class=\"kit-tab\" data-msg=\"Tab:files\">Files</button>")
+        -> TestResult
+}
+
+TabsHoldThePanelTabs = TestResult
+
+Unit => TabsHoldThePanelTabs {
+    Tabs("")
+        -> Eq("<div class=\"kit-tabs\"></div>")
+        -> TestResult
+}
+
+TaggedLabelsAThing = TestResult
+
+Unit => TaggedLabelsAThing {
+    Tagged("beta")
+        -> Eq("<span class=\"kit-tag\">beta</span>")
+        -> TestResult
+}
+
+TerminalShowsACommandAndItsOutput = TestResult
+
+Unit => TerminalShowsACommandAndItsOutput {
+    Entered("ls <src>")
+        -> Terminal(Printout("main.can"))
+        -> Eq("<div class=\"kit-terminal\"><pre class=\"kit-terminal-command\">ls &lt;src&gt;</pre><pre>main.can</pre></div>")
+        -> TestResult
+}
+
+TextAreaTakesSeveralMemo = TestResult
+
+Unit => TextAreaTakesSeveralMemo {
+    Caption("Notes")
+        -> TextArea(Msg("Note:") * Typed("a<b"))
+        -> Eq("<textarea class=\"kit-input kit-textarea\" placeholder=\"Notes\" data-msg-input=\"Note:\">a&lt;b</textarea>")
+        -> TestResult
+}
+
+TextBoxSendsWhatWasTyped = TestResult
+
+Unit => TextBoxSendsWhatWasTyped {
+    Caption("Name")
+        -> TextBox(Msg("Name:") * Typed("Ada"))
+        -> Eq("<input class=\"kit-input\" placeholder=\"Name\" value=\"Ada\" data-msg-input=\"Name:\">")
+        -> TestResult
+}
+
+ThemeIsOneStyleElement = TestResult
+
+Unit => ThemeIsOneStyleElement {
+    Theme()
+        -> StartsWith("<style>:root{--kit-bg:#fff")
+        -> TestResult
+}
+
+ThumbnailOpensItsPicture = TestResult
+
+Unit => ThumbnailOpensItsPicture {
+    Caption("Dawn")
+        -> Thumbnail(Address("dawn.svg") * Msg("Zoom"))
+        -> Eq("<button class=\"kit-thumbnail\" data-msg=\"Zoom\"><img src=\"dawn.svg\" alt=\"Dawn\" loading=\"lazy\"></button>")
+        -> TestResult
+}
+
+TileIsACardUnderItsCaption = TestResult
+
+Unit => TileIsACardUnderItsCaption {
+    Caption("Plan")
+        -> Tile("<p>Free</p>")
+        -> Eq("<div class=\"kit-tile\"><b>Plan</b><p>Free</p></div>")
+        -> TestResult
+}
+
+TimelineListsMilestones = TestResult
+
+Unit => TimelineListsMilestones {
+    Caption("Merged")
+        -> Milestone(Summary("2 min ago"))
+        -> Timeline
+        -> Eq("<ol class=\"kit-timeline\"><li class=\"kit-milestone\"><b>Merged</b><small>2 min ago</small></li></ol>")
+        -> TestResult
+}
+
+ToastFloatsAShortNotice = TestResult
+
+Unit => ToastFloatsAShortNotice {
+    Toast("Copied")
+        -> Eq("<div class=\"kit-toast\" role=\"status\">Copied</div>")
+        -> TestResult
+}
+
+ToggleOnIsPressed = TestResult
+
+Unit => ToggleOnIsPressed {
+    Msg("Plain")
+        -> ToggleOn("B")
+        -> Eq("<button class=\"kit-button kit-toggle kit-toggle-on\" aria-pressed=\"true\" data-msg=\"Plain\">B</button>")
+        -> TestResult
+}
+
+ToggleSendsItsMsgWhenOff = TestResult
+
+Unit => ToggleSendsItsMsgWhenOff {
+    Msg("Bold")
+        -> Toggle("B")
+        -> Eq("<button class=\"kit-button kit-toggle\" aria-pressed=\"false\" data-msg=\"Bold\">B</button>")
+        -> TestResult
+}
+
+TooltipExplainsOnHover = TestResult
+
+Unit => TooltipExplainsOnHover {
+    Caption("Copy")
+        -> Tooltip("x")
+        -> Eq("<span class=\"kit-tooltip\">x<span role=\"tooltip\">Copy</span></span>")
+        -> TestResult
+}
+
+VacantSaysNothingIsThereYet = TestResult
+
+Unit => VacantSaysNothingIsThereYet {
+    Vacant("No files yet")
+        -> Eq("<div class=\"kit-empty\">No files yet</div>")
+        -> TestResult
+}
+
+WarningIsABannerThatAlerts = TestResult
+
+Unit => WarningIsABannerThatAlerts {
+    Warning("Rate limited")
+        -> Eq("<div class=\"kit-banner kit-warning\">Rate limited</div>")
+        -> TestResult
+}

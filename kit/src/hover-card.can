@@ -1,0 +1,5 @@
+HoverCard = Html
+
+Caption * String => HoverCard {
+    Html(`<span class="kit-hover"><span class="kit-hover-on" tabindex="0">{Caption -> Escaped}</span><span class="kit-hover-card">{String}</span></span>`)
+}

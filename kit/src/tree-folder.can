@@ -1,0 +1,5 @@
+TreeFolder = Html
+
+Caption * String => TreeFolder {
+    Html(`<details class="kit-tree-folder" open><summary>{Caption -> Escaped}</summary><div>{String}</div></details>`)
+}

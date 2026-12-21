@@ -1,0 +1,5 @@
+PillQueued = Html
+
+String => PillQueued {
+    Html(`<span class="kit-pill kit-pill-queued">{String}</span>`)
+}

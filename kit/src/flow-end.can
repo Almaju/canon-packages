@@ -1,0 +1,5 @@
+FlowEnd = Html
+
+String => FlowEnd {
+    Html(`<div class="kit-flow-node kit-flow-end">{String}</div>`)
+}

@@ -1,0 +1,5 @@
+Vacant = Html
+
+String => Vacant {
+    Html(`<div class="kit-empty">{String}</div>`)
+}

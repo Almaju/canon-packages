@@ -1,0 +1,5 @@
+Diff = Html
+
+Caption * String => Diff {
+    Html(`<div class="kit-diff"><div class="kit-diff-name">{Caption -> Escaped}</div><pre>{String}</pre></div>`)
+}

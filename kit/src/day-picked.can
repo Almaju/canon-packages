@@ -1,0 +1,5 @@
+DayPicked = Html
+
+String => DayPicked {
+    Html(`<span class="kit-day kit-day-picked">{String}</span>`)
+}

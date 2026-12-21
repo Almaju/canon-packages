@@ -1,5 +1,0 @@
-Bar = Html
-
-Label * Percent => Bar {
-    Html(`<div class="chat-bar"><span>{Label -> Escaped}</span><i style="width:{Percent}%"></i><b>{Percent}</b></div>`)
-}

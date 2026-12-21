@@ -1,0 +1,5 @@
+FlowBranch = Html
+
+String => FlowBranch {
+    Html(`<div class="kit-flow kit-flow-branch">{String}</div>`)
+}

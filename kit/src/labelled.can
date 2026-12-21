@@ -1,0 +1,7 @@
+Labelled = Html
+
+Caption * String * Summary => Labelled {
+    Html(`<label class="kit-field"><span>{Caption -> Escaped}</span>{String}<small>{
+        Summary -> Escaped
+    }</small></label>`)
+}

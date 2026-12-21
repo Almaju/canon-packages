@@ -1,5 +1,0 @@
-DiffRemoved = Html
-
-String => DiffRemoved {
-    Html(`<span class="chat-diff-removed">{String -> Escaped}</span>`)
-}

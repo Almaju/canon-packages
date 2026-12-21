@@ -207,7 +207,7 @@ Listed * Tags => Page {
 }
 
 Rows => Page {
-    Html(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Canon packages</title><style>{
+    Html(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Canon packages</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='ui-monospace,Menlo,monospace' font-size='17' font-weight='700' fill='%23e8a24b' text-anchor='middle'%3E*%3C/text%3E%3C/svg%3E"><style>{
         Style()
     }</style></head><body class="home">{Top("./")}<main class="index"><div class="find"><input id="search" class="search" type="search" placeholder="Search packages and types…" aria-label="Search packages and types" autofocus><div class="chips"><button class="chip on" data-usage="">All <span id="count"></span></button><button class="chip" data-usage="frontend">Frontend</button><button class="chip" data-usage="backend">Backend</button><button class="chip" data-usage="data">Data</button><button class="chip" data-usage="services">AI and services</button><button class="chip" data-usage="source">Source code</button></div></div><ul class="pkgs">{Rows}</ul><p class="none" hidden>No package or type matches.</p></main><script>{
         Script()
@@ -279,7 +279,7 @@ String => Sgr {
 }
 
 Package => Sheet {
-    Html(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{Package.Name} · Canon packages</title><style>{
+    Html(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{Package.Name} · Canon packages</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='ui-monospace,Menlo,monospace' font-size='17' font-weight='700' fill='%23e8a24b' text-anchor='middle'%3E*%3C/text%3E%3C/svg%3E"><style>{
         Style()
     }.tree a[data-name="{Package.Name}"]{{color:var(--fg);background:rgba(127,127,127,.14)}}</style></head><body>{
         Top("../")
@@ -355,7 +355,7 @@ Name => Usage {
     Name -> (
         * "ansi" + "go" + "javascript" + "python" + "rust" { "source" }
         * "anthropic" + "cloud-agents" + "github" + "openai" + "slack" + "stripe" { "services" }
-        * "chat" + "highlight" + "markdown" + "morph" + "ui" { "frontend" }
+        * "chat" + "highlight" + "kit" + "markdown" + "morph" + "ui" { "frontend" }
         * "encoding" + "lists" + "postgres" + "prng" + "redis" + "sqlite" { "data" }
         * "mcp" + "openai-server" + "router" + "trace" { "backend" }
         * String { "other" }

@@ -1,0 +1,5 @@
+Cell = Html
+
+String => Cell {
+    Html(`<td>{String}</td>`)
+}

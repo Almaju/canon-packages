@@ -1,0 +1,5 @@
+RadioOn = Html
+
+String => RadioOn {
+    Html(`<span class="kit-radio kit-radio-on" role="radio" aria-checked="true">{String}</span>`)
+}

@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Check every package against the `canon` on PATH: its tests pass, and
 # every Canon example in its README checks — and runs, when fenced
-# ```canon,run — as a program that vendored the package and the
-# packages it imports.
+# ```canon,run — as a program that depends on the package.
 # Usage: .github/check.sh [package...]   (default: every package)
 set -euo pipefail
 
@@ -26,12 +25,9 @@ for pkg in "${packages[@]}"; do
         echo "$pkg: VERSION must hold one version, like 0.1.0"
         ok=0
     fi
-    rm -rf "$dir/deps"
-    "$root/.github/deps.sh" "$pkg" "$dir"
     if compgen -G "$dir/src/*_test.can" >/dev/null; then
         canon test "$dir/src" || ok=0
     fi
-    rm -rf "$dir/deps"
     examples="$work/$pkg-examples"
     mkdir -p "$examples"
     awk -v out="$examples" '
@@ -43,14 +39,13 @@ for pkg in "${packages[@]}"; do
     for example in $(ls "$examples" | sort -n); do
         n=$((n + 1))
         project="$work/$pkg-$n"
-        dep="$project/deps/almaju/$pkg@0.0.0"
-        mkdir -p "$project/src" "$dep"
+        dep="$project/src/$pkg@0.0.0"
+        mkdir -p "$dep"
         [ -d "$dir/src" ] && cp -R "$dir/src/." "$dep/"
         rm -f "$dep"/*_test.can
         for extra in wit components; do
             [ -d "$dir/$extra" ] && cp -R "$dir/$extra" "$dep/"
         done
-        "$root/.github/deps.sh" "$pkg" "$project"
         cp "$examples/$example" "$project/src/main.can"
         echo "example $example"
         canon check "$project" || { ok=0; continue; }
