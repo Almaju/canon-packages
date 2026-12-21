@@ -4,6 +4,12 @@ Actions * Caption * String => Tile {
     Html(`<div class="kit-tile"><header class="kit-tile-head"><b>{Caption -> Escaped}</b><span>{Actions}</span></header>{String}</div>`)
 }
 
+Address * Caption * String => Tile {
+    Html(`<div class="kit-tile kit-tile-linked"><a class="kit-tile-press" href="{Address -> Escaped}">{
+        Caption -> Escaped
+    }</a>{String}</div>`)
+}
+
 Caption * String => Tile {
     Html(`<div class="kit-tile"><b>{Caption -> Escaped}</b>{String}</div>`)
 }

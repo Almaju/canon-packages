@@ -284,7 +284,7 @@ Model => Html {
             }{Footer(`{Avatar("AL")}Ada Lovelace`)}`)
         }{
             Main(`{
-                AppBar(`kit{Caption("0.16.0") -> Tag(Hue(""))}{Spacer()}{
+                AppBar(`kit{Caption("0.17.0") -> Tag(Hue(""))}{Spacer()}{
                     Caption("Search") -> IconButton(Msg("Over:search") * `{Icon("search")}`)
                 }{Caption("Theme") -> Popover(Model.Worn -> Wardrobe)}{Model.Scheme -> Flip}`)
             }{Model -> Pane}{
@@ -774,65 +774,58 @@ Model => Pane {
         * "home" {
             Canvas(`<h2>kit</h2><p>Components for web apps in pure Canon: no script, light and dark, one <code>Theme()</code>. Each page shows the components of a family, then every example with its code, taken from the tests of kit.</p>{
                 Grid(`{
-                    Caption("Buttons")
+                    Address("#buttons")
                         -> Tile(
-                            `<div class="demo-sample">{Msg("Noop") -> Primary("Primary")}{
+                            Caption("Buttons")
+                            * `<div class="demo-sample">{Msg("Noop") -> Primary("Primary")}{
                                 Msg("Noop") -> Secondary("Secondary")
-                            }</div><p>Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon</p>{
-                                Footer(`{Msg("Nav:buttons") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
+                            }</div><p>Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon</p>`
                         )
                 }{
-                    Caption("Forms")
+                    Address("#forms")
                         -> Tile(
-                            `<div class="demo-sample">{
+                            Caption("Forms")
+                            * `<div class="demo-sample">{
                                 Caption("Name") -> TextBox(Msg("Noop") * Typed(""))
-                            }</div><p>TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid</p>{
-                                Footer(`{Msg("Nav:forms") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
+                            }</div><p>TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid</p>`
                         )
                 }{
-                    Caption("Text")
+                    Address("#text")
                         -> Tile(
-                            `<div class="demo-sample"><p>Plain tags given the look of the kit.</p></div><p>Prose, Anchor, Shortcut</p>{
-                                Footer(`{Msg("Nav:text") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
+                            Caption("Text")
+                            * "<div class=\"demo-sample\"><p>Plain tags given the look of the kit.</p></div><p>Prose, Anchor, Shortcut</p>"
                         )
                 }{
-                    Caption("Cards and panels")
+                    Address("#cards")
                         -> Tile(
-                            `<div class="demo-sample">{
+                            Caption("Cards and panels")
+                            * `<div class="demo-sample">{
                                 Avatars(`{Avatar("AL")}{Avatar("GH")}{Avatar("LT")}`)
-                            }</div><p>Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar</p>{
-                                Footer(`{Msg("Nav:cards") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
+                            }</div><p>Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar</p>`
                         )
                 }{
-                    Caption("Data")
+                    Address("#data")
                         -> Tile(
-                            `<div class="demo-sample">{
+                            Caption("Data")
+                            * `<div class="demo-sample">{
                                 List(12 * 30 * 24 * 48 * 40 * 70 * 64) -> Sparkline
-                            }</div><p>Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars</p>{
-                                Footer(`{Msg("Nav:data") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
+                            }</div><p>Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars</p>`
                         )
                 }{
-                    Caption("States")
+                    Address("#states")
                         -> Tile(
-                            `<div class="demo-sample">{Caption("Running") -> Pill(Hue("blue"))}{
+                            Caption("States")
+                            * `<div class="demo-sample">{Caption("Running") -> Pill(Hue("blue"))}{
                                 Caption("Done") -> Pill(Hue("green"))
-                            }</div><p>Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant</p>{
-                                Footer(`{Msg("Nav:states") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
+                            }</div><p>Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant</p>`
                         )
                 }{
-                    Caption("Over the page")
+                    Address("#over")
                         -> Tile(
-                            `<div class="demo-sample">{
+                            Caption("Over the page")
+                            * `<div class="demo-sample">{
                                 Caption("Filters") -> Popover("<p>Open only.</p>")
-                            }</div><p>Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast</p>{
-                                Footer(`{Msg("Nav:over") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
+                            }</div><p>Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast</p>`
                         )
                 }{
                     Caption("Navigation")
@@ -848,70 +841,46 @@ Model => Pane {
                             }`
                         )
                 }{
-                    Caption("Layout")
+                    Address("#layout")
                         -> Tile(
-                            `<div class="demo-sample"><p>The page you are reading is a Layout.</p></div><p>Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer</p>{
-                                Footer(`{Msg("Nav:layout") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
+                            Caption("Layout")
+                            * "<div class=\"demo-sample\"><p>The page you are reading is a Layout.</p></div><p>Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer</p>"
                         )
                 }{
-                    Caption("Themes and colours")
+                    Address("#themes")
                         -> Tile(
-                            `<div class="demo-sample">{Swatch("red")}{Swatch("green")}{
+                            Caption("Themes and colours")
+                            * `<div class="demo-sample">{Swatch("red")}{Swatch("green")}{
                                 Swatch("blue")
-                            }{Swatch("purple")}</div><p>Theme, Skin, Hue, Swatch</p>{
-                                Footer(`{Msg("Nav:themes") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
+                            }{Swatch("purple")}</div><p>Theme, Skin, Hue, Swatch</p>`
                         )
                 }{
-                    Caption("Code and files")
+                    Address("#code")
                         -> Tile(
-                            `<div class="demo-sample">{
+                            Caption("Code and files")
+                            * `<div class="demo-sample">{
                                 Caption("2 passed")
                                     -> Checks(
                                         `{Caption("adds") -> Check(Hue("green") * Summary(""))}`
                                     )
-                            }</div><p>Terminal, Checks, StackTrace, FileTree, Diff</p>{
-                                Footer(`{Msg("Nav:code") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
+                            }</div><p>Terminal, Checks, StackTrace, FileTree, Diff</p>`
                         )
                 }{
-                    Caption("Diagrams")
+                    Address("#diagrams")
                         -> Tile(
-                            `<div class="demo-sample">{FlowDecision("Green?")}</div><p>Flowchart, Sequence</p>{
-                                Footer(`{Msg("Nav:diagrams") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
+                            Caption("Diagrams")
+                            * `<div class="demo-sample">{FlowDecision("Green?")}</div><p>Flowchart, Sequence</p>`
                         )
                 }`)
             }<h3>Showcases</h3><p>Whole apps made of kit, to see how it holds together.</p>{
                 Grid(`{
-                    Caption("Shop")
-                        -> Tile(
-                            `<p>A catalogue with its cart.</p>{
-                                Footer(`{Msg("Nav:shop") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
-                        )
+                    Address("#shop") -> Tile(Caption("Shop") * "<p>A catalogue with its cart.</p>")
                 }{
-                    Caption("Finance")
-                        -> Tile(
-                            `<p>Accounts, cash flow, budget.</p>{
-                                Footer(`{Msg("Nav:finance") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
-                        )
-                }{
-                    Caption("Mail")
-                        -> Tile(
-                            `<p>An inbox and a message.</p>{
-                                Footer(`{Msg("Nav:mail") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
-                        )
-                }{
-                    Caption("Dashboard")
-                        -> Tile(
-                            `<p>Metrics, a deploy, who is on call.</p>{
-                                Footer(`{Msg("Nav:dashboard") -> Ghost(`Open{Icon("arrow-right")}`)}`)
-                            }`
-                        )
+                    Address("#finance")
+                        -> Tile(Caption("Finance") * "<p>Accounts, cash flow, budget.</p>")
+                }{Address("#mail") -> Tile(Caption("Mail") * "<p>An inbox and a message.</p>")}{
+                    Address("#dashboard")
+                        -> Tile(Caption("Dashboard") * "<p>Metrics, a deploy, who is on call.</p>")
                 }`)
             }`)
         }

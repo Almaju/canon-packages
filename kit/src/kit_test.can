@@ -1458,6 +1458,15 @@ Unit => TileFooterSitsAtTheBottom {
         -> TestResult
 }
 
+TileGivenAnAddressOpensItAsAWhole = TestResult
+
+Unit => TileGivenAnAddressOpensItAsAWhole {
+    Address("#buttons")
+        -> Tile(Caption("Buttons") * "<p>Primary, Secondary</p>")
+        -> Eq("<div class=\"kit-tile kit-tile-linked\"><a class=\"kit-tile-press\" href=\"#buttons\">Buttons</a><p>Primary, Secondary</p></div>")
+        -> TestResult
+}
+
 TileIsACardUnderItsCaption = TestResult
 
 Unit => TileIsACardUnderItsCaption {
