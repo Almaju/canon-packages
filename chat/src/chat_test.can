@@ -305,6 +305,14 @@ Unit => HeaderTopsTheThread {
         -> TestResult
 }
 
+InsetPutsAChatElementInsideAnotherPage = TestResult
+
+Unit => InsetPutsAChatElementInsideAnotherPage {
+    Inset("x")
+        -> Eq("<div class=\"chat-shell chat-inset\">x</div>")
+        -> TestResult
+}
+
 LauncherFloatsOverAnyPage = TestResult
 
 Unit => LauncherFloatsOverAnyPage {
@@ -415,7 +423,7 @@ PostboxPostsItsTextToAnAddress = TestResult
 Unit => PostboxPostsItsTextToAnAddress {
     Hint("Reply")
         -> Postbox(Link("/message/3") * Name("t"))
-        -> Eq("<form class=\"chat-composer\" method=\"post\" action=\"/message/3\" enctype=\"text/plain\" data-fetch=\"/message/3\"><input id=\"chat-input\" name=\"t\" autocomplete=\"off\" placeholder=\"Reply\"><button class=\"chat-send\">&#8593;</button></form>")
+        -> Eq("<form class=\"chat-composer\" method=\"post\" action=\"/message/3\" enctype=\"text/plain\" data-fetch=\"/message/3\"><textarea id=\"chat-input\" name=\"t\" rows=\"1\" autocomplete=\"off\" placeholder=\"Reply\"></textarea><button class=\"chat-send\">&#8593;</button></form>")
         -> TestResult
 }
 
@@ -484,6 +492,19 @@ ReactionsCountUnderAMessage = TestResult
 Unit => ReactionsCountUnderAMessage {
     Reactions(`{Msg("Up") -> Reacted("+1 2")}{Msg("Down") -> Reaction("-1")}`)
         -> Eq("<div class=\"chat-reactions\"><button class=\"chat-reaction chat-reacted\" data-msg=\"Up\">+1 2</button><button class=\"chat-reaction\" data-msg=\"Down\">-1</button></div>")
+        -> TestResult
+}
+
+ReactionsGivenALinkPostTheOnePressed = TestResult
+
+Unit => ReactionsGivenALinkPostTheOnePressed {
+    Link("/react/3")
+        -> Reactions(
+            `{Label("up") -> Reacted(Name("t") * "👍")}{
+                Label("down") -> Reaction(Name("t") * "👎")
+            }`
+        )
+        -> Eq("<form class=\"chat-reactions\" method=\"post\" action=\"/react/3\" enctype=\"text/plain\" data-fetch=\"/react/3\"><button class=\"chat-reaction chat-reacted\" name=\"t\" value=\"up\">👍</button><button class=\"chat-reaction\" name=\"t\" value=\"down\">👎</button></form>")
         -> TestResult
 }
 
