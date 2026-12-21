@@ -1,6 +1,6 @@
 Checkout = Id * Link * PaymentStatus
 
-Amount * Currency * Article * Success => Result<Checkout, String> {
+Amount * Article * Client * Currency * Environment * Success => Result<Checkout, String> {
     Body(`line_items[0][price_data][currency]={Currency -> Unescaped -> Percent}&line_items[0][price_data][product_data][name]={
         Article
             -> Unescaped
@@ -10,12 +10,12 @@ Amount * Currency * Article * Success => Result<Checkout, String> {
             -> Unescaped
             -> Percent
     }`)
-        -> Answer(Endpoint("checkout/sessions") * Method("POST"))?
+        -> Answer(Client * Endpoint("checkout/sessions") * Environment * Method("POST"))?
         -> Checkout
 }
 
-Id => Result<Checkout, String> {
+Client * Environment * Id => Result<Checkout, String> {
     Body("")
-        -> Answer(Endpoint(`checkout/sessions/{Id}`) * Method("GET"))?
+        -> Answer(Client * Endpoint(`checkout/sessions/{Id}`) * Environment * Method("GET"))?
         -> Checkout
 }

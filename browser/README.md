@@ -10,15 +10,15 @@ Install it with the command and version on [the package index](https://almaju.gi
 Save * Saved <- browser
 Load <- ui
 
-Unit => Run {
+Stdout => Run {
     Key("theme")
         -> Saved
         -> Load(Msg("theme"))
-        -> Print
+        -> Print(Stdout)
     Key("theme")
         -> Save(Value("dark"))
         -> Load
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 ```

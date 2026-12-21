@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Claimed * Database * Enqueued * Finished * Job * Lease * Migrated * Name * Parameters * Payload * Queue * Ran * Schema * Statement * Steps * Whole <- sqlite
 
-Unit => Run {
+Stdout => Run {
     Name("notes")
         -> Database?
         -> Migrated(
@@ -26,9 +26,9 @@ Unit => Run {
         -> Database?
         -> Enqueued(Payload("hello") * Queue("notes"))?
     Name("notes") -> Database? -> Claimed(Lease(60) * Queue("notes"))? -> (
-        * None => Unit { "nothing to do" -> Print }
+        * None => Unit { "nothing to do" -> Print(Stdout) }
         * Some<Job> => Unit {
-            Job.Payload -> Print
+            Job.Payload -> Print(Stdout)
             Name("notes")
                 -> Database?
                 -> Finished(Job.JobId)?
@@ -38,7 +38,7 @@ Unit => Run {
         -> Database?
         -> Ran(Parameters() * Statement("SELECT count(*) FROM job WHERE state = 'finished'"))?
         -> Whole
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 ```

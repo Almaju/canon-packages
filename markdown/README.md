@@ -17,10 +17,10 @@ is how the Canon docs site renders itself.
 ```canon,run
 Markdown <- markdown
 
-Unit => Run {
+Stdout => Run {
     Markdown("# Canon Docs\nRendered by Canon itself.\n\n## Why\nThe docs compile through the same pipeline as programs.")
         -> Html
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 ```
@@ -37,14 +37,14 @@ Interfaces), a whole file renders at runtime in one pipe:
 ```canon
 Markdown <- markdown
 
-Unit => Run {
+Stdout => Run {
     Path("notes.md")
         -> File
         -> Read?
         -> String
         -> Markdown
         -> Html
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 ```
@@ -117,11 +117,11 @@ gives empty `Code` and `Info`, and itself as `Rest`.
 ```canon,run
 Excerpt * Language * Markdown <- markdown
 
-Unit => Run {
+Stdout => Run {
     Markdown("A step.\n\n```canon\nUnit => Run {\n}\n```\n")
         -> Excerpt(Language("canon"))
         -> Shown
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 

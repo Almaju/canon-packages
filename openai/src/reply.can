@@ -12,11 +12,12 @@ Answer => Result<Reply, String> {
     )
 }
 
-Gpt * Prompt => Result<Reply, String> {
-    EnvironmentVariable("OPENAI_API_KEY")
+Client * Environment * Gpt * Prompt => Result<Reply, String> {
+    Environment
+        -> EnvironmentVariable("OPENAI_API_KEY")
         -> Required("OPENAI_API_KEY is not set")?
         -> ApiKey
-        -> Answer(Gpt * Prompt)?
+        -> Answer(Client * Gpt * Prompt)?
         -> Reply
 }
 

@@ -248,21 +248,25 @@ Address * Label => Hub {
     <a class="kit-button kit-button-ghost" href="{Address}">{Icon("github")}{Label}</a>
 }
 
-Unit => Run {
-    Args() -> First -> (
+Environment => Run {
+    Environment -> Args -> First -> (
         * None { Ok() }
         * Some<String> {
             String -> (
                 * "api" {
-                    Args() -> At(2) -> (
+                    Environment -> Args -> At(2) -> (
                         * None { Ok() }
-                        * Some<String> { String -> Folder -> Referenced(Args() -> Skip(2) -> Tags) }
+                        * Some<String> {
+                            String
+                                -> Folder
+                                -> Referenced(Environment -> Args -> Skip(2) -> Tags)
+                        }
                     )
                 }
                 * String {
                     Folder(".")
                         -> Listed?
-                        -> Page(Args() -> Tags)
+                        -> Page(Environment -> Args -> Tags)
                         -> Contents
                         -> Written(Path("_site/index.html"))?
                     Ok()

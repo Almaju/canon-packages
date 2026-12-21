@@ -27,16 +27,16 @@ Unit => Greeter {
         )
 }
 
-Unit => Run {
+Stdout => Run {
     Rpc("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"greet\",\"arguments\":{\"who\":\"Ada\"}}}")
         -> Reply(Greeter().Server) -> (
-        * Answer => Unit { Answer -> Print }
+        * Answer => Unit { Answer -> Print(Stdout) }
         * Invocation => Unit {
             Invocation
                 -> Returned(Output(`hello {Invocation.Arguments -> Field("who")? -> Decoded?}`))
-                -> Print
+                -> Print(Stdout)
         }
-        * Notified => Unit { "notified" -> Print }
+        * Notified => Unit { "notified" -> Print(Stdout) }
     )
     Ok()
 }
@@ -94,14 +94,16 @@ SignedIn = Bool
 
 Site = Issuer
 
-Request * Secret => Consented {
+Request * Secret * SystemClock => Consented {
     Request -> SignedIn -> (
         * False { Body("sign in first") -> Response(Headers() * Status(401)) }
         * True {
             Request.path() -> (
                 * None { Denied("no path") }
                 * Some<String> {
-                    String -> Authorization -> Granted(ClaudeCallbacks() * Secret * Unix()) -> (
+                    String
+                        -> Authorization
+                        -> Granted(ClaudeCallbacks() * Secret * SystemClock -> Unix) -> (
                         * Err<String> { String -> Denied }
                         * Ok<Granted> {
                             Body("")
@@ -117,8 +119,8 @@ Request * Secret => Consented {
     )
 }
 
-Request * Secret => Exchanged {
-    Secret -> Token(Request.body() -> String -> TokenRequest * Unix()) -> (
+Request * Secret * SystemClock => Exchanged {
+    Secret -> Token(Request.body() -> String -> TokenRequest * SystemClock -> Unix) -> (
         * Err<String> { String -> Denied }
         * Ok<Token> { Token -> Replied }
     )
@@ -139,10 +141,10 @@ Unit => Greeter {
         )
 }
 
-Request => Response {
-    EnvironmentVariable("MCP_SECRET") -> (
+Environment * Request * SystemClock => Response {
+    Environment -> EnvironmentVariable("MCP_SECRET") -> (
         * None { Body("MCP_SECRET is not set") -> Response(Headers() * Status(500)) }
-        * Some<String> { Request -> Routed(String -> Secret) }
+        * Some<String> { Request -> Routed(String -> Secret * SystemClock) }
     )
 }
 
@@ -160,7 +162,7 @@ Request => Route {
     )
 }
 
-Request * Secret => Routed {
+Request * Secret * SystemClock => Routed {
     Request -> Route -> (
         * "GET /.well-known/oauth-authorization-server" { Site() -> ServerMetadata -> Replied }
         * "GET /.well-known/oauth-protected-resource" {
@@ -168,19 +170,19 @@ Request * Secret => Routed {
                 -> ResourceMetadata(Site())
                 -> Replied
         }
-        * "GET /authorize" { Request -> Consented(Secret) }
-        * "POST /mcp" { Request -> Served(Secret) }
+        * "GET /authorize" { Request -> Consented(Secret * SystemClock) }
+        * "POST /mcp" { Request -> Served(Secret * SystemClock) }
         * "POST /register" { Request.body() -> String -> Registration -> Registered -> Replied }
-        * "POST /token" { Request -> Exchanged(Secret) }
+        * "POST /token" { Request -> Exchanged(Secret * SystemClock) }
         * Route { Body("not found") -> Response(Headers() * Status(404)) }
     )
 }
 
-Request * Secret => Served {
+Request * Secret * SystemClock => Served {
     Request.header("authorization") -> (
         * None { Site() -> Unauthorized }
         * Some<String> {
-            String -> Bearer -> Authorized(Secret * Unix()) -> (
+            String -> Bearer -> Authorized(Secret * SystemClock -> Unix) -> (
                 * False { Site() -> Unauthorized }
                 * True {
                     Request.body() -> String -> Rpc -> Reply(Greeter().Server) -> (
@@ -219,14 +221,14 @@ The six routes are the whole flow:
 - `Registration(body) -> Registered -> Created` answers dynamic client
   registration with a `201`. Nothing is stored: the redirect a client may use is
   decided by the `Redirects` handed to `Granted`.
-- `Authorization(path) -> Granted(redirects * secret * Unix())` is where
+- `Authorization(path) -> Granted(redirects * secret * SystemClock -> Unix)` is where
   the browser goes back to, a code in its query, or an `Err` saying what
   the request lacks. It accepts only an `S256` challenge and a
   `redirect_uri` among the `Redirects`; `ClaudeCallbacks()` are Claude's.
   **Who is asking is the program's business**: call it only once the
   person has signed in, as `SignedIn` stands for here.
-- `secret -> Token(TokenRequest(body) * Unix())` exchanges the code for
+- `secret -> Token(TokenRequest(body) * SystemClock -> Unix)` exchanges the code for
   a token when the `code_verifier` hashes to the challenge.
-- `Bearer(header) -> Authorized(secret * Unix())` says whether an
+- `Bearer(header) -> Authorized(secret * SystemClock -> Unix)` says whether an
   `Authorization` header carries a token this secret signed and that has
   not expired.

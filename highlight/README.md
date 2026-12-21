@@ -11,10 +11,10 @@ Every language, colored live: [the demo](https://almaju.github.io/canon-packages
 ```canon,run
 Highlighted * Syntax <- highlight
 
-Unit => Run {
+Stdout => Run {
     "let total = price * 2; // doubled"
         -> Highlighted(Syntax("rust"))
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 ```
@@ -27,7 +27,7 @@ overrides a color by setting its variable (`--hl-keyword`,
 `--hl-string`, …).
 
 In Canon every name is a type, so a name is colored by its place: a
-constructor called or piped into (`Sum(1)`, `-> Print`) as a function,
+constructor called or piped into (`Sum(1)`, `-> Print(Stdout)`) as a function,
 a field read (`User.Name`) as a property after its variable, any other
 name as a type; the code in a `{…}` hole of a backtick string is
 colored as code.
@@ -35,8 +35,8 @@ colored as code.
 ```canon
 Highlighted * Palette * Syntax <- highlight
 
-Unit => Run {
-    `{Palette()}<pre><code>{"SELECT 1" -> Highlighted(Syntax("sql"))}</code></pre>` -> Print
+Stdout => Run {
+    `{Palette()}<pre><code>{"SELECT 1" -> Highlighted(Syntax("sql"))}</code></pre>` -> Print(Stdout)
     Ok()
 }
 ```
@@ -49,8 +49,8 @@ its code colored, even while its closing fence has not arrived.
 ```canon
 Fenced <- highlight
 
-Unit => Run {
-    Fenced("Run it:\n```sh\necho \"hi\" # greet\n```") -> Print
+Stdout => Run {
+    Fenced("Run it:\n```sh\necho \"hi\" # greet\n```") -> Print(Stdout)
     Ok()
 }
 ```
