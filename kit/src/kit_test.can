@@ -39,6 +39,15 @@ Unit => AsideSitsBesideTheCanvas {
         -> TestResult
 }
 
+AvatarShowsAPhotoNamedByItsCaption = TestResult
+
+Unit => AvatarShowsAPhotoNamedByItsCaption {
+    Address("/ada.jpg")
+        -> Avatar(Caption("Ada"))
+        -> Eq("<span class=\"kit-avatar\"><img src=\"/ada.jpg\" alt=\"Ada\" loading=\"lazy\"></span>")
+        -> TestResult
+}
+
 AvatarShowsInitials = TestResult
 
 Unit => AvatarShowsInitials {
@@ -63,11 +72,12 @@ Unit => BadgeCountsWhatIsUnread {
         -> TestResult
 }
 
-BannerSpansTheThread = TestResult
+BannerTintsTheBandWithAHue = TestResult
 
-Unit => BannerSpansTheThread {
-    Banner("Offline")
-        -> Eq("<div class=\"kit-banner\">Offline</div>")
+Unit => BannerTintsTheBandWithAHue {
+    Hue("yellow")
+        -> Banner("Rate limited")
+        -> Eq("<div class=\"kit-banner kit-hue-yellow\">Rate limited</div>")
         -> TestResult
 }
 
@@ -129,11 +139,23 @@ Unit => BreadcrumbsEndOnTheCurrentPlace {
         -> TestResult
 }
 
+ButtonAndFieldShareOneHeight = TestResult
+
+Unit => ButtonAndFieldShareOneHeight {
+    Theme()
+        -> Contains("padding:.375rem .875rem;border:0;border-radius:.5rem")
+        -> And(
+            Theme()
+                -> Contains("padding:.3125rem .625rem;border:1px solid var(--kit-line);border-radius:.5rem")
+        )
+        -> TestResult
+}
+
 ButtonGroupCastsOneShadow = TestResult
 
 Unit => ButtonGroupCastsOneShadow {
     Theme()
-        -> Contains(".kit-group{display:inline-flex;border-radius:.6rem;box-shadow:var(--kit-shadow)}:root .kit-group>.kit-button{border-radius:0;box-shadow:none}")
+        -> Contains(".kit-group{display:inline-flex;border-radius:.5rem;box-shadow:var(--kit-shadow)}:root .kit-group>.kit-button{border-radius:0;box-shadow:none}")
         -> TestResult
 }
 
@@ -149,8 +171,16 @@ ButtonHasNoEdgeInsideItsShadow = TestResult
 
 Unit => ButtonHasNoEdgeInsideItsShadow {
     Theme()
-        -> Contains("border:0;border-radius:.6rem;background:var(--kit-bg)")
+        -> Contains("border:0;border-radius:.5rem;background:var(--kit-bg)")
         -> And(Theme() -> Contains("inset 0 1px 0") -> Not)
+        -> TestResult
+}
+
+ButtonWithoutAMessageIsDisabled = TestResult
+
+Unit => ButtonWithoutAMessageIsDisabled {
+    Primary("Save")
+        -> Eq("<button class=\"kit-button kit-button-primary\" disabled>Save</button>")
         -> TestResult
 }
 
@@ -172,6 +202,14 @@ Unit => CalloutCarriesATitleAndATone {
         -> TestResult
 }
 
+CalloutIsRingedNotStriped = TestResult
+
+Unit => CalloutIsRingedNotStriped {
+    Theme()
+        -> Contains("box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kit-hue,var(--kit-muted)) 22%,transparent);font-size:.9rem}")
+        -> TestResult
+}
+
 CarouselSnapsFromSlideToSlide = TestResult
 
 Unit => CarouselSnapsFromSlideToSlide {
@@ -188,20 +226,21 @@ Unit => CellHoldsAValue {
         -> TestResult
 }
 
-CheckFailedSaysWhy = TestResult
+ChartDrawsALineOnItsAxes = TestResult
 
-Unit => CheckFailedSaysWhy {
-    Caption("divides")
-        -> CheckFailed(Summary("expected 2, got 3"))
-        -> Eq("<li class=\"kit-check kit-check-failed\">divides<pre>expected 2, got 3</pre></li>")
+Unit => ChartDrawsALineOnItsAxes {
+    Caption("Visits")
+        -> Chart(List(10 * 40))
+        -> Contains("<figure class=\"kit-chart\"><figcaption>Visits</figcaption><div><span>100</span><span>50</span><span>0</span><svg class=\"kit-sparkline\"")
         -> TestResult
 }
 
-CheckSkippedIsMuted = TestResult
+CheckSaysWhyItFailed = TestResult
 
-Unit => CheckSkippedIsMuted {
-    CheckSkipped("slow")
-        -> Eq("<li class=\"kit-check kit-check-skipped\">slow</li>")
+Unit => CheckSaysWhyItFailed {
+    Caption("divides")
+        -> Check(Hue("red") * Summary("expected 2, got 3"))
+        -> Eq("<li class=\"kit-check kit-hue-red\">divides<pre>expected 2, got 3</pre></li>")
         -> TestResult
 }
 
@@ -227,8 +266,8 @@ ChecksListTestResults = TestResult
 
 Unit => ChecksListTestResults {
     Caption("2 passed")
-        -> Checks(CheckPassed("adds"))
-        -> Eq("<details class=\"kit-fold kit-checks\" open><summary>2 passed</summary><ul><li class=\"kit-check kit-check-passed\">adds</li></ul></details>")
+        -> Checks(Caption("adds") -> Check(Hue("green") * Summary("")))
+        -> Eq("<details class=\"kit-fold kit-checks\" open><summary>2 passed</summary><ul><li class=\"kit-check kit-hue-green\">adds<pre></pre></li></ul></details>")
         -> TestResult
 }
 
@@ -264,6 +303,14 @@ CurrentTabIsTheOneShown = TestResult
 Unit => CurrentTabIsTheOneShown {
     CurrentTab("Details")
         -> Eq("<span class=\"kit-tab kit-tab-current\">Details</span>")
+        -> TestResult
+}
+
+DangerIsTintedNotSolid = TestResult
+
+Unit => DangerIsTintedNotSolid {
+    Theme()
+        -> Contains(":root .kit-button-danger{background:color-mix(in srgb,var(--kit-red) 14%,var(--kit-bg));color:var(--kit-red)")
         -> TestResult
 }
 
@@ -334,6 +381,14 @@ Unit => DayPickedIsTheDayChosen {
         -> TestResult
 }
 
+DiagramNodeRestsOnAShadow = TestResult
+
+Unit => DiagramNodeRestsOnAShadow {
+    Theme()
+        -> Contains(".kit-flow-node{padding:.5rem 1rem;border-radius:.5rem;background:var(--kit-bg);box-shadow:var(--kit-shadow)")
+        -> TestResult
+}
+
 DialogAsksOverThePage = TestResult
 
 Unit => DialogAsksOverThePage {
@@ -361,11 +416,11 @@ Unit => DonutIsARingFilledToAPercent {
         -> TestResult
 }
 
-FailureSaysItWentWrong = TestResult
+EveryControlShowsItsFocus = TestResult
 
-Unit => FailureSaysItWentWrong {
-    Failure("Lost")
-        -> Eq("<div class=\"kit-banner kit-failure\">Lost</div>")
+Unit => EveryControlShowsItsFocus {
+    Theme()
+        -> Contains("[class*='kit-']:is(a,button,input,select,textarea,summary):focus-visible")
         -> TestResult
 }
 
@@ -512,21 +567,45 @@ Unit => HoverFadesInRatherThanSnaps {
         -> TestResult
 }
 
-HuedTintsATagWithAColourOfThePalette = TestResult
-
-Unit => HuedTintsATagWithAColourOfThePalette {
-    Caption("Objective")
-        -> Hued(Hue("blue"))
-        -> Eq("<span class=\"kit-tag kit-hued kit-hue-blue\">Objective</span>")
-        -> TestResult
-}
-
 IconButtonIsNamedByItsCaption = TestResult
 
 Unit => IconButtonIsNamedByItsCaption {
     Caption("Close")
         -> IconButton(Msg("Shut") * "x")
         -> Eq("<button class=\"kit-button kit-button-icon\" title=\"Close\" aria-label=\"Close\" data-msg=\"Shut\">x</button>")
+        -> TestResult
+}
+
+IconButtonStaysSquare = TestResult
+
+Unit => IconButtonStaysSquare {
+    Theme()
+        -> Contains(":root .kit-button-icon{width:2rem;height:2rem;padding:0}")
+        -> TestResult
+}
+
+IconDrawsAGlyphByName = TestResult
+
+Unit => IconDrawsAGlyphByName {
+    Icon("plus")
+        -> Eq("<svg class=\"kit-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>")
+        -> TestResult
+}
+
+IconOfAnUnknownNameDrawsNothing = TestResult
+
+Unit => IconOfAnUnknownNameDrawsNothing {
+    Icon("unicorn")
+        -> Eq("<svg class=\"kit-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"\"/></svg>")
+        -> TestResult
+}
+
+InvalidFieldSaysWhatIsWrong = TestResult
+
+Unit => InvalidFieldSaysWhatIsWrong {
+    Caption("Email")
+        -> Invalid(Summary("Needs an @") * "<input>")
+        -> Eq("<label class=\"kit-field kit-field-invalid\"><span>Email</span><input><small>Needs an @</small></label>")
         -> TestResult
 }
 
@@ -589,8 +668,8 @@ MarkedItemPutsTagsUnderItsCaption = TestResult
 
 Unit => MarkedItemPutsTagsUnderItsCaption {
     Caption("Map")
-        -> MarkedItem(Marks(`{Caption("Objective") -> Hued(Hue("blue"))}`) * "")
-        -> Eq("<div class=\"kit-item\"><div><b>Map</b><small><span class=\"kit-tag kit-hued kit-hue-blue\">Objective</span></small></div></div>")
+        -> MarkedItem(Marks(`{Caption("Objective") -> Tag(Hue("blue"))}`) * "")
+        -> Eq("<div class=\"kit-item\"><div><b>Map</b><small><span class=\"kit-tag kit-hue-blue\">Objective</span></small></div></div>")
         -> TestResult
 }
 
@@ -653,7 +732,7 @@ MoreHidesActionsBehindDots = TestResult
 Unit => MoreHidesActionsBehindDots {
     Caption("More")
         -> More("")
-        -> Eq("<details class=\"kit-more\"><summary title=\"More\">&#8943;</summary><div class=\"kit-menu\"></div></details>")
+        -> Eq("<details class=\"kit-more\" name=\"kit-over\"><summary title=\"More\">&#8943;</summary><div class=\"kit-menu\"></div></details>")
         -> TestResult
 }
 
@@ -777,35 +856,12 @@ Unit => PickerSendsTheOptionPicked {
         -> TestResult
 }
 
-PillDoneIsGreen = TestResult
+PillShowsAStateInAHue = TestResult
 
-Unit => PillDoneIsGreen {
-    PillDone("Done")
-        -> Eq("<span class=\"kit-pill kit-pill-done\">Done</span>")
-        -> TestResult
-}
-
-PillFailedIsRed = TestResult
-
-Unit => PillFailedIsRed {
-    PillFailed("Failed")
-        -> Eq("<span class=\"kit-pill kit-pill-failed\">Failed</span>")
-        -> TestResult
-}
-
-PillQueuedWaitsItsTurn = TestResult
-
-Unit => PillQueuedWaitsItsTurn {
-    PillQueued("Queued")
-        -> Eq("<span class=\"kit-pill kit-pill-queued\">Queued</span>")
-        -> TestResult
-}
-
-PillRunningBlinks = TestResult
-
-Unit => PillRunningBlinks {
-    PillRunning("Running")
-        -> Eq("<span class=\"kit-pill kit-pill-running\">Running</span>")
+Unit => PillShowsAStateInAHue {
+    Caption("Done")
+        -> Pill(Hue("green"))
+        -> Eq("<span class=\"kit-pill kit-hue-green\">Done</span>")
         -> TestResult
 }
 
@@ -814,7 +870,7 @@ PopoverOpensUnderItsButton = TestResult
 Unit => PopoverOpensUnderItsButton {
     Caption("Filters")
         -> Popover("")
-        -> Eq("<details class=\"kit-popover\"><summary class=\"kit-button\">Filters</summary><div class=\"kit-popover-body\"></div></details>")
+        -> Eq("<details class=\"kit-popover\" name=\"kit-over\"><summary class=\"kit-button\">Filters</summary><div class=\"kit-popover-body\"></div></details>")
         -> TestResult
 }
 
@@ -824,6 +880,14 @@ Unit => PresenceDotsAnAvatar {
     Avatar("AL")
         -> Presence(Hue("green"))
         -> Eq("<span class=\"kit-presence kit-hue-green\"><span class=\"kit-avatar\">AL</span><i></i></span>")
+        -> TestResult
+}
+
+PrimaryCastsAShadowOfItsColour = TestResult
+
+Unit => PrimaryCastsAShadowOfItsColour {
+    Theme()
+        -> Contains(":root .kit-button-primary{background:var(--kit-accent);color:var(--kit-on-accent);box-shadow:0 1px 2px rgba(0,0,0,.18),0 4px 12px -3px color-mix(in srgb,var(--kit-accent) 60%,transparent)}")
         -> TestResult
 }
 
@@ -1020,7 +1084,7 @@ SkinGivesTheThemeAnotherAccent = TestResult
 
 Unit => SkinGivesTheThemeAnotherAccent {
     Skin("zinc")
-        -> Contains("--kit-accent:#18181b")
+        -> Contains("--kit-accent:light-dark(#18181b,#fafafa)")
         -> TestResult
 }
 
@@ -1142,14 +1206,6 @@ Unit => SubmitCarriesTheValueItSends {
         -> TestResult
 }
 
-SuccessSaysItWentWell = TestResult
-
-Unit => SuccessSaysItWentWell {
-    Success("Saved")
-        -> Eq("<div class=\"kit-banner kit-success\">Saved</div>")
-        -> TestResult
-}
-
 SuggestOffersValuesAsYouType = TestResult
 
 Unit => SuggestOffersValuesAsYouType {
@@ -1202,11 +1258,21 @@ Unit => TabsHoldThePanelTabs {
         -> TestResult
 }
 
-TaggedLabelsAThing = TestResult
+TagTintsWithAColourOfThePalette = TestResult
 
-Unit => TaggedLabelsAThing {
-    Tagged("beta")
-        -> Eq("<span class=\"kit-tag\">beta</span>")
+Unit => TagTintsWithAColourOfThePalette {
+    Caption("Objective")
+        -> Tag(Hue("blue"))
+        -> Eq("<span class=\"kit-tag kit-hue-blue\">Objective</span>")
+        -> TestResult
+}
+
+TagWithoutAHueIsNeutral = TestResult
+
+Unit => TagWithoutAHueIsNeutral {
+    Caption("beta")
+        -> Tag(Hue(""))
+        -> Eq("<span class=\"kit-tag kit-hue-\">beta</span>")
         -> TestResult
 }
 
@@ -1241,7 +1307,7 @@ ThemeIsOneStyleElement = TestResult
 
 Unit => ThemeIsOneStyleElement {
     Theme()
-        -> StartsWith("<style>:root{--kit-bg:#fff")
+        -> StartsWith("<style>:root{--kit-bg:light-dark(#fff,#1c1c20)")
         -> TestResult
 }
 
@@ -1250,7 +1316,16 @@ ThemeLayersPageCanvasAndCards = TestResult
 Unit => ThemeLayersPageCanvasAndCards {
     Theme()
         -> Contains(".kit-layout>.kit-main{margin:.5rem;border-radius:.9rem;box-shadow:var(--kit-shadow);overflow:hidden}")
-        -> And(Theme() -> Contains("--kit-canvas:#131316"))
+        -> And(Theme() -> Contains("--kit-canvas:light-dark(#fafafa,#131316)"))
+        -> TestResult
+}
+
+ThemeLetsThePageChooseLightOrDark = TestResult
+
+Unit => ThemeLetsThePageChooseLightOrDark {
+    Theme()
+        -> Contains("color-scheme:light dark}")
+        -> And(Theme() -> Contains("prefers-color-scheme") -> Not)
         -> TestResult
 }
 
@@ -1260,6 +1335,14 @@ Unit => ThumbnailOpensItsPicture {
     Caption("Dawn")
         -> Thumbnail(Address("dawn.svg") * Msg("Zoom"))
         -> Eq("<button class=\"kit-thumbnail\" data-msg=\"Zoom\"><img src=\"dawn.svg\" alt=\"Dawn\" loading=\"lazy\"></button>")
+        -> TestResult
+}
+
+TileEndsOnAFooterForItsActions = TestResult
+
+Unit => TileEndsOnAFooterForItsActions {
+    Theme()
+        -> Contains(".kit-tile>.kit-footer{display:flex;justify-content:flex-end")
         -> TestResult
 }
 
@@ -1350,13 +1433,5 @@ VacantSaysNothingIsThereYet = TestResult
 Unit => VacantSaysNothingIsThereYet {
     Vacant("No files yet")
         -> Eq("<div class=\"kit-empty\">No files yet</div>")
-        -> TestResult
-}
-
-WarningIsABannerThatAlerts = TestResult
-
-Unit => WarningIsABannerThatAlerts {
-    Warning("Rate limited")
-        -> Eq("<div class=\"kit-banner kit-warning\">Rate limited</div>")
         -> TestResult
 }

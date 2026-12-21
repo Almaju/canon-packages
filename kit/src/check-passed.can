@@ -1,5 +1,0 @@
-CheckPassed = Html
-
-String => CheckPassed {
-    Html(`<li class="kit-check kit-check-passed">{String}</li>`)
-}

@@ -1,6 +1,6 @@
 Action * Actions * Alt * Answered * Approval * Approve * Approved * Arguments * Artifact * AssistantMessage * Attach * Attached * Attachment * Attachments * Author * Branch * BranchPicker * Branches * Checkpoint * Choice * Citation * Code * CodeBlock * Composer * Copy * CurrentThread * Denied * Deny * Detail * Dictate * Dictating * Divider * Draft * Editing * Failed * Feedback * Frame * Gallery * Header * Hint * Index * Label * Language * Launcher * Link * Mention * Messages * ModelChoice * ModelChosen * ModelPicker * Name * NewThread * Next * Note * Outcome * Panel * Picture * Popup * Pressed * Previous * PromptBox * Question * Queue * Queued * Quote * Quoted * Reacted * Reaction * Reactions * Reasoning * Recommended * Renaming * Shell * Shimmer * SidePanel * Slug * Source * Sources * Speak * Stat * Stats * Streaming * Stylesheet * Subagent * Suggestion * Suggestions * Thread * ThreadEntry * ThreadGroup * ThreadItem * ThreadList * ThreadSearch * Title * ToBottom * Tool * ToolCall * ToolRunning * Toolbar * Tray * Typing * UserMessage * Video * Voice * Waiting * Welcome <- chat
 Palette <- highlight
-Actor * Address * Badge * Banner * Bar * Bars * Breadcrumbs * Caption * CheckFailed * CheckPassed * CheckSkipped * Checks * Chip * ChipOn * Chips * Compare * Crumb * CurrentCrumb * CurrentTab * Diff * DiffAdded * DiffKept * DiffRemoved * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Lightbox * Menu * MenuItem * Meter * Milestone * More * PillDone * PillFailed * PillQueued * PillRunning * Portion * Printout * Progress * Property * Receiver * Section * Sender * Sequence * Side * Signal * Skeleton * Spinner * StackTrace * StepActive * StepDone * StepPending * Steps * Summary * Tab * Tabs * Tagged * Terminal * Theme * Thumbnail * Timeline * Toast * Tracks * TreeFile * TreeFolder * Vacant * Warning <- kit
+Actor * Address * Badge * Banner * Bar * Bars * Breadcrumbs * Caption * Check * Checks * Chip * ChipOn * Chips * Compare * Crumb * CurrentCrumb * CurrentTab * Diff * DiffAdded * DiffKept * DiffRemoved * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Hue * Lightbox * Menu * MenuItem * Meter * Milestone * More * Pill * Portion * Printout * Progress * Property * Receiver * Section * Sender * Sequence * Side * Signal * Skeleton * Spinner * StackTrace * StepActive * StepDone * StepPending * Steps * Summary * Tab * Tabs * Tag * Terminal * Theme * Thumbnail * Timeline * Toast * Tracks * TreeFile * TreeFolder * Vacant <- kit
 Markdown <- markdown
 
 Answer = String
@@ -178,7 +178,7 @@ Label * Page * Target => Entry {
 }
 
 Model => Html {
-    Shell(`{Theme()}{Stylesheet()}{Palette()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}</style>{
+    Shell(`{Theme()}{Stylesheet()}{Palette()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}pre{{position:relative}}.md-copy{{position:absolute;top:.4rem;right:.5rem;padding:.1rem .45rem;border:0;border-radius:.4rem;background:var(--kit-hover);color:var(--kit-muted);font:.7rem ui-monospace,monospace;cursor:pointer;opacity:0}}pre:hover .md-copy{{opacity:1}}</style>{
         Model.Page -> Sidebar
     }{Model -> View}`)
 }
@@ -502,10 +502,10 @@ Model => View {
                 }{
                     Caption("129 passed, 1 failed, 1 skipped")
                         -> Checks(
-                            `{CheckPassed("ActionSendsItsMsg")}{
+                            `{Caption("ActionSendsItsMsg") -> Check(Hue("green") * Summary(""))}{
                                 Caption("TabKeepsItsSize")
-                                    -> CheckFailed(Summary("expected 14px, got 16px"))
-                            }{CheckSkipped("SlowNetwork")}`
+                                    -> Check(Hue("red") * Summary("expected 14px, got 16px"))
+                            }{Caption("SlowNetwork") -> Check(Hue("") * Summary(""))}`
                         )
                 }{
                     Caption("Error: unknown type Tag")
@@ -540,11 +540,13 @@ Model => View {
                     Compare(`{
                         Caption("Before")
                             -> Side(
-                                `{PillFailed("1 failed")}<p>The selected tab was drawn smaller than the others.</p>`
+                                `{Caption("1 failed") -> Pill(Hue("red"))}<p>The selected tab was drawn smaller than the others.</p>`
                             )
                     }{
                         Caption("After")
-                            -> Side(`{PillDone("131 passed")}<p>Every tab keeps the same size.</p>`)
+                            -> Side(
+                                `{Caption("131 passed") -> Pill(Hue("green"))}<p>Every tab keeps the same size.</p>`
+                            )
                     }`)
                 }`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
@@ -606,7 +608,7 @@ Model => View {
                         Mention("@reviewer")
                     }?`)
                 }{Name("Reviewer") -> Author(Detail("12:04"))}{
-                    AssistantMessage(`<p>Yes {Tagged("0.4.0")}. Above: <code>Chips</code> to filter, a <code>Quote</code> and a <code>Mention</code> in the message, an <code>Author</code> over this reply and a <code>Tagged</code> label in it. The dots in the header are a <code>More</code> menu. Under this reply: <code>Speak</code> reads it aloud, then <code>Reactions</code>, <code>Stats</code> and a <code>Feedback</code> field.</p>`)
+                    AssistantMessage(`<p>Yes {Caption("0.4.0") -> Tag(Hue(""))}. Above: <code>Chips</code> to filter, a <code>Quote</code> and a <code>Mention</code> in the message, an <code>Author</code> over this reply and a <code>Tagged</code> label in it. The dots in the header are a <code>More</code> menu. Under this reply: <code>Speak</code> reads it aloud, then <code>Reactions</code>, <code>Stats</code> and a <code>Feedback</code> field.</p>`)
                 }{
                     Actions(`{Label("Copy") -> Copy}{Label("Read aloud") -> Speak}{
                         Caption("More")
@@ -702,7 +704,7 @@ Model => View {
         }
         * "panel" + "panel-files" {
             `{
-                Thread(`{Header(`Release plan{PillRunning("Running")}`)}{
+                Thread(`{Header(`Release plan{Caption("Running") -> Pill(Hue("blue"))}`)}{
                     Messages(`{UserMessage("Plan the release.")}{
                         AssistantMessage("<p>A <code>SidePanel</code> sits to the right of the thread (under it on a phone). It holds <code>Tabs</code>, <code>Section</code>s, <code>Property</code> rows, a <code>Meter</code>. Its cross sends the message that closes it.</p>")
                     }`)
@@ -764,12 +766,15 @@ Model => View {
         }
         * "status" {
             Thread(`{
-                Warning("A <code>Warning</code>: you are offline, replies will be sent when you are back.")
-            }{Banner("A <code>Banner</code>: this thread is shared, read only.")}{
+                Hue("yellow")
+                    -> Banner("A yellow <code>Banner</code>: you are offline, replies will be sent when you are back.")
+            }{Hue("") -> Banner("A <code>Banner</code>: this thread is shared, read only.")}{
                 Messages(`{UserMessage("Which states can a run be in?")}{
-                    AssistantMessage(`<p>Four pills: {PillQueued("PillQueued")} {
-                        PillRunning("PillRunning")
-                    } {PillDone("PillDone")} {PillFailed("PillFailed")}</p><p>A <code>Spinner</code> {
+                    AssistantMessage(`<p>Four <code>Pill</code>s: {
+                        Caption("Queued") -> Pill(Hue(""))
+                    } {Caption("Running") -> Pill(Hue("blue"))} {
+                        Caption("Done") -> Pill(Hue("green"))
+                    } {Caption("Failed") -> Pill(Hue("red"))}</p><p>A <code>Spinner</code> {
                         Spinner()
                     } turns beside a line of text, a <code>Skeleton</code> stands in for text still loading:</p>`)
                 }{Skeleton()}{Note("Progress, at 40 %")}{Portion(40) -> Progress}{

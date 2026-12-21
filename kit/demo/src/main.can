@@ -1,10 +1,14 @@
-Accordion * Actor * Address * Affixed * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Callout * Canvas * Caption * Carousel * Cell * CheckFailed * CheckPassed * CheckSkipped * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * Failure * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * Hue * Hued * IconButton * ItemList * Labelled * Layout * Least * Lightbox * ListItem * Main * Menu * MenuBar * MenuItem * Meter * Metric * Milestone * More * Most * NavCurrent * NavGroup * NavItem * NumberBox * PageCurrent * PageLink * Pages * Pick * Picked * Picker * PillDone * PillFailed * PillQueued * PillRunning * Popover * Portion * Presence * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Rating * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Skin * Slide * Slider * Spacer * Sparkline * Spinner * Stack * StackTrace * Step * StepActive * StepDone * StepPending * Stepper * Steps * Success * Suggest * Summary * Swatch * Switch * SwitchOn * Tab * Tabs * Tagged * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Trend * Typed * Vacant * Warning <- kit
+Accordion * Actor * Address * Affixed * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Callout * Canvas * Caption * Carousel * Cell * Chart * Check * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * Hue * Icon * IconButton * Invalid * ItemList * Labelled * Layout * Least * Lightbox * ListItem * Main * Menu * MenuBar * MenuItem * Meter * Metric * Milestone * More * Most * NavCurrent * NavGroup * NavItem * NumberBox * PageCurrent * PageLink * Pages * Pick * Picked * Picker * Pill * Popover * Portion * Presence * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Rating * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Skin * Slide * Slider * Spacer * Sparkline * Spinner * Stack * StackTrace * Step * StepActive * StepDone * StepPending * Stepper * Steps * Suggest * Summary * Swatch * Switch * SwitchOn * Tab * Tabs * Tag * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Trend * Typed * Vacant <- kit
 
 Choice = Html
 
 Chosen = String
 
+Flip = Html
+
 Floating = Html
+
+Forced = Html
 
 Init = Model
 
@@ -12,7 +16,7 @@ Label = String
 
 Level = String
 
-Model = Chosen * Level * Overlay * Shown * Sound * Tabbed * Typed * Worn
+Model = Chosen * Level * Overlay * Scheme * Shown * Sound * Tabbed * Typed * Worn
 
 Mute = Html
 
@@ -27,6 +31,8 @@ Pane = Html
 Plan = Html
 
 Prefix = String
+
+Scheme = String
 
 Shown = String
 
@@ -49,6 +55,21 @@ Chosen * Label * Target => Choice {
         * False { Label -> Caption -> Pick -> Html -> Choice }
         * True { Label -> Caption -> Picked -> Html -> Choice }
     )
+}
+
+Scheme => Flip {
+    ButtonGroup(`{
+        Scheme -> Eq("light") -> (
+            * False => Html { Msg("Schm:light") -> Toggle(`{Icon("sun")}`) -> Html }
+            * True => Html { Msg("Schm:auto") -> ToggleOn(`{Icon("sun")}`) -> Html }
+        )
+    }{
+        Scheme -> Eq("dark") -> (
+            * False => Html { Msg("Schm:dark") -> Toggle(`{Icon("moon")}`) -> Html }
+            * True => Html { Msg("Schm:auto") -> ToggleOn(`{Icon("moon")}`) -> Html }
+        )
+    }`)
+        -> Flip
 }
 
 Overlay => Floating {
@@ -122,8 +143,18 @@ Overlay => Floating {
     )
 }
 
+Scheme => Forced {
+    Scheme -> (
+        * "dark" { Html("<style>:root{color-scheme:dark}</style>") -> Forced }
+        * "light" { Html("<style>:root{color-scheme:light}</style>") -> Forced }
+        * String { Html("") -> Forced }
+    )
+}
+
 Model => Html {
-    Html(`{Theme()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}h2{{margin:0;font-size:1.25rem}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
+    Html(`{Theme()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}h2{{margin:0;font-size:1.75rem;letter-spacing:-.02em}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
+        Model.Scheme -> Forced
+    }{
         Layout(`{
             Sidebar(`{Brand(`{Avatar("K")}kit`)}{Caption("Actions and inputs") -> NavGroup}{
                 Model.Shown -> NavRow(Label("Buttons") * Target("buttons"))
@@ -143,7 +174,11 @@ Model => Html {
                 Model.Shown -> NavRow(Label("Code and files") * Target("code"))
             }{Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))}`)
         }{
-            Main(`{AppBar(`kit{Tagged("0.9.0")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
+            Main(`{
+                AppBar(`kit{Caption("0.12.3") -> Tag(Hue(""))}{Spacer()}{Model.Scheme -> Flip}{
+                    Model.Sound -> Mute
+                }`)
+            }{Model -> Pane}{
                 BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
                     Model.Shown -> Thumb(Label("Forms") * Target("forms"))
                 }{Model.Shown -> Thumb(Label("Data") * Target("data"))}{
@@ -159,6 +194,7 @@ Unit => Init {
         -> Model(
             Chosen("Pro")
             * Level("40")
+            * Scheme("")
             * Shown("buttons")
             * Sound("off")
             * Tabbed("overview")
@@ -176,6 +212,7 @@ Model * Msg => Model {
                 -> Model(
                     Model.Level
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Shown
                     * Model.Sound
                     * Model.Tabbed
@@ -190,6 +227,7 @@ Model * Msg => Model {
                 -> Model(
                     Model.Chosen
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Shown
                     * Model.Sound
                     * Model.Tabbed
@@ -204,6 +242,22 @@ Model * Msg => Model {
                 -> Model(
                     Model.Chosen
                     * Model.Level
+                    * Model.Scheme
+                    * Model.Shown
+                    * Model.Sound
+                    * Model.Tabbed
+                    * Model.Typed
+                    * Model.Worn
+                )
+        }
+        * "Schm" {
+            Msg
+                -> Substring(From(6) * Msg -> Length -> To)
+                -> Scheme
+                -> Model(
+                    Model.Chosen
+                    * Model.Level
+                    * Overlay("none")
                     * Model.Shown
                     * Model.Sound
                     * Model.Tabbed
@@ -219,6 +273,7 @@ Model * Msg => Model {
                     Model.Chosen
                     * Model.Level
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Sound
                     * Model.Tabbed
                     * Model.Typed
@@ -233,6 +288,7 @@ Model * Msg => Model {
                     Model.Chosen
                     * Model.Level
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Shown
                     * Model.Tabbed
                     * Model.Typed
@@ -247,6 +303,7 @@ Model * Msg => Model {
                     Model.Chosen
                     * Model.Level
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Shown
                     * Model.Sound
                     * Model.Typed
@@ -261,6 +318,7 @@ Model * Msg => Model {
                     Model.Chosen
                     * Model.Level
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Shown
                     * Model.Sound
                     * Model.Tabbed
@@ -275,6 +333,7 @@ Model * Msg => Model {
                     Model.Chosen
                     * Model.Level
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Shown
                     * Model.Sound
                     * Model.Tabbed
@@ -313,10 +372,14 @@ Model => Pane {
                 Caption("A Tile")
                     -> Tile(
                         `<p>A card under its caption, here with an <code>Avatar</code>, a <code>Rule</code> and <code>Property</code> rows.</p>{
-                            Row(`{Avatar("AL")}{Avatar("CC")}`)
+                            Row(`{Avatar("AL")}{Avatar("CC")}{
+                                Address("dawn.svg") -> Avatar(Caption("Dawn"))
+                            }`)
                         }{Rule()}{Caption("Status") -> Property(Summary("Running"))}{
                             Caption("Model") -> Property(Summary("Smart"))
-                        }{Caption("Used") -> Meter(Portion(62))}{Portion(40) -> Progress}`
+                        }{Caption("Used") -> Meter(Portion(62))}{Portion(40) -> Progress}{
+                            Footer(`{Msg("Noop") -> Ghost("Cancel")}{Msg("Noop") -> Primary("Save")}`)
+                        }`
                     )
             }{Caption("A Fold: press to open") -> Fold("<p>Content folded under its caption.</p>")}{
                 Accordion(`{
@@ -331,8 +394,13 @@ Model => Pane {
             }{Resizable("<p>A <code>Resizable</code>: drag its corner to make it wider.</p>")}{
                 Compare(`{
                     Caption("Before")
-                        -> Side(`{PillFailed("1 failed")}<p>One <code>Side</code>.</p>`)
-                }{Caption("After") -> Side(`{PillDone("78 passed")}<p>The other.</p>`)}`)
+                        -> Side(
+                            `{Caption("1 failed") -> Pill(Hue("red"))}<p>One <code>Side</code>.</p>`
+                        )
+                }{
+                    Caption("After")
+                        -> Side(`{Caption("78 passed") -> Pill(Hue("green"))}<p>The other.</p>`)
+                }`)
             }`)
         }
         * "code" {
@@ -342,10 +410,13 @@ Model => Pane {
             }{
                 Caption("77 passed, 1 failed")
                     -> Checks(
-                        `{CheckPassed("TileIsACardUnderItsCaption")}{
+                        `{
+                            Caption("TileIsACardUnderItsCaption")
+                                -> Check(Hue("green") * Summary(""))
+                        }{
                             Caption("SwitchSendsItsMsg")
-                                -> CheckFailed(Summary("expected On, got Off"))
-                        }{CheckSkipped("SlowNetwork")}`
+                                -> Check(Hue("red") * Summary("expected On, got Off"))
+                        }{Caption("SlowNetwork") -> Check(Hue("") * Summary(""))}`
                     )
             }{
                 Caption("Error: unknown type Tag")
@@ -397,22 +468,25 @@ Model => Pane {
                         )
                 }`)
             }{
+                Caption("Visits this month")
+                    -> Chart(List(20 * 26 * 24 * 38 * 35 * 52 * 48 * 61 * 58 * 72 * 69 * 80))
+            }{
                 DataTable(`{
                     HeadRow(`{HeadCell("Project")}{HeadCell("State")}{HeadCell("Owner")}{
                         HeadCell("Updated")
                     }`)
                 }{
-                    DataRow(`{Cell("Coulisse")}{PillRunning("Running") -> Cell}{Cell("Ada")}{
-                        Cell("2 min ago")
-                    }`)
+                    DataRow(`{Cell("Coulisse")}{Caption("Running") -> Pill(Hue("blue")) -> Cell}{
+                        Cell("Ada")
+                    }{Cell("2 min ago")}`)
                 }{
-                    DataRow(`{Cell("Canon")}{PillDone("Done") -> Cell}{Cell("Grace")}{
-                        Cell("1 h ago")
-                    }`)
+                    DataRow(`{Cell("Canon")}{Caption("Done") -> Pill(Hue("green")) -> Cell}{
+                        Cell("Grace")
+                    }{Cell("1 h ago")}`)
                 }{
-                    DataRow(`{Cell("Encore")}{PillQueued("Queued") -> Cell}{Cell("Linus")}{
-                        Cell("yesterday")
-                    }`)
+                    DataRow(`{Cell("Encore")}{Caption("Queued") -> Pill(Hue("")) -> Cell}{
+                        Cell("Linus")
+                    }{Cell("yesterday")}`)
                 }`)
             }{
                 Pages(`{Msg("Noop") -> PageLink("&#8249;")}{PageCurrent("1")}{
@@ -459,7 +533,13 @@ Model => Pane {
                             Summary("Three people can see this")
                             * Avatars(`{Avatar("AL")}{Avatar("GH")}{Avatar("LT")}`)
                         )
-                }{Caption("Plan") -> ListItem(Summary("Renews on January 1") * Tagged("Pro"))}`)
+                }{
+                    Caption("Plan")
+                        -> ListItem(
+                            Summary("Renews on January 1")
+                            * `{Caption("Pro") -> Tag(Hue(""))}`
+                        )
+                }`)
             }`)
         }
         * "diagrams" {
@@ -552,6 +632,13 @@ Model => Pane {
                             * Msg("Type:") -> NumberBox(Least(1) * Most(50) * Step(1) * Typed("5"))
                         )
                 }{
+                    Caption("Email")
+                        -> Invalid(
+                            Summary("An email needs an @")
+                            * Caption("ada@example.com")
+                                -> TextBox(Msg("Type:") * Typed("ada.example.com"))
+                        )
+                }{
                     Caption("Your rating")
                         -> Labelled(
                             Summary("A Rating sends the star pressed")
@@ -583,9 +670,11 @@ Model => Pane {
                     Row(`{Msg("Noop") -> Secondary("Back")}{Spacer()}{Msg("Noop") -> Ghost("Skip")}{
                         Msg("Noop") -> Primary("Next")
                     }`)
-                }<p>A <code>Stack</code> piles:</p>{Stack(`{Banner("First")}{Banner("Second")}`)}{
-                    Footer("A Footer ends the page.")
-                }`)
+                }<p>A <code>Stack</code> piles:</p>{
+                    Stack(`{Caption("First") -> Tile("<p>A Tile.</p>")}{
+                        Caption("Second") -> Tile("<p>A Tile.</p>")
+                    }`)
+                }{Footer("A Footer ends the page.")}`)
             }{
                 Aside(`{
                     Caption("An Aside")
@@ -639,13 +728,13 @@ Model => Pane {
         }
         * "over" {
             Canvas(`<h2>Over the page</h2>{
-                Row(`{Caption("Dawn") -> Thumbnail(Address("dawn.svg") * Msg("Over:zoom"))}{
-                    Msg("Over:dialog") -> Secondary("Open a dialog")
-                }{Msg("Over:toast") -> Secondary("Show a toast")}{
-                    Msg("Over:sheet") -> Secondary("Open a sheet")
-                }{Msg("Over:drawer") -> Secondary("Open a bottom sheet")}{
-                    Msg("Over:commands") -> Secondary(`Commands {Shortcut("K")}`)
-                }`)
+                Caption("Dawn") -> Thumbnail(Address("dawn.svg") * Msg("Over:zoom"))
+            }{
+                Row(`{Msg("Over:dialog") -> Secondary("Open a dialog")}{
+                    Msg("Over:toast") -> Secondary("Show a toast")
+                }{Msg("Over:sheet") -> Secondary("Open a sheet")}{
+                    Msg("Over:drawer") -> Secondary("Open a bottom sheet")
+                }{Msg("Over:commands") -> Secondary(`Commands {Shortcut("K")}`)}`)
             }{
                 Row(`{
                     Caption("A Popover")
@@ -673,14 +762,16 @@ Model => Pane {
                     Avatar("GH") -> Presence(Hue("orange"))
                 }{Avatar("LT") -> Presence(Hue(""))}<span>A <code>Presence</code> dot: online, away, offline</span>`)
             }{
-                Row(`{PillQueued("Queued")}{PillRunning("Running")}{PillDone("Done")}{
-                    PillFailed("Failed")
-                }{Tagged("beta")}<span>Inbox{Badge("3")}</span>{Spinner()}`)
-            }{Banner("A Banner says something to everyone.")}{
-                Success("A Success says it went well.")
-            }{Failure("A Failure says it went wrong.")}{Warning("A Warning says it louder.")}{
-                Skeleton()
-            }{Vacant("A <code>Vacant</code> says nothing is here yet.")}{
+                Row(`{Caption("Queued") -> Pill(Hue(""))}{Caption("Running") -> Pill(Hue("blue"))}{
+                    Caption("Done") -> Pill(Hue("green"))
+                }{Caption("Failed") -> Pill(Hue("red"))}{Caption("beta") -> Tag(Hue(""))}<span>Inbox{
+                    Badge("3")
+                }</span>{Spinner()}`)
+            }{Hue("") -> Banner("A Banner says something to everyone.")}{
+                Hue("green") -> Banner("A green Banner says it went well.")
+            }{Hue("red") -> Banner("A red one says it went wrong.")}{
+                Hue("yellow") -> Banner("A yellow one warns.")
+            }{Skeleton()}{Vacant("A <code>Vacant</code> says nothing is here yet.")}{
                 Steps(`{StepDone("Read the brief")}{StepActive("Draft the answer")}{
                     StepPending("Check the sources")
                 }`)
@@ -707,21 +798,19 @@ Model => Pane {
             }{
                 Row(`{Msg("Noop") -> Primary("Primary")}{Msg("Noop") -> Secondary("Secondary")}{
                     Badge("3")
-                }{PillRunning("running")}{PillDone("done")}{PillFailed("failed")}{
-                    Address("#") -> Anchor("A link")
-                }`)
+                }{Caption("running") -> Pill(Hue("blue"))}{Caption("done") -> Pill(Hue("green"))}{
+                    Caption("failed") -> Pill(Hue("red"))
+                }{Address("#") -> Anchor("A link")}`)
             }{
                 Caption("Palette")
                     -> Section(
-                        Row(`{Caption("red") -> Hued(Hue("red"))}{
-                            Caption("orange") -> Hued(Hue("orange"))
-                        }{Caption("yellow") -> Hued(Hue("yellow"))}{
-                            Caption("green") -> Hued(Hue("green"))
-                        }{Caption("teal") -> Hued(Hue("teal"))}{
-                            Caption("blue") -> Hued(Hue("blue"))
-                        }{Caption("purple") -> Hued(Hue("purple"))}{
-                            Caption("pink") -> Hued(Hue("pink"))
-                        }`)
+                        Row(`{Caption("red") -> Tag(Hue("red"))}{
+                            Caption("orange") -> Tag(Hue("orange"))
+                        }{Caption("yellow") -> Tag(Hue("yellow"))}{
+                            Caption("green") -> Tag(Hue("green"))
+                        }{Caption("teal") -> Tag(Hue("teal"))}{Caption("blue") -> Tag(Hue("blue"))}{
+                            Caption("purple") -> Tag(Hue("purple"))
+                        }{Caption("pink") -> Tag(Hue("pink"))}`)
                     )
             }{
                 Caption("Swatches")
@@ -744,11 +833,27 @@ Model => Pane {
                     ButtonGroup(`{Msg("Noop") -> ToggleOn("<b>B</b>")}{
                         Msg("Noop") -> Toggle("<i>I</i>")
                     }{Msg("Noop") -> Toggle("<u>U</u>")}`)
-                }{Caption("Add") -> IconButton(Msg("Noop") * "+")}`)
+                }{Caption("Add") -> IconButton(Msg("Noop") * `{Icon("plus")}`)}`)
             }{
                 Row(`{Msg("Noop") -> Primary("Primary")}{Msg("Noop") -> Secondary("Secondary")}{
                     Msg("Noop") -> Ghost("Ghost")
                 }{Msg("Noop") -> Danger("Danger")}`)
+            }{
+                Row(`{Icon("alert")}{Icon("arrow-left")}{Icon("arrow-right")}{Icon("bell")}{
+                    Icon("calendar")
+                }{Icon("check")}{Icon("chevron-down")}{Icon("chevron-left")}{Icon("chevron-right")}{
+                    Icon("chevron-up")
+                }{Icon("clock")}{Icon("close")}{Icon("copy")}{Icon("download")}{Icon("edit")}{
+                    Icon("external")
+                }{Icon("file")}{Icon("filter")}{Icon("folder")}{Icon("home")}{Icon("info")}{
+                    Icon("link")
+                }{Icon("lock")}{Icon("mail")}{Icon("menu")}{Icon("moon")}{Icon("more")}{
+                    Icon("plus")
+                }{Icon("refresh")}{Icon("search")}{Icon("send")}{Icon("settings")}{Icon("star")}{
+                    Icon("sun")
+                }{Icon("trash")}{Icon("user")}<span>An <code>Icon</code> by name: <code>Icon("search")</code>.</span>`)
+            }{
+                Row(`{Primary("Disabled")}{Secondary(`{Spinner()} Saving`)}<span>A button with no message is disabled; a Spinner in it says it is busy.</span>`)
             }{
                 Row(`{
                     Caption("A Tooltip, shown on hover")

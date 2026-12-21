@@ -26,9 +26,9 @@ HighlightedPaintsWitKeywordsTypesAndNames = TestResult
 
 PaletteIsAStylesheet = TestResult
 
-SyntaxKnowsALanguageByItsShortNames = TestResult
+PaletteLetsThePageChooseLightOrDark = TestResult
 
-SyntaxReadsOnlyTheFirstWordOfAFence = TestResult
+SyntaxKnowsALanguageByItsShortNames = TestResult
 
 Unit => FencedKeepsPlainTextAndPaintsItsFences {
     Fenced("a < b\n```js\nlet x\n```\ndone")
@@ -125,11 +125,19 @@ Unit => PaletteIsAStylesheet {
         -> TestResult
 }
 
+Unit => PaletteLetsThePageChooseLightOrDark {
+    Palette()
+        -> Contains("--hl-keyword:light-dark(#cf222e,#ff7b72)")
+        -> TestResult
+}
+
 Unit => SyntaxKnowsALanguageByItsShortNames {
     Syntax("TS")
         -> Eq(Syntax("javascript"))
         -> TestResult
 }
+
+SyntaxReadsOnlyTheFirstWordOfAFence = TestResult
 
 Unit => SyntaxReadsOnlyTheFirstWordOfAFence {
     Syntax("canon,run")

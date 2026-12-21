@@ -1,5 +1,0 @@
-PillRunning = Html
-
-String => PillRunning {
-    Html(`<span class="kit-pill kit-pill-running">{String}</span>`)
-}
