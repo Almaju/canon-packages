@@ -129,7 +129,7 @@ BottomSheetRisesFromTheBottom = TestResult
 Unit => BottomSheetRisesFromTheBottom {
     Caption("Share")
         -> BottomSheet(Msg("Shut") * "<p>Copy the link.</p>")
-        -> Eq("<div class=\"kit-sheet kit-sheet-bottom\"><div role=\"dialog\"><div class=\"kit-dialog-head\">Share<button data-msg=\"Shut\">&#215;</button></div><p>Copy the link.</p></div></div>")
+        -> Eq("<div class=\"kit-sheet kit-sheet-bottom\"><button class=\"kit-sheet-shade\" data-msg=\"Shut\" aria-label=\"Close\" tabindex=\"-1\"></button><div role=\"dialog\"><div class=\"kit-dialog-head\">Share<button data-msg=\"Shut\">&#215;</button></div><p>Copy the link.</p></div></div>")
         -> TestResult
 }
 
@@ -301,7 +301,7 @@ Unit => CommandsListWhatCanBeDone {
             Msg("Shut")
             * `{Caption("New file") -> MenuItem(Msg("New") * Summary("Ctrl N"))}`
         )
-        -> Eq("<div class=\"kit-dialog kit-commands\"><div role=\"dialog\"><div class=\"kit-commands-head\"><input class=\"kit-input\" placeholder=\"Search\"><button data-msg=\"Shut\">esc</button></div><div class=\"kit-commands-list\"><button class=\"kit-menu-item\" type=\"button\" data-msg=\"New\"><b>New file</b><small>Ctrl N</small></button></div></div></div>")
+        -> Eq("<div class=\"kit-dialog kit-commands\"><button class=\"kit-sheet-shade\" data-msg=\"Shut\" aria-label=\"Close\" tabindex=\"-1\"></button><div role=\"dialog\"><div class=\"kit-commands-head\"><input class=\"kit-input\" placeholder=\"Search\"><button data-msg=\"Shut\">esc</button></div><div class=\"kit-commands-list\"><button class=\"kit-menu-item\" type=\"button\" data-msg=\"New\"><b>New file</b><small>Ctrl N</small></button></div></div></div>")
         -> TestResult
 }
 
@@ -416,7 +416,7 @@ Unit => DialogAsksOverThePage {
             Msg("Close")
             * `<p>The file goes for good.</p>{Msg("Delete") -> Danger("Delete")}`
         )
-        -> Eq("<div class=\"kit-dialog\"><div role=\"dialog\"><div class=\"kit-dialog-head\">Sure?<button data-msg=\"Close\">&#215;</button></div><p>The file goes for good.</p><button class=\"kit-button kit-button-danger\" data-msg=\"Delete\">Delete</button></div></div>")
+        -> Eq("<div class=\"kit-dialog\"><button class=\"kit-sheet-shade\" data-msg=\"Close\" aria-label=\"Close\" tabindex=\"-1\"></button><div role=\"dialog\"><div class=\"kit-dialog-head\">Sure?<button data-msg=\"Close\">&#215;</button></div><p>The file goes for good.</p><button class=\"kit-button kit-button-danger\" data-msg=\"Delete\">Delete</button></div></div>")
         -> TestResult
 }
 
@@ -1137,7 +1137,7 @@ SheetSlidesInFromTheSide = TestResult
 Unit => SheetSlidesInFromTheSide {
     Caption("Edit")
         -> Sheet(Msg("Shut") * "<p>The form.</p>")
-        -> Eq("<div class=\"kit-sheet\"><div role=\"dialog\"><div class=\"kit-dialog-head\">Edit<button data-msg=\"Shut\">&#215;</button></div><p>The form.</p></div></div>")
+        -> Eq("<div class=\"kit-sheet\"><button class=\"kit-sheet-shade\" data-msg=\"Shut\" aria-label=\"Close\" tabindex=\"-1\"></button><div role=\"dialog\"><div class=\"kit-dialog-head\">Edit<button data-msg=\"Shut\">&#215;</button></div><p>The form.</p></div></div>")
         -> TestResult
 }
 
