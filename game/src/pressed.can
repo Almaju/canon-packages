@@ -1,0 +1,10 @@
+Keys = String
+
+Pressed = Bool
+
+Frame * String => Pressed {
+    Frame.Held
+        -> Folded(Keys(" ") * (Keys * String) => Keys { `{Keys}{String} ` })
+        -> Contains(` {String} `)
+        -> Pressed
+}

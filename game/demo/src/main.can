@@ -1,0 +1,151 @@
+Frame * Height * Pressed * Stage * Width <- game
+
+Basket = Int
+
+Caught = Bool
+
+Column = Int
+
+Drop = Column * Fall
+
+Fall = Int
+
+Init = Model
+
+Landed = Model
+
+Lives = Int
+
+Message = Frame + Restart
+
+Model = Basket * Drop * Lives * Score
+
+Moved = Basket
+
+Basket * Column => Caught {
+    Column
+        -> Product(1000)
+        -> Sum(25000)
+        -> Ge(Basket -> Sum(20000))
+        -> And(Column -> Product(1000) -> Le(Basket -> Sum(45000)))
+        -> Caught
+}
+
+Next = Column
+
+Model => Html {
+    <main><style>{Html("body{margin:0;background:#10131a}")}</style>{
+        Height(180) -> Stage(Model -> Scene * Width(320))
+    }</main>
+}
+
+Over = Html
+
+Pull = Int
+
+Unit => Init {
+    Basket(140000) -> Model(Column(160) -> Drop(Fall(0)) * Lives(3) * Score(0))
+}
+
+Restart = Unit
+
+Basket * Column * Fall * Lives * Score => Landed {
+    Fall -> Lt(160000) -> (
+        * False {
+            Basket -> Caught(Column) -> (
+                * False {
+                    Basket
+                        -> Model(
+                            Fall(0) -> Drop(Lives -> Next(Score))
+                            * Lives
+                                -> Difference(1)
+                                -> Lives
+                            * Score
+                        )
+                }
+                * True {
+                    Basket
+                        -> Model(
+                            Fall(0) -> Drop(Lives -> Next(Score))
+                            * Lives
+                            * Score
+                                -> Sum(1)
+                                -> Score
+                        )
+                }
+            )
+        }
+        * True { Basket -> Model(Column -> Drop(Fall) * Lives * Score) }
+    )
+}
+
+Model * Message => Model {
+    Message -> (
+        * Frame {
+            Model.Lives -> Gt(0) -> (
+                * False { Model }
+                * True {
+                    Model.Drop.Fall
+                        -> Sum(Frame.Elapsed -> Product(Model.Score -> Product(6) -> Sum(70)))
+                        -> Fall
+                        -> Landed(
+                            Model.Drop.Column -> Column
+                            * Frame -> Moved(Model.Basket)
+                            * Model.Lives
+                            * Model.Score
+                        )
+                }
+            )
+        }
+        * Restart { Init() }
+    )
+}
+
+Scene = Html
+
+Frame * Basket => Moved {
+    Frame
+        -> Pressed("ArrowRight")
+        -> Pull
+        -> Difference(Frame -> Pressed("ArrowLeft") -> Pull)
+        -> Product(Frame.Elapsed)
+        -> Sum(Basket)
+        -> Maximum(0)
+        -> Minimum(280000)
+        -> Moved
+}
+
+Lives * Score => Next {
+    Score
+        -> Product(97)
+        -> Sum(Lives -> Product(53))
+        -> Remainder(300)
+        -> Sum(10)
+        -> Next
+}
+
+Lives => Over {
+    Lives -> Gt(0) -> (
+        * False {
+            <g data-msg="{Restart() -> Message -> Encoded}" style="cursor:pointer"><rect width="320" height="180" fill="#10131acc"/><text x="160" y="94" fill="#e8e6df" font-size="14" font-family="system-ui" text-anchor="middle">Game over · click to play again</text></g>
+        }
+        * True { <g></g> }
+    )
+}
+
+Pressed => Pull {
+    Pressed -> (
+        * False { 0 }
+        * True { 240 }
+    )
+}
+
+Score = Int
+
+Model => Scene {
+    <g><rect width="320" height="180" fill="#10131a"/><circle cx="{Model.Drop.Column}" cy="{
+        Model.Drop.Fall -> Quotient(1000)
+    }" r="5" fill="#5aa9e6"/><rect x="{Model.Basket -> Quotient(1000)}" y="162" width="40" height="8" rx="3" fill="#e8a33d"/><text x="8" y="16" fill="#e8e6df" font-size="12" font-family="system-ui">{
+        `{Model.Score} · {Model.Lives} ♥`
+    }</text>{Model.Lives -> Over}</g>
+}
