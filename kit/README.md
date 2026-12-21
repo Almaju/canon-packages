@@ -86,6 +86,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Checks`, `CheckPassed`, `CheckFailed`, `CheckSkipped` | `Caption` and content; content; `Caption * Summary`; content | test results under their summary, a failure with its reason |
 | `StackTrace` | `Caption * Summary` | an error, its trace folded under it, escaped |
 | `FileTree`, `TreeFolder`, `TreeFile` | content; `Caption` and content; `Caption * Msg` | files and folders, a file sending its `Msg` |
+| `TreeLink`, `TreeCurrent` | `Address * Level` and content; `Level` and content | a tree as flat rows indented by depth, like a folder pane: a row that opens its address, and the row you are on |
 | `Diff`, `DiffAdded`, `DiffRemoved`, `DiffKept` | `Caption` and content; a line | a file's changes, line by line, escaped |
 | `Compare`, `Side` | content; `Caption` and content | two or more results side by side (stacked on a phone): before and after, one agent and another |
 | `Menu`, `MenuItem`, `More` | content; `Caption * Msg * Summary`; `Caption` and content | a list of commands or mentions over the field; the three dots that hide the rarer `Action`s |

@@ -1343,6 +1343,24 @@ Unit => TooltipExplainsOnHover {
         -> TestResult
 }
 
+TreeCurrentMarksWhereYouAre = TestResult
+
+Unit => TreeCurrentMarksWhereYouAre {
+    Level("1")
+        -> TreeCurrent("Map")
+        -> Eq("<b class=\"kit-tree-link kit-tree-current kit-tree-level-1\">Map</b>")
+        -> TestResult
+}
+
+TreeLinkOpensANodeAtItsDepth = TestResult
+
+Unit => TreeLinkOpensANodeAtItsDepth {
+    Address("/n/2")
+        -> TreeLink(Level("2") * "Map")
+        -> Eq("<a class=\"kit-tree-link kit-tree-level-2\" href=\"/n/2\">Map</a>")
+        -> TestResult
+}
+
 TrendFallsBelowZero = TestResult
 
 Unit => TrendFallsBelowZero {
