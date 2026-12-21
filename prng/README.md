@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Below * Bound * Next * Seed <- prng
 
-Unit => Program {
+Unit => Run {
     Seed("any text")
         -> Next
         -> Below(Bound(6))

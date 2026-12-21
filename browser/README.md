@@ -10,7 +10,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 Save * Saved <- browser
 Load <- ui
 
-Unit => Program {
+Unit => Run {
     Key("theme")
         -> Saved
         -> Load(Msg("theme"))

@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Caption * Primary * Tile <- kit
 
-Unit => Program {
+Unit => Run {
     Caption("Plan")
         -> Tile(Msg("Buy") -> Primary("Buy now"))
         -> Print

@@ -11,7 +11,7 @@ Every language, colored live: [the demo](https://almaju.github.io/canon-packages
 ```canon,run
 Highlighted * Syntax <- highlight
 
-Unit => Program {
+Unit => Run {
     "let total = price * 2; // doubled"
         -> Highlighted(Syntax("rust"))
         -> Print
@@ -35,7 +35,7 @@ colored as code.
 ```canon
 Highlighted * Palette * Syntax <- highlight
 
-Unit => Program {
+Unit => Run {
     `{Palette()}<pre><code>{"SELECT 1" -> Highlighted(Syntax("sql"))}</code></pre>` -> Print
     Ok()
 }
@@ -49,7 +49,7 @@ its code colored, even while its closing fence has not arrived.
 ```canon
 Fenced <- highlight
 
-Unit => Program {
+Unit => Run {
     Fenced("Run it:\n```sh\necho \"hi\" # greet\n```") -> Print
     Ok()
 }

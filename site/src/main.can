@@ -248,7 +248,7 @@ Address * Label => Hub {
     <a class="kit-button kit-button-ghost" href="{Address}">{Icon("github")}{Label}</a>
 }
 
-Unit => Program {
+Unit => Run {
     Args() -> First -> (
         * None { Ok() }
         * Some<String> {
@@ -533,7 +533,7 @@ Leaf => Root {
 
 Recolored = Html
 
-Referenced = Program
+Referenced = Run
 
 Rendered = Html
 

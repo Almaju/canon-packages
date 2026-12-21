@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Amount * Article * Checkout * Currency * Id * NoPaymentRequired * Paid * Success * Unpaid <- stripe
 
-Unit => Program {
+Unit => Run {
     Article("Blue T-shirt")
         -> Checkout(Amount(2000) * Currency("eur") * Success("https://shop.example/thanks"))?
     Id("cs_test_a1b2c3") -> Checkout -> (

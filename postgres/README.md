@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Database * Parameters * Password * Postgres * Query * Rows * Sql * User <- postgres
 
-Unit => Program {
+Unit => Run {
     Host("localhost")
         -> Postgres(Database("app") * Password("secret") * Port(5432) * User("app"))?
         -> Rows(Sql("select id, title from notes where id > $1") -> Query(List("10") -> Parameters))?
