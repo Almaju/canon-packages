@@ -7,11 +7,10 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Attribute * Child * Exported * Failed * Name * Span <- opentelemetry
+Attribute * Child * Exported * Failed * Span <- opentelemetry
 
 Unit => Program {
-    Name("checkout")
-        -> Span
+    Span("checkout")
         -> Attribute("cart.items" * "3")
         -> Checkout?
     Ok()
@@ -29,7 +28,7 @@ Span => Result<Checkout, String> {
 }
 ```
 
-`Name("checkout") -> Span` starts a span: a new trace, the time it
+`Span("checkout")` starts a span: a new trace, the time it
 starts, nothing else. `span -> Child("charge")` starts one inside it,
 in the same trace. `-> Attribute("key" * "value")` adds a string
 attribute, and `-> Failed("why")` gives it an error status.

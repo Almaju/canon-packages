@@ -13,15 +13,13 @@ PayloadNamesTheService = TestResult
 TraceIdIs32HexDigits = TestResult
 
 Unit => AChildSharesItsParentsTrace {
-    Name("checkout")
-        -> Span
+    Span("checkout")
         -> ChildAndParent
         -> TestResult
 }
 
 Unit => AFailedSpanCarriesAnErrorStatus {
-    Name("charge")
-        -> Span
+    Span("charge")
         -> Failed("card declined")
         -> Payload(End(0) * Service("shop"))
         -> Contains("\"status\":{\"code\":2,\"message\":\"card declined\"}")
@@ -29,8 +27,7 @@ Unit => AFailedSpanCarriesAnErrorStatus {
 }
 
 Unit => AnAttributeIsAStringKeyValue {
-    Name("checkout")
-        -> Span
+    Span("checkout")
         -> Attribute("cart.items" * "3")
         -> Payload(End(0) * Service("shop"))
         -> Contains("\"attributes\":[{\"key\":\"cart.items\",\"value\":{\"stringValue\":\"3\"}}]")
@@ -52,8 +49,7 @@ Span^2 => ChildOfItsParent {
 }
 
 Unit => PayloadNamesTheService {
-    Name("checkout")
-        -> Span
+    Span("checkout")
         -> Payload(End(0) * Service("shop"))
         -> Contains("{\"key\":\"service.name\",\"value\":{\"stringValue\":\"shop\"}}")
         -> TestResult

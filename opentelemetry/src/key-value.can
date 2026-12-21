@@ -1,5 +1,0 @@
-KeyValue = Json
-
-Attribute => KeyValue {
-    {"key":Attribute.1,"value":{"stringValue":Attribute.2}}
-}

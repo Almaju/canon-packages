@@ -1,5 +1,9 @@
 Attribute = String^2
 
+Attribute => Encoded {
+    {"key":Attribute.1,"value":{"stringValue":Attribute.2}}
+}
+
 Attribute * Span => Span {
     Span.Attributes
         -> Append(Attribute)
