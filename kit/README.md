@@ -47,22 +47,27 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Anchor`, `Shortcut` | `Address` and content; content | a link in the text; a key to press |
 | `Labelled` | `Caption * Summary` and a control | a control under its label and over its hint |
 | `TextBox`, `TextArea`, `DateBox` | `Caption * Msg * Typed`; the same; `Msg * Typed` | a line, several lines, a day: each sends `Msg` + its value on change, `Caption` being the placeholder |
+| `Affixed`, `Suggest`, `NumberBox` | content; `Caption * Msg * Typed` and `Pick`s; `Least * Most * Msg * Step * Typed` | a field with text or an icon beside it (what isn't the input is an affix); a line that offers the `Pick`s as you type; a number between two bounds: each sends `Msg` + its value |
 | `Picker`, `Pick`, `Picked` | `Msg` and options; `Caption` | a select that sends `Msg` + the option picked; an option, and the one shown |
 | `Checkbox`, `CheckboxOn`, `Radios`, `Radio`, `RadioOn` | `Msg` and a label; content; `Msg` and a label; a label | a tick box, off and on; one choice among several |
 | `Slider` | `Msg * Portion` | a percent to drag, sent as `Msg` + its value |
+| `Rating` | `Msg` and an `Int` | five stars, as many filled as the `Int`; pressing one sends `Msg` + its number (1 to 5) |
 | `DataTable`, `HeadRow`, `DataRow`, `HeadCell`, `Cell` | content | a table that scrolls sideways on a phone |
 | `Pages`, `PageLink`, `PageCurrent` | content; `Msg` and a label; content | pagination |
 | `Calendar`, `DayName`, `DayLink`, `DayOff`, `DayPicked` | `Caption` and content; content; `Msg` and a label; content | a month on seven columns: the app lays out the days |
 | `Metric`, `Donut` | `Caption * Summary` and a value; `Caption * Portion` | a number under its name; a ring filled to a percent |
+| `Trend`, `Sparkline` | `Portion`; a `List<Portion>` | ▲ or ▼ and the percent, green up and red down; a line through percents, one point each |
 | `ItemList`, `ListItem` | content; `Caption * Summary` and a control | settings rows under one border, the control at the end |
 | `MarkedItem` | `Caption * Marks` and a control | a row whose second line is markup: tags, pills |
 | `Accordion`, `Carousel`, `Slide`, `Scroll`, `Resizable` | content | folds stacked; panels that snap sideways; a box that scrolls; a box dragged wider |
 | `Sheet`, `BottomSheet`, `Commands` | `Caption * Msg` and content | a panel from the side or the bottom, and a command palette (`Caption` its placeholder, `MenuItem`s inside), each with its close `Msg` |
 | `Popover`, `HoverCard` | `Caption` and content | content under a button; a card shown on hover |
 | `Success`, `Failure`, `Avatars`, `Prose` | content | a banner in green or red; avatars overlapping; plain tags (`h1`, `p`, `ul`, `blockquote`) given the look of the kit |
+| `Callout`, `Presence` | `Caption * Hue` and content; `Avatar * Hue` | a titled note tinted with a colour of the palette; a dot of that colour on an avatar (online, away) |
 | `Switch`, `SwitchOn` | `Msg` and a label | a switch, off and on: each sends the `Msg` that flips it |
 | `Dialog`, `Tooltip` | `Caption * Msg` and content; `Caption` and content | a question over the page, with its close `Msg`; a hint shown on hover |
 | `Steps`, `StepDone`, `StepActive`, `StepPending` | content | a plan and where the run is in it |
+| `Stepper` | content | the same steps on one line, joined, for a form in several parts |
 | `Tabs`, `Tab`, `CurrentTab` | content; `Msg` and a label; content | a row of tabs, the current one raised |
 | `Badge` | content | a count beside a label |
 | `Swatch` | a tone (`orange`, `green`, `blue`, `purple`, `red`, `pink`, `yellow`, `teal`) | a small coloured square before a label, to tell the entries of a list apart |
@@ -82,6 +87,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Diff`, `DiffAdded`, `DiffRemoved`, `DiffKept` | `Caption` and content; a line | a file's changes, line by line, escaped |
 | `Compare`, `Side` | content; `Caption` and content | two or more results side by side (stacked on a phone): before and after, one agent and another |
 | `Menu`, `MenuItem`, `More` | content; `Caption * Msg * Summary`; `Caption` and content | a list of commands or mentions over the field; the three dots that hide the rarer `Action`s |
+| `MenuBar` | content | `Popover`s on one bar, each a menu under its name |
 | `Breadcrumbs`, `Crumb`, `CurrentCrumb` | content; `Msg` and a label; content | where the thread sits, each level a button |
 | `Chips`, `Chip`, `ChipOn`, `Tagged` | content; `Msg` and a label; the same; content | filters, the active one filled; a small label |
 | `Timeline`, `Milestone`, `MilestoneLink` | content; `Caption * Summary`; `Address * Caption * Summary` | what happened, in order; a milestone whose caption is a link |
