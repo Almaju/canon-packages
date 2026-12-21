@@ -1,5 +1,5 @@
 Picker = Html
 
 Msg * String => Picker {
-    Html(`<select class="kit-input kit-picker" data-msg-input="{Msg}">{String}</select>`)
+    Html(`<select class="kit-input kit-picker" data-msg-input="{Msg -> Escaped}">{String}</select>`)
 }

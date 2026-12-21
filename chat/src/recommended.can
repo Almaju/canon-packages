@@ -7,5 +7,5 @@ Label * Name * String => Recommended {
 }
 
 Msg * String => Recommended {
-    Html(`<button class="chat-choice chat-recommended" data-msg="{Msg}"><span>{String}</span></button>`)
+    Html(`<button class="chat-choice chat-recommended" data-msg="{Msg -> Escaped}"><span>{String}</span></button>`)
 }

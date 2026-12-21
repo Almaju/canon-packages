@@ -3,5 +3,5 @@ Dialog = Html
 Caption * Msg * String => Dialog {
     Html(`<div class="kit-dialog"><div role="dialog"><div class="kit-dialog-head">{
         Caption -> Escaped
-    }<button data-msg="{Msg}">&#215;</button></div>{String}</div></div>`)
+    }<button data-msg="{Msg -> Escaped}">&#215;</button></div>{String}</div></div>`)
 }

@@ -5,7 +5,7 @@ Address * String => Ghost {
 }
 
 Msg * String => Ghost {
-    Html(`<button class="kit-button kit-button-ghost" data-msg="{Msg}">{String}</button>`)
+    Html(`<button class="kit-button kit-button-ghost" data-msg="{Msg -> Escaped}">{String}</button>`)
 }
 
 String => Ghost {

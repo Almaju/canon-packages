@@ -5,5 +5,5 @@ Address * String => Crumb {
 }
 
 Msg * String => Crumb {
-    Html(`<button class="kit-crumb" data-msg="{Msg}">{String}</button>`)
+    Html(`<button class="kit-crumb" data-msg="{Msg -> Escaped}">{String}</button>`)
 }
