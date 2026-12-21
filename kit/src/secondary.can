@@ -1,5 +1,9 @@
 Secondary = Html
 
+Address * String => Secondary {
+    Html(`<a class="kit-button" href="{Address -> Escaped}">{String}</a>`)
+}
+
 Msg * String => Secondary {
     Html(`<button class="kit-button" data-msg="{Msg}">{String}</button>`)
 }

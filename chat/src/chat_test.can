@@ -139,6 +139,15 @@ Unit => CheckpointRestoresFromItsLine {
         -> TestResult
 }
 
+ChoiceGivenANameAnswersInAForm = TestResult
+
+Unit => ChoiceGivenANameAnswersInAForm {
+    Label("blue")
+        -> Choice(Name("answer") * "Blue")
+        -> Eq("<button class=\"chat-choice\" name=\"answer\" value=\"blue\"><span>Blue</span></button>")
+        -> TestResult
+}
+
 ChoiceSendsItsMsg = TestResult
 
 Unit => ChoiceSendsItsMsg {
@@ -384,12 +393,29 @@ Unit => PictureEscapesItsAlt {
         -> TestResult
 }
 
+PlainKeepsTheLineBreaksOfAReply = TestResult
+
+Unit => PlainKeepsTheLineBreaksOfAReply {
+    Plain("one")
+        -> Eq("<div class=\"chat-assistant chat-plain\">one</div>")
+        -> TestResult
+}
+
 PopupHoldsAThreadOverThePage = TestResult
 
 Unit => PopupHoldsAThreadOverThePage {
     Title("Help")
         -> Popup(Msg("Close") * "")
         -> Eq("<div class=\"chat-shell chat-popup\"><div class=\"chat-panel-head\"><b>Help</b><button class=\"chat-action\" data-msg=\"Close\">&#215;</button></div></div>")
+        -> TestResult
+}
+
+PostboxPostsItsTextToAnAddress = TestResult
+
+Unit => PostboxPostsItsTextToAnAddress {
+    Hint("Reply")
+        -> Postbox(Link("/message/3") * Name("t"))
+        -> Eq("<form class=\"chat-composer\" method=\"post\" action=\"/message/3\" enctype=\"text/plain\" data-fetch=\"/message/3\"><input id=\"chat-input\" name=\"t\" autocomplete=\"off\" placeholder=\"Reply\"><button class=\"chat-send\">&#8593;</button></form>")
         -> TestResult
 }
 

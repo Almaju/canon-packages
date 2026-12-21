@@ -309,9 +309,9 @@ Unit => DialogAsksOverThePage {
         -> TestResult
 }
 
-DiffMarksAddedAndRemovedLines = TestResult
+DiffMarksAddedAndRemovedMemo = TestResult
 
-Unit => DiffMarksAddedAndRemovedLines {
+Unit => DiffMarksAddedAndRemovedMemo {
     Caption("a.can")
         -> Diff(`{DiffKept("x")}{DiffRemoved("a < b")}{DiffAdded("a > b")}`)
         -> Eq("<div class=\"kit-diff\"><div class=\"kit-diff-name\">a.can</div><pre><span class=\"kit-diff-kept\">x</span><span class=\"kit-diff-removed\">a &lt; b</span><span class=\"kit-diff-added\">a &gt; b</span></pre></div>")
@@ -416,6 +416,15 @@ FooterEndsThePage = TestResult
 Unit => FooterEndsThePage {
     Footer("v1")
         -> Eq("<footer class=\"kit-footer\">v1</footer>")
+        -> TestResult
+}
+
+FormPostsItsNamedFields = TestResult
+
+Unit => FormPostsItsNamedFields {
+    Address("/notes")
+        -> Form(`{Caption("Title") -> Fill(Named("title") * Typed(""))}{Submit("Add")}`)
+        -> Eq("<form class=\"kit-form\" method=\"post\" action=\"/notes\" enctype=\"text/plain\" data-fetch=\"/notes\"><input class=\"kit-input\" name=\"title\" placeholder=\"Title\" value=\"\" autocomplete=\"off\"><button class=\"kit-button kit-button-primary\">Add</button></form>")
         -> TestResult
 }
 
@@ -525,6 +534,15 @@ Unit => MainStacksTheBarAndTheCanvas {
         -> TestResult
 }
 
+MemoTakesSeveralNamedMemo = TestResult
+
+Unit => MemoTakesSeveralNamedMemo {
+    Caption("Say more")
+        -> Memo(Named("body") * Typed("a<b"))
+        -> Eq("<textarea class=\"kit-input kit-textarea\" name=\"body\" placeholder=\"Say more\">a&lt;b</textarea>")
+        -> TestResult
+}
+
 MenuItemNamesACommand = TestResult
 
 Unit => MenuItemNamesACommand {
@@ -553,6 +571,15 @@ Unit => MetricIsANumberUnderItsName {
         -> TestResult
 }
 
+MilestoneLinkOpensWhatHappened = TestResult
+
+Unit => MilestoneLinkOpensWhatHappened {
+    Address("/r/3")
+        -> MilestoneLink(Caption("Shipped") * Summary("today"))
+        -> Eq("<li class=\"kit-milestone\"><a class=\"kit-anchor\" href=\"/r/3\"><b>Shipped</b></a><small>today</small></li>")
+        -> TestResult
+}
+
 MoreHidesActionsBehindDots = TestResult
 
 Unit => MoreHidesActionsBehindDots {
@@ -576,6 +603,15 @@ Unit => NavGroupNamesAPartOfTheSidebar {
     Caption("Team")
         -> NavGroup
         -> Eq("<div class=\"kit-nav-group\">Team</div>")
+        -> TestResult
+}
+
+NavItemGivenAnAddressIsALink = TestResult
+
+Unit => NavItemGivenAnAddressIsALink {
+    Address("/inbox")
+        -> NavItem("Inbox")
+        -> Eq("<a class=\"kit-nav-item\" href=\"/inbox\">Inbox</a>")
         -> TestResult
 }
 
@@ -681,6 +717,15 @@ Unit => PopoverOpensUnderItsButton {
         -> TestResult
 }
 
+PrimaryGivenAnAddressIsALink = TestResult
+
+Unit => PrimaryGivenAnAddressIsALink {
+    Address("/new")
+        -> Primary("New")
+        -> Eq("<a class=\"kit-button kit-button-primary\" href=\"/new\">New</a>")
+        -> TestResult
+}
+
 PrimaryIsTheButtonToPress = TestResult
 
 Unit => PrimaryIsTheButtonToPress {
@@ -749,9 +794,9 @@ Unit => ResizableIsDraggedWider {
         -> TestResult
 }
 
-RowLinesUpItsContent = TestResult
+RowMemoUpItsContent = TestResult
 
-Unit => RowLinesUpItsContent {
+Unit => RowMemoUpItsContent {
     Row("")
         -> Eq("<div class=\"kit-row\"></div>")
         -> TestResult
@@ -933,6 +978,15 @@ Unit => StepsListAPlan {
         -> TestResult
 }
 
+SubmitCarriesTheValueItSends = TestResult
+
+Unit => SubmitCarriesTheValueItSends {
+    Named("state")
+        -> Submit("Keep" * Typed("kept"))
+        -> Eq("<button class=\"kit-button\" name=\"state\" value=\"kept\">Keep</button>")
+        -> TestResult
+}
+
 SuccessSaysItWentWell = TestResult
 
 Unit => SuccessSaysItWentWell {
@@ -993,9 +1047,9 @@ Unit => TerminalShowsACommandAndItsOutput {
         -> TestResult
 }
 
-TextAreaTakesSeveralLines = TestResult
+TextAreaTakesSeveralMemo = TestResult
 
-Unit => TextAreaTakesSeveralLines {
+Unit => TextAreaTakesSeveralMemo {
     Caption("Notes")
         -> TextArea(Msg("Note:") * Typed("a<b"))
         -> Eq("<textarea class=\"kit-input kit-textarea\" placeholder=\"Notes\" data-msg-input=\"Note:\">a&lt;b</textarea>")
