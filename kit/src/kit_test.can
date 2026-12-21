@@ -121,11 +121,28 @@ Unit => BreadcrumbsEndOnTheCurrentPlace {
         -> TestResult
 }
 
+ButtonGroupCastsOneShadow = TestResult
+
+Unit => ButtonGroupCastsOneShadow {
+    Theme()
+        -> Contains(".kit-group{display:inline-flex;border-radius:.6rem;box-shadow:var(--kit-shadow)}:root .kit-group>.kit-button{border-radius:0;box-shadow:none}")
+        -> TestResult
+}
+
 ButtonGroupJoinsItsButtons = TestResult
 
 Unit => ButtonGroupJoinsItsButtons {
     ButtonGroup("")
         -> Eq("<div class=\"kit-group\" role=\"group\"></div>")
+        -> TestResult
+}
+
+ButtonHasNoEdgeInsideItsShadow = TestResult
+
+Unit => ButtonHasNoEdgeInsideItsShadow {
+    Theme()
+        -> Contains("border:0;border-radius:.6rem;background:var(--kit-bg)")
+        -> And(Theme() -> Contains("inset 0 1px 0") -> Not)
         -> TestResult
 }
 
