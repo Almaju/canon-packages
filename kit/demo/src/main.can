@@ -4,7 +4,11 @@ Choice = Html
 
 Chosen = String
 
+Flip = Html
+
 Floating = Html
+
+Forced = Html
 
 Init = Model
 
@@ -12,7 +16,7 @@ Label = String
 
 Level = String
 
-Model = Chosen * Level * Overlay * Shown * Sound * Tabbed * Typed * Worn
+Model = Chosen * Level * Overlay * Scheme * Shown * Sound * Tabbed * Typed * Worn
 
 Mute = Html
 
@@ -27,6 +31,8 @@ Pane = Html
 Plan = Html
 
 Prefix = String
+
+Scheme = String
 
 Shown = String
 
@@ -49,6 +55,21 @@ Chosen * Label * Target => Choice {
         * False { Label -> Caption -> Pick -> Html -> Choice }
         * True { Label -> Caption -> Picked -> Html -> Choice }
     )
+}
+
+Scheme => Flip {
+    ButtonGroup(`{
+        Scheme -> Eq("light") -> (
+            * False => Html { Msg("Schm:light") -> Toggle(`{Icon("sun")}`) -> Html }
+            * True => Html { Msg("Schm:auto") -> ToggleOn(`{Icon("sun")}`) -> Html }
+        )
+    }{
+        Scheme -> Eq("dark") -> (
+            * False => Html { Msg("Schm:dark") -> Toggle(`{Icon("moon")}`) -> Html }
+            * True => Html { Msg("Schm:auto") -> ToggleOn(`{Icon("moon")}`) -> Html }
+        )
+    }`)
+        -> Flip
 }
 
 Overlay => Floating {
@@ -122,8 +143,18 @@ Overlay => Floating {
     )
 }
 
+Scheme => Forced {
+    Scheme -> (
+        * "dark" { Html("<style>:root{color-scheme:dark}</style>") -> Forced }
+        * "light" { Html("<style>:root{color-scheme:light}</style>") -> Forced }
+        * String { Html("") -> Forced }
+    )
+}
+
 Model => Html {
     Html(`{Theme()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}h2{{margin:0;font-size:1.75rem;letter-spacing:-.02em}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
+        Model.Scheme -> Forced
+    }{
         Layout(`{
             Sidebar(`{Brand(`{Avatar("K")}kit`)}{Caption("Actions and inputs") -> NavGroup}{
                 Model.Shown -> NavRow(Label("Buttons") * Target("buttons"))
@@ -143,9 +174,11 @@ Model => Html {
                 Model.Shown -> NavRow(Label("Code and files") * Target("code"))
             }{Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))}`)
         }{
-            Main(`{AppBar(`kit{Caption("0.12.1") -> Tag(Hue(""))}{Spacer()}{Model.Sound -> Mute}`)}{
-                Model -> Pane
-            }{
+            Main(`{
+                AppBar(`kit{Caption("0.12.2") -> Tag(Hue(""))}{Spacer()}{Model.Scheme -> Flip}{
+                    Model.Sound -> Mute
+                }`)
+            }{Model -> Pane}{
                 BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
                     Model.Shown -> Thumb(Label("Forms") * Target("forms"))
                 }{Model.Shown -> Thumb(Label("Data") * Target("data"))}{
@@ -161,6 +194,7 @@ Unit => Init {
         -> Model(
             Chosen("Pro")
             * Level("40")
+            * Scheme("")
             * Shown("buttons")
             * Sound("off")
             * Tabbed("overview")
@@ -178,6 +212,7 @@ Model * Msg => Model {
                 -> Model(
                     Model.Level
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Shown
                     * Model.Sound
                     * Model.Tabbed
@@ -192,6 +227,7 @@ Model * Msg => Model {
                 -> Model(
                     Model.Chosen
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Shown
                     * Model.Sound
                     * Model.Tabbed
@@ -206,6 +242,22 @@ Model * Msg => Model {
                 -> Model(
                     Model.Chosen
                     * Model.Level
+                    * Model.Scheme
+                    * Model.Shown
+                    * Model.Sound
+                    * Model.Tabbed
+                    * Model.Typed
+                    * Model.Worn
+                )
+        }
+        * "Schm" {
+            Msg
+                -> Substring(From(6) * Msg -> Length -> To)
+                -> Scheme
+                -> Model(
+                    Model.Chosen
+                    * Model.Level
+                    * Overlay("none")
                     * Model.Shown
                     * Model.Sound
                     * Model.Tabbed
@@ -221,6 +273,7 @@ Model * Msg => Model {
                     Model.Chosen
                     * Model.Level
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Sound
                     * Model.Tabbed
                     * Model.Typed
@@ -235,6 +288,7 @@ Model * Msg => Model {
                     Model.Chosen
                     * Model.Level
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Shown
                     * Model.Tabbed
                     * Model.Typed
@@ -249,6 +303,7 @@ Model * Msg => Model {
                     Model.Chosen
                     * Model.Level
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Shown
                     * Model.Sound
                     * Model.Typed
@@ -263,6 +318,7 @@ Model * Msg => Model {
                     Model.Chosen
                     * Model.Level
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Shown
                     * Model.Sound
                     * Model.Tabbed
@@ -277,6 +333,7 @@ Model * Msg => Model {
                     Model.Chosen
                     * Model.Level
                     * Overlay("none")
+                    * Model.Scheme
                     * Model.Shown
                     * Model.Sound
                     * Model.Tabbed

@@ -1072,7 +1072,7 @@ SkinGivesTheThemeAnotherAccent = TestResult
 
 Unit => SkinGivesTheThemeAnotherAccent {
     Skin("zinc")
-        -> Contains("--kit-accent:#18181b")
+        -> Contains("--kit-accent:light-dark(#18181b,#fafafa)")
         -> TestResult
 }
 
@@ -1295,7 +1295,7 @@ ThemeIsOneStyleElement = TestResult
 
 Unit => ThemeIsOneStyleElement {
     Theme()
-        -> StartsWith("<style>:root{--kit-bg:#fff")
+        -> StartsWith("<style>:root{--kit-bg:light-dark(#fff,#1c1c20)")
         -> TestResult
 }
 
@@ -1304,7 +1304,16 @@ ThemeLayersPageCanvasAndCards = TestResult
 Unit => ThemeLayersPageCanvasAndCards {
     Theme()
         -> Contains(".kit-layout>.kit-main{margin:.5rem;border-radius:.9rem;box-shadow:var(--kit-shadow);overflow:hidden}")
-        -> And(Theme() -> Contains("--kit-canvas:#131316"))
+        -> And(Theme() -> Contains("--kit-canvas:light-dark(#fafafa,#131316)"))
+        -> TestResult
+}
+
+ThemeLetsThePageChooseLightOrDark = TestResult
+
+Unit => ThemeLetsThePageChooseLightOrDark {
+    Theme()
+        -> Contains("color-scheme:light dark}")
+        -> And(Theme() -> Contains("prefers-color-scheme") -> Not)
         -> TestResult
 }
 
