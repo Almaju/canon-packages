@@ -1,0 +1,7 @@
+Drawer = Html
+
+Address * Caption * String => Drawer {
+    Html(`<aside class="kit-drawer"><div class="kit-dialog-head">{Caption -> Escaped}<a href="{
+        Address -> Escaped
+    }" aria-label="Close">&#215;</a></div><div class="kit-drawer-body">{String}</div></aside>`)
+}
