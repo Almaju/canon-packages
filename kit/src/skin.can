@@ -18,7 +18,7 @@ String => Skin {
             Html("<style>:root{--kit-accent:light-dark(#7c3aed,#a78bfa);--kit-on-accent:light-dark(#fff,#1e1033);--kit-tint:light-dark(rgba(124,58,237,.09),rgba(167,139,250,.16))}</style>")
         }
         * "zinc" {
-            Html("<style>:root{--kit-accent:light-dark(#18181b,#fafafa);--kit-on-accent:light-dark(#fff,#18181b);--kit-tint:light-dark(rgba(24,24,27,.06),rgba(255,255,255,.09))}</style>")
+            Html("<style>:root{--kit-accent:light-dark(#18181b,#fafafa);--kit-on-accent:light-dark(#fff,#18181b);--kit-tint:light-dark(rgba(24,24,27,.06),rgba(255,255,255,.09));--kit-bg:light-dark(#fff,#1c1c20);--kit-sunken:light-dark(#f1f1f3,#0b0b0d);--kit-canvas:light-dark(#fafafa,#131316);--kit-soft:light-dark(#f4f4f5,#27272c);--kit-line:light-dark(#e4e4e7,#303036);--kit-muted:light-dark(#71717a,#a1a1aa);--kit-fg:light-dark(#18181b,#fafafa);--kit-hover:light-dark(rgba(24,24,27,.05),rgba(255,255,255,.06))}</style>")
         }
         * String { "" }
     )

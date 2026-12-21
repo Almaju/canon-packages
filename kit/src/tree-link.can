@@ -1,0 +1,5 @@
+TreeLink = Html
+
+Address * Level * String => TreeLink {
+    Html(`<a class="kit-tree-link kit-tree-level-{Level -> Escaped}" href="{Address -> Escaped}">{String}</a>`)
+}

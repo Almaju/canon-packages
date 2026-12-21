@@ -1,0 +1,7 @@
+Level = String
+
+Nested = Html
+
+Level * String => Nested {
+    Html(`<div class="kit-nest kit-nest-{Level -> Escaped}">{String}</div>`)
+}

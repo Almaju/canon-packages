@@ -175,7 +175,7 @@ Model => Html {
             }{Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))}`)
         }{
             Main(`{
-                AppBar(`kit{Caption("0.12.3") -> Tag(Hue(""))}{Spacer()}{Model.Scheme -> Flip}{
+                AppBar(`kit{Caption("0.13.0") -> Tag(Hue(""))}{Spacer()}{Model.Scheme -> Flip}{
                     Model.Sound -> Mute
                 }`)
             }{Model -> Pane}{
