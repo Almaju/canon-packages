@@ -1003,6 +1003,14 @@ Unit => SuccessSaysItWentWell {
         -> TestResult
 }
 
+SwatchTakesTheToneItIsGiven = TestResult
+
+Unit => SwatchTakesTheToneItIsGiven {
+    Swatch("orange")
+        -> Eq("<i class=\"kit-swatch kit-swatch-orange\"></i>")
+        -> TestResult
+}
+
 SwitchOnSendsItsMsgWhenOn = TestResult
 
 Unit => SwitchOnSendsItsMsgWhenOn {
