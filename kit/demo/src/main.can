@@ -100,7 +100,7 @@ Model * Msg => Model {
                 -> Model(Model.Shown * Model.Sound * Model.Tabbed)
         }
         * "Show" {
-            Model.Overlay
+            Overlay("none")
                 -> Model(
                     Msg
                         -> Substring(From(6) * Msg -> Length -> To)
@@ -110,7 +110,7 @@ Model * Msg => Model {
                 )
         }
         * "Soun" {
-            Model.Overlay
+            Overlay("none")
                 -> Model(
                     Model.Shown
                     * Msg
@@ -120,7 +120,7 @@ Model * Msg => Model {
                 )
         }
         * "Tabs" {
-            Model.Overlay
+            Overlay("none")
                 -> Model(
                     Model.Shown
                     * Model.Sound
