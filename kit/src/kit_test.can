@@ -1388,6 +1388,15 @@ Unit => ThumbnailOpensItsPicture {
         -> TestResult
 }
 
+TileCarriesActionsInItsHeader = TestResult
+
+Unit => TileCarriesActionsInItsHeader {
+    Caption("Revenue")
+        -> Tile(Actions(`{Msg("Export") -> Ghost("Export")}`) * "<p>$4,200</p>")
+        -> Eq("<div class=\"kit-tile\"><header class=\"kit-tile-head\"><b>Revenue</b><span><button class=\"kit-button kit-button-ghost\" data-msg=\"Export\">Export</button></span></header><p>$4,200</p></div>")
+        -> TestResult
+}
+
 TileEndsOnAFooterForItsActions = TestResult
 
 Unit => TileEndsOnAFooterForItsActions {

@@ -1,5 +1,9 @@
 Tile = Html
 
+Actions * Caption * String => Tile {
+    Html(`<div class="kit-tile"><header class="kit-tile-head"><b>{Caption -> Escaped}</b><span>{Actions}</span></header>{String}</div>`)
+}
+
 Caption * String => Tile {
     Html(`<div class="kit-tile"><b>{Caption -> Escaped}</b>{String}</div>`)
 }
