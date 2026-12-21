@@ -57,6 +57,7 @@ String => Syntax {
         * "ts" { "javascript" }
         * "tsx" { "javascript" }
         * "typescript" { "javascript" }
+        * "wit" { "wit" }
         * "xml" { "html" }
         * "yaml" { "yaml" }
         * "yml" { "yaml" }

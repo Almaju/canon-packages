@@ -59,26 +59,36 @@ done
 # The packages of this repository an app imports, as this commit holds
 # them, beside its sources at the package's version: a package's demo
 # (a web app of the package, under <name>/demo/) and the site itself.
+# A package it pins from here is vendored the same way, in place of the
+# pin, so the app holds one version of each.
 vendor() {
-    for dep in $(grep -rhoE '<- [a-z0-9-]+' "$1/src" --include='*.can' | cut -c4- | sort -u); do
+    for dep in $(find "$1" -path "$1/*@*" -prune -o -name '*.can' -exec grep -hoE '<- [a-z0-9-]+' {} + | cut -c4- | sort -u); do
         [ -d "$dep/src" ] || continue
-        copy="$1/src/$dep@$(cat "$dep/VERSION")"
+        rm -rf "$1/$dep"@*
+        copy="$1/$dep@$(cat "$dep/VERSION")"
         cp -R "$dep/src" "$copy"
         rm -f "$copy"/*_test.can
         for extra in wit components; do
             if [ -d "$dep/$extra" ]; then cp -R "$dep/$extra" "$copy/"; fi
         done
+        vendor "$copy"
     done
 }
 
 for demo in */demo; do
-    vendor "$demo"
+    vendor "$demo/src"
     canon build "$demo" >/dev/null
     rm -rf "$demo"/src/*@*/
     mv "$demo/build" "_site/$demo"
     [ -d "$demo/assets" ] && cp "$demo"/assets/* "_site/$demo/"
 done
 
-vendor site
-canon run site $(git tag --list '*@v*' --sort=version:refname)
+vendor site/src
+tags=$(git tag --list '*@v*' --sort=version:refname)
+canon run site $tags
+# The reference pages, a run per package: each holds its own memory.
+for pages in _site/*/pages.txt; do
+    pkg=${pages#_site/}
+    canon run site api "./${pkg%/pages.txt}" $tags
+done
 rm -rf site/src/*@*/

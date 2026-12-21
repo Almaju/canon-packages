@@ -26,6 +26,12 @@ is the `<style>` that colors those classes, light and dark; a page
 overrides a color by setting its variable (`--hl-keyword`,
 `--hl-string`, …).
 
+In Canon every name is a type, so a name is colored by its place: a
+constructor called or piped into (`Sum(1)`, `-> Print`) as a function,
+a field read (`User.Name`) as a property after its variable, any other
+name as a type; the code in a `{…}` hole of a backtick string is
+colored as code.
+
 ```canon
 Highlighted * Palette * Syntax <- highlight
 
@@ -71,6 +77,7 @@ as a Markdown fence spells them; only the first word of a fence counts
 | Shell | `shell` `sh` `bash` `zsh` `console` |
 | SQL | `sql` `sqlite` `postgres` `postgresql` `mysql` |
 | TOML | `toml` `ini` |
+| WIT | `wit` |
 | YAML | `yaml` `yml` |
 
 Any other name, and any code over 50 000 bytes, is escaped and left

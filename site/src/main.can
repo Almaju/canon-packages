@@ -1,4 +1,4 @@
-Highlighted * Syntax <- highlight
+Highlighted * Palette * Syntax <- highlight
 Address * AppBar * Brand * Breadcrumbs * Canvas * Caption * Chip * ChipOn * Chips * Crumb * CurrentCrumb * Ghost * Layout * Main * NavGroup * NavItem * Prose * Sidebar * Spacer * Tagged * Theme <- kit
 Markdown <- markdown
 
@@ -12,6 +12,8 @@ Card = Html
 
 Chunks = List<String>
 
+Colored = String
+
 Content = Html
 
 Current = String
@@ -21,6 +23,8 @@ Description = String
 Entries = Html
 
 Escape = Html
+
+Find = String
 
 Following = Html
 
@@ -36,11 +40,17 @@ Leaf = String
 
 Link = Html
 
+Linked = String
+
 Links = Html
 
 Modules = List<String>
 
 Name = String
+
+Named = String
+
+Opening = String
 
 Output = String
 
@@ -50,23 +60,15 @@ Page = Html
 
 Pages = List<String>
 
+Plain = Swapped
+
 Pull = Html
+
+Put = String
 
 Readme = String
 
-Rendered = Html
-
-Root = String
-
-Rows = Html
-
-Script = String
-
-Segment = Html
-
-Sgr = Html
-
-Side = Html
+Recolored = Html
 
 Package * Root => Bar {
     Html(`{
@@ -100,9 +102,6 @@ Package => Card {
     Package -> Page -> Contents -> Written(Path(`_site/{Package.Name}/index.html`)) -> (
         * Err<IoError> { "" }
         * Ok<Written> {
-            Package
-                -> Pages
-                -> List((Leaf) => Wrapped { Leaf -> Wrapped(Package) })
             Html(`<li class="pkg" data-usage="{Package.Name -> Usage}" data-search="{Package.Name} {
                 Package.Readme
                     -> Description
@@ -126,6 +125,50 @@ Folder * Listed * Tags => Card {
                 * Err<IoError> => Bool { False() }
                 * Ok<Listed> => Bool { True() }
             ) -> Api -> Package(Folder -> Modules * Folder -> Substring(From(3) * Folder -> Length -> To) -> Name * Folder -> Output * Read -> String -> Readme * Tags * Folder -> Types * Folder -> Wit) -> Card
+        }
+    )
+}
+
+Opening * String => Colored {
+    String
+        -> Split(Opening -> Separator)
+        -> Chunks
+        -> Colored(Opening)
+}
+
+Chunks * Opening => Colored {
+    Chunks -> First -> (
+        * None { Colored("") }
+        * Some<String> {
+            Chunks
+                -> Skip(1)
+                -> Folded(
+                    String -> Kept
+                    * (Kept * String) => Kept {
+                        `{Kept}{Opening}{
+                            String
+                                -> Substring(
+                                    From(1)
+                                    * String
+                                        -> SplitAt(Separator("</code>"))
+                                        -> Difference(1)
+                                        -> To
+                                )
+                                -> Recolored
+                        }{
+                            String
+                                -> Substring(
+                                    String
+                                        -> SplitAt(Separator("</code>"))
+                                        -> From
+                                    * String
+                                        -> Length
+                                        -> To
+                                )
+                        }`
+                    }
+                )
+                -> Colored
         }
     )
 }
@@ -217,6 +260,30 @@ Usage => Label {
     )
 }
 
+Unit => Program {
+    Args() -> First -> (
+        * None { Ok() }
+        * Some<String> {
+            String -> (
+                * "api" {
+                    Args() -> At(2) -> (
+                        * None { Ok() }
+                        * Some<String> { String -> Folder -> Referenced(Args() -> Skip(2) -> Tags) }
+                    )
+                }
+                * String {
+                    Folder(".")
+                        -> Listed?
+                        -> Page(Args() -> Tags)
+                        -> Contents
+                        -> Written(Path("_site/index.html"))?
+                    Ok()
+                }
+            )
+        }
+    )
+}
+
 Package => Link {
     Package.Api -> (
         * False { "" }
@@ -224,19 +291,12 @@ Package => Link {
     )
 }
 
+Referenced = Program
+
 Unit => Links {
     Html(`{Address("https://almaju.github.io/canon/doc/") -> Ghost("Docs")}{
         Address("https://almaju.github.io/canon/doc/api/") -> Ghost("Prelude")
     }{Address("https://github.com/Almaju/canon-packages") -> Ghost("GitHub")}`)
-}
-
-Unit => Program {
-    Folder(".")
-        -> Listed?
-        -> Page(Args() -> Tags)
-        -> Contents
-        -> Written(Path("_site/index.html"))?
-    Ok()
 }
 
 Folder => Modules {
@@ -250,6 +310,20 @@ Folder => Modules {
                 -> Modules
         }
     )
+}
+
+String => Named {
+    String
+        -> Substring(
+            String
+                -> SplitAt(Separator("\">"))
+                -> Sum(2)
+                -> From
+            * String
+                -> SplitAt(Separator("</a>"))
+                -> Difference(1)
+                -> To
+        )
 }
 
 Folder => Output {
@@ -290,7 +364,7 @@ Bar * Content * Current * Heading * Side * Up => Page {
         Heading -> Escaped
     }</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='ui-monospace,Menlo,monospace' font-size='17' font-weight='700' fill='%23e8a24b' text-anchor='middle'%3E*%3C/text%3E%3C/svg%3E">{
         Theme()
-    }<style>{Style()}.kit-sidebar a[href="{Current}"]{{background:var(--kit-bg);box-shadow:var(--kit-shadow);color:var(--kit-fg);font-weight:500}}</style></head><body>{
+    }{Palette()}<style>{Style()}.kit-sidebar a[href="{Current}"]{{background:var(--kit-bg);box-shadow:var(--kit-shadow);color:var(--kit-fg);font-weight:500}}</style></head><body>{
         Html(`{
             Html(`{Html(`<a href="{Up}"><b>&#10033;</b> canon packages</a>`) -> Brand}{Side}`)
                 -> Sidebar
@@ -337,6 +411,19 @@ Package => Pages {
     )
 }
 
+String => Plain {
+    String
+        -> Split(Separator("<a href=\""))
+        -> Chunks
+        -> Unlinked
+        -> Swapped(Find("</a>") * Put(""))
+        -> Swapped(Find("&lt;") * Put("<"))
+        -> Swapped(Find("&gt;") * Put(">"))
+        -> Swapped(Find("&quot;") * Put("\""))
+        -> Swapped(Find("&#39;") * Put("'"))
+        -> Swapped(Find("&amp;") * Put("&"))
+}
+
 Package => Pull {
     Package.Wit -> Eq("") -> (
         * False {
@@ -346,6 +433,55 @@ Package => Pull {
         }
         * True { "" }
     )
+}
+
+String => Recolored {
+    String
+        -> Split(Separator("<a href=\""))
+        -> Skip(1)
+        -> Folded(
+            String
+                -> Plain
+                -> Highlighted(Syntax("canon"))
+                -> Linked
+            * (Linked * String) => Linked {
+                Linked
+                    -> Swapped(
+                        Find(`>{String -> Named}</span>`)
+                        * Put(`><a href="{
+                            String
+                                -> Substring(
+                                    From(1)
+                                    * String
+                                        -> SplitAt(Separator("\""))
+                                        -> Difference(1)
+                                        -> To
+                                )
+                        }">{String -> Named}</a></span>`)
+                    )
+                    -> Linked
+            }
+        )
+        -> Html
+}
+
+Folder * Tags => Referenced {
+    File(`{Folder}/README.md`) -> Read -> (
+        * Err<IoError> { Ok() }
+        * Ok<Read> {
+            Folder(`{Folder}/src`) -> Listed -> (
+                * Err<IoError> => Bool { False() }
+                * Ok<Listed> => Bool { True() }
+            ) -> Api -> Package(Folder -> Modules * Folder -> Substring(From(3) * Folder -> Length -> To) -> Name * Folder -> Output * Read -> String -> Readme * Tags * Folder -> Types * Folder -> Wit) -> Referenced
+        }
+    )
+}
+
+Package => Referenced {
+    Package
+        -> Pages
+        -> List((Leaf) => Wrapped { Leaf -> Wrapped(Package) })
+    Ok()
 }
 
 Package => Rendered {
@@ -379,6 +515,24 @@ Unit => Script {
 String => Segment {
     Html(`{String -> Snippet}{String -> Following}`)
 }
+
+Rendered = Html
+
+Root = String
+
+Rows = Html
+
+Script = String
+
+Segment = Html
+
+Sgr = Html
+
+Side = Html
+
+Snippet = Html
+
+Style = String
 
 String => Sgr {
     String -> (
@@ -436,12 +590,10 @@ String => Snippet {
 }
 
 Unit => Style {
-    "html,body{height:100%;margin:0}html{color-scheme:light dark}body{font:15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}:root{--mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;--accent:#9a6a10;--t:#1f7a64;--s:#4d7a1f;--n:#9a3f84;--o:#9a6a10}@media (prefers-color-scheme:dark){:root{--accent:#e8a24b;--t:#8ad4c0;--s:#a9c181;--n:#d699b6;--o:#e8a24b}}code,pre{font-family:var(--mono)}a{color:inherit}.kit-brand a{color:var(--kit-fg);text-decoration:none;font-family:var(--mono);letter-spacing:.04em}.kit-brand b{color:var(--accent);margin-right:.3em}.kit-appbar .kit-button{padding:.3rem .6rem;color:var(--kit-muted)}.kit-appbar .kit-button:hover{color:var(--kit-fg)}.kit-crumb{font-family:var(--mono)}.sep{color:var(--kit-muted)}.kit-canvas-column{max-width:58rem}.search{box-sizing:border-box;width:100%;margin:0 0 .4rem;padding:.45rem .75rem;border:0;border-radius:.6rem;background:var(--kit-bg);box-shadow:var(--kit-shadow);color:var(--kit-fg);font:inherit;font-size:.875rem;outline:none}.search:focus{box-shadow:var(--kit-pop)}.results{list-style:none;margin:0 0 .4rem;padding:0}.results a,.mods .kit-nav-item{display:block;padding:.25rem .75rem;border-radius:.5rem;color:var(--kit-muted);font:.84rem/1.5 var(--mono);text-decoration:none}.results a:hover,.mods .kit-nav-item:hover{background:var(--kit-hover);color:var(--kit-fg)}.mods{display:contents}.find{display:flex;flex-direction:column;gap:.75rem}#count{opacity:.7;margin-left:2px}ul.pkgs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.75rem}li.pkg{display:flex;flex-direction:column;gap:.25rem;padding:.8rem 1rem;border-radius:.9rem;background:var(--kit-bg);box-shadow:var(--kit-shadow);cursor:pointer;transition:box-shadow .15s}li.pkg:hover{box-shadow:var(--kit-pop)}.head{display:flex;align-items:baseline;gap:.5rem}.head a{font:600 1rem var(--mono);text-decoration:none}.ver{color:var(--kit-muted);font:.8rem var(--mono)}.desc{margin:0;font-size:.875rem;color:var(--kit-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tag{margin-top:auto;padding-top:.25rem;font-size:.75rem;color:var(--kit-muted)}.hits{margin:0;font-size:.8rem}.hits code{margin-right:2px}.none{color:var(--kit-muted)}.title{display:flex;align-items:center;gap:.75rem}h1{margin:0;font:700 1.9rem/1.2 var(--mono);letter-spacing:-.02em}.lead{margin:0;color:var(--kit-muted);font-size:1.05rem}.get{display:flex;flex-direction:column;gap:.5rem;max-width:40rem}.get .kit-tabs{align-self:flex-start}.install{display:flex;align-items:center;gap:.5rem;padding:.35rem .35rem .35rem .75rem;border-radius:.6rem;background:var(--kit-bg);box-shadow:var(--kit-shadow)}.install code{flex:1;word-break:break-all;font-size:.8rem}.install .kit-button{padding:.2rem .6rem;font-size:.75rem}.links{display:flex;gap:.25rem;margin:0}.links .kit-button{margin-left:-.6rem;margin-right:.6rem}pre,.def{margin:0;padding:1rem 1.25rem;border-radius:.9rem;background:var(--kit-bg);box-shadow:var(--kit-shadow);overflow-x:auto}pre code{font-size:.84rem;line-height:1.7;background:none!important;padding:0!important}.kit-prose pre{margin-top:1.2em}table{border-collapse:collapse;font-size:.875rem}td,th{border:1px solid var(--kit-line);padding:.35rem .75rem;text-align:left}.out{position:relative;margin:0;padding:.9rem 1.25rem;border-radius:0 0 .9rem .9rem;background:var(--kit-sunken);font:.82rem/1.6 var(--mono);white-space:pre-wrap}.kit-prose>.out{margin-top:0}pre:has(+.out){border-radius:.9rem .9rem 0 0}.out::before{content:'output';position:absolute;top:.4rem;right:.75rem;font:.65rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--kit-muted)}.render{font-family:inherit;white-space:normal}.render::before{content:'rendered'}.render h1,.render h2{margin:0 0 .3em;font-size:1.2rem;border:0}.render p{margin:0 0 .4em}.a1{font-weight:700}.a2{opacity:.6}.a3{font-style:italic}.a4{text-decoration:underline}.a30{color:var(--kit-muted)}.a31{color:#e5534b}.a32{color:var(--s)}.a33{color:var(--o)}.a34{color:#6cb6ff}.a35{color:var(--n)}.a36{color:var(--t)}.a37{color:var(--kit-fg)}[hidden]{display:none!important}.hl-type,.hl-function,.hl-property{color:var(--t)}.hl-string{color:var(--s)}.hl-number,.hl-variable{color:var(--n)}.hl-keyword{color:var(--o)}.hl-comment{color:var(--kit-muted)}.hl-inserted{color:var(--s)}.hl-deleted{color:#e5534b}.doc h1{font:700 1.6rem/1.3 inherit;letter-spacing:-.02em;margin:0 0 .4em}.doc .kind{color:var(--kit-muted);font-weight:400}.doc h2{margin:2.2em 0 .6em;color:var(--kit-muted);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}.doc h3.ex{margin:1.6em 0 0;font-size:.9rem;font-weight:600}.doc h3.ex+.def{margin-top:.5em}.doc .meta{color:var(--kit-muted);font-size:.8rem}.doc .meta a{color:inherit}.doc a{color:var(--kit-fg);text-decoration-color:var(--kit-line);text-underline-offset:.2em}.doc .sig a,.doc .def a{color:var(--t);text-decoration:none}.doc .sig a:hover,.doc .def a:hover{text-decoration:underline}.def{margin:1.2em 0}.def code,.sig{font-size:.84rem;white-space:pre-wrap}.decls,.index,.types{list-style:none;margin:0;padding:0}.decls li,.index li{display:flex;gap:1.5rem;justify-content:space-between;align-items:baseline;padding:.55rem .1rem;border-top:1px solid var(--kit-line)}.types>li{padding:.6rem .1rem;border-top:1px solid var(--kit-line)}.decls li:first-child,.index li:first-child,.types>li:first-child{border-top:0}.examples{list-style:none;margin:.25rem 0 0;padding:0 0 0 1.2rem;font-size:.84rem}.examples li::before{content:'\\2713  ';color:var(--kit-muted)}@media (max-width:47.99rem){.kit-appbar .kit-button{display:none}.decls li,.index li{flex-direction:column;gap:2px}h1{font-size:1.6rem}}"
+    "html,body{height:100%;margin:0}html{color-scheme:light dark}body{font:15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}:root{--mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;--accent:#9a6a10;--t:#1f7a64;--s:#4d7a1f;--n:#9a3f84;--o:#9a6a10}@media (prefers-color-scheme:dark){:root{--accent:#e8a24b;--t:#8ad4c0;--s:#a9c181;--n:#d699b6;--o:#e8a24b}}code,pre{font-family:var(--mono)}a{color:inherit}.kit-brand a{color:var(--kit-fg);text-decoration:none;font-family:var(--mono);letter-spacing:.04em}.kit-brand b{color:var(--accent);margin-right:.3em}.kit-appbar .kit-button{padding:.3rem .6rem;color:var(--kit-muted)}.kit-appbar .kit-button:hover{color:var(--kit-fg)}.kit-crumb{font-family:var(--mono)}.sep{color:var(--kit-muted)}.kit-canvas-column{max-width:58rem}.search{box-sizing:border-box;width:100%;margin:0 0 .4rem;padding:.45rem .75rem;border:0;border-radius:.6rem;background:var(--kit-bg);box-shadow:var(--kit-shadow);color:var(--kit-fg);font:inherit;font-size:.875rem;outline:none}.search:focus{box-shadow:var(--kit-pop)}.results{list-style:none;margin:0 0 .4rem;padding:0}.results a,.mods .kit-nav-item{display:block;padding:.25rem .75rem;border-radius:.5rem;color:var(--kit-muted);font:.84rem/1.5 var(--mono);text-decoration:none}.results a:hover,.mods .kit-nav-item:hover{background:var(--kit-hover);color:var(--kit-fg)}.mods{display:contents}.find{display:flex;flex-direction:column;gap:.75rem}#count{opacity:.7;margin-left:2px}ul.pkgs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.75rem}li.pkg{display:flex;flex-direction:column;gap:.25rem;padding:.8rem 1rem;border-radius:.9rem;background:var(--kit-bg);box-shadow:var(--kit-shadow);cursor:pointer;transition:box-shadow .15s}li.pkg:hover{box-shadow:var(--kit-pop)}.head{display:flex;align-items:baseline;gap:.5rem}.head a{font:600 1rem var(--mono);text-decoration:none}.ver{color:var(--kit-muted);font:.8rem var(--mono)}.desc{margin:0;font-size:.875rem;color:var(--kit-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tag{margin-top:auto;padding-top:.25rem;font-size:.75rem;color:var(--kit-muted)}.hits{margin:0;font-size:.8rem}.hits code{margin-right:2px}.none{color:var(--kit-muted)}.title{display:flex;align-items:center;gap:.75rem}h1{margin:0;font:700 1.9rem/1.2 var(--mono);letter-spacing:-.02em}.lead{margin:0;color:var(--kit-muted);font-size:1.05rem}.get{display:flex;flex-direction:column;gap:.5rem;max-width:40rem}.get .kit-tabs{align-self:flex-start}.install{display:flex;align-items:center;gap:.5rem;padding:.35rem .35rem .35rem .75rem;border-radius:.6rem;background:var(--kit-bg);box-shadow:var(--kit-shadow)}.install code{flex:1;word-break:break-all;font-size:.8rem}.install .kit-button{padding:.2rem .6rem;font-size:.75rem}.links{display:flex;gap:.25rem;margin:0}.links .kit-button{margin-left:-.6rem;margin-right:.6rem}pre,.def{margin:0;padding:1rem 1.25rem;border-radius:.9rem;background:var(--kit-bg);box-shadow:var(--kit-shadow);overflow-x:auto}pre code{font-size:.84rem;line-height:1.7;background:none!important;padding:0!important}.kit-prose pre{margin-top:1.2em}table{border-collapse:collapse;font-size:.875rem}td,th{border:1px solid var(--kit-line);padding:.35rem .75rem;text-align:left}.out{position:relative;margin:0;padding:.9rem 1.25rem;border-radius:0 0 .9rem .9rem;background:var(--kit-sunken);font:.82rem/1.6 var(--mono);white-space:pre-wrap}.kit-prose>.out{margin-top:0}pre:has(+.out){border-radius:.9rem .9rem 0 0}.out::before{content:'output';position:absolute;top:.4rem;right:.75rem;font:.65rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--kit-muted)}.render{font-family:inherit;white-space:normal}.render::before{content:'rendered'}.render h1,.render h2{margin:0 0 .3em;font-size:1.2rem;border:0}.render p{margin:0 0 .4em}.a1{font-weight:700}.a2{opacity:.6}.a3{font-style:italic}.a4{text-decoration:underline}.a30{color:var(--kit-muted)}.a31{color:#e5534b}.a32{color:var(--s)}.a33{color:var(--o)}.a34{color:#6cb6ff}.a35{color:var(--n)}.a36{color:var(--t)}.a37{color:var(--kit-fg)}[hidden]{display:none!important}.doc code a{color:inherit;text-decoration:none}.doc code a:hover{text-decoration:underline}.doc h1{font:700 1.6rem/1.3 inherit;letter-spacing:-.02em;margin:0 0 .4em}.doc .kind{color:var(--kit-muted);font-weight:400}.doc h2{margin:2.2em 0 .6em;color:var(--kit-muted);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}.doc h3.ex{margin:1.6em 0 0;font-size:.9rem;font-weight:600}.doc h3.ex+.def{margin-top:.5em}.doc .meta{color:var(--kit-muted);font-size:.8rem}.doc .meta a{color:inherit}.doc a{color:var(--kit-fg);text-decoration-color:var(--kit-line);text-underline-offset:.2em}.def{margin:1.2em 0}.def code,.sig{font-size:.84rem;white-space:pre-wrap}.decls,.index,.types{list-style:none;margin:0;padding:0}.decls li,.index li{display:flex;gap:1.5rem;justify-content:space-between;align-items:baseline;padding:.55rem .1rem;border-top:1px solid var(--kit-line)}.types>li{padding:.6rem .1rem;border-top:1px solid var(--kit-line)}.decls li:first-child,.index li:first-child,.types>li:first-child{border-top:0}.examples{list-style:none;margin:.25rem 0 0;padding:0 0 0 1.2rem;font-size:.84rem}.examples li::before{content:'\\2713  ';color:var(--kit-muted)}@media (max-width:47.99rem){.kit-appbar .kit-button{display:none}.decls li,.index li{flex-direction:column;gap:2px}h1{font-size:1.6rem}}"
 }
 
-Snippet = Html
-
-Style = String
+Swapped = String
 
 Tab = Html
 
@@ -449,13 +601,24 @@ Tags = List<String>
 
 Terminal = Html
 
-Titled = String
+Find * Put * String => Swapped {
+    String
+        -> Split(Find -> Separator)
+        -> Chunks
+        -> Swapped(Put)
+}
 
-Types = String
-
-Up = String
-
-Usage = String
+Chunks * Put => Swapped {
+    Chunks -> First -> (
+        * None { Swapped("") }
+        * Some<String> {
+            Chunks
+                -> Skip(1)
+                -> Folded(String -> Kept * (Kept * String) => Kept { `{Kept}{Put}{String}` })
+                -> Swapped
+        }
+    )
+}
 
 Package => Tab {
     Package.Wit -> Eq("") -> (
@@ -480,6 +643,22 @@ Chunks => Terminal {
     ) -> Joined(Chunks -> Skip(1) -> List((String) => Escape { String -> Escape }) -> Folded(Terminal("") * (Escape * Terminal) => Terminal { Terminal -> Joined(Escape) }))
 }
 
+Titled = String
+
+Types = String
+
+Unlinked = String
+
+Up = String
+
+Usage = String
+
+Version = String
+
+Wasi = Html
+
+Wit = String
+
 String => Titled {
     String
         -> Substring(
@@ -501,13 +680,33 @@ Folder => Types {
     )
 }
 
-Version = String
-
-Wasi = Html
-
-Wit = String
-
-Wrapped = String
+Chunks => Unlinked {
+    Chunks -> First -> (
+        * None { Unlinked("") }
+        * Some<String> {
+            Chunks
+                -> Skip(1)
+                -> Folded(
+                    String -> Kept
+                    * (Kept * String) => Kept {
+                        `{Kept}{
+                            String
+                                -> Substring(
+                                    String
+                                        -> SplitAt(Separator("\">"))
+                                        -> Sum(2)
+                                        -> From
+                                    * String
+                                        -> Length
+                                        -> To
+                                )
+                        }`
+                    }
+                )
+                -> Unlinked
+        }
+    )
+}
 
 Name => Usage {
     Name -> (
@@ -519,6 +718,8 @@ Name => Usage {
         * String { "other" }
     )
 }
+
+Wrapped = String
 
 Name * Tags => Version {
     Tags -> Filter((String) => Bool { String -> StartsWith(`{Name}@v`) }) -> Reverse -> First -> (
@@ -536,7 +737,7 @@ Package => Wasi {
             <p>Every release is also a WebAssembly component, for any language with a component host: <code>wkg oci pull ghcr.io/almaju/canon-packages/{Package.Name}:{
                 Package.Name -> Version(Package.Tags)
             } -o {Package.Name}.wasm</code> fetches it. It exports this interface (<a href="interface.wit">interface.wit</a>):</p>
-            <pre><code>{Package.Wit}</code></pre></section>
+            <pre><code>{Package.Wit -> Highlighted(Syntax("wit"))}</code></pre></section>
         }
         * True { "" }
     )
@@ -555,7 +756,14 @@ Leaf * Package => Wrapped {
         * Ok<Read> {
             Current(`{Leaf -> Root}{Leaf}`)
                 -> Page(
-                    Html(`<div class="doc">{Read -> String -> Inside}</div>`) -> Content
+                    Html(`<div class="doc">{
+                        Read
+                            -> String
+                            -> Inside
+                            -> Colored(Opening("<code class=\"sig\">"))
+                            -> Colored(Opening("<pre class=\"def\"><code>"))
+                    }</div>`)
+                        -> Content
                     * Package -> Bar(Leaf -> Root)
                     * Package -> Side(Leaf -> Root)
                     * Read
