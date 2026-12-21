@@ -566,6 +566,15 @@ Unit => LightboxClosesOnAPress {
         -> TestResult
 }
 
+LinkedItemIsARowThatOpensItsAddress = TestResult
+
+Unit => LinkedItemIsARowThatOpensItsAddress {
+    Address("/map")
+        -> LinkedItem(Caption("Map") * Marks("") * "")
+        -> Eq("<div class=\"kit-item kit-item-linked\"><div><a href=\"/map\"><b>Map</b></a><small></small></div></div>")
+        -> TestResult
+}
+
 ListItemIsARowWithItsControlAtTheEnd = TestResult
 
 Unit => ListItemIsARowWithItsControlAtTheEnd {
@@ -697,6 +706,15 @@ Unit => NavItemSendsItsMsg {
     Msg("Open:home")
         -> NavItem("Home")
         -> Eq("<button class=\"kit-nav-item\" data-msg=\"Open:home\">Home</button>")
+        -> TestResult
+}
+
+NestedIndentsItsRowsByLevel = TestResult
+
+Unit => NestedIndentsItsRowsByLevel {
+    Level("2")
+        -> Nested("x")
+        -> Eq("<div class=\"kit-nest kit-nest-2\">x</div>")
         -> TestResult
 }
 
