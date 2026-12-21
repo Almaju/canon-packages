@@ -287,7 +287,7 @@ Model => Html {
             }`)
         }{
             Main(`{
-                AppBar(`kit{Caption("0.14.1") -> Tag(Hue(""))}{Spacer()}{
+                AppBar(`kit{Caption("0.15.0") -> Tag(Hue(""))}{Spacer()}{
                     Caption("Search") -> IconButton(Msg("Over:search") * `{Icon("search")}`)
                 }{Caption("Theme") -> Popover(Model.Worn -> Wardrobe)}{Model.Scheme -> Flip}`)
             }{Model -> Pane}{
@@ -1107,7 +1107,7 @@ Model => Pane {
                     Caption("A Tooltip, shown on hover")
                         -> Tooltip(Msg("Noop") -> Secondary("Hover me"))
                 }{Model.Sound -> Mute}`)
-            }<p>Styled components in pure Canon: this page is a Canon program, and no script draws it. The switch is also in the bar above.</p>{
+            }<p>Styled components in pure Canon: this page is a Canon program, and no script draws it.</p>{
                 Examples("buttons")
             }`)
         }

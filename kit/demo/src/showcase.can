@@ -1,4 +1,4 @@
-AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * Brand * Breadcrumbs * Canvas * Caption * Cell * Chart * Crumb * CurrentCrumb * DataRow * DataTable * Donut * Footer * Ghost * Grid * HeadCell * HeadRow * Hue * ItemList * Layout * Least * ListItem * Main * Meter * Metric * Milestone * Most * NavCurrent * NavGroup * NavItem * NumberBox * Pill * Portion * Presence * Primary * Progress * Property * Prose * Rating * Rule * Secondary * Section * Sidebar * Spacer * Sparkline * Step * StepActive * StepDone * StepPending * Stepper * Summary * Tag * TextBox * Tile * Timeline * Trend * Typed <- kit
+Actions * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * Brand * Breadcrumbs * Canvas * Caption * Cell * Chart * Crumb * CurrentCrumb * DataRow * DataTable * Donut * Footer * Ghost * Grid * HeadCell * HeadRow * Hue * Icon * IconButton * ItemList * Layout * Least * ListItem * Main * Meter * Metric * Milestone * Most * NavCurrent * NavGroup * NavItem * NumberBox * Pill * Portion * Presence * Primary * Progress * Property * Prose * Rating * Rule * Secondary * Section * Sidebar * Spacer * Sparkline * Step * StepActive * StepDone * StepPending * Stepper * Summary * Tag * TextBox * Tile * Timeline * Trend * Typed <- kit
 
 Showcase = Html
 
@@ -61,7 +61,8 @@ Shown => Showcase {
                             Grid(`{
                                 Caption("Activity")
                                     -> Tile(
-                                        `{
+                                        Actions(`{Msg("Noop") -> Ghost("View all")}`)
+                                        * `{
                                             Timeline(`{
                                                 Caption("Ada deployed Coulisse")
                                                     -> Milestone(Summary("2 min ago"))
@@ -230,7 +231,14 @@ Shown => Showcase {
                         }{
                             Caption("Notes from the compiler review")
                                 -> Tile(
-                                    `{Caption("From") -> Property(Summary("Grace Hopper"))}{
+                                    Actions(`{
+                                        Caption("Archive")
+                                            -> IconButton(Msg("Noop") * `{Icon("folder")}`)
+                                    }{
+                                        Caption("Delete")
+                                            -> IconButton(Msg("Noop") * `{Icon("trash")}`)
+                                    }`)
+                                    * `{Caption("From") -> Property(Summary("Grace Hopper"))}{
                                         Caption("To") -> Property(Summary("Alexandre, Linus"))
                                     }{Rule()}{
                                         Prose("<p>Hi both,</p><p>The review went well. The checker now accepts constructors of different arities, so Tile can take its actions. Two small things are left before the next nightly.</p><p>Grace</p>")
