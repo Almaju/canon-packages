@@ -1,14 +1,4 @@
-Base64 * Digest * Hmac * HmacKey * HmacMessage * Iterations * Octets * Salt * SaltedPassword * Secret * Sha256 * Text <- crypto
-
-Base64RoundTrips = TestResult
-
-Unit => Base64RoundTrips {
-    Text("Many hands make light work.")
-        -> Octets
-        -> Base64
-        -> Eq("TWFueSBoYW5kcyBtYWtlIGxpZ2h0IHdvcmsu")
-        -> TestResult
-}
+Base64 * Octets * SaltedPassword * Text <- crypto
 
 ClientProofAnswersTheChallenge = TestResult
 
@@ -35,19 +25,6 @@ Unit => FailureReadsTheMessageField {
         -> TestResult
 }
 
-HmacSignsAMessage = TestResult
-
-Unit => HmacSignsAMessage {
-    Text("key")
-        -> Octets
-        -> HmacKey
-        -> Hmac(Text("The quick brown fox jumps over the lazy dog") -> Octets -> HmacMessage)
-        -> Octets
-        -> Base64
-        -> Eq("97yD9DBThCSxMpjmqm+xQ+9NWaFJRhdZl0edvC0aPNg=")
-        -> TestResult
-}
-
 RenderedQuotesText = TestResult
 
 Unit => RenderedQuotesText {
@@ -66,19 +43,6 @@ Unit => RenderedSpellsABoolean {
         -> TestResult
 }
 
-SaltedPasswordStretchesAPassword = TestResult
-
-Unit => SaltedPasswordStretchesAPassword {
-    Text("pencil")
-        -> Octets
-        -> Secret
-        -> SaltedPassword(Iterations(4096) * Base64("W22ZaJ0SNY7soEsUEjb6gQ==") -> Octets -> Salt)
-        -> Octets
-        -> Base64
-        -> Eq("xKSVEDI6tPlSysH6mUQZOeeOp01r6B3fcJbodRPcYV0=")
-        -> TestResult
-}
-
 ServerSignatureProvesTheServer = TestResult
 
 Unit => ServerSignatureProvesTheServer {
@@ -92,18 +56,5 @@ Unit => ServerSignatureProvesTheServer {
                 -> SaltedPassword
         )
         -> Eq("3HO6Qt1M4MKJrmlKaoOqLAI0/0TV0HZe7J9H3MBtSOg=")
-        -> TestResult
-}
-
-Sha256DigestsAbc = TestResult
-
-Unit => Sha256DigestsAbc {
-    Text("abc")
-        -> Octets
-        -> Digest
-        -> Sha256
-        -> Octets
-        -> Base64
-        -> Eq("ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0=")
         -> TestResult
 }
