@@ -2,7 +2,7 @@ Base64 * Iterations * Octets * Salt * SaltedPassword * Secret * Text <- crypto
 
 Postgres = Pending * Socket
 
-Database * Host * Password * Port * User => Result<Postgres, PostgresError> {
+Database * Host * Password * Port * Random * User => Result<Postgres, PostgresError> {
     Host -> Socket(Port) -> (
         * Err<SocketError> { SocketError -> PostgresError -> Err }
         * Ok<Socket> {
@@ -15,7 +15,7 @@ Database * Host * Password * Port * User => Result<Postgres, PostgresError> {
                         -> Frames
                 )?
                 -> Reply?
-                -> Authenticated(Password)
+                -> Authenticated(Password * Random)
         }
     )
 }

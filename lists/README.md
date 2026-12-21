@@ -11,7 +11,7 @@ RemovedAt * ReplacedAt <- lists
 
 Shopping = String
 
-Unit => Run {
+Stdout => Run {
     List("milk" * "eggs" * "bread")
         -> ReplacedAt(Position(2) * "butter")
         -> RemovedAt(Position(1))
@@ -19,7 +19,7 @@ Unit => Run {
             Shopping("")
             * (Shopping * String) => Shopping { Shopping(`{Shopping}{String} `) }
         )
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 ```

@@ -1,5 +1,7 @@
 TraceId = String
 
-Unit => TraceId {
-    Hex(16) -> TraceId
+Random => TraceId {
+    Random
+        -> Hex(16)
+        -> TraceId
 }

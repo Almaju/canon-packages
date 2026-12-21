@@ -19,8 +19,8 @@ String => Card {
         -> Class("card")
 }
 
-Unit => Run {
-    Card("a <b>user</b> wrote this") -> Print
+Stdout => Run {
+    Card("a <b>user</b> wrote this") -> Print(Stdout)
     Ok()
 }
 ```

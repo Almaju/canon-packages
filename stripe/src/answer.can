@@ -1,9 +1,11 @@
 Answer = Json
 
-Body * Endpoint * Method => Result<Answer, String> {
+Body * Client * Endpoint * Environment * Method => Result<Answer, String> {
     Body
         -> Fetched(
-            EnvironmentVariable("STRIPE_SECRET_KEY")
+            Client
+            * Environment
+                -> EnvironmentVariable("STRIPE_SECRET_KEY")
                 -> Required("STRIPE_SECRET_KEY is not set")?
                 -> Token
                 -> Authorization

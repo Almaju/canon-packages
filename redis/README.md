@@ -9,15 +9,15 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Assignment * Expiration * Found * Key * Lookup * Missing * Password * Redis * Text * TimeToLive <- redis
 
-Unit => Run {
+Stdout => Run {
     Host("localhost")
         -> Redis(Port(6379))?
         -> Password("secret")?
         -> Assignment(Key("greeting") * Text("bonjour"))?
         -> Expiration(Key("greeting") * TimeToLive(60))?
         -> Lookup(Key("greeting"))? -> (
-        * Found => Unit { Found -> Print }
-        * Missing => Unit { "nothing yet" -> Print }
+        * Found => Unit { Found -> Print(Stdout) }
+        * Missing => Unit { "nothing yet" -> Print(Stdout) }
     )
     Ok()
 }

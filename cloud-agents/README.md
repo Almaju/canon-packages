@@ -9,20 +9,23 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Brief * Routine * RoutineToken * Session <- cloud-agents
 
-Unit => Run {
+Client * Environment * Stdout => Run {
     Brief("Find why the export button does nothing on Safari, and open a pull request")
         -> Session(
-            EnvironmentVariable("CLAUDE_ROUTINE_TOKEN")
+            Client
+            * Environment
+                -> EnvironmentVariable("CLAUDE_ROUTINE_TOKEN")
                 -> Required("CLAUDE_ROUTINE_TOKEN is not set")?
                 -> RoutineToken
                 -> Routine(
-                    EnvironmentVariable("CLAUDE_ROUTINE_URL")
+                    Environment
+                        -> EnvironmentVariable("CLAUDE_ROUTINE_URL")
                         -> Required("CLAUDE_ROUTINE_URL is not set")?
                         -> Url?
                 )
         )?
         -> Launched
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 
@@ -33,7 +36,7 @@ Session => Launched {
 }
 ```
 
-`Brief(text) -> Session(Routine)?` fires a
+`Brief(text) -> Session(Client * Routine)?` fires a
 [Claude Code routine](https://code.claude.com/docs/en/routines) with the
 brief as its message and answers with the session it opened: its id, to
 write to it later, and its address, the proof that it runs. A refusal is
@@ -47,7 +50,7 @@ things, and each of them reports to the host program:
 
 | | Claude | Codex |
 |---|---|---|
-| Launch a brief | `Brief -> Session(Routine)`, from Canon | `codex exec --cloud`, by the bridge |
+| Launch a brief | `Brief -> Session(Client * Routine)`, from Canon | `codex exec --cloud`, by the bridge |
 | Write to a session | `claude -p --cloud`, by the bridge | `codex exec resume --cloud`, by the bridge |
 | Result | the session reports by itself, as its brief tells it to; its answer to a message is relayed by the bridge | the final answer, relayed by the bridge |
 | Proof | the session's address | the session's id |

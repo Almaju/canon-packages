@@ -9,17 +9,17 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Below * Bound * Next * Seed <- prng
 
-Unit => Run {
+Stdout => Run {
     Seed("any text")
         -> Next
         -> Below(Bound(6))
         -> Sum(1)
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 ```
 
-Randomness without a host: the prelude's `Random()` draws from
+Randomness without a host: the prelude's `Random -> GetRandomU64` draws from
 `wasi:random`, which the browser and the HTTP handler world cannot
 import, and a game or a test wants a reply it can replay. `Seed` is
 an `Int`; `String -> Seed` hashes text into one, `seed -> Next` is

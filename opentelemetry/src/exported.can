@@ -1,13 +1,14 @@
 Exported = Unit
 
-Span => Result<Exported, String> {
+Client * Environment * Span * SystemClock => Result<Exported, String> {
     Span
-        -> Payload(End() * Service())
+        -> Payload(SystemClock -> End * Environment -> Service)
         -> Body
         -> Fetched(
-            Method("POST")
+            Client
+            * Method("POST")
             * RequestHeaders("content-type: application/json")
-            * Url(`{Endpoint()}/v1/traces`)?
+            * Url(`{Environment -> Endpoint}/v1/traces`)?
         )?
     Ok()
 }

@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Label * Token * Tokens <- javascript
 
-Unit => Run {
+Stdout => Run {
     Tokens("const a = b / 2; // half\nconst r = /\\/\\//g;")
         -> Folded(
             0
@@ -20,7 +20,7 @@ Unit => Run {
                 )
             }
         )
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 ```
