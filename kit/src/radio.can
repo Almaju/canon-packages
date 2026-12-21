@@ -3,3 +3,9 @@ Radio = Html
 Msg * String => Radio {
     Html(`<button class="kit-radio" role="radio" aria-checked="false" data-msg="{Msg}">{String}</button>`)
 }
+
+Named * String * Typed => Radio {
+    Html(`<button class="kit-radio" role="radio" aria-checked="false" name="{Named -> Escaped}" value="{
+        Typed -> Escaped
+    }">{String}</button>`)
+}

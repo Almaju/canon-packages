@@ -1,0 +1,5 @@
+NavFold = Html
+
+Caption * String => NavFold {
+    Html(`<details class="kit-nav-fold"><summary class="kit-nav-group">{Caption -> Escaped}</summary>{String}</details>`)
+}

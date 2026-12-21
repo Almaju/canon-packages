@@ -803,6 +803,15 @@ Unit => NavCurrentIsWhereYouAre {
         -> TestResult
 }
 
+NavFoldHidesItsEntriesUntilOpened = TestResult
+
+Unit => NavFoldHidesItsEntriesUntilOpened {
+    Caption("Paused")
+        -> NavFold("x")
+        -> Eq("<details class=\"kit-nav-fold\"><summary class=\"kit-nav-group\">Paused</summary>x</details>")
+        -> TestResult
+}
+
 NavGroupNamesAPartOfTheSidebar = TestResult
 
 Unit => NavGroupNamesAPartOfTheSidebar {
@@ -1033,6 +1042,15 @@ Unit => RadioSendsItsMsg {
     Msg("Plan:pro")
         -> Radio("Pro")
         -> Eq("<button class=\"kit-radio\" role=\"radio\" aria-checked=\"false\" data-msg=\"Plan:pro\">Pro</button>")
+        -> TestResult
+}
+
+RadioSubmitsItsValue = TestResult
+
+Unit => RadioSubmitsItsValue {
+    Named("t")
+        -> Radio("Paused" * Typed("pause"))
+        -> Eq("<button class=\"kit-radio\" role=\"radio\" aria-checked=\"false\" name=\"t\" value=\"pause\">Paused</button>")
         -> TestResult
 }
 

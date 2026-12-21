@@ -70,7 +70,7 @@ two are made to be used together: put `kit`'s `Theme()` beside
 | `Inset` | content | a composer, reactions or a question placed inside a page that is not a chat: no fade, no shadow, the width of what holds it |
 | `Stats`, `Stat` | content; `Detail * Name` | what a reply cost: tokens, seconds |
 | `Speak`, `Feedback` | `Label`; `Hint * Msg` | an action that reads the message above aloud; a field that sends what was wrong |
-| `ToBottom` | `Label` | last in `Messages`: an arrow back to the latest message, shown once the thread is scrolled up |
+| `ToBottom` | `Label` | last in `Messages`: an arrow that slides back to the latest message, shown once the thread is scrolled up (always shown where the browser lacks scroll-driven animations) |
 | `Voice` | `Label * Msg` | voice mode: an orb over the page, a status, a button that leaves |
 | `Launcher`, `Popup` | `Label * Msg`; `Msg * Title` and content | a round button at the bottom right of any page, and the chat it opens over it; neither needs a `Shell` |
 | `Welcome`, `Suggestions`, `Suggestion` | content; content; `Msg` and a label | an empty thread and its ready-made questions |
@@ -90,7 +90,7 @@ with `data-every` (`Load` and `Every` of the `ui` package) until it
 is whole. `Copy` and `CodeBlock` copy through the browser's clipboard;
 `Speak` reads through its speech synthesis and `ToBottom` hides at the
 bottom where the browser has scroll-driven animations (elsewhere it
-is not shown).
+stays shown).
 `CodeBlock` colors its code with the `highlight` package: add it
 beside this one, and put its `Palette()` after `Stylesheet()`.
 `Dictate` only sends its `Msg`, recording is the page's. `demo/` is

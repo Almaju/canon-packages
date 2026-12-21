@@ -692,7 +692,7 @@ ToBottomScrollsToTheLatestMessage = TestResult
 Unit => ToBottomScrollsToTheLatestMessage {
     Label("Latest")
         -> ToBottom
-        -> StartsWith("<button class=\"chat-to-bottom\" title=\"Latest\" onclick=")
+        -> StartsWith("<button class=\"chat-to-bottom\" title=\"Latest\" aria-label=\"Latest\" onclick=")
         -> TestResult
 }
 

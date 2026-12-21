@@ -35,6 +35,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Skin` | a name | a ready-made set of colours to put after `Theme()`: `zinc` (black and white), `ocean`, `forest`, `violet`, `rose`, `amber`; any other name leaves the theme as it is (clay) |
 | `Layout` | content | the root of an app: a `Sidebar`, a `Main` and an `Aside`, side by side (stacked on a phone) |
 | `Sidebar`, `Brand`, `NavGroup`, `NavItem`, `NavCurrent` | content; content; `Caption`; `Msg` and a label; a label | the navigation column, with its name, headings and entries (an `Icon` first in a label sits muted before it); on a phone a drawer behind a menu button at the top left |
+| `NavFold` | `Caption` and content | a navigation heading that hides its entries until clicked |
 | `Main`, `AppBar`, `Canvas`, `Footer` | content | the page beside the sidebar: a bar at the top, a column that scrolls, a line at the bottom (at the end of a `Tile`, its bar of buttons) |
 | `Aside`, `Beside` | content | a pane right of the canvas, under it on a phone: beside `Main` in the `Layout`, or beside the `Canvas` inside a `Beside` to keep the `AppBar` across both |
 | `BottomBar`, `BottomItem`, `BottomCurrent` | content; `Msg` and a label; a label | the navigation at the bottom of a phone, hidden on a wider screen |
@@ -51,7 +52,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `TextBox`, `TextArea`, `DateBox` | `Caption * Msg * Typed`; the same; `Msg * Typed` | a line, several lines, a day: each sends `Msg` + its value on change, `Caption` being the placeholder |
 | `Affixed`, `Suggest`, `NumberBox` | content; `Caption * Msg * Typed` and `Pick`s; `Least * Most * Msg * Step * Typed` | a field with text or an icon beside it (what isn't the input is an affix); a line that offers the `Pick`s as you type; a number between two bounds: each sends `Msg` + its value |
 | `Picker`, `Pick`, `Picked` | `Msg` and options; `Caption` | a select that sends `Msg` + the option picked; an option, and the one shown |
-| `Checkbox`, `CheckboxOn`, `Radios`, `Radio`, `RadioOn` | `Msg` and a label; content; `Msg` and a label; a label | a tick box, off and on; one choice among several |
+| `Checkbox`, `CheckboxOn`, `Radios`, `Radio`, `RadioOn` | `Msg` and a label; content; `Msg` and a label; a label | a tick box, off and on; one choice among several. Given `Named * Typed` instead of a `Msg`, a `Radio` is a form's button that posts its value, and a `<small>` in its label is a muted second line |
 | `Slider` | `Msg * Portion` | a percent to drag, sent as `Msg` + its value |
 | `Rating` | `Msg` and an `Int` | five stars, as many filled as the `Int`; pressing one sends `Msg` + its number (1 to 5) |
 | `DataTable`, `HeadRow`, `DataRow`, `HeadCell`, `Cell` | content | a table that scrolls sideways on a phone |
@@ -66,7 +67,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Accordion`, `Carousel`, `Slide`, `Scroll`, `Resizable` | content | folds stacked; panels that snap sideways; a box that scrolls; a box dragged wider |
 | `Sheet`, `BottomSheet`, `Commands` | `Caption * Msg` and content | a panel from the side or the bottom, and a command palette (`Caption` its placeholder, `MenuItem`s inside), each with its close `Msg` |
 | `Popover`, `HoverCard` | `Caption` and content | content under a button; a card shown on hover |
-| `Avatars`, `Prose` | content | avatars overlapping; plain tags (`h1`, `p`, `ul`, `blockquote`) given the look of the kit |
+| `Avatars`, `Prose` | content | avatars overlapping; plain tags (`h1`, `p`, `ul`, `blockquote`, `pre`) given the look of the kit; a button inside a `pre` sits in its corner and shows on hover |
 | `Callout`, `Presence` | `Caption * Hue` and content; `Avatar * Hue` | a titled note tinted with a colour of the palette; a dot of that colour on an avatar (online, away) |
 | `Switch`, `SwitchOn` | `Msg` and a label | a switch, off and on: each sends the `Msg` that flips it |
 | `Dialog`, `Tooltip` | `Caption * Msg` and content; `Caption` and content | a question over the page, with its close `Msg`; a hint shown on hover |
@@ -88,7 +89,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Checks`, `Check` | `Caption` and content; `Caption * Hue * Summary` | test results under their summary, each a dot of its colour and its reason (none with `Summary("")`) |
 | `StackTrace` | `Caption * Summary` | an error, its trace folded under it, escaped |
 | `FileTree`, `TreeFolder`, `TreeFile` | content; `Caption` and content; `Caption * Msg` | files and folders, a file sending its `Msg` |
-| `TreeLink`, `TreeCurrent` | `Address * Level` and content; `Level` and content | a tree as flat rows indented by depth, like a folder pane: a row that opens its address, and the row you are on; an `Aside` of them beside `Main` hides on a phone, so the page keeps the whole screen |
+| `TreeLink`, `TreeCurrent` | `Address * Level` and content; `Level` and content | a tree as flat rows indented by depth, like a folder pane: a row that opens its address, and the row you are on (content `<span>label</span><small>state</small>` puts the state on the right); an `Aside` of them beside `Main` hides on a phone, so the page keeps the whole screen |
 | `Diff`, `DiffAdded`, `DiffRemoved`, `DiffKept` | `Caption` and content; a line | a file's changes, line by line, escaped |
 | `Compare`, `Side` | content; `Caption` and content | two or more results side by side (stacked on a phone): before and after, one agent and another |
 | `Menu`, `MenuItem`, `More` | content; `Caption * Msg * Summary` or `Address * Caption * Summary` (a link); `Caption` and content | a list of commands or mentions over the field; the three dots that hide the rarer `Action`s, a `Form` inside them showing its buttons as menu items |
@@ -99,7 +100,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Thumbnail`, `Lightbox` | `Address * Caption * Msg` | a picture that sends its `Msg` when pressed; the same picture over the whole page, closed by a press |
 | `Toast` | content | a short notice at the top of the page, gone after four seconds |
 
-Given an `Address` in place of a `Msg`, `NavItem`, `MenuItem`, `BottomItem`, `Crumb`,
+Given an `Address` in place of a `Msg`, `NavItem`, `NavCurrent` (still a way back to the page it marks), `MenuItem`, `BottomItem`, `Crumb`,
 `Chip`, `IconButton`, `Primary`, `Secondary`, `Ghost` and `Danger` are links with the
 same look: `Address("/inbox") -> NavItem("Inbox")`. `Sheet` and `Dialog`
 given an `Address` close by going there, from their × or the shade around them,
