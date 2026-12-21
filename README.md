@@ -10,9 +10,9 @@ these folders.
 canon add https://github.com/Almaju/canon-packages//postgres@v0.1.0
 ```
 
-`canon add` clones this repository at the tag `postgres@v0.1.0` and
-vendors the `postgres/` folder (after the `//`) under
-`deps/almaju/postgres@0.1.0/`.
+`canon add` fetches this repository at the tag `postgres@v0.1.0` and
+writes the pin `src/postgres@0.1.0`, one line naming the `postgres/`
+folder (after the `//`) of this repository.
 A program then imports its names by the package's name
 (`Rows <- postgres`).
 
@@ -31,17 +31,18 @@ wkg oci pull ghcr.io/almaju/canon-packages/ansi:0.1.0 -o ansi.wasm
   VERSION         # the package's version, like 0.1.0
   README.md       # line 3 is the description; the first ```canon block is the example,
                   # its output shown on the index when fenced ```canon,run
-  src/            # Canon sources, and its tests as *_test.can
+  src/            # Canon sources, its tests as *_test.can, and the pins of
+                  # the packages it depends on (<name>@<version>)
   wit/            # optional: the WIT its bindings import
   components/     # optional: components exporting that WIT, linked at build
   script.js       # optional: a page script, written into src/<name>-script.can
                   # as `Unit => <Name>Script` by .github/script.sh
 ```
 
-A package may import another of this repository (`Highlighted <- highlight`
-in `markdown`). `canon add` vendors one package, not what it imports: a
-program adds both, and the package's README says so. CI vendors them
-with `.github/deps.sh`.
+A package depends on another of this repository the way a program does,
+by a pin in its `src/` (`markdown/src/highlight@0.2.0`), and imports it by
+name (`Highlighted <- highlight`). A program that adds the package gets
+what it pins: one pinned version, released, never the folder beside it.
 
 Releasing is raising `VERSION` in a pull request: once it merges, CI
 tags that commit `<name>@v<version>`, the tag `canon add` clones, and
