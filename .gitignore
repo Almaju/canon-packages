@@ -4,5 +4,6 @@ _install.toml
 _site/
 sqlite/component/target/
 /*/demo/src/*@*/
+/site/src/*@*/
 *.db
 *.db.lock/

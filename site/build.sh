@@ -3,8 +3,8 @@
 # tile, searchable by name, description and type; one page per package
 # (its README rendered by the `markdown` package of this repository,
 # its first example followed by what it prints when fenced
-# ```canon,run), its API reference from `canon doc` under <name>/api/,
-# versions read from the `<name>@v*` tags.
+# ```canon,run), its API reference from `canon doc` under <name>/api/
+# in the same `kit` shell, versions read from the `<name>@v*` tags.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -26,11 +26,13 @@ for dir in */; do
             on { sub(/^  /, ""); print }
         ' "$pkg/build/$pkg.wit" > "_site/$pkg/interface.wit"
         rm -rf "$pkg/build"
-        # One site, not two: every reference page leads back to its
-        # package page, and installs the way this repository does.
-        find "_site/$pkg/api" -name '*.html' -exec sed -i \
-            -e "s|<a class=\"brand\" href=\"\([^\"]*\)index.html\">|<a class=\"up\" href=\"\1../\">\&#8592; $pkg</a>\n&|" \
-            -e "s|canon add $pkg<|canon add https://github.com/Almaju/canon-packages//$pkg@v$(cat "$pkg/VERSION")<|" {} +
+        # The site wraps each reference page in its own shell (site/src):
+        # the pages it wraps, the modules its sidebar lists, and the
+        # install line this repository gives.
+        (cd "_site/$pkg" && find api -name '*.html' | sort) > "_site/$pkg/pages.txt"
+        (cd "_site/$pkg/api/module" && find . -name '*.html' | sed 's|^\./||; s|\.html$||' | sort) > "_site/$pkg/modules.txt"
+        rm "_site/$pkg/api/style.css"
+        sed -i "s|canon add $pkg<|canon add https://github.com/Almaju/canon-packages//$pkg@v$(cat "$pkg/VERSION")<|" "_site/$pkg/api/index.html"
         ls "_site/$pkg/api/type" | sed 's/\.html$//' | tr '\n' ' ' > "_site/$pkg/types.txt"
     fi
     # The first example, run the way .github/check.sh runs it.
@@ -54,24 +56,29 @@ for wit in */wit/*.wit; do
     [ -d "$pkg/components" ] && [ -d "_site/$pkg" ] && cp "$wit" "_site/$pkg/interface.wit"
 done
 
-# A package's demo, a web app of the package, under <name>/demo/: each
-# package of this repository it imports, as this commit holds it, beside
-# its sources at the package's version.
-for demo in */demo; do
-    pkg=${demo%/demo}
-    for dep in $(grep -rhoE '<- [a-z0-9-]+' "$demo/src" --include='*.can' | cut -c4- | sort -u); do
+# The packages of this repository an app imports, as this commit holds
+# them, beside its sources at the package's version: a package's demo
+# (a web app of the package, under <name>/demo/) and the site itself.
+vendor() {
+    for dep in $(grep -rhoE '<- [a-z0-9-]+' "$1/src" --include='*.can' | cut -c4- | sort -u); do
         [ -d "$dep/src" ] || continue
-        copy="$demo/src/$dep@$(cat "$dep/VERSION")"
+        copy="$1/src/$dep@$(cat "$dep/VERSION")"
         cp -R "$dep/src" "$copy"
         rm -f "$copy"/*_test.can
         for extra in wit components; do
-            [ -d "$dep/$extra" ] && cp -R "$dep/$extra" "$copy/"
+            if [ -d "$dep/$extra" ]; then cp -R "$dep/$extra" "$copy/"; fi
         done
     done
+}
+
+for demo in */demo; do
+    vendor "$demo"
     canon build "$demo" >/dev/null
     rm -rf "$demo"/src/*@*/
     mv "$demo/build" "_site/$demo"
     [ -d "$demo/assets" ] && cp "$demo"/assets/* "_site/$demo/"
 done
 
+vendor site
 canon run site $(git tag --list '*@v*' --sort=version:refname)
+rm -rf site/src/*@*/
