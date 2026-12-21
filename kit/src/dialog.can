@@ -1,5 +1,11 @@
 Dialog = Html
 
+Address * Caption * String => Dialog {
+    Html(`<div class="kit-dialog"><a class="kit-sheet-shade" href="{Address -> Escaped}" aria-label="Close"></a><div role="dialog"><div class="kit-dialog-head">{
+        Caption -> Escaped
+    }<a href="{Address -> Escaped}" aria-label="Close">&#215;</a></div>{String}</div></div>`)
+}
+
 Caption * Msg * String => Dialog {
     Html(`<div class="kit-dialog"><div role="dialog"><div class="kit-dialog-head">{
         Caption -> Escaped
