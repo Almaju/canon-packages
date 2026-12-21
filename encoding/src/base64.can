@@ -230,8 +230,7 @@ Int => Result<Sextet, MalformedBase64> {
 }
 
 (Option<Byte>) => Result<Sextet, MalformedBase64> {
-    Option -> (
-        * None { MalformedBase64("missing base64 character") -> Err }
-        * Some<Byte> { Byte -> Sextet }
-    )
+    Option
+        -> Required("missing base64 character")?
+        -> Sextet
 }
