@@ -9,11 +9,11 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Attempts * Backoff * Milliseconds * Retried * Schedule <- retry
 
-Unit => Program {
-    Path("config.json") -> Program
+Unit => Run {
+    Path("config.json") -> Run
 }
 
-Path => Program {
+Path => Run {
     Attempts(3)
         -> Schedule(Milliseconds(200) -> Backoff)
         -> Retried((Unit) => Result<String, IoError> { Path -> File -> Read })?

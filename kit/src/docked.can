@@ -1,0 +1,7 @@
+Docked = Html
+
+Address * Caption * String => Docked {
+    Html(`<aside class="kit-docked"><div class="kit-dialog-head">{Caption -> Escaped}<a href="{
+        Address -> Escaped
+    }" aria-label="Close">&#215;</a></div><div class="kit-docked-body">{String}</div></aside>`)
+}

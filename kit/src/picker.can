@@ -3,3 +3,7 @@ Picker = Html
 Msg * String => Picker {
     Html(`<select class="kit-input kit-picker" data-msg-input="{Msg -> Escaped}">{String}</select>`)
 }
+
+Named * String => Picker {
+    Html(`<select class="kit-input kit-picker" name="{Named -> Escaped}" onchange="this.form.requestSubmit()">{String}</select>`)
+}

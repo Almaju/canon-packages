@@ -429,6 +429,15 @@ Unit => DiffMarksAddedAndRemovedLines {
         -> TestResult
 }
 
+DockedOpensBesideTheMainColumn = TestResult
+
+Unit => DockedOpensBesideTheMainColumn {
+    Address("/inbox")
+        -> Docked(Caption("Thread") * "<p>The messages.</p>")
+        -> Eq("<aside class=\"kit-docked\"><div class=\"kit-dialog-head\">Thread<a href=\"/inbox\" aria-label=\"Close\">&#215;</a></div><div class=\"kit-docked-body\"><p>The messages.</p></div></aside>")
+        -> TestResult
+}
+
 DonutIsARingFilledToAPercent = TestResult
 
 Unit => DonutIsARingFilledToAPercent {
@@ -819,6 +828,15 @@ Unit => NavCurrentIsWhereYouAre {
         -> TestResult
 }
 
+NavFoldHidesItsEntriesUntilOpened = TestResult
+
+Unit => NavFoldHidesItsEntriesUntilOpened {
+    Caption("Paused")
+        -> NavFold("x")
+        -> Eq("<details class=\"kit-nav-fold\"><summary class=\"kit-nav-group\">Paused</summary>x</details>")
+        -> TestResult
+}
+
 NavGroupNamesAPartOfTheSidebar = TestResult
 
 Unit => NavGroupNamesAPartOfTheSidebar {
@@ -940,6 +958,15 @@ Unit => PickedIsTheOptionShown {
         -> TestResult
 }
 
+PickerInAFormPostsOnChange = TestResult
+
+Unit => PickerInAFormPostsOnChange {
+    Named("t")
+        -> Picker(`{"Dark" -> Choose(Typed("dark"))}{"Light" -> Chosen(Typed("light"))}`)
+        -> Eq("<select class=\"kit-input kit-picker\" name=\"t\" onchange=\"this.form.requestSubmit()\"><option value=\"dark\">Dark</option><option value=\"light\" selected>Light</option></select>")
+        -> TestResult
+}
+
 PickerSendsTheOptionPicked = TestResult
 
 Unit => PickerSendsTheOptionPicked {
@@ -980,6 +1007,15 @@ PopoverPastASpacerOpensInward = TestResult
 Unit => PopoverPastASpacerOpensInward {
     Theme()
         -> Contains(".kit-spacer~.kit-popover>.kit-popover-body{left:auto;right:0}")
+        -> TestResult
+}
+
+PreferencesPutsARailBesideItsPanes = TestResult
+
+Unit => PreferencesPutsARailBesideItsPanes {
+    Address("/")
+        -> Preferences(Caption("Settings") * Rail("<a>General</a>") * "<p>Body</p>")
+        -> Eq("<div class=\"kit-dialog kit-preferences\"><a class=\"kit-sheet-shade\" href=\"/\" aria-label=\"Close\"></a><div role=\"dialog\"><div class=\"kit-dialog-head\">Settings<a href=\"/\" aria-label=\"Close\">&#215;</a></div><div class=\"kit-preferences-body\"><nav><a>General</a></nav><div><p>Body</p></div></div></div></div>")
         -> TestResult
 }
 
@@ -1069,6 +1105,15 @@ Unit => RadioSendsItsMsg {
         -> TestResult
 }
 
+RadioSubmitsItsValue = TestResult
+
+Unit => RadioSubmitsItsValue {
+    Named("t")
+        -> Radio("Paused" * Typed("pause"))
+        -> Eq("<button class=\"kit-radio\" role=\"radio\" aria-checked=\"false\" name=\"t\" value=\"pause\">Paused</button>")
+        -> TestResult
+}
+
 RadiosGroupOneChoice = TestResult
 
 Unit => RadiosGroupOneChoice {
@@ -1145,6 +1190,15 @@ Unit => SequenceSetsItsLanes {
             `{Actor("Browser")}{Actor("Server")}{Sender(1) -> Signal(Receiver(2) * "GET /")}`
         )
         -> Eq("<div class=\"kit-sequence\" style=\"--kit-lanes:2\"><div class=\"kit-actor\">Browser</div><div class=\"kit-actor\">Server</div><div class=\"kit-signal\" style=\"grid-column:1/span 2;--kit-span:2\">GET /</div></div>")
+        -> TestResult
+}
+
+SettingPutsItsControlOnTheRight = TestResult
+
+Unit => SettingPutsItsControlOnTheRight {
+    Caption("Theme")
+        -> Setting(Summary("How the app looks") * "<select></select>")
+        -> Eq("<div class=\"kit-setting\"><div><span>Theme</span><small>How the app looks</small></div><div><select></select></div></div>")
         -> TestResult
 }
 
