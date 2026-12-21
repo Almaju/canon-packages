@@ -1,4 +1,4 @@
-Actions * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * Brand * Breadcrumbs * Canvas * Caption * Cell * Chart * Crumb * CurrentCrumb * DataRow * DataTable * Donut * Footer * Ghost * Grid * HeadCell * HeadRow * Hue * Icon * IconButton * ItemList * Layout * Least * ListItem * Main * Meter * Metric * Milestone * Most * NavCurrent * NavGroup * NavItem * NumberBox * Pill * Portion * Presence * Primary * Progress * Property * Prose * Rating * Rule * Secondary * Section * Sidebar * Spacer * Sparkline * Step * StepActive * StepDone * StepPending * Stepper * Summary * Tag * TextBox * Tile * Timeline * Trend * Typed <- kit
+Actions * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * Brand * Breadcrumbs * Canvas * Caption * Cell * Chart * Crumb * CurrentCrumb * CurrentTab * DataRow * DataTable * Donut * Footer * Ghost * Grid * HeadCell * HeadRow * Hue * Icon * IconButton * ItemList * Layout * Least * ListItem * Main * Meter * Metric * Milestone * Most * NavCurrent * NavGroup * NavItem * NumberBox * Pill * Portion * Presence * Primary * Progress * Property * Prose * Rating * Row * Secondary * Section * Sidebar * Spacer * Sparkline * Step * StepActive * StepDone * StepPending * Stepper * Summary * Switch * Tab * Tabs * Tag * TextArea * TextBox * Tile * Timeline * Trend * Typed <- kit
 
 Showcase = Html
 
@@ -198,58 +198,62 @@ Shown => Showcase {
         * "mail" {
             Html(`<div class="demo-app">{
                 Layout(`{
-                    Sidebar(`{Brand(`{Avatar("P")}Post`)}{Msg("Noop") -> Primary("Compose")}{
-                        NavCurrent(`Inbox{Badge("3")}`)
-                    }{Msg("Noop") -> NavItem("Starred")}{Msg("Noop") -> NavItem("Sent")}{
-                        Msg("Noop") -> NavItem("Drafts")
-                    }{Msg("Noop") -> NavItem("Archive")}{Caption("Labels") -> NavGroup}{
-                        Msg("Noop") -> NavItem("Work")
-                    }{Msg("Noop") -> NavItem("Family")}`)
-                }{
-                    Main(`{
-                        AppBar(`{Caption("Search mail") -> TextBox(Msg("Noop") * Typed(""))}{
-                            Spacer()
-                        }{Avatar("AL")}`)
+                    Sidebar(`{Brand(`{Avatar("P")}Post`)}{
+                        Msg("Noop") -> Primary(`{Icon("edit")}Compose`)
+                    }{NavCurrent(`{Icon("mail")}Inbox<span class="demo-count">128</span>`)}{
+                        Msg("Noop")
+                            -> NavItem(`{Icon("file")}Drafts<span class="demo-count">9</span>`)
+                    }{Msg("Noop") -> NavItem(`{Icon("send")}Sent`)}{
+                        Msg("Noop")
+                            -> NavItem(`{Icon("alert")}Junk<span class="demo-count">23</span>`)
+                    }{Msg("Noop") -> NavItem(`{Icon("trash")}Trash`)}{
+                        Msg("Noop") -> NavItem(`{Icon("folder")}Archive`)
+                    }{Caption("Labels") -> NavGroup}{
+                        Msg("Noop")
+                            -> NavItem(`{Icon("user")}Social<span class="demo-count">972</span>`)
                     }{
-                        Canvas(`<div class="demo-split">{
-                            ItemList(`{
-                                Caption("Grace Hopper")
-                                    -> ListItem(Summary("Notes from the compiler review") * "9:41")
-                            }{
-                                Caption("Linus")
-                                    -> ListItem(Summary("Re: kit 0.14 showcases") * "Yesterday")
-                            }{
-                                Caption("Ada")
-                                    -> ListItem(
-                                        Summary("Dinner on Friday?")
-                                        * `{Caption("Family") -> Tag(Hue("pink"))}`
-                                    )
-                            }{
-                                Caption("Studio Lamp")
-                                    -> ListItem(Summary("Your order has shipped") * "Dec 17")
-                            }`)
-                        }{
-                            Caption("Notes from the compiler review")
-                                -> Tile(
-                                    Actions(`{
-                                        Caption("Archive")
-                                            -> IconButton(Msg("Noop") * `{Icon("folder")}`)
-                                    }{
-                                        Caption("Delete")
-                                            -> IconButton(Msg("Noop") * `{Icon("trash")}`)
-                                    }`)
-                                    * `{Caption("From") -> Property(Summary("Grace Hopper"))}{
-                                        Caption("To") -> Property(Summary("Alexandre, Linus"))
-                                    }{Rule()}{
-                                        Prose("<p>Hi both,</p><p>The review went well. The checker now accepts constructors of different arities, so Tile can take its actions. Two small things are left before the next nightly.</p><p>Grace</p>")
-                                    }{
-                                        Footer(`{Msg("Noop") -> Ghost("Forward")}{
-                                            Msg("Noop") -> Primary("Reply")
-                                        }`)
-                                    }`
-                                )
-                        }</div>`)
-                    }`)
+                        Msg("Noop")
+                            -> NavItem(`{Icon("bell")}Updates<span class="demo-count">342</span>`)
+                    }{
+                        Msg("Noop")
+                            -> NavItem(`{Icon("star")}Promotions<span class="demo-count">21</span>`)
+                    }{Footer(`{Avatar("AL")}Ada Lovelace`)}`)
+                }{
+                    Main(`<div class="demo-mail"><section class="demo-mail-list">{
+                        AppBar(`<b>Inbox</b>{Spacer()}{
+                            Tabs(`{CurrentTab("All mail")}{Msg("Noop") -> Tab("Unread")}`)
+                        }`)
+                    }<div class="demo-mail-search">{
+                        Caption("Search") -> TextBox(Msg("Noop") * Typed(""))
+                    }</div><div class="demo-mail-rows"><button class="demo-mail-row demo-mail-on demo-mail-unread" type="button" data-msg="Noop"><div><b>Grace Hopper</b><i></i><time>9:41 AM</time></div><strong>Notes from the compiler review</strong><p>The review went well. The checker now accepts constructors of different arities, so Tile can take its actions. Two small things are left before the next nightly.</p><span>{
+                        Caption("work") -> Tag(Hue(""))
+                    }{Caption("important") -> Tag(Hue("red"))}</span></button><button class="demo-mail-row demo-mail-unread" type="button" data-msg="Noop"><div><b>Linus</b><i></i><time>8:15 AM</time></div><strong>Re: kit 0.14 showcases</strong><p>Looked at the dashboard on my phone: the sidebar folds away nicely. Could the mail one have a reading pane that closes?</p><span>{
+                        Caption("work") -> Tag(Hue(""))
+                    }</span></button><button class="demo-mail-row" type="button" data-msg="Noop"><div><b>Ada</b><time>Yesterday</time></div><strong>Dinner on Friday?</strong><p>We found a small place near the canal. Eight people, 7:30. Tell me if you can come and if you bring someone.</p><span>{
+                        Caption("family") -> Tag(Hue("pink"))
+                    }</span></button><button class="demo-mail-row" type="button" data-msg="Noop"><div><b>Studio Lamp</b><time>Dec 17</time></div><strong>Your order has shipped</strong><p>Your Studio Lamp is on its way. Track the parcel with the link below; it should arrive within three days.</p><span>{
+                        Caption("orders") -> Tag(Hue("teal"))
+                    }</span></button><button class="demo-mail-row" type="button" data-msg="Noop"><div><b>Margaret</b><time>Dec 15</time></div><strong>Flight plan for the launch</strong><p>Attached are the last numbers for the descent. Please check the second table against your run before Monday.</p><span>{
+                        Caption("work") -> Tag(Hue(""))
+                    }{Caption("important") -> Tag(Hue("red"))}</span></button><button class="demo-mail-row" type="button" data-msg="Noop"><div><b>Katherine</b><time>Dec 12</time></div><strong>Trajectories, take two</strong><p>I redid the hand calculation and it agrees with the machine to the fourth decimal. Coffee next week?</p><span></span></button></div></section><section class="demo-mail-read">{
+                        AppBar(`{Caption("Archive") -> IconButton(Msg("Noop") * `{Icon("folder")}`)}{
+                            Caption("Move to junk") -> IconButton(Msg("Noop") * `{Icon("alert")}`)
+                        }{Caption("Move to trash") -> IconButton(Msg("Noop") * `{Icon("trash")}`)}<span class="demo-sep"></span>{
+                            Caption("Snooze") -> IconButton(Msg("Noop") * `{Icon("clock")}`)
+                        }{Spacer()}{
+                            Caption("Reply") -> IconButton(Msg("Noop") * `{Icon("arrow-left")}`)
+                        }{Caption("Forward") -> IconButton(Msg("Noop") * `{Icon("arrow-right")}`)}<span class="demo-sep"></span>{
+                            Caption("More") -> IconButton(Msg("Noop") * `{Icon("more")}`)
+                        }`)
+                    }<div class="demo-mail-head">{Avatar("GH")}<div><b>Grace Hopper</b><span>Notes from the compiler review</span><small>Reply-To: grace@example.com</small></div><time>Dec 20, 9:41 AM</time></div><div class="demo-mail-body">{
+                        Prose("<p>Hi both,</p><p>The review went well. The checker now accepts constructors of different arities, so <code>Tile</code> can take its actions. Two small things are left before the next nightly:</p><ul><li>the error message when an arity is missing still names the wrong constructor;</li><li>the formatter puts the actions after the caption.</li></ul><p>Neither blocks the release. I can take the first one tomorrow.</p><p>Grace</p>")
+                    }</div><div class="demo-mail-reply">{
+                        Caption("Reply to Grace Hopper…") -> TextArea(Msg("Noop") * Typed(""))
+                    }{
+                        Row(`{Msg("Noop") -> Switch("Mute this thread")}{Spacer()}{
+                            Msg("Noop") -> Primary(`{Icon("send")}Send`)
+                        }`)
+                    }</div></section></div>`)
                 }`)
             }</div>`)
         }
