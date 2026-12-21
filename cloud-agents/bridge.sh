@@ -32,10 +32,12 @@ codex_write() {
 }
 
 claude_write() {
-    if out=$(claude -p "$4" --cloud "$3" --output-format json 2>&1); then
+    if out=$(claude -p "$4" --cloud "$3" --output-format json 2>"/tmp/claude-m$1.err"); then
         report "sent/$1" </dev/null
+        answer=$(jq -r '.result // empty' <<<"$out" 2>/dev/null)
+        [ -n "$answer" ] && printf %s "$answer" | report "answer/$2"
     else
-        printf %s "$out" | report "unsent/$1"
+        { printf %s "$out"; tail -c 2000 "/tmp/claude-m$1.err"; } | report "unsent/$1"
     fi
 }
 
