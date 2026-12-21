@@ -1549,20 +1549,20 @@ Unit => ThumbnailOpensItsPicture {
         -> TestResult
 }
 
+TileCaptionsShareOneStyle = TestResult
+
+Unit => TileCaptionsShareOneStyle {
+    Theme()
+        -> Contains(".kit-tile>b:first-child,.kit-tile-head>b,.kit-tile-press{color:var(--kit-strong);font-size:.9375rem;font-weight:600;")
+        -> TestResult
+}
+
 TileCarriesActionsInItsHeader = TestResult
 
 Unit => TileCarriesActionsInItsHeader {
     Caption("Revenue")
         -> Tile(Actions(`{Msg("Export") -> Ghost("Export")}`) * "<p>$4,200</p>")
         -> Eq("<div class=\"kit-tile\"><header class=\"kit-tile-head\"><b>Revenue</b><span><button class=\"kit-button kit-button-ghost\" data-msg=\"Export\">Export</button></span></header><p>$4,200</p></div>")
-        -> TestResult
-}
-
-TileCaptionsShareOneStyle = TestResult
-
-Unit => TileCaptionsShareOneStyle {
-    Theme()
-        -> Contains(".kit-tile>b:first-child,.kit-tile-head>b,.kit-tile-press{color:var(--kit-strong);font-size:.9375rem;font-weight:600;")
         -> TestResult
 }
 
