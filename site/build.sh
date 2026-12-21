@@ -100,6 +100,8 @@ for demo in */demo; do
     canon check --fix "$demo" >/dev/null
     canon build "$demo" >/dev/null
     rm -rf "$demo"/src/*@*/
+    # The site is the bundle, not the desktop app `canon build` writes beside it.
+    rm -f "$demo/build/demo" "$demo/build/canon-window"
     mv "$demo/build" "_site/$demo"
     [ -d "$demo/assets" ] && cp "$demo"/assets/* "_site/$demo/"
 done
