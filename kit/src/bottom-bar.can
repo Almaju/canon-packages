@@ -1,0 +1,5 @@
+BottomBar = Html
+
+String => BottomBar {
+    Html(`<nav class="kit-bottombar">{String}</nav>`)
+}

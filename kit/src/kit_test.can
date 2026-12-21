@@ -6,6 +6,14 @@ Unit => ActorHeadsALane {
         -> TestResult
 }
 
+AsideSitsBesideTheCanvas = TestResult
+
+Unit => AsideSitsBesideTheCanvas {
+    Aside("")
+        -> Eq("<aside class=\"kit-aside\"></aside>")
+        -> TestResult
+}
+
 AvatarShowsInitials = TestResult
 
 Unit => AvatarShowsInitials {
@@ -44,6 +52,30 @@ BarsStackIntoAChart = TestResult
 Unit => BarsStackIntoAChart {
     Bars("")
         -> Eq("<div class=\"kit-bars\"></div>")
+        -> TestResult
+}
+
+BesidePutsTheAsideNextToTheCanvas = TestResult
+
+Unit => BesidePutsTheAsideNextToTheCanvas {
+    Beside("")
+        -> Eq("<div class=\"kit-beside\"></div>")
+        -> TestResult
+}
+
+BottomBarIsThePhoneNavigation = TestResult
+
+Unit => BottomBarIsThePhoneNavigation {
+    BottomBar(`{Msg("Open:home") -> BottomItem("Home")}{BottomCurrent("Inbox")}`)
+        -> Eq("<nav class=\"kit-bottombar\"><button class=\"kit-bottom-item\" data-msg=\"Open:home\">Home</button><button class=\"kit-bottom-item kit-bottom-current\" disabled>Inbox</button></nav>")
+        -> TestResult
+}
+
+BrandHeadsTheSidebar = TestResult
+
+Unit => BrandHeadsTheSidebar {
+    Brand("Acme")
+        -> Eq("<div class=\"kit-brand\">Acme</div>")
         -> TestResult
 }
 
@@ -210,6 +242,14 @@ Unit => FoldHidesContentUnderItsCaption {
         -> TestResult
 }
 
+FooterEndsThePage = TestResult
+
+Unit => FooterEndsThePage {
+    Footer("v1")
+        -> Eq("<footer class=\"kit-footer\">v1</footer>")
+        -> TestResult
+}
+
 GhostHasNoBorder = TestResult
 
 Unit => GhostHasNoBorder {
@@ -219,12 +259,40 @@ Unit => GhostHasNoBorder {
         -> TestResult
 }
 
+GridFillsColumnsThatFit = TestResult
+
+Unit => GridFillsColumnsThatFit {
+    Grid("")
+        -> Eq("<div class=\"kit-grid\"></div>")
+        -> TestResult
+}
+
+LayoutHoldsTheSidebarAndTheMain = TestResult
+
+Unit => LayoutHoldsTheSidebarAndTheMain {
+    Sidebar("")
+        -> Joined(Main(""))
+        -> Layout
+        -> StartsWith("<div class=\"kit-layout\"><div class=\"kit-drawer\" id=\"kit-drawer\" role=\"button\" tabindex=\"0\">")
+        -> TestResult
+}
+
 LightboxClosesOnAPress = TestResult
 
 Unit => LightboxClosesOnAPress {
     Caption("Dawn")
         -> Lightbox(Address("dawn.svg") * Msg("Close"))
         -> Eq("<button class=\"kit-lightbox\" data-msg=\"Close\"><img src=\"dawn.svg\" alt=\"Dawn\"></button>")
+        -> TestResult
+}
+
+MainStacksTheBarAndTheCanvas = TestResult
+
+Unit => MainStacksTheBarAndTheCanvas {
+    AppBar("Home")
+        -> Joined(Canvas(""))
+        -> Main
+        -> Eq("<main class=\"kit-main\"><header class=\"kit-appbar\">Home</header><div class=\"kit-canvas\"><div class=\"kit-canvas-column\"></div></div></main>")
         -> TestResult
 }
 
@@ -253,6 +321,32 @@ Unit => MoreHidesActionsBehindDots {
     Caption("More")
         -> More("")
         -> Eq("<details class=\"kit-more\"><summary title=\"More\">&#8943;</summary><div class=\"kit-menu\"></div></details>")
+        -> TestResult
+}
+
+NavCurrentIsWhereYouAre = TestResult
+
+Unit => NavCurrentIsWhereYouAre {
+    NavCurrent("Home")
+        -> Eq("<button class=\"kit-nav-item kit-nav-current\" disabled>Home</button>")
+        -> TestResult
+}
+
+NavGroupNamesAPartOfTheSidebar = TestResult
+
+Unit => NavGroupNamesAPartOfTheSidebar {
+    Caption("Team")
+        -> NavGroup
+        -> Eq("<div class=\"kit-nav-group\">Team</div>")
+        -> TestResult
+}
+
+NavItemSendsItsMsg = TestResult
+
+Unit => NavItemSendsItsMsg {
+    Msg("Open:home")
+        -> NavItem("Home")
+        -> Eq("<button class=\"kit-nav-item\" data-msg=\"Open:home\">Home</button>")
         -> TestResult
 }
 
@@ -315,6 +409,14 @@ Unit => PropertyPairsANameAndItsValue {
         -> TestResult
 }
 
+RowLinesUpItsContent = TestResult
+
+Unit => RowLinesUpItsContent {
+    Row("")
+        -> Eq("<div class=\"kit-row\"></div>")
+        -> TestResult
+}
+
 RuleSeparatesTwoParts = TestResult
 
 Unit => RuleSeparatesTwoParts {
@@ -350,6 +452,14 @@ Unit => SequenceSetsItsLanes {
         -> TestResult
 }
 
+SidebarOpensAsADrawerOnAPhone = TestResult
+
+Unit => SidebarOpensAsADrawerOnAPhone {
+    Sidebar("x")
+        -> EndsWith("<nav class=\"kit-sidebar\">x</nav>")
+        -> TestResult
+}
+
 SignalGoesFromOneLaneToAnother = TestResult
 
 Unit => SignalGoesFromOneLaneToAnother {
@@ -376,11 +486,27 @@ Unit => SkeletonStandsInForLoadingText {
         -> TestResult
 }
 
+SpacerPushesTheRestToTheEnd = TestResult
+
+Unit => SpacerPushesTheRestToTheEnd {
+    Spacer()
+        -> Eq("<span class=\"kit-spacer\"></span>")
+        -> TestResult
+}
+
 SpinnerTurns = TestResult
 
 Unit => SpinnerTurns {
     Spinner()
         -> Eq("<span class=\"kit-spinner\"></span>")
+        -> TestResult
+}
+
+StackPilesItsContent = TestResult
+
+Unit => StackPilesItsContent {
+    Stack("")
+        -> Eq("<div class=\"kit-stack\"></div>")
         -> TestResult
 }
 

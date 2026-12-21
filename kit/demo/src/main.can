@@ -1,20 +1,32 @@
-Actor * Address * Avatar * Badge * Banner * Bar * Bars * Breadcrumbs * Caption * CheckFailed * CheckPassed * CheckSkipped * Checks * Chip * ChipOn * Chips * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Ghost * Lightbox * Menu * MenuItem * Meter * Milestone * More * PillDone * PillFailed * PillQueued * PillRunning * Portion * Primary * Printout * Progress * Property * Receiver * Rule * Secondary * Section * Sender * Sequence * Side * Signal * Skeleton * Spinner * StackTrace * StepActive * StepDone * StepPending * Steps * Summary * Switch * SwitchOn * Tab * Tabs * Tagged * Terminal * Theme * Thumbnail * Tile * Timeline * Toast * Tooltip * Tracks * TreeFile * TreeFolder * Vacant * Warning <- kit
+Actor * Address * AppBar * Aside * Avatar * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * Brand * Breadcrumbs * Canvas * Caption * CheckFailed * CheckPassed * CheckSkipped * Checks * Chip * ChipOn * Chips * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * Layout * Lightbox * Main * Menu * MenuItem * Meter * Milestone * More * NavCurrent * NavGroup * NavItem * PillDone * PillFailed * PillQueued * PillRunning * Portion * Primary * Printout * Progress * Property * Receiver * Row * Rule * Secondary * Section * Sender * Sequence * Side * Sidebar * Signal * Skeleton * Spacer * Spinner * Stack * StackTrace * StepActive * StepDone * StepPending * Steps * Summary * Switch * SwitchOn * Tab * Tabs * Tagged * Terminal * Theme * Thumbnail * Tile * Timeline * Toast * Tooltip * Tracks * TreeFile * TreeFolder * Vacant * Warning <- kit
 
 Floating = Html
 
 Init = Model
 
-Model = Overlay * Sound * Tabbed
+Item = Html
+
+Label = String
+
+Model = Overlay * Shown * Sound * Tabbed
 
 Overlay = String
 
+Pane = Html
+
 Prefix = String
+
+Shown = String
 
 Sound = String
 
 Strip = Html
 
 Tabbed = String
+
+Target = String
+
+Thumb = Html
 
 Toggle = Html
 
@@ -24,9 +36,11 @@ Overlay => Floating {
             Caption("Delete this project?")
                 -> Dialog(
                     Msg("Over:none")
-                    * `<p>A <code>Dialog</code> asks over the page. This cannot be undone.</p><div class="row">{
-                        Msg("Over:none") -> Danger("Delete")
-                    }{Msg("Over:none") -> Ghost("Cancel")}</div>`
+                    * `<p>A <code>Dialog</code> asks over the page. This cannot be undone.</p>{
+                        Row(`{Msg("Over:none") -> Danger("Delete")}{
+                            Msg("Over:none") -> Ghost("Cancel")
+                        }`)
+                    }`
                 )
                 -> Html
                 -> Floating
@@ -43,114 +57,38 @@ Overlay => Floating {
 }
 
 Model => Html {
-    Html(`{Theme()}<style>html{{color-scheme:light dark}}body{{margin:0;background:var(--kit-bg);color:var(--kit-fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}main{{display:flex;flex-direction:column;gap:1rem;max-width:44rem;margin:0 auto;padding:1.5rem 1rem 4rem}}h1{{margin:0;font-size:1.5rem}}h1+p{{margin:0;color:var(--kit-muted)}}h2{{margin:1.5rem 0 0;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--kit-muted)}}.row{{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}p{{margin:0}}</style><main><h1>kit</h1><p>Styled components in pure Canon: this page is a Canon program, and no script draws it.</p><h2>Buttons</h2><div class="row">{
-        Msg("Noop") -> Primary("Primary")
-    }{Msg("Noop") -> Secondary("Secondary")}{Msg("Noop") -> Ghost("Ghost")}{
-        Msg("Noop") -> Danger("Danger")
-    }{Caption("A Tooltip, shown on hover") -> Tooltip(Msg("Noop") -> Secondary("Hover me"))}{
-        Model.Sound -> Toggle
-    }</div><h2>Navigation</h2>{
-        Breadcrumbs(`{Msg("Noop") -> Crumb("Projects")}{Msg("Noop") -> Crumb("Canon")}{
-            CurrentCrumb("Packages")
-        }`)
-    }{Model.Tabbed -> Strip}<div class="row">{
-        Chips(`{Msg("Noop") -> ChipOn("All")}{Msg("Noop") -> Chip("Open")}{
-            Msg("Noop") -> Chip("Closed")
-        }`)
-    }{Caption("More") -> More(`{Msg("Noop") -> Ghost("Rename")}{Msg("Noop") -> Ghost("Archive")}`)}</div>{
-        Menu(`{Caption("/clear") -> MenuItem(Msg("Noop") * Summary("Start over"))}{
-            Caption("/model") -> MenuItem(Msg("Noop") * Summary("Pick another model"))
-        }`)
-    }<h2>Layout</h2>{
-        Caption("A Tile")
-            -> Tile(
-                `<p>A card under its caption, here with an <code>Avatar</code>, a <code>Rule</code> and <code>Property</code> rows.</p><div class="row">{
-                    Avatar("AL")
-                }{Avatar("CC")}</div>{Rule()}{Caption("Status") -> Property(Summary("Running"))}{
-                    Caption("Model") -> Property(Summary("Smart"))
-                }{Caption("Used") -> Meter(Portion(62))}{Portion(40) -> Progress}`
-            )
-    }{Caption("A Fold: press to open") -> Fold("<p>Content folded under its caption.</p>")}{
-        Compare(`{
-            Caption("Before") -> Side(`{PillFailed("1 failed")}<p>One <code>Side</code>.</p>`)
-        }{Caption("After") -> Side(`{PillDone("64 passed")}<p>The other.</p>`)}`)
-    }<h2>States</h2><div class="row">{PillQueued("Queued")}{PillRunning("Running")}{
-        PillDone("Done")
-    }{PillFailed("Failed")}{Tagged("beta")}<span>Inbox{Badge("3")}</span>{Spinner()}</div>{
-        Banner("A Banner says something to everyone.")
-    }{Warning("A Warning says it louder.")}{Skeleton()}{
-        Vacant("A <code>Vacant</code> says nothing is here yet.")
-    }{
-        Steps(`{StepDone("Read the brief")}{StepActive("Draft the answer")}{
-            StepPending("Check the sources")
-        }`)
-    }<h2>Code and files</h2>{
-        Entered("canon test kit/src")
-            -> Terminal(Printout("running 64 test(s)\n[ ok ] TileIsACardUnderItsCaption"))
-    }{
-        Caption("63 passed, 1 failed")
-            -> Checks(
-                `{CheckPassed("TileIsACardUnderItsCaption")}{
-                    Caption("SwitchSendsItsMsg") -> CheckFailed(Summary("expected On, got Off"))
-                }{CheckSkipped("SlowNetwork")}`
-            )
-    }{
-        Caption("Error: unknown type Tag")
-            -> StackTrace(Summary("at kit/src/tagged.can:1\nat kit/src/kit_test.can:412"))
-    }{
-        Caption("kit")
-            -> TreeFolder(
-                `{
-                    Caption("src")
-                        -> TreeFolder(
-                            `{Caption("theme.can") -> TreeFile(Msg("Noop"))}{
-                                Caption("tile.can") -> TreeFile(Msg("Noop"))
-                            }`
-                        )
-                }{Caption("README.md") -> TreeFile(Msg("Noop"))}`
-            )
-            -> FileTree
-    }{
-        Caption("kit/theme.css")
-            -> Diff(
-                `{DiffKept(".kit-tab")}{DiffRemoved("    font-size: 16px")}{
-                    DiffAdded("    font-size: .875rem")
-                }`
-            )
-    }<h2>Diagrams</h2>{
-        Flowchart(`{FlowNode("Open a pull request")}{Caption("") -> FlowArrow}{
-            FlowDecision("Checks green?")
+    Html(`{Theme()}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}h2{{margin:0;font-size:1.25rem}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
+        Layout(`{
+            Sidebar(`{Brand(`{Avatar("K")}kit`)}{Caption("Components") -> NavGroup}{
+                Model.Shown -> Item(Label("Buttons") * Target("buttons"))
+            }{Model.Shown -> Item(Label("Navigation") * Target("navigation"))}{
+                Model.Shown -> Item(Label("Cards and panels") * Target("cards"))
+            }{Model.Shown -> Item(Label("States") * Target("states"))}{
+                Model.Shown -> Item(Label("Code and files") * Target("code"))
+            }{Model.Shown -> Item(Label("Diagrams") * Target("diagrams"))}{
+                Model.Shown -> Item(Label("Over the page") * Target("over"))
+            }{Caption("Structure") -> NavGroup}{
+                Model.Shown -> Item(Label("Layout") * Target("layout"))
+            }`)
         }{
-            FlowBranches(`{FlowBranch(`{Caption("yes") -> FlowArrow}{FlowEnd("Merged")}`)}{
-                FlowBranch(`{Caption("no") -> FlowArrow}{FlowNode("Fix and push")}`)
+            Main(`{AppBar(`kit{Tagged("0.2.0")}{Spacer()}{Model.Sound -> Toggle}`)}{Model -> Pane}{
+                BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
+                    Model.Shown -> Thumb(Label("States") * Target("states"))
+                }{Model.Shown -> Thumb(Label("Layout") * Target("layout"))}`)
             }`)
         }`)
-    }{
-        Tracks(3)
-            -> Sequence(
-                `{Actor("Browser")}{Actor("Server")}{Actor("Model")}{
-                    Sender(1) -> Signal(Receiver(2) * "POST /chat")
-                }{Sender(2) -> Signal(Receiver(3) * "prompt")}{
-                    Sender(3) -> Signal(Receiver(1) * "stream")
-                }`
-            )
-    }{
-        Bars(`{Caption("Components") -> Bar(Portion(75))}{Caption("Tests") -> Bar(Portion(64))}{
-            Caption("Scripts") -> Bar(Portion(0))
-        }`)
-    }{
-        Timeline(`{Caption("Asked") -> Milestone(Summary("12:03"))}{
-            Caption("Reviewed") -> Milestone(Summary("12:04"))
-        }{Caption("Merged") -> Milestone(Summary("12:06"))}`)
-    }<h2>Over the page</h2><div class="row">{
-        Caption("Dawn") -> Thumbnail(Address("dawn.svg") * Msg("Over:zoom"))
-    }{Msg("Over:dialog") -> Secondary("Open a dialog")}{
-        Msg("Over:toast") -> Secondary("Show a toast")
-    }</div>{Model.Overlay -> Floating}</main>`)
+    }{Model.Overlay -> Floating}`)
 }
 
 Unit => Init {
-    Overlay("none") -> Model(Sound("off") * Tabbed("overview"))
+    Overlay("none") -> Model(Shown("buttons") * Sound("off") * Tabbed("overview"))
+}
+
+Label * Shown * Target => Item {
+    Shown -> Eq(Target) -> (
+        * False { Msg(`Show:{Target}`) -> NavItem(Label) }
+        * True { Label -> NavCurrent }
+    )
 }
 
 Model * Msg => Model {
@@ -159,17 +97,200 @@ Model * Msg => Model {
             Msg
                 -> Substring(From(6) * Msg -> Length -> To)
                 -> Overlay
-                -> Model(Model.Sound * Model.Tabbed)
+                -> Model(Model.Shown * Model.Sound * Model.Tabbed)
+        }
+        * "Show" {
+            Model.Overlay
+                -> Model(
+                    Msg
+                        -> Substring(From(6) * Msg -> Length -> To)
+                        -> Shown
+                    * Model.Sound
+                    * Model.Tabbed
+                )
         }
         * "Soun" {
             Model.Overlay
-                -> Model(Msg -> Substring(From(6) * Msg -> Length -> To) -> Sound * Model.Tabbed)
+                -> Model(
+                    Model.Shown
+                    * Msg
+                        -> Substring(From(6) * Msg -> Length -> To)
+                        -> Sound
+                    * Model.Tabbed
+                )
         }
         * "Tabs" {
             Model.Overlay
-                -> Model(Model.Sound * Msg -> Substring(From(6) * Msg -> Length -> To) -> Tabbed)
+                -> Model(
+                    Model.Shown
+                    * Model.Sound
+                    * Msg
+                        -> Substring(From(6) * Msg -> Length -> To)
+                        -> Tabbed
+                )
         }
         * Prefix { Model }
+    )
+}
+
+Model => Pane {
+    Model.Shown -> (
+        * "cards" {
+            Canvas(`<h2>Cards and panels</h2>{
+                Caption("A Tile")
+                    -> Tile(
+                        `<p>A card under its caption, here with an <code>Avatar</code>, a <code>Rule</code> and <code>Property</code> rows.</p>{
+                            Row(`{Avatar("AL")}{Avatar("CC")}`)
+                        }{Rule()}{Caption("Status") -> Property(Summary("Running"))}{
+                            Caption("Model") -> Property(Summary("Smart"))
+                        }{Caption("Used") -> Meter(Portion(62))}{Portion(40) -> Progress}`
+                    )
+            }{Caption("A Fold: press to open") -> Fold("<p>Content folded under its caption.</p>")}{
+                Compare(`{
+                    Caption("Before")
+                        -> Side(`{PillFailed("1 failed")}<p>One <code>Side</code>.</p>`)
+                }{Caption("After") -> Side(`{PillDone("78 passed")}<p>The other.</p>`)}`)
+            }`)
+        }
+        * "code" {
+            Canvas(`<h2>Code and files</h2>{
+                Entered("canon test kit/src")
+                    -> Terminal(Printout("running 78 test(s)\n[ ok ] TileIsACardUnderItsCaption"))
+            }{
+                Caption("77 passed, 1 failed")
+                    -> Checks(
+                        `{CheckPassed("TileIsACardUnderItsCaption")}{
+                            Caption("SwitchSendsItsMsg")
+                                -> CheckFailed(Summary("expected On, got Off"))
+                        }{CheckSkipped("SlowNetwork")}`
+                    )
+            }{
+                Caption("Error: unknown type Tag")
+                    -> StackTrace(Summary("at kit/src/tagged.can:1\nat kit/src/kit_test.can:412"))
+            }{
+                Caption("kit")
+                    -> TreeFolder(
+                        `{
+                            Caption("src")
+                                -> TreeFolder(
+                                    `{Caption("theme.can") -> TreeFile(Msg("Noop"))}{
+                                        Caption("tile.can") -> TreeFile(Msg("Noop"))
+                                    }`
+                                )
+                        }{Caption("README.md") -> TreeFile(Msg("Noop"))}`
+                    )
+                    -> FileTree
+            }{
+                Caption("kit/theme.css")
+                    -> Diff(
+                        `{DiffKept(".kit-tab")}{DiffRemoved("    font-size: 16px")}{
+                            DiffAdded("    font-size: .875rem")
+                        }`
+                    )
+            }`)
+        }
+        * "diagrams" {
+            Canvas(`<h2>Diagrams</h2>{
+                Flowchart(`{FlowNode("Open a pull request")}{Caption("") -> FlowArrow}{
+                    FlowDecision("Checks green?")
+                }{
+                    FlowBranches(`{FlowBranch(`{Caption("yes") -> FlowArrow}{FlowEnd("Merged")}`)}{
+                        FlowBranch(`{Caption("no") -> FlowArrow}{FlowNode("Fix and push")}`)
+                    }`)
+                }`)
+            }{
+                Tracks(3)
+                    -> Sequence(
+                        `{Actor("Browser")}{Actor("Server")}{Actor("Model")}{
+                            Sender(1) -> Signal(Receiver(2) * "POST /chat")
+                        }{Sender(2) -> Signal(Receiver(3) * "prompt")}{
+                            Sender(3) -> Signal(Receiver(1) * "stream")
+                        }`
+                    )
+            }{
+                Bars(`{Caption("Components") -> Bar(Portion(93))}{
+                    Caption("Tests") -> Bar(Portion(78))
+                }{Caption("Scripts") -> Bar(Portion(0))}`)
+            }{
+                Timeline(`{Caption("Asked") -> Milestone(Summary("12:03"))}{
+                    Caption("Reviewed") -> Milestone(Summary("12:04"))
+                }{Caption("Merged") -> Milestone(Summary("12:06"))}`)
+            }`)
+        }
+        * "layout" {
+            Beside(`{
+                Canvas(`<h2>Layout</h2><p>This page is the layout: a <code>Layout</code> holds a <code>Sidebar</code> (a drawer on a phone, behind the menu button) with its <code>Brand</code>, <code>NavGroup</code>s and <code>NavItem</code>s, and a <code>Main</code> made of an <code>AppBar</code>, a <code>Canvas</code> that scrolls and, on a phone, a <code>BottomBar</code>. To the right, an <code>Aside</code>, held next to the canvas by a <code>Beside</code>.</p><p>A <code>Grid</code> fills as many columns as fit:</p>{
+                    Grid(`{Caption("One") -> Tile("<p>A Tile.</p>")}{
+                        Caption("Two") -> Tile("<p>A Tile.</p>")
+                    }{Caption("Three") -> Tile("<p>A Tile.</p>")}{
+                        Caption("Four") -> Tile("<p>A Tile.</p>")
+                    }`)
+                }<p>A <code>Row</code> lines up, a <code>Spacer</code> pushes the rest to the end:</p>{
+                    Row(`{Msg("Noop") -> Secondary("Back")}{Spacer()}{Msg("Noop") -> Ghost("Skip")}{
+                        Msg("Noop") -> Primary("Next")
+                    }`)
+                }<p>A <code>Stack</code> piles:</p>{Stack(`{Banner("First")}{Banner("Second")}`)}{
+                    Footer("A Footer ends the page.")
+                }`)
+            }{
+                Aside(`{
+                    Caption("An Aside")
+                        -> Section("<p>Beside the canvas on a desktop, under it on a phone.</p>")
+                }{Caption("Status") -> Property(Summary("Running"))}`)
+            }`)
+        }
+        * "navigation" {
+            Canvas(`<h2>Navigation</h2>{
+                Breadcrumbs(`{Msg("Noop") -> Crumb("Projects")}{Msg("Noop") -> Crumb("Canon")}{
+                    CurrentCrumb("Packages")
+                }`)
+            }{Model.Tabbed -> Strip}{
+                Row(`{
+                    Chips(`{Msg("Noop") -> ChipOn("All")}{Msg("Noop") -> Chip("Open")}{
+                        Msg("Noop") -> Chip("Closed")
+                    }`)
+                }{
+                    Caption("More")
+                        -> More(`{Msg("Noop") -> Ghost("Rename")}{Msg("Noop") -> Ghost("Archive")}`)
+                }`)
+            }{
+                Menu(`{Caption("/clear") -> MenuItem(Msg("Noop") * Summary("Start over"))}{
+                    Caption("/model") -> MenuItem(Msg("Noop") * Summary("Pick another model"))
+                }`)
+            }`)
+        }
+        * "over" {
+            Canvas(`<h2>Over the page</h2>{
+                Row(`{Caption("Dawn") -> Thumbnail(Address("dawn.svg") * Msg("Over:zoom"))}{
+                    Msg("Over:dialog") -> Secondary("Open a dialog")
+                }{Msg("Over:toast") -> Secondary("Show a toast")}`)
+            }`)
+        }
+        * "states" {
+            Canvas(`<h2>States</h2>{
+                Row(`{PillQueued("Queued")}{PillRunning("Running")}{PillDone("Done")}{
+                    PillFailed("Failed")
+                }{Tagged("beta")}<span>Inbox{Badge("3")}</span>{Spinner()}`)
+            }{Banner("A Banner says something to everyone.")}{Warning("A Warning says it louder.")}{
+                Skeleton()
+            }{Vacant("A <code>Vacant</code> says nothing is here yet.")}{
+                Steps(`{StepDone("Read the brief")}{StepActive("Draft the answer")}{
+                    StepPending("Check the sources")
+                }`)
+            }`)
+        }
+        * String {
+            Canvas(`<h2>Buttons</h2>{
+                Row(`{Msg("Noop") -> Primary("Primary")}{Msg("Noop") -> Secondary("Secondary")}{
+                    Msg("Noop") -> Ghost("Ghost")
+                }{Msg("Noop") -> Danger("Danger")}`)
+            }{
+                Row(`{
+                    Caption("A Tooltip, shown on hover")
+                        -> Tooltip(Msg("Noop") -> Secondary("Hover me"))
+                }{Model.Sound -> Toggle}`)
+            }<p>Styled components in pure Canon: this page is a Canon program, and no script draws it. The switch is also in the bar above.</p>`)
+        }
     )
 }
 
@@ -186,6 +307,13 @@ Tabbed => Strip {
                     -> Section("<p><code>Tabs</code> over a <code>Section</code>: press Files.</p>")
             }`)
         }
+    )
+}
+
+Label * Shown * Target => Thumb {
+    Shown -> Eq(Target) -> (
+        * False { Msg(`Show:{Target}`) -> BottomItem(Label) }
+        * True { Label -> BottomCurrent }
     )
 }
 

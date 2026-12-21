@@ -1,0 +1,5 @@
+Grid = Html
+
+String => Grid {
+    Html(`<div class="kit-grid">{String}</div>`)
+}

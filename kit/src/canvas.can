@@ -1,0 +1,5 @@
+Canvas = Html
+
+String => Canvas {
+    Html(`<div class="kit-canvas"><div class="kit-canvas-column">{String}</div></div>`)
+}

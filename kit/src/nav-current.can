@@ -1,0 +1,5 @@
+NavCurrent = Html
+
+String => NavCurrent {
+    Html(`<button class="kit-nav-item kit-nav-current" disabled>{String}</button>`)
+}

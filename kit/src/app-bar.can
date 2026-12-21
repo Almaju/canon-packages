@@ -1,0 +1,5 @@
+AppBar = Html
+
+String => AppBar {
+    Html(`<header class="kit-appbar">{String}</header>`)
+}

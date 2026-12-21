@@ -1,0 +1,5 @@
+NavItem = Html
+
+Msg * String => NavItem {
+    Html(`<button class="kit-nav-item" data-msg="{Msg}">{String}</button>`)
+}

@@ -1,0 +1,5 @@
+Spacer = Html
+
+Unit => Spacer {
+    <span class="kit-spacer"></span>
+}
