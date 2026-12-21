@@ -18,7 +18,7 @@ String => Skin {
             Html("<style>:root{--kit-accent:#7c3aed;--kit-on-accent:#fff;--kit-tint:rgba(124,58,237,.09)}@media (prefers-color-scheme:dark){:root{--kit-accent:#a78bfa;--kit-on-accent:#1e1033;--kit-tint:rgba(167,139,250,.16)}}</style>")
         }
         * "zinc" {
-            Html("<style>:root{--kit-accent:#18181b;--kit-on-accent:#fff;--kit-tint:rgba(24,24,27,.06)}@media (prefers-color-scheme:dark){:root{--kit-accent:#fafafa;--kit-on-accent:#18181b;--kit-tint:rgba(255,255,255,.09)}}</style>")
+            Html("<style>:root{--kit-accent:#18181b;--kit-on-accent:#fff;--kit-tint:rgba(24,24,27,.06);--kit-sunken:#f1f1f3;--kit-canvas:#fafafa;--kit-soft:#f4f4f5;--kit-line:#e4e4e7;--kit-muted:#71717a;--kit-fg:#18181b}@media (prefers-color-scheme:dark){:root{--kit-accent:#fafafa;--kit-on-accent:#18181b;--kit-tint:rgba(255,255,255,.09);--kit-bg:#1c1c20;--kit-sunken:#0b0b0d;--kit-canvas:#131316;--kit-soft:#27272c;--kit-line:#303036;--kit-muted:#a1a1aa;--kit-fg:#fafafa}}</style>")
         }
         * String { "" }
     )

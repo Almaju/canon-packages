@@ -143,7 +143,7 @@ Model => Html {
                 Model.Shown -> NavRow(Label("Code and files") * Target("code"))
             }{Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))}`)
         }{
-            Main(`{AppBar(`kit{Tagged("0.8.1")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
+            Main(`{AppBar(`kit{Tagged("0.9.0")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
                 BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
                     Model.Shown -> Thumb(Label("Forms") * Target("forms"))
                 }{Model.Shown -> Thumb(Label("Data") * Target("data"))}{
