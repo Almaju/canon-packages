@@ -1,7 +1,7 @@
 TextArea = Html
 
 Caption * Msg * Typed => TextArea {
-    Html(`<textarea class="kit-input kit-textarea" placeholder="{Caption -> Escaped}" data-msg-input="{Msg}">{
-        Typed -> Escaped
-    }</textarea>`)
+    Html(`<textarea class="kit-input kit-textarea" placeholder="{Caption -> Escaped}" data-msg-input="{
+        Msg -> Escaped
+    }">{Typed -> Escaped}</textarea>`)
 }

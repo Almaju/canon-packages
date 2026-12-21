@@ -5,5 +5,5 @@ Placeholder => Input {
 }
 
 Msg * Placeholder => Input {
-    Html(`<input data-msg-input="{Msg}" placeholder="{Placeholder -> Escaped}">`)
+    Html(`<input data-msg-input="{Msg -> Escaped}" placeholder="{Placeholder -> Escaped}">`)
 }

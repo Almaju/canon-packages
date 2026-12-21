@@ -1,7 +1,7 @@
 PromptBox = Html
 
 Hint * Msg * Toolbar * Tray => PromptBox {
-    Html(`<form class="chat-prompt" data-msg-form="{Msg}">{Tray}<input id="chat-input" autocomplete="off" placeholder="{
+    Html(`<form class="chat-prompt" data-msg-form="{Msg -> Escaped}">{Tray}<input id="chat-input" autocomplete="off" placeholder="{
         Hint -> Escaped
     }"><div class="chat-prompt-bar">{Toolbar}<button class="chat-send">&#8593;</button></div></form>`)
 }

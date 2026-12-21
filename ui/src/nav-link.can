@@ -1,5 +1,5 @@
 NavLink = Html
 
 Href * Msg * String => NavLink {
-    Html(`<a data-nav="{Msg}" href="{Href -> Escaped}">{String}</a>`)
+    Html(`<a data-nav="{Msg -> Escaped}" href="{Href -> Escaped}">{String}</a>`)
 }

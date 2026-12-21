@@ -1,5 +1,5 @@
 Deny = Html
 
 Msg * String => Deny {
-    Html(`<button class="chat-deny" data-msg="{Msg}">{String}</button>`)
+    Html(`<button class="chat-deny" data-msg="{Msg -> Escaped}">{String}</button>`)
 }

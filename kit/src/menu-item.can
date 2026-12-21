@@ -7,7 +7,7 @@ Address * Caption * Summary => MenuItem {
 }
 
 Caption * Msg * Summary => MenuItem {
-    Html(`<button class="kit-menu-item" type="button" data-msg="{Msg}"><b>{Caption -> Escaped}</b><small>{
-        Summary -> Escaped
-    }</small></button>`)
+    Html(`<button class="kit-menu-item" type="button" data-msg="{Msg -> Escaped}"><b>{
+        Caption -> Escaped
+    }</b><small>{Summary -> Escaped}</small></button>`)
 }

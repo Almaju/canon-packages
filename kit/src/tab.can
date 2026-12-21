@@ -1,5 +1,5 @@
 Tab = Html
 
 Msg * String => Tab {
-    Html(`<button class="kit-tab" data-msg="{Msg}">{String}</button>`)
+    Html(`<button class="kit-tab" data-msg="{Msg -> Escaped}">{String}</button>`)
 }

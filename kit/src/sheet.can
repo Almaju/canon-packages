@@ -9,5 +9,5 @@ Address * Caption * String => Sheet {
 Caption * Msg * String => Sheet {
     Html(`<div class="kit-sheet"><div role="dialog"><div class="kit-dialog-head">{
         Caption -> Escaped
-    }<button data-msg="{Msg}">&#215;</button></div>{String}</div></div>`)
+    }<button data-msg="{Msg -> Escaped}">&#215;</button></div>{String}</div></div>`)
 }
