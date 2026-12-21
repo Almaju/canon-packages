@@ -149,7 +149,7 @@ Unit => EditorDrawsANode {
         -> Nodes
         -> Graph
         -> Editor
-        -> Contains("<div class=\"flow-node\" data-msg-drag=\"Moved:fetch \" style=\"left:40px;top:80px\"><button class=\"flow-in\" data-msg=\"In:fetch\" data-msg-drop=\"In:fetch\"></button>Fetch<button class=\"flow-out\" data-msg=\"Out:fetch\" data-msg-drag=\"Wiring:fetch \"></button></div>")
+        -> Contains("<div class=\"flow-node\" data-msg-drag=\"Moved:fetch \" style=\"left:40px;top:80px\"><button class=\"flow-in\" data-msg=\"In:fetch\" data-msg-drop=\"In:fetch\"></button><span class=\"flow-label\" title=\"Fetch\">Fetch</span><button class=\"flow-out\" data-msg=\"Out:fetch\" data-msg-drag=\"Wiring:fetch \"></button></div>")
         -> TestResult
 }
 
