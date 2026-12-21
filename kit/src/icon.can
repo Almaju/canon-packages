@@ -8,6 +8,7 @@ String => Icon {
             * "arrow-right" => String { "M5 12h14M13 6l6 6-6 6" }
             * "bell" => String { "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" }
             * "calendar" => String { "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" }
+            * "chart" => String { "M4 20V11M10 20V4M16 20v-8M21 20H3" }
             * "check" => String { "M5 12.5l4.5 4.5L19 7" }
             * "chevron-down" => String { "M6 9l6 6 6-6" }
             * "chevron-left" => String { "M15 6l-6 6 6 6" }
