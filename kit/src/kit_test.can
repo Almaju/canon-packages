@@ -624,6 +624,14 @@ Unit => NavItemSendsItsMsg {
         -> TestResult
 }
 
+NestedTileLiesFlatOnItsCard = TestResult
+
+Unit => NestedTileLiesFlatOnItsCard {
+    Theme()
+        -> Contains(":is(.kit-tile,.kit-fold,.kit-accordion,.kit-metric,.kit-items,.kit-compare-side,.kit-calendar,.kit-scroll,.kit-resizable,.kit-table,.kit-tree,.kit-diff){background:var(--kit-soft);box-shadow:none}")
+        -> TestResult
+}
+
 PageCurrentIsThePageShown = TestResult
 
 Unit => PageCurrentIsThePageShown {
@@ -1073,6 +1081,15 @@ Unit => ThemeIsOneStyleElement {
         -> TestResult
 }
 
+ThemeLayersPageCanvasAndCards = TestResult
+
+Unit => ThemeLayersPageCanvasAndCards {
+    Theme()
+        -> Contains(".kit-layout>.kit-main{margin:.5rem;border-radius:.9rem;box-shadow:var(--kit-shadow);overflow:hidden}")
+        -> And(Theme() -> Contains("--kit-canvas:#131316"))
+        -> TestResult
+}
+
 ThumbnailOpensItsPicture = TestResult
 
 Unit => ThumbnailOpensItsPicture {
@@ -1088,6 +1105,14 @@ Unit => TileIsACardUnderItsCaption {
     Caption("Plan")
         -> Tile("<p>Free</p>")
         -> Eq("<div class=\"kit-tile\"><b>Plan</b><p>Free</p></div>")
+        -> TestResult
+}
+
+TileRestsOnAShadowNotABorder = TestResult
+
+Unit => TileRestsOnAShadowNotABorder {
+    Theme()
+        -> Contains(".kit-tile{display:flex;flex-direction:column;gap:.5rem;padding:1rem;border-radius:.9rem;background:var(--kit-bg);box-shadow:var(--kit-shadow)}")
         -> TestResult
 }
 
