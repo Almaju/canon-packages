@@ -478,6 +478,15 @@ Unit => HoverFadesInRatherThanSnaps {
         -> TestResult
 }
 
+HuedTintsATagWithAColourOfThePalette = TestResult
+
+Unit => HuedTintsATagWithAColourOfThePalette {
+    Caption("Objective")
+        -> Hued(Hue("blue"))
+        -> Eq("<span class=\"kit-tag kit-hued kit-hue-blue\">Objective</span>")
+        -> TestResult
+}
+
 IconButtonIsNamedByItsCaption = TestResult
 
 Unit => IconButtonIsNamedByItsCaption {
@@ -539,6 +548,15 @@ Unit => MainStacksTheBarAndTheCanvas {
         -> Joined(Canvas(""))
         -> Main
         -> Eq("<main class=\"kit-main\"><header class=\"kit-appbar\">Home</header><div class=\"kit-canvas\"><div class=\"kit-canvas-column\"></div></div></main>")
+        -> TestResult
+}
+
+MarkedItemPutsTagsUnderItsCaption = TestResult
+
+Unit => MarkedItemPutsTagsUnderItsCaption {
+    Caption("Map")
+        -> MarkedItem(Marks(`{Caption("Objective") -> Hued(Hue("blue"))}`) * "")
+        -> Eq("<div class=\"kit-item\"><div><b>Map</b><small><span class=\"kit-tag kit-hued kit-hue-blue\">Objective</span></small></div></div>")
         -> TestResult
 }
 
@@ -925,6 +943,22 @@ SkeletonStandsInForLoadingText = TestResult
 Unit => SkeletonStandsInForLoadingText {
     Skeleton()
         -> Eq("<div class=\"kit-skeleton\"><i></i><i></i><i></i></div>")
+        -> TestResult
+}
+
+SkinGivesTheThemeAnotherAccent = TestResult
+
+Unit => SkinGivesTheThemeAnotherAccent {
+    Skin("zinc")
+        -> Contains("--kit-accent:#18181b")
+        -> TestResult
+}
+
+SkinUnknownLeavesTheThemeAsItIs = TestResult
+
+Unit => SkinUnknownLeavesTheThemeAsItIs {
+    Skin("clay")
+        -> Eq("")
         -> TestResult
 }
 
