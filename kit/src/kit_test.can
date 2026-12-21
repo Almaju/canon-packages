@@ -44,9 +44,9 @@ Unit => AsideSitsBesideTheCanvas {
 AvatarShowsAPhotoNamedByItsCaption = TestResult
 
 Unit => AvatarShowsAPhotoNamedByItsCaption {
-    Address("/ada.jpg")
-        -> Avatar(Caption("Ada"))
-        -> Eq("<span class=\"kit-avatar\"><img src=\"/ada.jpg\" alt=\"Ada\" loading=\"lazy\"></span>")
+    Address("dawn.svg")
+        -> Avatar(Caption("Dawn"))
+        -> Eq("<span class=\"kit-avatar\"><img src=\"dawn.svg\" alt=\"Dawn\" loading=\"lazy\"></span>")
         -> TestResult
 }
 
@@ -540,6 +540,14 @@ Unit => GhostHasNoBorder {
         -> TestResult
 }
 
+GhostShowsItIsAButton = TestResult
+
+Unit => GhostShowsItIsAButton {
+    Theme()
+        -> Contains(":root .kit-button-ghost{background:color-mix(in srgb,var(--kit-fg) 7%,transparent);box-shadow:none}")
+        -> TestResult
+}
+
 GridFillsColumnsThatFit = TestResult
 
 Unit => GridFillsColumnsThatFit {
@@ -810,6 +818,14 @@ Unit => NavItemGivenAnAddressIsALink {
     Address("/inbox")
         -> NavItem("Inbox")
         -> Eq("<a class=\"kit-nav-item\" href=\"/inbox\">Inbox</a>")
+        -> TestResult
+}
+
+NavItemLinesUpAnIconAndACount = TestResult
+
+Unit => NavItemLinesUpAnIconAndACount {
+    Theme()
+        -> Contains(":root .kit-nav-item:has(>*){display:flex;align-items:center;gap:.5rem}")
         -> TestResult
 }
 
@@ -1116,6 +1132,15 @@ Unit => ShortcutIsAKeyToPress {
         -> TestResult
 }
 
+SidebarKeepsItsBrandAndFooterInView = TestResult
+
+Unit => SidebarKeepsItsBrandAndFooterInView {
+    Theme()
+        -> Contains(".kit-sidebar>.kit-brand{position:sticky;top:-.75rem;")
+        -> And(Theme() -> Contains(".kit-sidebar>.kit-footer{position:sticky;bottom:-.75rem;"))
+        -> TestResult
+}
+
 SidebarOpensAsADrawerOnAPhone = TestResult
 
 Unit => SidebarOpensAsADrawerOnAPhone {
@@ -1377,7 +1402,7 @@ ThemeIsOneStyleElement = TestResult
 
 Unit => ThemeIsOneStyleElement {
     Theme()
-        -> StartsWith("<style>:root{--kit-bg:light-dark(#fff,#30302e)")
+        -> StartsWith("<style>:root{--kit-bg:light-dark(#fff,#262624)")
         -> TestResult
 }
 
@@ -1386,7 +1411,7 @@ ThemeLayersPageCanvasAndCards = TestResult
 Unit => ThemeLayersPageCanvasAndCards {
     Theme()
         -> Contains(".kit-layout>.kit-main{margin:.5rem;border-radius:.9rem;box-shadow:var(--kit-shadow);overflow:hidden}")
-        -> And(Theme() -> Contains("--kit-canvas:light-dark(#f4f2eb,#262624)"))
+        -> And(Theme() -> Contains("--kit-canvas:light-dark(#f4f2eb,#1c1c1b)"))
         -> TestResult
 }
 
@@ -1422,6 +1447,14 @@ TileEndsOnAFooterForItsActions = TestResult
 Unit => TileEndsOnAFooterForItsActions {
     Theme()
         -> Contains(".kit-tile>.kit-footer{display:flex;justify-content:flex-end")
+        -> TestResult
+}
+
+TileFooterSitsAtTheBottom = TestResult
+
+Unit => TileFooterSitsAtTheBottom {
+    Theme()
+        -> Contains(".kit-tile>.kit-footer{display:flex;justify-content:flex-end;gap:.5rem;margin:auto -1rem -1rem;")
         -> TestResult
 }
 
