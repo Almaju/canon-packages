@@ -427,6 +427,15 @@ Unit => PostboxPostsItsTextToAnAddress {
         -> TestResult
 }
 
+PostboxWithADictationHasAMicrophone = TestResult
+
+Unit => PostboxWithADictationHasAMicrophone {
+    Dictation("fr-FR")
+        -> Postbox(Hint("Reply") * Link("/message/3") * Name("t"))
+        -> Contains("data-lang=\"fr-FR\" onclick=")
+        -> TestResult
+}
+
 PressedMarksAnActionAlreadyTaken = TestResult
 
 Unit => PressedMarksAnActionAlreadyTaken {
