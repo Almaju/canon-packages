@@ -429,21 +429,21 @@ Unit => DiffMarksAddedAndRemovedLines {
         -> TestResult
 }
 
+DockedOpensBesideTheMainColumn = TestResult
+
+Unit => DockedOpensBesideTheMainColumn {
+    Address("/inbox")
+        -> Docked(Caption("Thread") * "<p>The messages.</p>")
+        -> Eq("<aside class=\"kit-docked\"><div class=\"kit-dialog-head\">Thread<a href=\"/inbox\" aria-label=\"Close\">&#215;</a></div><div class=\"kit-docked-body\"><p>The messages.</p></div></aside>")
+        -> TestResult
+}
+
 DonutIsARingFilledToAPercent = TestResult
 
 Unit => DonutIsARingFilledToAPercent {
     Caption("62%")
         -> Donut(Portion(62))
         -> Eq("<div class=\"kit-donut\" style=\"--kit-portion:62\"><span>62%</span></div>")
-        -> TestResult
-}
-
-DrawerOpensBesideTheMainColumn = TestResult
-
-Unit => DrawerOpensBesideTheMainColumn {
-    Address("/inbox")
-        -> Drawer(Caption("Thread") * "<p>The messages.</p>")
-        -> Eq("<aside class=\"kit-drawer\"><div class=\"kit-dialog-head\">Thread<a href=\"/inbox\" aria-label=\"Close\">&#215;</a></div><div class=\"kit-drawer-body\"><p>The messages.</p></div></aside>")
         -> TestResult
 }
 
