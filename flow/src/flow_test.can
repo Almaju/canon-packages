@@ -1,0 +1,138 @@
+AddPlacesANode = TestResult
+
+ClickingAWireCutsIt = TestResult
+
+Unit => AddPlacesANode {
+    List(Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80))))
+        -> Nodes
+        -> Graph
+        -> Add(Label("Post") * Id("post") * X(300) -> Spot(Y(80)))
+        -> Editor
+        -> Contains("data-msg=\"In:post\"")
+        -> TestResult
+}
+
+Unit => ClickingAWireCutsIt {
+    List(
+        Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80)))
+        * Label("Post") -> Node(Id("post") * X(300) -> Spot(Y(80)))
+    )
+        -> Nodes
+        -> Graph
+        -> Connect(Source("fetch") * Target("post"))
+        -> Edit("Cut:fetch post")
+        -> Editor
+        -> Contains("Cut:")
+        -> Not
+        -> TestResult
+}
+
+ClickingAnOutputArmsIt = TestResult
+
+Unit => ClickingAnOutputArmsIt {
+    List(Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80))))
+        -> Nodes
+        -> Graph
+        -> Edit("Out:fetch")
+        -> Editor
+        -> Contains("flow-out flow-armed")
+        -> TestResult
+}
+
+ClickingAnOutputThenAnInputConnects = TestResult
+
+Unit => ClickingAnOutputThenAnInputConnects {
+    List(
+        Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80)))
+        * Label("Post") -> Node(Id("post") * X(300) -> Spot(Y(80)))
+    )
+        -> Nodes
+        -> Graph
+        -> Edit("Out:fetch")
+        -> Edit("In:post")
+        -> Editor
+        -> Contains("data-msg=\"Cut:fetch post\"")
+        -> TestResult
+}
+
+ConnectDrawsAWire = TestResult
+
+Unit => ConnectDrawsAWire {
+    List(
+        Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80)))
+        * Label("Post") -> Node(Id("post") * X(300) -> Spot(Y(80)))
+    )
+        -> Nodes
+        -> Graph
+        -> Connect(Source("fetch") * Target("post"))
+        -> Editor
+        -> Contains("d=\"M200 102C280 102 220 102 300 102\"")
+        -> TestResult
+}
+
+DraggingANodeMovesIt = TestResult
+
+Unit => DraggingANodeMovesIt {
+    List(Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80))))
+        -> Nodes
+        -> Graph
+        -> Edit("Moved:fetch 30,-5")
+        -> Editor
+        -> Contains("left:30px;top:-5px")
+        -> TestResult
+}
+
+DraggingTheCanvasPansIt = TestResult
+
+Unit => DraggingTheCanvasPansIt {
+    List(Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80))))
+        -> Nodes
+        -> Graph
+        -> Edit("Panned:-20,15")
+        -> Editor
+        -> Contains("left:-20px;top:15px")
+        -> TestResult
+}
+
+EditorDrawsANode = TestResult
+
+Unit => EditorDrawsANode {
+    List(Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80))))
+        -> Nodes
+        -> Graph
+        -> Editor
+        -> Contains("<div class=\"flow-node\" data-msg-drag=\"Moved:fetch \" style=\"left:40px;top:80px\"><button class=\"flow-in\" data-msg=\"In:fetch\"></button>Fetch<button class=\"flow-out\" data-msg=\"Out:fetch\"></button></div>")
+        -> TestResult
+}
+
+GraphStartsUnmoved = TestResult
+
+Unit => GraphStartsUnmoved {
+    List(Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80)))) -> Nodes -> Graph.Zoom
+        -> Eq(100)
+        -> TestResult
+}
+
+TypingACaptionAddsANode = TestResult
+
+Unit => TypingACaptionAddsANode {
+    List(Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80))))
+        -> Nodes
+        -> Graph
+        -> Edit("Add:Post")
+        -> Editor
+        -> Contains("data-msg=\"Out:node-2\"></button></div>")
+        -> TestResult
+}
+
+ZoomingInScalesTheCanvas = TestResult
+
+Unit => ZoomingInScalesTheCanvas {
+    List(Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80))))
+        -> Nodes
+        -> Graph
+        -> Edit("Zoom:in")
+        -> Editor
+        -> Contains("scale(110%)")
+        -> TestResult
+}

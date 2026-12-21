@@ -1,0 +1,46 @@
+Curve = String
+
+Reached = Html
+
+StartX = Int
+
+StartY = Int
+
+Wire = Html
+
+Node * StartX * StartY => Curve {
+    `M{StartX} {StartY}C{StartX -> Sum(80)} {StartY} {Node.Spot.X -> Difference(80)} {
+        Node.Spot.Y -> Sum(22)
+    } {Node.Spot.X} {Node.Spot.Y -> Sum(22)}`
+}
+
+Nodes * Source * StartX * StartY * Target => Reached {
+    Nodes -> Filter((Node) => Bool { Node.Id -> Eq(Target) }) -> First -> (
+        * None { Html("") }
+        * Some<Node> {
+            Html(`<g class="flow-cut" data-msg="Cut:{Source} {Target}"><path class="flow-hit" d="{
+                Node -> Curve(StartX * StartY)
+            }"/><path class="flow-wire" d="{Node -> Curve(StartX * StartY)}"/></g>`)
+        }
+    )
+}
+
+Nodes * Source * Target => Wire {
+    Nodes -> Filter((Node) => Bool { Node.Id -> Eq(Source) }) -> First -> (
+        * None { Html("") }
+        * Some<Node> {
+            Nodes
+                -> Reached(
+                    Source
+                    * Node.Spot.X
+                        -> Sum(160)
+                        -> StartX
+                    * Node.Spot.Y
+                        -> Sum(22)
+                        -> StartY
+                    * Target
+                )
+                -> Wire
+        }
+    )
+}

@@ -1,0 +1,5 @@
+Head = String
+
+Separator * String => Head {
+    String -> Substring(From(1) * Separator -> SplitAt(String) -> Difference(1) -> To)
+}
