@@ -1,0 +1,5 @@
+TextBox = Html
+
+Caption * Msg * Typed => TextBox {
+    Html(`<input class="kit-input" placeholder="{Caption -> Escaped}" value="{Typed -> Escaped}" data-msg-input="{Msg}">`)
+}

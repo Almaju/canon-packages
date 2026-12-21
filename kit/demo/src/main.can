@@ -1,18 +1,28 @@
-Actor * Address * AppBar * Aside * Avatar * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * Brand * Breadcrumbs * Canvas * Caption * CheckFailed * CheckPassed * CheckSkipped * Checks * Chip * ChipOn * Chips * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * Layout * Lightbox * Main * Menu * MenuItem * Meter * Milestone * More * NavCurrent * NavGroup * NavItem * PillDone * PillFailed * PillQueued * PillRunning * Portion * Primary * Printout * Progress * Property * Receiver * Row * Rule * Secondary * Section * Sender * Sequence * Side * Sidebar * Signal * Skeleton * Spacer * Spinner * Stack * StackTrace * StepActive * StepDone * StepPending * Steps * Summary * Switch * SwitchOn * Tab * Tabs * Tagged * Terminal * Theme * Thumbnail * Tile * Timeline * Toast * Tooltip * Tracks * TreeFile * TreeFolder * Vacant * Warning <- kit
+Accordion * Actor * Address * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Canvas * Caption * Carousel * Cell * CheckFailed * CheckPassed * CheckSkipped * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * Failure * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * IconButton * ItemList * Labelled * Layout * Lightbox * ListItem * Main * Menu * MenuItem * Meter * Metric * Milestone * More * NavCurrent * NavGroup * NavItem * PageCurrent * PageLink * Pages * Pick * Picked * Picker * PillDone * PillFailed * PillQueued * PillRunning * Popover * Portion * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Slide * Slider * Spacer * Spinner * Stack * StackTrace * StepActive * StepDone * StepPending * Steps * Success * Summary * Switch * SwitchOn * Tab * Tabs * Tagged * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Typed * Vacant * Warning <- kit
+
+Choice = Html
+
+Chosen = String
 
 Floating = Html
 
 Init = Model
 
-Item = Html
-
 Label = String
 
-Model = Overlay * Shown * Sound * Tabbed
+Level = String
+
+Model = Chosen * Level * Overlay * Shown * Sound * Tabbed * Typed
+
+Mute = Html
+
+NavRow = Html
 
 Overlay = String
 
 Pane = Html
+
+Plan = Html
 
 Prefix = String
 
@@ -28,16 +38,68 @@ Target = String
 
 Thumb = Html
 
-Toggle = Html
+Volume = Html
+
+Chosen * Label * Target => Choice {
+    Chosen -> Eq(Target) -> (
+        * False { Label -> Caption -> Pick -> Html -> Choice }
+        * True { Label -> Caption -> Picked -> Html -> Choice }
+    )
+}
 
 Overlay => Floating {
     Overlay -> (
+        * "commands" {
+            Caption("Type a command or search")
+                -> Commands(
+                    Msg("Over:none")
+                    * `{
+                        Caption("New file")
+                            -> MenuItem(Msg("Over:none") * Summary("Create a file here"))
+                    }{
+                        Caption("Open settings")
+                            -> MenuItem(Msg("Over:none") * Summary("Colours, sound, account"))
+                    }{Caption("Sign out") -> MenuItem(Msg("Over:none") * Summary("See you soon"))}`
+                )
+                -> Html
+                -> Floating
+        }
         * "dialog" {
             Caption("Delete this project?")
                 -> Dialog(
                     Msg("Over:none")
                     * `<p>A <code>Dialog</code> asks over the page. This cannot be undone.</p>{
                         Row(`{Msg("Over:none") -> Danger("Delete")}{
+                            Msg("Over:none") -> Ghost("Cancel")
+                        }`)
+                    }`
+                )
+                -> Html
+                -> Floating
+        }
+        * "drawer" {
+            Caption("Share")
+                -> BottomSheet(
+                    Msg("Over:none")
+                    * `<p>A <code>BottomSheet</code> rises from the bottom: the phone's way to ask.</p>{
+                        Msg("Over:none") -> Primary("Copy the link")
+                    }`
+                )
+                -> Html
+                -> Floating
+        }
+        * "sheet" {
+            Caption("Edit profile")
+                -> Sheet(
+                    Msg("Over:none")
+                    * `<p>A <code>Sheet</code> slides in from the side and keeps the page behind it.</p>{
+                        Caption("Name")
+                            -> Labelled(
+                                Summary("")
+                                * Caption("Ada Lovelace") -> TextBox(Msg("Type:") * Typed(""))
+                            )
+                    }{
+                        Row(`{Msg("Over:none") -> Primary("Save")}{
                             Msg("Over:none") -> Ghost("Cancel")
                         }`)
                     }`
@@ -60,76 +122,150 @@ Model => Html {
     Html(`{Theme()}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}h2{{margin:0;font-size:1.25rem}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
         Layout(`{
             Sidebar(`{Brand(`{Avatar("K")}kit`)}{Caption("Components") -> NavGroup}{
-                Model.Shown -> Item(Label("Buttons") * Target("buttons"))
-            }{Model.Shown -> Item(Label("Navigation") * Target("navigation"))}{
-                Model.Shown -> Item(Label("Cards and panels") * Target("cards"))
-            }{Model.Shown -> Item(Label("States") * Target("states"))}{
-                Model.Shown -> Item(Label("Code and files") * Target("code"))
-            }{Model.Shown -> Item(Label("Diagrams") * Target("diagrams"))}{
-                Model.Shown -> Item(Label("Over the page") * Target("over"))
-            }{Caption("Structure") -> NavGroup}{
-                Model.Shown -> Item(Label("Layout") * Target("layout"))
-            }`)
+                Model.Shown -> NavRow(Label("Buttons") * Target("buttons"))
+            }{Model.Shown -> NavRow(Label("Forms") * Target("forms"))}{
+                Model.Shown -> NavRow(Label("Navigation") * Target("navigation"))
+            }{Model.Shown -> NavRow(Label("Data") * Target("data"))}{
+                Model.Shown -> NavRow(Label("Text") * Target("text"))
+            }{Model.Shown -> NavRow(Label("Cards and panels") * Target("cards"))}{
+                Model.Shown -> NavRow(Label("States") * Target("states"))
+            }{Model.Shown -> NavRow(Label("Code and files") * Target("code"))}{
+                Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))
+            }{Model.Shown -> NavRow(Label("Over the page") * Target("over"))}{
+                Caption("Structure") -> NavGroup
+            }{Model.Shown -> NavRow(Label("Layout") * Target("layout"))}`)
         }{
-            Main(`{AppBar(`kit{Tagged("0.2.0")}{Spacer()}{Model.Sound -> Toggle}`)}{Model -> Pane}{
+            Main(`{AppBar(`kit{Tagged("0.3.0")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
                 BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
-                    Model.Shown -> Thumb(Label("States") * Target("states"))
-                }{Model.Shown -> Thumb(Label("Layout") * Target("layout"))}`)
+                    Model.Shown -> Thumb(Label("Forms") * Target("forms"))
+                }{Model.Shown -> Thumb(Label("Data") * Target("data"))}{
+                    Model.Shown -> Thumb(Label("Layout") * Target("layout"))
+                }`)
             }`)
         }`)
     }{Model.Overlay -> Floating}`)
 }
 
 Unit => Init {
-    Overlay("none") -> Model(Shown("buttons") * Sound("off") * Tabbed("overview"))
-}
-
-Label * Shown * Target => Item {
-    Shown -> Eq(Target) -> (
-        * False { Msg(`Show:{Target}`) -> NavItem(Label) }
-        * True { Label -> NavCurrent }
-    )
+    Overlay("none")
+        -> Model(
+            Chosen("Pro")
+            * Level("40")
+            * Shown("buttons")
+            * Sound("off")
+            * Tabbed("overview")
+            * Typed("")
+        )
 }
 
 Model * Msg => Model {
     Msg -> Substring(From(1) * To(4)) -> Prefix -> (
+        * "Chos" {
+            Msg
+                -> Substring(From(6) * Msg -> Length -> To)
+                -> Chosen
+                -> Model(
+                    Model.Level
+                    * Overlay("none")
+                    * Model.Shown
+                    * Model.Sound
+                    * Model.Tabbed
+                    * Model.Typed
+                )
+        }
+        * "Levl" {
+            Msg
+                -> Substring(From(6) * Msg -> Length -> To)
+                -> Level
+                -> Model(
+                    Model.Chosen
+                    * Overlay("none")
+                    * Model.Shown
+                    * Model.Sound
+                    * Model.Tabbed
+                    * Model.Typed
+                )
+        }
         * "Over" {
             Msg
                 -> Substring(From(6) * Msg -> Length -> To)
                 -> Overlay
-                -> Model(Model.Shown * Model.Sound * Model.Tabbed)
-        }
-        * "Show" {
-            Overlay("none")
                 -> Model(
-                    Msg
-                        -> Substring(From(6) * Msg -> Length -> To)
-                        -> Shown
+                    Model.Chosen
+                    * Model.Level
+                    * Model.Shown
                     * Model.Sound
                     * Model.Tabbed
+                    * Model.Typed
+                )
+        }
+        * "Show" {
+            Msg
+                -> Substring(From(6) * Msg -> Length -> To)
+                -> Shown
+                -> Model(
+                    Model.Chosen
+                    * Model.Level
+                    * Overlay("none")
+                    * Model.Sound
+                    * Model.Tabbed
+                    * Model.Typed
                 )
         }
         * "Soun" {
-            Overlay("none")
+            Msg
+                -> Substring(From(6) * Msg -> Length -> To)
+                -> Sound
                 -> Model(
-                    Model.Shown
-                    * Msg
-                        -> Substring(From(6) * Msg -> Length -> To)
-                        -> Sound
+                    Model.Chosen
+                    * Model.Level
+                    * Overlay("none")
+                    * Model.Shown
                     * Model.Tabbed
+                    * Model.Typed
                 )
         }
         * "Tabs" {
-            Overlay("none")
+            Msg
+                -> Substring(From(6) * Msg -> Length -> To)
+                -> Tabbed
                 -> Model(
-                    Model.Shown
+                    Model.Chosen
+                    * Model.Level
+                    * Overlay("none")
+                    * Model.Shown
                     * Model.Sound
-                    * Msg
-                        -> Substring(From(6) * Msg -> Length -> To)
-                        -> Tabbed
+                    * Model.Typed
+                )
+        }
+        * "Type" {
+            Msg
+                -> Substring(From(6) * Msg -> Length -> To)
+                -> Typed
+                -> Model(
+                    Model.Chosen
+                    * Model.Level
+                    * Overlay("none")
+                    * Model.Shown
+                    * Model.Sound
+                    * Model.Tabbed
                 )
         }
         * Prefix { Model }
+    )
+}
+
+Sound => Mute {
+    Sound -> (
+        * "on" { Msg("Soun:off") -> SwitchOn("Sound") -> Html -> Mute }
+        * String { Msg("Soun:on") -> Switch("Sound") -> Html -> Mute }
+    )
+}
+
+Label * Shown * Target => NavRow {
+    Shown -> Eq(Target) -> (
+        * False { Msg(`Show:{Target}`) -> NavItem(Label) }
+        * True { Label -> NavCurrent }
     )
 }
 
@@ -146,6 +282,16 @@ Model => Pane {
                         }{Caption("Used") -> Meter(Portion(62))}{Portion(40) -> Progress}`
                     )
             }{Caption("A Fold: press to open") -> Fold("<p>Content folded under its caption.</p>")}{
+                Accordion(`{
+                    Caption("An Accordion stacks folds") -> Fold("<p>The first answer.</p>")
+                }{Caption("Is it scripted?") -> Fold("<p>No: plain details tags.</p>")}{
+                    Caption("Can several be open?") -> Fold("<p>Yes.</p>")
+                }`)
+            }{
+                Carousel(`{Slide("A Carousel")}{Slide("snaps from")}{Slide("Slide to Slide")}{
+                    Slide("sideways")
+                }`)
+            }{Resizable("<p>A <code>Resizable</code>: drag its corner to make it wider.</p>")}{
                 Compare(`{
                     Caption("Before")
                         -> Side(`{PillFailed("1 failed")}<p>One <code>Side</code>.</p>`)
@@ -189,6 +335,77 @@ Model => Pane {
                     )
             }`)
         }
+        * "data" {
+            Canvas(`<h2>Data</h2>{
+                Grid(`{Caption("Revenue") -> Metric(Summary("+12% this month") * "$4,200")}{
+                    Caption("Sessions") -> Metric(Summary("3 running") * "128")
+                }{Caption("Errors") -> Metric(Summary("none today") * "0")}`)
+            }{
+                DataTable(`{
+                    HeadRow(`{HeadCell("Project")}{HeadCell("State")}{HeadCell("Owner")}{
+                        HeadCell("Updated")
+                    }`)
+                }{
+                    DataRow(`{Cell("Coulisse")}{PillRunning("Running") -> Cell}{Cell("Ada")}{
+                        Cell("2 min ago")
+                    }`)
+                }{
+                    DataRow(`{Cell("Canon")}{PillDone("Done") -> Cell}{Cell("Grace")}{
+                        Cell("1 h ago")
+                    }`)
+                }{
+                    DataRow(`{Cell("Encore")}{PillQueued("Queued") -> Cell}{Cell("Linus")}{
+                        Cell("yesterday")
+                    }`)
+                }`)
+            }{
+                Pages(`{Msg("Noop") -> PageLink("&#8249;")}{PageCurrent("1")}{
+                    Msg("Noop") -> PageLink("2")
+                }{Msg("Noop") -> PageLink("3")}{Msg("Noop") -> PageLink("&#8250;")}`)
+            }{
+                Row(`{
+                    Caption("December 2026")
+                        -> Calendar(
+                            `{DayName("Mo")}{DayName("Tu")}{DayName("We")}{DayName("Th")}{
+                                DayName("Fr")
+                            }{DayName("Sa")}{DayName("Su")}{DayOff("30")}{
+                                Msg("Noop") -> DayLink("1")
+                            }{Msg("Noop") -> DayLink("2")}{Msg("Noop") -> DayLink("3")}{
+                                Msg("Noop") -> DayLink("4")
+                            }{Msg("Noop") -> DayLink("5")}{Msg("Noop") -> DayLink("6")}{
+                                Msg("Noop") -> DayLink("7")
+                            }{Msg("Noop") -> DayLink("8")}{Msg("Noop") -> DayLink("9")}{
+                                Msg("Noop") -> DayLink("10")
+                            }{Msg("Noop") -> DayLink("11")}{Msg("Noop") -> DayLink("12")}{
+                                Msg("Noop") -> DayLink("13")
+                            }{Msg("Noop") -> DayLink("14")}{Msg("Noop") -> DayLink("15")}{
+                                Msg("Noop") -> DayLink("16")
+                            }{Msg("Noop") -> DayLink("17")}{Msg("Noop") -> DayLink("18")}{
+                                Msg("Noop") -> DayLink("19")
+                            }{Msg("Noop") -> DayLink("20")}{DayPicked("21")}{
+                                Msg("Noop") -> DayLink("22")
+                            }{Msg("Noop") -> DayLink("23")}{Msg("Noop") -> DayLink("24")}{
+                                Msg("Noop") -> DayLink("25")
+                            }{Msg("Noop") -> DayLink("26")}{Msg("Noop") -> DayLink("27")}{
+                                Msg("Noop") -> DayLink("28")
+                            }{Msg("Noop") -> DayLink("29")}{Msg("Noop") -> DayLink("30")}{
+                                Msg("Noop") -> DayLink("31")
+                            }{DayOff("1")}{DayOff("2")}{DayOff("3")}`
+                        )
+                }{Caption("62%") -> Donut(Portion(62))}`)
+            }{
+                ItemList(`{
+                    Caption("Sound")
+                        -> ListItem(Summary("Play a sound on each reply") * Model.Sound -> Mute)
+                }{
+                    Caption("Team")
+                        -> ListItem(
+                            Summary("Three people can see this")
+                            * Avatars(`{Avatar("AL")}{Avatar("GH")}{Avatar("LT")}`)
+                        )
+                }{Caption("Plan") -> ListItem(Summary("Renews on January 1") * Tagged("Pro"))}`)
+            }`)
+        }
         * "diagrams" {
             Canvas(`<h2>Diagrams</h2>{
                 Flowchart(`{FlowNode("Open a pull request")}{Caption("") -> FlowArrow}{
@@ -216,6 +433,52 @@ Model => Pane {
                     Caption("Reviewed") -> Milestone(Summary("12:04"))
                 }{Caption("Merged") -> Milestone(Summary("12:06"))}`)
             }`)
+        }
+        * "forms" {
+            Canvas(`<h2>Forms</h2>{
+                Caption("Name")
+                    -> Labelled(
+                        Summary("A TextBox sends its value when you leave it.")
+                        * Caption("Ada Lovelace") -> TextBox(Msg("Type:") * Typed(""))
+                    )
+            }{
+                Caption("Notes")
+                    -> Labelled(
+                        Summary("")
+                        * Caption("A TextArea takes several lines")
+                            -> TextArea(Msg("Type:") * Typed(""))
+                    )
+            }{
+                Grid(`{
+                    Caption("Birthday")
+                        -> Labelled(
+                            Summary("A DateBox")
+                            * Msg("Type:") -> DateBox(Typed("2026-12-21"))
+                        )
+                }{
+                    Caption("Plan")
+                        -> Labelled(
+                            Summary("A Picker: the radios below follow it")
+                            * Msg("Chos:")
+                                -> Picker(
+                                    `{Model.Chosen -> Choice(Label("Free") * Target("Free"))}{
+                                        Model.Chosen -> Choice(Label("Pro") * Target("Pro"))
+                                    }{Model.Chosen -> Choice(Label("Team") * Target("Team"))}`
+                                )
+                        )
+                }`)
+            }<p>Last value sent: <code>{Model.Typed -> Escaped}</code></p>{
+                Radios(`{Model.Chosen -> Plan(Label("Free") * Target("Free"))}{
+                    Model.Chosen -> Plan(Label("Pro") * Target("Pro"))
+                }{Model.Chosen -> Plan(Label("Team") * Target("Team"))}`)
+            }{
+                Row(`{Msg("Noop") -> CheckboxOn("A CheckboxOn")}{
+                    Msg("Noop") -> Checkbox("A Checkbox")
+                }`)
+            }{
+                Caption("Volume")
+                    -> Labelled(Summary("A Slider sends its percent") * Model.Level -> Volume)
+            }{Rule()}{Row(`{Msg("Noop") -> Primary("Save")}{Msg("Noop") -> Ghost("Cancel")}`)}`)
         }
         * "layout" {
             Beside(`{
@@ -263,7 +526,25 @@ Model => Pane {
             Canvas(`<h2>Over the page</h2>{
                 Row(`{Caption("Dawn") -> Thumbnail(Address("dawn.svg") * Msg("Over:zoom"))}{
                     Msg("Over:dialog") -> Secondary("Open a dialog")
-                }{Msg("Over:toast") -> Secondary("Show a toast")}`)
+                }{Msg("Over:toast") -> Secondary("Show a toast")}{
+                    Msg("Over:sheet") -> Secondary("Open a sheet")
+                }{Msg("Over:drawer") -> Secondary("Open a bottom sheet")}{
+                    Msg("Over:commands") -> Secondary(`Commands {Shortcut("K")}`)
+                }`)
+            }{
+                Row(`{
+                    Caption("A Popover")
+                        -> Popover(
+                            `<p>Content under its button, open until pressed again.</p>{
+                                Msg("Noop") -> Primary("Apply")
+                            }`
+                        )
+                }{
+                    Caption("@ada")
+                        -> HoverCard(
+                            `{Row(`{Avatar("AL")}<b>Ada Lovelace</b>`)}<span>A <code>HoverCard</code> shows on hover.</span>`
+                        )
+                }`)
             }`)
         }
         * "states" {
@@ -271,7 +552,9 @@ Model => Pane {
                 Row(`{PillQueued("Queued")}{PillRunning("Running")}{PillDone("Done")}{
                     PillFailed("Failed")
                 }{Tagged("beta")}<span>Inbox{Badge("3")}</span>{Spinner()}`)
-            }{Banner("A Banner says something to everyone.")}{Warning("A Warning says it louder.")}{
+            }{Banner("A Banner says something to everyone.")}{
+                Success("A Success says it went well.")
+            }{Failure("A Failure says it went wrong.")}{Warning("A Warning says it louder.")}{
                 Skeleton()
             }{Vacant("A <code>Vacant</code> says nothing is here yet.")}{
                 Steps(`{StepDone("Read the brief")}{StepActive("Draft the answer")}{
@@ -279,8 +562,27 @@ Model => Pane {
                 }`)
             }`)
         }
+        * "text" {
+            Canvas(`<h2>Text</h2>{
+                Prose("<h1>Prose styles plain tags</h1><p>Wrap any markup in <code>Prose</code> and its headings, lists and quotes take the look of the kit. A link is an <a href=\"#\">anchor</a> in the text.</p><h2>A second level</h2><ul><li>One item</li><li>Another, with <code>code</code></li></ul><blockquote>A quote stands back from the text.</blockquote><h3>A third level</h3><p>And the paragraph that follows it.</p>")
+            }{Rule()}<p>Outside <code>Prose</code>: an {Address("#") -> Anchor("Anchor")}, and keys to press {
+                Shortcut("Ctrl")
+            } {Shortcut("K")}.</p>{
+                Scroll("<p>A <code>Scroll</code> keeps long content in a box.</p><p>Line two.</p><p>Line three.</p><p>Line four.</p><p>Line five.</p><p>Line six.</p><p>Line seven.</p><p>Line eight.</p>")
+            }`)
+        }
         * String {
             Canvas(`<h2>Buttons</h2>{
+                Row(`{
+                    ButtonGroup(`{Msg("Noop") -> Secondary("Day")}{Msg("Noop") -> Secondary("Week")}{
+                        Msg("Noop") -> Secondary("Month")
+                    }`)
+                }{
+                    ButtonGroup(`{Msg("Noop") -> ToggleOn("<b>B</b>")}{
+                        Msg("Noop") -> Toggle("<i>I</i>")
+                    }{Msg("Noop") -> Toggle("<u>U</u>")}`)
+                }{Caption("Add") -> IconButton(Msg("Noop") * "+")}`)
+            }{
                 Row(`{Msg("Noop") -> Primary("Primary")}{Msg("Noop") -> Secondary("Secondary")}{
                     Msg("Noop") -> Ghost("Ghost")
                 }{Msg("Noop") -> Danger("Danger")}`)
@@ -288,9 +590,16 @@ Model => Pane {
                 Row(`{
                     Caption("A Tooltip, shown on hover")
                         -> Tooltip(Msg("Noop") -> Secondary("Hover me"))
-                }{Model.Sound -> Toggle}`)
+                }{Model.Sound -> Mute}`)
             }<p>Styled components in pure Canon: this page is a Canon program, and no script draws it. The switch is also in the bar above.</p>`)
         }
+    )
+}
+
+Chosen * Label * Target => Plan {
+    Chosen -> Eq(Target) -> (
+        * False { Msg(`Chos:{Target}`) -> Radio(Label) -> Html -> Plan }
+        * True { Label -> RadioOn -> Html -> Plan }
     )
 }
 
@@ -317,9 +626,9 @@ Label * Shown * Target => Thumb {
     )
 }
 
-Sound => Toggle {
-    Sound -> (
-        * "on" { Msg("Soun:off") -> SwitchOn("Sound") -> Html -> Toggle }
-        * String { Msg("Soun:on") -> Switch("Sound") -> Html -> Toggle }
+Level => Volume {
+    Level -> String -> Int -> (
+        * Err<MalformedInt> { Msg("Levl:") -> Slider(Portion(40)) -> Html -> Volume }
+        * Ok<Int> { Msg("Levl:") -> Slider(Int -> Portion) -> Html -> Volume }
     )
 }

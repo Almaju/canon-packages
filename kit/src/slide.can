@@ -1,0 +1,5 @@
+Slide = Html
+
+String => Slide {
+    Html(`<div class="kit-slide">{String}</div>`)
+}

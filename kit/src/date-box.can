@@ -1,0 +1,5 @@
+DateBox = Html
+
+Msg * Typed => DateBox {
+    Html(`<input class="kit-input" type="date" value="{Typed -> Escaped}" data-msg-input="{Msg}">`)
+}

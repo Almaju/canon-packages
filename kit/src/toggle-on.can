@@ -1,0 +1,5 @@
+ToggleOn = Html
+
+Msg * String => ToggleOn {
+    Html(`<button class="kit-button kit-toggle kit-toggle-on" aria-pressed="true" data-msg="{Msg}">{String}</button>`)
+}

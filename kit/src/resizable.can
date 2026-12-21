@@ -1,0 +1,5 @@
+Resizable = Html
+
+String => Resizable {
+    Html(`<div class="kit-resizable">{String}</div>`)
+}

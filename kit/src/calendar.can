@@ -1,0 +1,5 @@
+Calendar = Html
+
+Caption * String => Calendar {
+    Html(`<div class="kit-calendar"><b>{Caption -> Escaped}</b><div class="kit-days">{String}</div></div>`)
+}

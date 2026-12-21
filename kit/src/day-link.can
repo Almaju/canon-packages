@@ -1,0 +1,5 @@
+DayLink = Html
+
+Msg * String => DayLink {
+    Html(`<button class="kit-day" data-msg="{Msg}">{String}</button>`)
+}

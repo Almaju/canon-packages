@@ -1,0 +1,5 @@
+Radio = Html
+
+Msg * String => Radio {
+    Html(`<button class="kit-radio" role="radio" aria-checked="false" data-msg="{Msg}">{String}</button>`)
+}
