@@ -9,14 +9,14 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Styled <- ansi
 
-Unit => Run {
+Stdout => Run {
     "ok"
         -> Styled(Green())
-        -> Print
+        -> Print(Stdout)
     "careful"
         -> Styled(Yellow())
         -> Styled(Bold())
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 ```

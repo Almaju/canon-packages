@@ -7,33 +7,35 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Attribute * Child * Exported * Failed * Span <- opentelemetry
+Attribute * Child * Exported * Failed * Name * Span * SpanId * Start <- opentelemetry
 
-Unit => Run {
-    Span("checkout")
+Client * Environment * Random * SystemClock => Run {
+    Random
+        -> Span("checkout" * SystemClock)
         -> Attribute("cart.items" * "3")
-        -> Checkout?
+        -> Checkout(Client * Environment * Random * SystemClock)?
     Ok()
 }
 
 Checkout = Unit
 
-Span => Result<Checkout, String> {
+Client * Environment * Random * Span * SystemClock => Result<Checkout, String> {
     Span
-        -> Child("charge")
+        -> Child(Name("charge") * Random -> SpanId * SystemClock -> Start)
         -> Failed("card declined")
-        -> Exported?
-    Span -> Exported?
+        -> Exported(Client * Environment * SystemClock)?
+    Span -> Exported(Client * Environment * SystemClock)?
     Ok()
 }
 ```
 
-`Span("checkout")` starts a span: a new trace, the time it
-starts, nothing else. `span -> Child("charge")` starts one inside it,
-in the same trace. `-> Attribute("key" * "value")` adds a string
+`Random -> Span("checkout" * SystemClock)` starts a span: a new trace,
+the time it starts, nothing else. `span -> Child(Name("charge") * Random
+-> SpanId * SystemClock -> Start)` starts one inside it, in the same
+trace, with its own id and start time. `-> Attribute("key" * "value")` adds a string
 attribute, and `-> Failed("why")` gives it an error status.
 
-`span -> Exported?` ends the span now and posts it as OTLP JSON to
+`span -> Exported(Client * Environment * SystemClock)?` ends the span now and posts it as OTLP JSON to
 `$OTEL_EXPORTER_OTLP_ENDPOINT/v1/traces` (`http://localhost:4318` when
 unset), for the service named in `OTEL_SERVICE_NAME`
 (`unknown_service` when unset). A failed request is an error. Each

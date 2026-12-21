@@ -9,28 +9,32 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Comment * Description * Issue * Issues * Repository * Title <- github
 
-Unit => Run {
+Client * Environment * Stdout => Run {
     Repository("acme/app")
         -> Issue(
-            Description("`canon run` stops on an empty file")
+            Client
+            * Description("`canon run` stops on an empty file")
+            * Environment
             * Title("Crash on an empty file")
         )?
-        -> Comment(Description("Looking into it"))?
+        -> Comment(Client * Description("Looking into it") * Environment)?
     Repository("acme/app")
-        -> Issues?
+        -> Issues(Client * Environment)?
         -> List((Issue) => String { Issue.Title })
         -> Length
         -> String
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 ```
 
 A client for GitHub's REST API, written in Canon over the prelude's
-HTTP client and JSON reading. It signs in with the token in
-`GITHUB_TOKEN`. `Repository("owner/name") -> Issues?` lists the open
-issues, `-> Issue(Description(..) * Title(..))?` opens one, and
-`issue -> Comment(Description(..))?` comments on it. An `Issue` carries
+HTTP client and JSON reading. Each call takes the entry's `Client` and
+`Environment`, and signs in with the token in `GITHUB_TOKEN`.
+`Repository("owner/name") -> Issues(Client * Environment)?` lists the
+open issues, `-> Issue(Client * Description(..) * Environment *
+Title(..))?` opens one, and `issue -> Comment(Client * Description(..) *
+Environment)?` comments on it. An `Issue` carries
 its `Title`, its `State` (`Closed` or `Open`), its `Link` on github.com
 and its API `Endpoint`; a `Comment` its `Description` and `Link`. A
 status other than 2xx is the error, with GitHub's message.

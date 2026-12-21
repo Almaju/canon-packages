@@ -1,8 +1,7 @@
 Hex = String
 
-Int => Hex {
-    Int
-        -> GetRandomBytes
+GetRandomBytes => Hex {
+    GetRandomBytes
         -> Folded(
             Hex("")
             * (Hex * Int) => Hex {
@@ -12,4 +11,10 @@ Int => Hex {
                     -> Hex
             }
         )
+}
+
+Int * Random => Hex {
+    Random
+        -> GetRandomBytes(Int)
+        -> Hex
 }

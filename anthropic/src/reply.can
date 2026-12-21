@@ -1,10 +1,11 @@
 Reply = String
 
-Claude * Prompt => Result<Reply, String> {
-    EnvironmentVariable("ANTHROPIC_API_KEY")
+Claude * Client * Environment * Prompt => Result<Reply, String> {
+    Environment
+        -> EnvironmentVariable("ANTHROPIC_API_KEY")
         -> Required("ANTHROPIC_API_KEY is not set")?
         -> ApiKey
-        -> Message(Claude * Prompt)?
+        -> Message(Claude * Client * Prompt)?
         -> Reply
 }
 

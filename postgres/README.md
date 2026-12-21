@@ -9,13 +9,13 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Database * Parameters * Password * Postgres * Query * Rows * Sql * User <- postgres
 
-Unit => Run {
+Random * Stdout => Run {
     Host("localhost")
-        -> Postgres(Database("app") * Password("secret") * Port(5432) * User("app"))?
+        -> Postgres(Database("app") * Password("secret") * Port(5432) * Random * User("app"))?
         -> Rows(Sql("select id, title from notes where id > $1") -> Query(List("10") -> Parameters))?
         -> Notes?
         -> Encoded
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 
@@ -30,9 +30,9 @@ Title = String
 
 A client for the PostgreSQL wire protocol, written in Canon over the
 prelude's [TCP sockets](https://github.com/Almaju/canon/blob/main/docs/src/reference/stdlib.md#tcp-host-port-socket): no driver,
-no component. `Host(..) -> Postgres(Database * Password * Port * User)?`
-connects and signs in (SCRAM-SHA-256, the server default, or a
-cleartext password). `postgres -> Rows(query)?` runs one statement and
+no component. `Host(..) -> Postgres(Database * Password * Port * Random
+* User)?` connects and signs in (SCRAM-SHA-256, the server default, or a
+cleartext password); `Random` draws the SCRAM nonce. `postgres -> Rows(query)?` runs one statement and
 answers its rows as a JSON array of objects keyed by column name, so
 `-> Notes?` reads them into your own types ([Reading and Writing
 JSON](https://github.com/Almaju/canon/blob/main/docs/src/spec/types.md#reading-and-writing-json)). `$1`, `$2`, … take
