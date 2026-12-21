@@ -1,0 +1,5 @@
+Layout = Html
+
+String => Layout {
+    Html(`<div class="kit-layout">{String}</div>`)
+}

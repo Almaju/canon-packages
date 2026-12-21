@@ -32,6 +32,12 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | Component | Built from | What it is |
 |---|---|---|
 | `Theme` | nothing | the `<style>` every element needs, once per page: colours as `--kit-*` custom properties on `:root`, light and dark |
+| `Layout` | content | the root of an app: a `Sidebar`, a `Main` and an `Aside`, side by side (stacked on a phone) |
+| `Sidebar`, `Brand`, `NavGroup`, `NavItem`, `NavCurrent` | content; content; `Caption`; `Msg` and a label; a label | the navigation column, with its name, headings and entries; on a phone a drawer behind a menu button at the top left |
+| `Main`, `AppBar`, `Canvas`, `Footer` | content | the page beside the sidebar: a bar at the top, a column that scrolls, a line at the bottom |
+| `Aside`, `Beside` | content | a pane right of the canvas, under it on a phone: beside `Main` in the `Layout`, or beside the `Canvas` inside a `Beside` to keep the `AppBar` across both |
+| `BottomBar`, `BottomItem`, `BottomCurrent` | content; `Msg` and a label; a label | the navigation at the bottom of a phone, hidden on a wider screen |
+| `Stack`, `Row`, `Grid`, `Spacer` | content; content; content; nothing | content piled, lined up, or in as many columns as fit; a gap that pushes the rest of a row or bar to the end |
 | `Primary`, `Secondary`, `Ghost`, `Danger` | `Msg` and a label | a button, in four weights |
 | `Tile`, `Fold` | `Caption` and content | a card under its caption; content folded under it |
 | `Avatar`, `Rule` | content; nothing | initials in a circle; a line between two parts |
@@ -63,4 +69,5 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 
 Classes are `kit-*`. Override the `--kit-*` custom properties in a
 `<style>` after `Theme()` to change the colours. The text takes the
-page's font.
+page's font. A page that uses `Layout` gives it its height
+(`#app{height:100dvh}`).

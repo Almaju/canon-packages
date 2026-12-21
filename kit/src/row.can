@@ -1,0 +1,5 @@
+Row = Html
+
+String => Row {
+    Html(`<div class="kit-row">{String}</div>`)
+}

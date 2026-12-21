@@ -1,0 +1,5 @@
+Brand = Html
+
+String => Brand {
+    Html(`<div class="kit-brand">{String}</div>`)
+}
