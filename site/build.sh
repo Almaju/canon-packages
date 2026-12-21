@@ -8,7 +8,20 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-rm -rf _site
+rm -rf _site canon
+
+# The prelude lives in the compiler's repository; its reference is built
+# here with the others, as the package canon. CANON_REPO names a local
+# checkout to read it from instead of the main branch.
+if [ -n "${CANON_REPO:-}" ]; then
+    cp -R "$CANON_REPO/packages/canon" canon
+else
+    prelude=$(mktemp -d)
+    git clone -q --depth 1 https://github.com/Almaju/canon "$prelude"
+    cp -R "$prelude/packages/canon" canon
+    rm -rf "$prelude"
+fi
+rm -rf canon/sandbox
 
 for dir in */; do
     pkg=${dir%/}
@@ -18,9 +31,10 @@ for dir in */; do
         canon doc "$pkg" >/dev/null
         cp -R "$pkg/build/doc" "_site/$pkg/api"
         # The interface its component exports, for a host not in Canon:
-        # the package's own WIT out of the built world, flattened.
-        canon build "$pkg" >/dev/null
-        awk -v p="$pkg" '
+        # the package's own WIT out of the built world, flattened. The
+        # prelude is no component.
+        [ "$pkg" = canon ] || canon build "$pkg" >/dev/null
+        [ "$pkg" = canon ] || awk -v p="$pkg" '
             $0 == "package canon:" p " {" { printf "package canon:%s;\n\n", p; on = 1; next }
             on && $0 == "}" { on = 0; next }
             on { sub(/^  /, ""); print }
@@ -32,7 +46,7 @@ for dir in */; do
         (cd "_site/$pkg" && find api -name '*.html' | sort) > "_site/$pkg/pages.txt"
         (cd "_site/$pkg/api/module" && find . -name '*.html' | sed 's|^\./||; s|\.html$||' | sort) > "_site/$pkg/modules.txt"
         rm "_site/$pkg/api/style.css"
-        sed -i "s|canon add $pkg<|canon add https://github.com/Almaju/canon-packages//$pkg@v$(cat "$pkg/VERSION")<|" "_site/$pkg/api/index.html"
+        [ "$pkg" = canon ] || sed -i "s|canon add $pkg<|canon add https://github.com/Almaju/canon-packages//$pkg@v$(cat "$pkg/VERSION")<|" "_site/$pkg/api/index.html"
         ls "_site/$pkg/api/type" | sed 's/\.html$//' | tr '\n' ' ' > "_site/$pkg/types.txt"
     fi
     # The first example, run the way .github/check.sh runs it.
@@ -63,7 +77,7 @@ done
 # pin, so the app holds one version of each.
 vendor() {
     for dep in $(find "$1" -path "$1/*@*" -prune -o -name '*.can' -exec grep -hoE '<- [a-z0-9-]+' {} + | cut -c4- | sort -u); do
-        [ -d "$dep/src" ] || continue
+        [ -d "$dep/src" ] && [ "$dep" != canon ] || continue
         rm -rf "$1/$dep"@*
         copy="$1/$dep@$(cat "$dep/VERSION")"
         cp -R "$dep/src" "$copy"
@@ -91,4 +105,4 @@ for pages in _site/*/pages.txt; do
     pkg=${pages#_site/}
     canon run site api "./${pkg%/pages.txt}" $tags
 done
-rm -rf site/src/*@*/
+rm -rf site/src/*@*/ canon
