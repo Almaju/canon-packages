@@ -70,7 +70,7 @@ two are made to be used together: put `kit`'s `Theme()` beside
 | `Inset` | content | a composer, reactions or a question placed inside a page that is not a chat: no fade, no shadow, the width of what holds it |
 | `Stats`, `Stat` | content; `Detail * Name` | what a reply cost: tokens, seconds |
 | `Speak`, `Feedback` | `Label`; `Hint * Msg` | an action that reads the message above aloud; a field that sends what was wrong |
-| `ToBottom` | `Label` | last in `Messages`: an arrow that slides back to the latest message, shown once the thread is scrolled up (always shown where the browser lacks scroll-driven animations) |
+| `ToBottom` | `Label` | last in `Messages`: an arrow held at the foot of the thread, above the composer, that slides back to the latest message; shown once the thread is scrolled up, hidden while it does not scroll (always shown where the browser lacks scroll-driven animations) |
 | `Voice` | `Label * Msg` | voice mode: an orb over the page, a status, a button that leaves |
 | `Launcher`, `Popup` | `Label * Msg`; `Msg * Title` and content | a round button at the bottom right of any page, and the chat it opens over it; neither needs a `Shell` |
 | `Welcome`, `Suggestions`, `Suggestion` | content; content; `Msg` and a label | an empty thread and its ready-made questions |

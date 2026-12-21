@@ -1,0 +1,11 @@
+Preferences = Html
+
+Rail = String
+
+Address * Caption * Rail * String => Preferences {
+    Html(`<div class="kit-dialog kit-preferences"><a class="kit-sheet-shade" href="{
+        Address -> Escaped
+    }" aria-label="Close"></a><div role="dialog"><div class="kit-dialog-head">{Caption -> Escaped}<a href="{
+        Address -> Escaped
+    }" aria-label="Close">&#215;</a></div><div class="kit-preferences-body"><nav>{Rail}</nav><div>{String}</div></div></div></div>`)
+}

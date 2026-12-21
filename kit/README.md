@@ -51,7 +51,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Invalid` | `Caption * Summary` and a control | a `Labelled` in error: the hint, in red, says what is wrong |
 | `TextBox`, `TextArea`, `DateBox` | `Caption * Msg * Typed`; the same; `Msg * Typed` | a line, several lines, a day: each sends `Msg` + its value on change, `Caption` being the placeholder |
 | `Affixed`, `Suggest`, `NumberBox` | content; `Caption * Msg * Typed` and `Pick`s; `Least * Most * Msg * Step * Typed` | a field with text or an icon beside it (what isn't the input is an affix); a line that offers the `Pick`s as you type; a number between two bounds: each sends `Msg` + its value |
-| `Picker`, `Pick`, `Picked` | `Msg` and options; `Caption` | a select that sends `Msg` + the option picked; an option, and the one shown |
+| `Picker`, `Pick`, `Picked` | `Msg` and options; `Caption` | a select that sends `Msg` + the option picked; an option, and the one shown. Given `Named` instead of a `Msg`, a `Picker` posts its form as soon as an option is picked, and `Pick`/`Picked` take a label and a `Typed` value |
 | `Checkbox`, `CheckboxOn`, `Radios`, `Radio`, `RadioOn` | `Msg` and a label; content; `Msg` and a label; a label | a tick box, off and on; one choice among several. Given `Named * Typed` instead of a `Msg`, a `Radio` is a form's button that posts its value, and a `<small>` in its label is a muted second line |
 | `Slider` | `Msg * Portion` | a percent to drag, sent as `Msg` + its value |
 | `Rating` | `Msg` and an `Int` | five stars, as many filled as the `Int`; pressing one sends `Msg` + its number (1 to 5) |
@@ -78,6 +78,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Swatch` | a tone (`orange`, `green`, `blue`, `purple`, `red`, `pink`, `yellow`, `teal`) | a small coloured square before a label, to tell the entries of a list apart |
 | `Tag`, `Pill` | `Caption * Hue` | a small label, and a state with its dot (queued, running, done), tinted with a colour of the palette (`Hue("blue")`), grey with `Hue("")` |
 | `Section`, `Property` | `Caption` and content; `Caption * Summary` | a titled part of a panel; a name and its value on one row |
+| `Preferences`, `Setting` | `Address * Caption`, a `Rail` of nav items and content; `Caption * Summary` and a control | a settings window: a large dialog with a rail of sections on the left (on top on a phone); a setting's name and one-line explanation on the left, its control on the right (under them when it holds a text area) |
 | `Banner` | `Hue` and content | a line across the top of the page, tinted (`Hue("yellow")` to alert) |
 | `Progress`, `Meter` | `Portion`; `Caption * Portion` | a bar filled to a percent; the same with its label and number |
 | `Skeleton`, `Spinner`, `Vacant` | nothing; nothing; content | text still loading; work under way; nothing here yet |
