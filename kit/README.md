@@ -65,7 +65,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Chips`, `Chip`, `ChipOn`, `Tagged` | content; `Msg` and a label; the same; content | filters, the active one filled; a small label |
 | `Timeline`, `Milestone` | content; `Caption * Summary` | what happened, in order |
 | `Thumbnail`, `Lightbox` | `Address * Caption * Msg` | a picture that sends its `Msg` when pressed; the same picture over the whole page, closed by a press |
-| `Toast` | content | a short notice at the top of the page |
+| `Toast` | content | a short notice at the top of the page, gone after four seconds |
 
 Classes are `kit-*`. Override the `--kit-*` custom properties in a
 `<style>` after `Theme()` to change the colours. The text takes the
