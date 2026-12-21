@@ -820,6 +820,14 @@ Unit => MotionStopsWhenTheReaderAsks {
         -> TestResult
 }
 
+NavCurrentHighlightsLinksAndButtons = TestResult
+
+Unit => NavCurrentHighlightsLinksAndButtons {
+    Theme()
+        -> Contains(".kit-nav-current:is(a,:disabled){background:var(--kit-bg);color:var(--kit-accent);font-weight:600;")
+        -> TestResult
+}
+
 NavCurrentIsWhereYouAre = TestResult
 
 Unit => NavCurrentIsWhereYouAre {
@@ -1032,7 +1040,7 @@ PrimaryCastsAShadowOfItsColour = TestResult
 
 Unit => PrimaryCastsAShadowOfItsColour {
     Theme()
-        -> Contains(":root .kit-button-primary{background:var(--kit-accent);color:var(--kit-on-accent);box-shadow:0 1px 2px rgba(0,0,0,.18),0 4px 12px -3px color-mix(in srgb,var(--kit-accent) 60%,transparent)}")
+        -> Contains(":root .kit-button-primary{background:var(--kit-accent);color:var(--kit-on-accent);box-shadow:0 1px 2px rgba(0,0,0,.12),0 2px 5px -2px color-mix(in srgb,var(--kit-accent) 32%,transparent)}")
         -> TestResult
 }
 
@@ -1498,6 +1506,14 @@ Unit => TextBoxSendsWhatWasTyped {
         -> TestResult
 }
 
+ThemeContrastsClayButtonsInBothModes = TestResult
+
+Unit => ThemeContrastsClayButtonsInBothModes {
+    Theme()
+        -> Contains("--kit-accent:light-dark(#af4929,#eb9272);--kit-on-accent:light-dark(#fff,#30190f)")
+        -> TestResult
+}
+
 ThemeIsOneStyleElement = TestResult
 
 Unit => ThemeIsOneStyleElement {
@@ -1511,7 +1527,7 @@ ThemeLayersPageCanvasAndCards = TestResult
 Unit => ThemeLayersPageCanvasAndCards {
     Theme()
         -> Contains(".kit-layout>.kit-main{position:relative;margin:.5rem;border-radius:.9rem;box-shadow:0 0 0 1px")
-        -> And(Theme() -> Contains("--kit-canvas:light-dark(#f4f2eb,#201f1d)"))
+        -> And(Theme() -> Contains("--kit-canvas:light-dark(#f8f7f4,#1c1c1a)"))
         -> TestResult
 }
 
@@ -1539,6 +1555,14 @@ Unit => TileCarriesActionsInItsHeader {
     Caption("Revenue")
         -> Tile(Actions(`{Msg("Export") -> Ghost("Export")}`) * "<p>$4,200</p>")
         -> Eq("<div class=\"kit-tile\"><header class=\"kit-tile-head\"><b>Revenue</b><span><button class=\"kit-button kit-button-ghost\" data-msg=\"Export\">Export</button></span></header><p>$4,200</p></div>")
+        -> TestResult
+}
+
+TileCaptionsShareOneStyle = TestResult
+
+Unit => TileCaptionsShareOneStyle {
+    Theme()
+        -> Contains(".kit-tile>b:first-child,.kit-tile-head>b,.kit-tile-press{color:var(--kit-strong);font-size:.9375rem;font-weight:600;")
         -> TestResult
 }
 
