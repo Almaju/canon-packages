@@ -1,0 +1,5 @@
+Inset = Html
+
+String => Inset {
+    Html(`<div class="chat-shell chat-inset">{String}</div>`)
+}
