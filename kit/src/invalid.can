@@ -1,0 +1,7 @@
+Invalid = Html
+
+Caption * String * Summary => Invalid {
+    Html(`<label class="kit-field kit-field-invalid"><span>{Caption -> Escaped}</span>{String}<small>{
+        Summary -> Escaped
+    }</small></label>`)
+}
