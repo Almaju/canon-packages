@@ -1,5 +1,11 @@
 MenuItem = Html
 
+Address * Caption * Summary => MenuItem {
+    Html(`<a class="kit-menu-item" href="{Address -> Escaped}"><b>{Caption -> Escaped}</b><small>{
+        Summary -> Escaped
+    }</small></a>`)
+}
+
 Caption * Msg * Summary => MenuItem {
     Html(`<button class="kit-menu-item" type="button" data-msg="{Msg}"><b>{Caption -> Escaped}</b><small>{
         Summary -> Escaped
