@@ -2,7 +2,8 @@
 # Write src/examples.can: every kit test of the shape `… -> Eq("…")` as an
 # example on its page of the demo, its code above what it draws. The tests
 # are the one source: the demo shows them, `canon doc` shows them, CI runs
-# them. Run before building the demo (site/build.sh does).
+# them. Also kit's VERSION, as the demo's Release. Run before building the
+# demo (site/build.sh does).
 set -euo pipefail
 cd "$(dirname "$0")"
 pages='
@@ -19,7 +20,7 @@ themes: Skin Swatch Theme
 code: Check Checks Diff FileTree StackTrace Terminal
 diagrams: Actor FlowArrow FlowBranch FlowBranches FlowDecision FlowEnd FlowNode Flowchart Sequence Signal
 '
-awk -v pages="$pages" '
+awk -v pages="$pages" -v version="$(cat ../VERSION)" '
     BEGIN {
         n = split(pages, rows, "\n")
         for (i = 1; i <= n; i++) {
@@ -59,6 +60,6 @@ awk -v pages="$pages" '
             if (out[p] == "") continue
             print "        * \"" p "\" { Html(`<h3>Examples</h3>" out[p] "`) }"
         }
-        print "        * String { Html(\"\") }\n    )\n}"
+        print "        * String { Html(\"\") }\n    )\n}\n\nRelease = String\n\nUnit => Release { \"" version "\" }"
     }
 ' ../src/kit_test.can > src/examples.can
