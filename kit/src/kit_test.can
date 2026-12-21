@@ -470,6 +470,15 @@ Unit => HoverCardShowsACardOnHover {
         -> TestResult
 }
 
+HuedTintsATagWithAColourOfThePalette = TestResult
+
+Unit => HuedTintsATagWithAColourOfThePalette {
+    Caption("Objective")
+        -> Hued(Hue("blue"))
+        -> Eq("<span class=\"kit-tag kit-hued kit-hue-blue\">Objective</span>")
+        -> TestResult
+}
+
 IconButtonIsNamedByItsCaption = TestResult
 
 Unit => IconButtonIsNamedByItsCaption {
@@ -901,6 +910,22 @@ SkeletonStandsInForLoadingText = TestResult
 Unit => SkeletonStandsInForLoadingText {
     Skeleton()
         -> Eq("<div class=\"kit-skeleton\"><i></i><i></i><i></i></div>")
+        -> TestResult
+}
+
+SkinGivesTheThemeAnotherAccent = TestResult
+
+Unit => SkinGivesTheThemeAnotherAccent {
+    Skin("zinc")
+        -> Contains("--kit-accent:#18181b")
+        -> TestResult
+}
+
+SkinUnknownLeavesTheThemeAsItIs = TestResult
+
+Unit => SkinUnknownLeavesTheThemeAsItIs {
+    Skin("clay")
+        -> Eq("")
         -> TestResult
 }
 

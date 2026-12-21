@@ -32,6 +32,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | Component | Built from | What it is |
 |---|---|---|
 | `Theme` | nothing | the `<style>` every element needs, once per page: colours as `--kit-*` custom properties on `:root`, light and dark |
+| `Skin` | a name | a ready-made set of colours to put after `Theme()`: `zinc` (black and white), `ocean`, `forest`, `violet`, `rose`, `amber`; any other name leaves the theme as it is (clay) |
 | `Layout` | content | the root of an app: a `Sidebar`, a `Main` and an `Aside`, side by side (stacked on a phone) |
 | `Sidebar`, `Brand`, `NavGroup`, `NavItem`, `NavCurrent` | content; content; `Caption`; `Msg` and a label; a label | the navigation column, with its name, headings and entries; on a phone a drawer behind a menu button at the top left |
 | `Main`, `AppBar`, `Canvas`, `Footer` | content | the page beside the sidebar: a bar at the top, a column that scrolls, a line at the bottom |
@@ -64,6 +65,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Tabs`, `Tab`, `CurrentTab` | content; `Msg` and a label; content | a row of tabs, the current one raised |
 | `Badge` | content | a count beside a label |
 | `Swatch` | a tone (`orange`, `green`, `blue`, `purple`, `red`, `pink`, `yellow`, `teal`) | a small coloured square before a label, to tell the entries of a list apart |
+| `Hued` | `Caption * Hue` | a tag tinted with a colour of the palette (`Hue("blue")`) |
 | `Section`, `Property` | `Caption` and content; `Caption * Summary` | a titled part of a panel; a name and its value on one row |
 | `PillQueued`, `PillRunning`, `PillDone`, `PillFailed` | content | the state of a run, as a pill with its dot |
 | `Banner`, `Warning` | content | a line across the top of the thread; the same, alerting |
@@ -93,3 +95,13 @@ Classes are `kit-*`. Override the `--kit-*` custom properties in a
 `<style>` after `Theme()` to change the colours. The text takes the
 page's font. A page that uses `Layout` gives it its height
 (`#app{height:100dvh}`).
+
+## Colours
+
+`Theme()` declares three layers of custom properties on `:root`:
+
+- neutrals: `--kit-bg`, `--kit-canvas`, `--kit-sunken`, `--kit-soft`, `--kit-line`, `--kit-fg`, `--kit-muted`;
+- roles: `--kit-accent` and `--kit-on-accent` (primary buttons, links, what is on), `--kit-tint` (a wash of the accent), `--kit-info`, `--kit-ok`, `--kit-danger`;
+- a palette of eight colours that read on light and dark: `--kit-red`, `--kit-orange`, `--kit-yellow`, `--kit-green`, `--kit-teal`, `--kit-blue`, `--kit-purple`, `--kit-pink`. `Swatch` and `Hued` take them by name.
+
+A `Skin` sets the roles and the neutrals together, for light and for dark. An app with its own colours writes the same properties in a `<style>` after `Theme()`.

@@ -1,0 +1,25 @@
+Skin = Html
+
+String => Skin {
+    String -> (
+        * "amber" {
+            Html("<style>:root{--kit-accent:#b45309;--kit-on-accent:#fff;--kit-tint:rgba(180,83,9,.1)}@media (prefers-color-scheme:dark){:root{--kit-accent:#fbbf24;--kit-on-accent:#2a1a00;--kit-tint:rgba(251,191,36,.14)}}</style>")
+        }
+        * "forest" {
+            Html("<style>:root{--kit-accent:#15803d;--kit-on-accent:#fff;--kit-tint:rgba(21,128,61,.1);--kit-sunken:#f0efed;--kit-canvas:#fafaf9;--kit-soft:#f5f5f4;--kit-line:#e7e5e4;--kit-muted:#78716c;--kit-fg:#1c1917}@media (prefers-color-scheme:dark){:root{--kit-accent:#4ade80;--kit-on-accent:#052e16;--kit-tint:rgba(74,222,128,.14);--kit-bg:#1f1d1b;--kit-sunken:#0c0b0a;--kit-canvas:#151312;--kit-soft:#2a2725;--kit-line:#35312e;--kit-muted:#a8a29e;--kit-fg:#fafaf9}}</style>")
+        }
+        * "ocean" {
+            Html("<style>:root{--kit-accent:#2563eb;--kit-on-accent:#fff;--kit-tint:rgba(37,99,235,.1);--kit-sunken:#eef2f6;--kit-canvas:#f8fafc;--kit-soft:#f1f5f9;--kit-line:#e2e8f0;--kit-muted:#64748b;--kit-fg:#0f172a}@media (prefers-color-scheme:dark){:root{--kit-accent:#60a5fa;--kit-on-accent:#0b1220;--kit-tint:rgba(96,165,250,.16);--kit-bg:#1a2030;--kit-sunken:#0a0e17;--kit-canvas:#111623;--kit-soft:#232b3d;--kit-line:#2c3549;--kit-muted:#94a3b8;--kit-fg:#f1f5f9}}</style>")
+        }
+        * "rose" {
+            Html("<style>:root{--kit-accent:#e11d48;--kit-on-accent:#fff;--kit-tint:rgba(225,29,72,.09)}@media (prefers-color-scheme:dark){:root{--kit-accent:#fb7185;--kit-on-accent:#2a0a12;--kit-tint:rgba(251,113,133,.15)}}</style>")
+        }
+        * "violet" {
+            Html("<style>:root{--kit-accent:#7c3aed;--kit-on-accent:#fff;--kit-tint:rgba(124,58,237,.09)}@media (prefers-color-scheme:dark){:root{--kit-accent:#a78bfa;--kit-on-accent:#1e1033;--kit-tint:rgba(167,139,250,.16)}}</style>")
+        }
+        * "zinc" {
+            Html("<style>:root{--kit-accent:#18181b;--kit-on-accent:#fff;--kit-tint:rgba(24,24,27,.06)}@media (prefers-color-scheme:dark){:root{--kit-accent:#fafafa;--kit-on-accent:#18181b;--kit-tint:rgba(255,255,255,.09)}}</style>")
+        }
+        * String { "" }
+    )
+}

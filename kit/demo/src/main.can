@@ -1,4 +1,4 @@
-Accordion * Actor * Address * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Canvas * Caption * Carousel * Cell * CheckFailed * CheckPassed * CheckSkipped * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * Failure * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * IconButton * ItemList * Labelled * Layout * Lightbox * ListItem * Main * Menu * MenuItem * Meter * Metric * Milestone * More * NavCurrent * NavGroup * NavItem * PageCurrent * PageLink * Pages * Pick * Picked * Picker * PillDone * PillFailed * PillQueued * PillRunning * Popover * Portion * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Slide * Slider * Spacer * Spinner * Stack * StackTrace * StepActive * StepDone * StepPending * Steps * Success * Summary * Switch * SwitchOn * Tab * Tabs * Tagged * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Typed * Vacant * Warning <- kit
+Accordion * Actor * Address * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Canvas * Caption * Carousel * Cell * CheckFailed * CheckPassed * CheckSkipped * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * Failure * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * Hue * Hued * IconButton * ItemList * Labelled * Layout * Lightbox * ListItem * Main * Menu * MenuItem * Meter * Metric * Milestone * More * NavCurrent * NavGroup * NavItem * PageCurrent * PageLink * Pages * Pick * Picked * Picker * PillDone * PillFailed * PillQueued * PillRunning * Popover * Portion * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Skin * Slide * Slider * Spacer * Spinner * Stack * StackTrace * StepActive * StepDone * StepPending * Steps * Success * Summary * Swatch * Switch * SwitchOn * Tab * Tabs * Tagged * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Typed * Vacant * Warning <- kit
 
 Choice = Html
 
@@ -12,11 +12,13 @@ Label = String
 
 Level = String
 
-Model = Chosen * Level * Overlay * Shown * Sound * Tabbed * Typed
+Model = Chosen * Level * Overlay * Shown * Sound * Tabbed * Typed * Worn
 
 Mute = Html
 
 NavRow = Html
+
+Outfit = Html
 
 Overlay = String
 
@@ -39,6 +41,8 @@ Target = String
 Thumb = Html
 
 Volume = Html
+
+Worn = String
 
 Chosen * Label * Target => Choice {
     Chosen -> Eq(Target) -> (
@@ -119,7 +123,7 @@ Overlay => Floating {
 }
 
 Model => Html {
-    Html(`{Theme()}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}h2{{margin:0;font-size:1.25rem}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
+    Html(`{Theme()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}h2{{margin:0;font-size:1.25rem}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
         Layout(`{
             Sidebar(`{Brand(`{Avatar("K")}kit`)}{Caption("Components") -> NavGroup}{
                 Model.Shown -> NavRow(Label("Buttons") * Target("buttons"))
@@ -133,9 +137,11 @@ Model => Html {
                 Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))
             }{Model.Shown -> NavRow(Label("Over the page") * Target("over"))}{
                 Caption("Structure") -> NavGroup
-            }{Model.Shown -> NavRow(Label("Layout") * Target("layout"))}`)
+            }{Model.Shown -> NavRow(Label("Layout") * Target("layout"))}{
+                Model.Shown -> NavRow(Label("Themes and colours") * Target("themes"))
+            }`)
         }{
-            Main(`{AppBar(`kit{Tagged("0.3.0")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
+            Main(`{AppBar(`kit{Tagged("0.7.0")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
                 BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
                     Model.Shown -> Thumb(Label("Forms") * Target("forms"))
                 }{Model.Shown -> Thumb(Label("Data") * Target("data"))}{
@@ -155,6 +161,7 @@ Unit => Init {
             * Sound("off")
             * Tabbed("overview")
             * Typed("")
+            * Worn("clay")
         )
 }
 
@@ -171,6 +178,7 @@ Model * Msg => Model {
                     * Model.Sound
                     * Model.Tabbed
                     * Model.Typed
+                    * Model.Worn
                 )
         }
         * "Levl" {
@@ -184,6 +192,7 @@ Model * Msg => Model {
                     * Model.Sound
                     * Model.Tabbed
                     * Model.Typed
+                    * Model.Worn
                 )
         }
         * "Over" {
@@ -197,6 +206,7 @@ Model * Msg => Model {
                     * Model.Sound
                     * Model.Tabbed
                     * Model.Typed
+                    * Model.Worn
                 )
         }
         * "Show" {
@@ -210,6 +220,7 @@ Model * Msg => Model {
                     * Model.Sound
                     * Model.Tabbed
                     * Model.Typed
+                    * Model.Worn
                 )
         }
         * "Soun" {
@@ -223,6 +234,7 @@ Model * Msg => Model {
                     * Model.Shown
                     * Model.Tabbed
                     * Model.Typed
+                    * Model.Worn
                 )
         }
         * "Tabs" {
@@ -236,6 +248,7 @@ Model * Msg => Model {
                     * Model.Shown
                     * Model.Sound
                     * Model.Typed
+                    * Model.Worn
                 )
         }
         * "Type" {
@@ -249,6 +262,21 @@ Model * Msg => Model {
                     * Model.Shown
                     * Model.Sound
                     * Model.Tabbed
+                    * Model.Worn
+                )
+        }
+        * "Wear" {
+            Msg
+                -> Substring(From(6) * Msg -> Length -> To)
+                -> Worn
+                -> Model(
+                    Model.Chosen
+                    * Model.Level
+                    * Overlay("none")
+                    * Model.Shown
+                    * Model.Sound
+                    * Model.Tabbed
+                    * Model.Typed
                 )
         }
         * Prefix { Model }
@@ -266,6 +294,13 @@ Label * Shown * Target => NavRow {
     Shown -> Eq(Target) -> (
         * False { Msg(`Show:{Target}`) -> NavItem(Label) }
         * True { Label -> NavCurrent }
+    )
+}
+
+Label * Target * Worn => Outfit {
+    Worn -> Eq(Target) -> (
+        * False { Msg(`Wear:{Target}`) -> Chip(Label) }
+        * True { Msg("Noop") -> ChipOn(Label) }
     )
 }
 
@@ -569,6 +604,45 @@ Model => Pane {
                 Shortcut("Ctrl")
             } {Shortcut("K")}.</p>{
                 Scroll("<p>A <code>Scroll</code> keeps long content in a box.</p><p>Line two.</p><p>Line three.</p><p>Line four.</p><p>Line five.</p><p>Line six.</p><p>Line seven.</p><p>Line eight.</p>")
+            }`)
+        }
+        * "themes" {
+            Canvas(`<h2>Themes and colours</h2><p><code>Theme()</code> is clay. <code>Skin("ocean")</code> after it changes the accent, its tint and the neutrals; it follows light and dark.</p>{
+                Chips(`{Model.Worn -> Outfit(Label("Clay") * Target("clay"))}{
+                    Model.Worn -> Outfit(Label("Zinc") * Target("zinc"))
+                }{Model.Worn -> Outfit(Label("Ocean") * Target("ocean"))}{
+                    Model.Worn -> Outfit(Label("Forest") * Target("forest"))
+                }{Model.Worn -> Outfit(Label("Violet") * Target("violet"))}{
+                    Model.Worn -> Outfit(Label("Rose") * Target("rose"))
+                }{Model.Worn -> Outfit(Label("Amber") * Target("amber"))}`)
+            }{
+                Row(`{Msg("Noop") -> Primary("Primary")}{Msg("Noop") -> Secondary("Secondary")}{
+                    Badge("3")
+                }{PillRunning("running")}{PillDone("done")}{PillFailed("failed")}{
+                    Address("#") -> Anchor("A link")
+                }`)
+            }{
+                Caption("Palette")
+                    -> Section(
+                        Row(`{Caption("red") -> Hued(Hue("red"))}{
+                            Caption("orange") -> Hued(Hue("orange"))
+                        }{Caption("yellow") -> Hued(Hue("yellow"))}{
+                            Caption("green") -> Hued(Hue("green"))
+                        }{Caption("teal") -> Hued(Hue("teal"))}{
+                            Caption("blue") -> Hued(Hue("blue"))
+                        }{Caption("purple") -> Hued(Hue("purple"))}{
+                            Caption("pink") -> Hued(Hue("pink"))
+                        }`)
+                    )
+            }{
+                Caption("Swatches")
+                    -> Section(
+                        Row(`<span>{Swatch("red")}red</span><span>{Swatch("orange")}orange</span><span>{
+                            Swatch("yellow")
+                        }yellow</span><span>{Swatch("green")}green</span><span>{Swatch("teal")}teal</span><span>{
+                            Swatch("blue")
+                        }blue</span><span>{Swatch("purple")}purple</span><span>{Swatch("pink")}pink</span>`)
+                    )
             }`)
         }
         * String {
