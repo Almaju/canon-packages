@@ -42,7 +42,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Primary`, `Secondary`, `Ghost`, `Danger` | `Msg` and a label, or a label alone | a button, in four weights; with no `Msg` it is disabled (put a `Spinner` in its label while a request runs) |
 | `Tile`, `Fold` | `Caption` and content (a `Tile` may take `Actions`, or an `Address` that the whole card opens) | a card under its caption, its actions beside it; content folded under it |
 | `Avatar`, `Rule` | content, or `Address * Caption`; nothing | initials in a circle, or a photo named by its caption; a line between two parts |
-| `Icon` | a name: `alert`, `arrow-left`, `arrow-right`, `bell`, `calendar`, `chart`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clock`, `close`, `copy`, `download`, `edit`, `external`, `file`, `filter`, `folder`, `home`, `info`, `link`, `lock`, `mail`, `menu`, `moon`, `more`, `plus`, `refresh`, `search`, `send`, `settings`, `star`, `sun`, `trash`, `user` | a line icon in the colour of the text (`Icon("search")`), nothing for another name |
+| `Icon` | a name: `alert`, `arrow-left`, `arrow-right`, `bell`, `calendar`, `chart`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clock`, `close`, `copy`, `download`, `edit`, `external`, `file`, `filter`, `folder`, `home`, `info`, `link`, `lock`, `mail`, `menu`, `moon`, `more`, `pause`, `plus`, `refresh`, `search`, `send`, `settings`, `star`, `sun`, `trash`, `user` | a line icon in the colour of the text (`Icon("search")`), nothing for another name |
 | `ButtonGroup`, `IconButton`, `Toggle`, `ToggleOn` | content; `Caption * Msg` and content; `Msg` and a label | buttons joined in one bar; a square button named by its caption; a button that stays pressed |
 | `Form`, `Fill`, `Memo`, `Submit` | `Address` and content; `Caption * Named * Typed`; the same; a label, or `Named * Typed` and a label | a form that posts its named fields to an address as `text/plain` (`name=value` per line), for a page a server renders: a line, several lines, the button that sends, and a button that sends its own value |
 | `Anchor`, `Shortcut` | `Address` and content; content | a link in the text; a key to press |
@@ -100,8 +100,10 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Toast` | content | a short notice at the top of the page, gone after four seconds |
 
 Given an `Address` in place of a `Msg`, `NavItem`, `MenuItem`, `BottomItem`, `Crumb`,
-`Chip`, `Primary`, `Secondary`, `Ghost` and `Danger` are links with the
-same look: `Address("/inbox") -> NavItem("Inbox")`.
+`Chip`, `IconButton`, `Primary`, `Secondary`, `Ghost` and `Danger` are links with the
+same look: `Address("/inbox") -> NavItem("Inbox")`. `Sheet` and `Dialog`
+given an `Address` close by going there, from their × or the shade around them,
+so a page served at its own address can show one.
 
 Classes are `kit-*`. Override the `--kit-*` custom properties in a
 `<style>` after `Theme()` to change the colours. The text takes the
