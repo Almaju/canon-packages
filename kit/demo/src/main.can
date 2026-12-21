@@ -261,7 +261,7 @@ Model => Html {
             }{Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))}`)
         }{
             Main(`{
-                AppBar(`kit{Caption("0.13.2") -> Tag(Hue(""))}{Spacer()}{
+                AppBar(`kit{Caption("0.13.3") -> Tag(Hue(""))}{Spacer()}{
                     Caption("Search") -> IconButton(Msg("Over:search") * `{Icon("search")}`)
                 }{Model.Scheme -> Flip}{Model.Sound -> Mute}`)
             }{Model -> Pane}{
