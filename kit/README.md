@@ -27,7 +27,7 @@ tags, `kit` gives components with their look; the
 [`chat`](https://almaju.github.io/canon-packages/chat/) package builds
 on the same colours.
 
-Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/demo/). Each example there shows its code, taken from `src/kit_test.can`: a test is both an example and its proof.
+Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/demo/). It also holds showcases, whole apps (a shop, finance, mail, a dashboard) made of kit. Each example there shows its code, taken from `src/kit_test.can`: a test is both an example and its proof.
 
 | Component | Built from | What it is |
 |---|---|---|

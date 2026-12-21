@@ -49,6 +49,8 @@ Thumb = Html
 
 Volume = Html
 
+Wardrobe = Html
+
 Worn = String
 
 Chosen * Label * Target => Choice {
@@ -192,6 +194,24 @@ Overlay => Floating {
                     }{
                         Caption("Diagrams")
                             -> MenuItem(Msg("Show:diagrams") * Summary("Flowchart, Sequence"))
+                    }{
+                        Caption("Shop")
+                            -> MenuItem(Msg("Show:shop") * Summary("A catalogue with its cart"))
+                    }{
+                        Caption("Finance")
+                            -> MenuItem(
+                                Msg("Show:finance")
+                                * Summary("Accounts, cash flow, budget")
+                            )
+                    }{
+                        Caption("Mail")
+                            -> MenuItem(Msg("Show:mail") * Summary("An inbox and a message"))
+                    }{
+                        Caption("Dashboard")
+                            -> MenuItem(
+                                Msg("Show:dashboard")
+                                * Summary("Metrics, a deploy, who is on call")
+                            )
                     }`
                 )
                 -> Html
@@ -236,7 +256,7 @@ Scheme => Forced {
 }
 
 Model => Html {
-    Html(`{Theme()}{Palette()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}.demo-preview{{max-height:24rem;padding:1rem;border-radius:.5rem;background:var(--kit-canvas);overflow:auto;transform:translateZ(0)}}.demo-preview:has(.kit-dialog,.kit-sheet,.kit-lightbox,.kit-toast,.kit-layout,.kit-sidebar){{height:18rem}}.demo-code{{margin:0;padding:.75rem 1rem;border-radius:.5rem;background:var(--kit-soft);overflow:auto;font:.8rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}}.demo-code code{{padding:0;background:none;font-size:1em}}h3{{margin:1.5rem 0 0;font-size:1.1rem}}.demo-sample{{display:flex;align-items:center;gap:.5rem;min-height:3.5rem;padding:.75rem;border-radius:.5rem;background:var(--kit-canvas)}}.demo-sample>*{{flex:1 1 auto}}.demo-sample>.kit-button,.demo-sample>.kit-swatch,.demo-sample>.kit-pill{{flex:none}}h2{{margin:0;font-size:1.75rem;letter-spacing:-.02em}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
+    Html(`{Theme()}{Palette()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}.demo-preview{{max-height:24rem;padding:1rem;border-radius:.5rem;background:var(--kit-canvas);overflow:auto;transform:translateZ(0)}}.demo-preview:has(.kit-dialog,.kit-sheet,.kit-lightbox,.kit-toast,.kit-layout,.kit-sidebar){{height:18rem}}.demo-code{{margin:0;padding:.75rem 1rem;border-radius:.5rem;background:var(--kit-soft);overflow:auto;font:.8rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}}.demo-code code{{padding:0;background:none;font-size:1em}}h3{{margin:1.5rem 0 0;font-size:1.1rem}}.demo-sample{{display:flex;align-items:center;gap:.5rem;min-height:3.5rem;padding:.75rem;border-radius:.5rem;background:var(--kit-canvas)}}.demo-sample>*{{flex:1 1 auto}}.demo-sample>.kit-button,.demo-sample>.kit-swatch,.demo-sample>.kit-pill{{flex:none}}.demo-app{{flex:1;display:flex;min-height:0;padding:.75rem}}.demo-app>.kit-layout{{flex:1;border-radius:.9rem;box-shadow:var(--kit-pop);overflow:hidden;transform:translateZ(0)}}.demo-app .kit-appbar .kit-input{{max-width:16rem}}.demo-app .kit-tile small{{color:var(--kit-muted)}}.demo-app h2{{margin:0 0 1rem}}.demo-app .kit-canvas>*+*{{margin-top:1rem}}.demo-app .demo-big{{display:block;color:var(--kit-fg);font-weight:600;font-size:1.5rem;letter-spacing:-.02em}}.demo-shot{{aspect-ratio:4/3;border-radius:.5rem;background:linear-gradient(135deg,color-mix(in srgb,var(--kit-hue) 45%,var(--kit-soft)),color-mix(in srgb,var(--kit-hue) 12%,var(--kit-soft)))}}.demo-center{{display:flex;justify-content:center;padding:.5rem}}.demo-split{{display:grid;grid-template-columns:minmax(15rem,1fr) 1.4fr;gap:1rem;align-items:start}}@media (max-width:720px){{.demo-split{{grid-template-columns:1fr}}}}h2{{margin:0;font-size:1.75rem;letter-spacing:-.02em}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
         Model.Scheme -> Forced
     }{
         Layout(`{
@@ -258,12 +278,18 @@ Model => Html {
                 Model.Shown -> NavRow(Label("Themes and colours") * Target("themes"))
             }{Caption("Developer tools") -> NavGroup}{
                 Model.Shown -> NavRow(Label("Code and files") * Target("code"))
-            }{Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))}`)
+            }{Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))}{
+                Caption("Showcases") -> NavGroup
+            }{Model.Shown -> NavRow(Label("Shop") * Target("shop"))}{
+                Model.Shown -> NavRow(Label("Finance") * Target("finance"))
+            }{Model.Shown -> NavRow(Label("Mail") * Target("mail"))}{
+                Model.Shown -> NavRow(Label("Dashboard") * Target("dashboard"))
+            }`)
         }{
             Main(`{
-                AppBar(`kit{Caption("0.13.2") -> Tag(Hue(""))}{Spacer()}{
+                AppBar(`kit{Caption("0.14.0") -> Tag(Hue(""))}{Spacer()}{
                     Caption("Search") -> IconButton(Msg("Over:search") * `{Icon("search")}`)
-                }{Model.Scheme -> Flip}{Model.Sound -> Mute}`)
+                }{Caption("Theme") -> Popover(Model.Worn -> Wardrobe)}{Model.Scheme -> Flip}`)
             }{Model -> Pane}{
                 BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
                     Model.Shown -> Thumb(Label("Forms") * Target("forms"))
@@ -529,6 +555,7 @@ Model => Pane {
                     )
             }{Examples("code")}`)
         }
+        * "dashboard" { Shown("dashboard") -> Showcase -> Html }
         * "data" {
             Canvas(`<h2>Data</h2>{
                 Grid(`{Caption("Revenue") -> Metric(Summary("+12% this month") * "$4,200")}{
@@ -656,6 +683,7 @@ Model => Pane {
                 }{Caption("Merged") -> Milestone(Summary("12:06"))}`)
             }{Examples("diagrams")}`)
         }
+        * "finance" { Shown("finance") -> Showcase -> Html }
         * "forms" {
             Canvas(`<h2>Forms</h2>{
                 Caption("Name")
@@ -856,6 +884,30 @@ Model => Pane {
                             }`
                         )
                 }`)
+            }<h3>Showcases</h3><p>Whole apps made of kit, to see how it holds together.</p>{
+                Grid(`{
+                    Caption("Shop")
+                        -> Tile(
+                            `<p>A catalogue with its cart.</p>{Msg("Show:shop") -> Ghost("Open")}`
+                        )
+                }{
+                    Caption("Finance")
+                        -> Tile(
+                            `<p>Accounts, cash flow, budget.</p>{
+                                Msg("Show:finance") -> Ghost("Open")
+                            }`
+                        )
+                }{
+                    Caption("Mail")
+                        -> Tile(`<p>An inbox and a message.</p>{Msg("Show:mail") -> Ghost("Open")}`)
+                }{
+                    Caption("Dashboard")
+                        -> Tile(
+                            `<p>Metrics, a deploy, who is on call.</p>{
+                                Msg("Show:dashboard") -> Ghost("Open")
+                            }`
+                        )
+                }`)
             }`)
         }
         * "layout" {
@@ -882,6 +934,7 @@ Model => Pane {
                 }{Caption("Status") -> Property(Summary("Running"))}`)
             }`)
         }
+        * "mail" { Shown("mail") -> Showcase -> Html }
         * "navigation" {
             Canvas(`<h2>Navigation</h2>{
                 MenuBar(`{
@@ -951,6 +1004,7 @@ Model => Pane {
                 }`)
             }{Examples("over")}`)
         }
+        * "shop" { Shown("shop") -> Showcase -> Html }
         * "states" {
             Canvas(`<h2>States</h2>{
                 Caption("Heads up")
@@ -988,13 +1042,7 @@ Model => Pane {
         }
         * "themes" {
             Canvas(`<h2>Themes and colours</h2><p><code>Theme()</code> is clay. <code>Skin("ocean")</code> after it changes the accent, its tint and the neutrals; it follows light and dark.</p>{
-                Chips(`{Model.Worn -> Outfit(Label("Clay") * Target("clay"))}{
-                    Model.Worn -> Outfit(Label("Zinc") * Target("zinc"))
-                }{Model.Worn -> Outfit(Label("Ocean") * Target("ocean"))}{
-                    Model.Worn -> Outfit(Label("Forest") * Target("forest"))
-                }{Model.Worn -> Outfit(Label("Violet") * Target("violet"))}{
-                    Model.Worn -> Outfit(Label("Rose") * Target("rose"))
-                }{Model.Worn -> Outfit(Label("Amber") * Target("amber"))}`)
+                Model.Worn -> Wardrobe
             }{
                 Row(`{Msg("Noop") -> Primary("Primary")}{Msg("Noop") -> Secondary("Secondary")}{
                     Badge("3")
@@ -1101,4 +1149,16 @@ Level => Volume {
         * Err<MalformedInt> { Msg("Levl:") -> Slider(Portion(40)) -> Html -> Volume }
         * Ok<Int> { Msg("Levl:") -> Slider(Int -> Portion) -> Html -> Volume }
     )
+}
+
+Worn => Wardrobe {
+    Chips(`{Worn -> Outfit(Label("Clay") * Target("clay"))}{
+        Worn -> Outfit(Label("Zinc") * Target("zinc"))
+    }{Worn -> Outfit(Label("Ocean") * Target("ocean"))}{
+        Worn -> Outfit(Label("Forest") * Target("forest"))
+    }{Worn -> Outfit(Label("Violet") * Target("violet"))}{
+        Worn -> Outfit(Label("Rose") * Target("rose"))
+    }{Worn -> Outfit(Label("Amber") * Target("amber"))}`)
+        -> Html
+        -> Wardrobe
 }
