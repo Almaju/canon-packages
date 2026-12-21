@@ -73,8 +73,9 @@ the brief, or the message
 
 `KIND` is `run` (launch a brief) or `message` (write to `SESSION`),
 `AGENT` is `claude` or `codex`, `ID` names this job and `RUN` the session
-on the host's side. A word the job does not use still holds its place,
-as `-`. The bridge handles `run codex`, `message codex` and
+on the host's side. For a `run`, `SESSION` is the GitHub repository to
+work on, `owner/name`: Codex picks the cloud environment that holds it.
+A word the job does not use still holds its place, as `-`. The bridge handles `run codex`, `message codex` and
 `message claude`, and reports with a `POST` whose body is plain text:
 
 | Request | Body | Meaning |
