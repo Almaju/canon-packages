@@ -39,6 +39,9 @@ for dir in */; do
             on && $0 == "}" { on = 0; next }
             on { sub(/^  /, ""); print }
         ' "$pkg/build/$pkg.wit" > "_site/$pkg/interface.wit"
+        # The component itself, for a host that downloads and runs it
+        # (Wassemble calls its functions through canon:sandbox).
+        [ "$pkg" = canon ] || cp "$pkg/build/$pkg.wasm" "_site/$pkg/$pkg.wasm"
         rm -rf "$pkg/build"
         # The site wraps each reference page in its own shell (site/src):
         # the pages it wraps, the modules its sidebar lists, and the
