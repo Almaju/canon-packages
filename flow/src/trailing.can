@@ -1,0 +1,29 @@
+Trailed = Html
+
+Trailing = Html
+
+EndX * EndY * Nodes * Source => Trailed {
+    Nodes -> Filter((Node) => Bool { Node.Id -> Eq(Source) }) -> First -> (
+        * None { Html("") }
+        * Some<Node> {
+            Html(`<path class="flow-loose" d="{
+                Node.Spot.X
+                    -> Sum(160)
+                    -> StartX
+                    -> Curve(Node.Spot.Y -> Sum(22) -> StartY * EndX * EndY)
+            }"/>`)
+        }
+    )
+}
+
+Nodes * Pending => Trailing {
+    Pending -> (
+        * None { Html("") }
+        * Some<Lead> {
+            Lead.Spot.X
+                -> EndX
+                -> Trailed(Lead.Spot.Y -> EndY * Nodes * Lead.Source)
+                -> Trailing
+        }
+    )
+}

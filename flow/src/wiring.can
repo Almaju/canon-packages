@@ -1,0 +1,22 @@
+Strung = Graph
+
+Wiring = String
+
+Wiring * Graph => Strung {
+    Separator(" ") -> Tail(Wiring) -> Coords -> Spot -> (
+        * Err<MalformedInt> { Graph }
+        * Ok<Spot> {
+            Graph.Edges
+                -> Graph(
+                    Graph.Nodes
+                    * Graph.Pan
+                    * Graph.Zoom
+                    * Separator(" ")
+                        -> Head(Wiring)
+                        -> Id
+                        -> Reeled(Graph.Nodes * Spot.X -> Sum(7) -> X * Spot.Y -> Sum(7) -> Y)
+                        -> Pending
+                )
+        }
+    )
+}

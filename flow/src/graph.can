@@ -52,12 +52,13 @@ Edit * Graph => Graph {
                 -> Edges
                 -> Graph(Graph.Nodes * Graph.Pan * Graph.Pending * Graph.Zoom)
         }
+        * "Drop" { Graph.Edges -> Graph(Graph.Nodes * Graph.Pan * Graph.Zoom * None() -> Pending) }
         * "In" {
             Graph.Pending -> (
                 * None { Graph }
-                * Some<Source> {
+                * Some<Lead> {
                     Graph.Edges
-                        -> Append(Source -> Edge(Separator(":") -> Tail(Edit) -> Target))
+                        -> Append(Lead.Source -> Edge(Separator(":") -> Tail(Edit) -> Target))
                         -> Edges
                         -> Graph(Graph.Nodes * Graph.Pan * Graph.Zoom * None() -> Pending)
                 }
@@ -72,8 +73,8 @@ Edit * Graph => Graph {
                     * Graph.Zoom
                     * Separator(":")
                         -> Tail(Edit)
-                        -> Source
-                        -> Some
+                        -> Id
+                        -> Reeled(Graph.Nodes * X(160) * Y(22))
                         -> Pending
                 )
         }
@@ -86,6 +87,7 @@ Edit * Graph => Graph {
                 }
             )
         }
+        * "Wiring" { Separator(":") -> Tail(Edit) -> Wiring -> Strung(Graph) }
         * "Zoom" {
             Separator(":") -> Tail(Edit) -> Eq("in") -> (
                 * False {
