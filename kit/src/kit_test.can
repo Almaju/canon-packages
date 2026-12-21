@@ -139,11 +139,23 @@ Unit => BreadcrumbsEndOnTheCurrentPlace {
         -> TestResult
 }
 
+ButtonAndFieldShareOneHeight = TestResult
+
+Unit => ButtonAndFieldShareOneHeight {
+    Theme()
+        -> Contains("padding:.375rem .875rem;border:0;border-radius:.5rem")
+        -> And(
+            Theme()
+                -> Contains("padding:.3125rem .625rem;border:1px solid var(--kit-line);border-radius:.5rem")
+        )
+        -> TestResult
+}
+
 ButtonGroupCastsOneShadow = TestResult
 
 Unit => ButtonGroupCastsOneShadow {
     Theme()
-        -> Contains(".kit-group{display:inline-flex;border-radius:.6rem;box-shadow:var(--kit-shadow)}:root .kit-group>.kit-button{border-radius:0;box-shadow:none}")
+        -> Contains(".kit-group{display:inline-flex;border-radius:.5rem;box-shadow:var(--kit-shadow)}:root .kit-group>.kit-button{border-radius:0;box-shadow:none}")
         -> TestResult
 }
 
@@ -159,7 +171,7 @@ ButtonHasNoEdgeInsideItsShadow = TestResult
 
 Unit => ButtonHasNoEdgeInsideItsShadow {
     Theme()
-        -> Contains("border:0;border-radius:.6rem;background:var(--kit-bg)")
+        -> Contains("border:0;border-radius:.5rem;background:var(--kit-bg)")
         -> And(Theme() -> Contains("inset 0 1px 0") -> Not)
         -> TestResult
 }
@@ -568,7 +580,7 @@ IconButtonStaysSquare = TestResult
 
 Unit => IconButtonStaysSquare {
     Theme()
-        -> Contains(":root .kit-button-icon{width:2.1rem;height:2.1rem;padding:0}")
+        -> Contains(":root .kit-button-icon{width:2rem;height:2rem;padding:0}")
         -> TestResult
 }
 
