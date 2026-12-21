@@ -1,5 +1,5 @@
 Highlighted * Palette * Syntax <- highlight
-Address * AppBar * Brand * Breadcrumbs * Canvas * Caption * Chip * ChipOn * Chips * Crumb * CurrentCrumb * Ghost * Layout * Main * NavGroup * NavItem * Prose * Sidebar * Spacer * Tagged * Theme <- kit
+Address * AppBar * Brand * Breadcrumbs * Canvas * Caption * Chip * ChipOn * Chips * Crumb * CurrentCrumb * Ghost * Hue * Layout * Main * NavGroup * NavItem * Prose * Sidebar * Spacer * Tag * Theme <- kit
 Markdown <- markdown
 
 Api = Bool
@@ -78,7 +78,7 @@ Package * Root => Bar {
                 -> Crumb(Package.Name)
         }`)
             -> Breadcrumbs
-    }{Package.Name -> Version(Package.Tags) -> Tagged}{Spacer()}{Links()}`)
+    }{Package.Name -> Version(Package.Tags) -> Caption -> Tag(Hue(""))}{Spacer()}{Links()}`)
 }
 
 Package => Body {
@@ -380,7 +380,8 @@ Package => Page {
             * Html(`<div class="title"><h1>{Package.Name}</h1>{
                 Package.Name
                     -> Version(Package.Tags)
-                    -> Tagged
+                    -> Caption
+                    -> Tag(Hue(""))
             }</div><p class="lead">{Package.Readme -> Description -> Escaped}</p><div class="get">{
                 Package -> Tab
             }<div class="install" data-pane="canon"><code>canon add https://github.com/Almaju/canon-packages//{Package.Name}@v{

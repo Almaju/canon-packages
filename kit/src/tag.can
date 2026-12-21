@@ -1,0 +1,5 @@
+Tag = Html
+
+Caption * Hue => Tag {
+    Html(`<span class="kit-tag kit-hue-{Hue -> Escaped}">{Caption -> Escaped}</span>`)
+}

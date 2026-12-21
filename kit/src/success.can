@@ -1,5 +1,0 @@
-Success = Html
-
-String => Success {
-    Html(`<div class="kit-banner kit-success">{String}</div>`)
-}

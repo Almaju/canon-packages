@@ -1,0 +1,7 @@
+Check = Html
+
+Caption * Hue * Summary => Check {
+    Html(`<li class="kit-check kit-hue-{Hue -> Escaped}">{Caption -> Escaped}<pre>{
+        Summary -> Escaped
+    }</pre></li>`)
+}
