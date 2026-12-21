@@ -5,5 +5,5 @@ Label * Name * String => Choice {
 }
 
 Msg * String => Choice {
-    Html(`<button class="chat-choice" data-msg="{Msg}"><span>{String}</span></button>`)
+    Html(`<button class="chat-choice" data-msg="{Msg -> Escaped}"><span>{String}</span></button>`)
 }

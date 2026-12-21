@@ -5,5 +5,5 @@ Address * String => NavItem {
 }
 
 Msg * String => NavItem {
-    Html(`<button class="kit-nav-item" data-msg="{Msg}">{String}</button>`)
+    Html(`<button class="kit-nav-item" data-msg="{Msg -> Escaped}">{String}</button>`)
 }

@@ -5,5 +5,5 @@ Address * String => Chip {
 }
 
 Msg * String => Chip {
-    Html(`<button class="kit-chip" data-msg="{Msg}">{String}</button>`)
+    Html(`<button class="kit-chip" data-msg="{Msg -> Escaped}">{String}</button>`)
 }

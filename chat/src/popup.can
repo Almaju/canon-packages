@@ -1,5 +1,7 @@
 Popup = Html
 
 Msg * String * Title => Popup {
-    Html(`<div class="chat-shell chat-popup"><div class="chat-panel-head"><b>{Title -> Escaped}</b><button class="chat-action" data-msg="{Msg}">&#215;</button></div>{String}</div>`)
+    Html(`<div class="chat-shell chat-popup"><div class="chat-panel-head"><b>{Title -> Escaped}</b><button class="chat-action" data-msg="{
+        Msg -> Escaped
+    }">&#215;</button></div>{String}</div>`)
 }

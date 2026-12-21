@@ -26,11 +26,21 @@ jobs:
         run: .github/script.sh && git diff --exit-code
       - name: Every package passes its tests and README examples
         run: .github/check.sh
+
+  # Beside `check`, not after it: the two share nothing.
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the latest nightly canon
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/almaju/canon/main/install.sh | CANON_CHANNEL=nightly sh
+          echo "$HOME/.canon/bin" >> "$GITHUB_PATH"
       - name: The package index builds
         run: site/build.sh
 
   tag:
-    needs: check
+    needs: [check, index]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -52,8 +62,8 @@ jobs:
           done
 
   publish:
-    needs: [check, tag]
-    if: always() && needs.check.result == 'success' && needs.tag.result != 'failure' && github.event_name != 'pull_request'
+    needs: [check, index, tag]
+    if: always() && needs.check.result == 'success' && needs.index.result == 'success' && needs.tag.result != 'failure' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -80,8 +90,8 @@ jobs:
         run: .github/publish.sh
 
   site:
-    needs: [check, tag]
-    if: always() && needs.check.result == 'success' && needs.tag.result != 'failure' && github.event_name != 'pull_request'
+    needs: [check, index, tag]
+    if: always() && needs.check.result == 'success' && needs.index.result == 'success' && needs.tag.result != 'failure' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write

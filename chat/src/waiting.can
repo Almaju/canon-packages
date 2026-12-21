@@ -3,5 +3,5 @@ Waiting = Html
 Hint * Msg => Waiting {
     Html(`<form class="chat-composer"><input id="chat-waiting" autocomplete="off" placeholder="{
         Hint -> Escaped
-    }"><button class="chat-send chat-stop" type="button" data-msg="{Msg}"></button></form>`)
+    }"><button class="chat-send chat-stop" type="button" data-msg="{Msg -> Escaped}"></button></form>`)
 }

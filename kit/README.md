@@ -104,7 +104,9 @@ Given an `Address` in place of a `Msg`, `NavItem`, `NavCurrent` (still a way bac
 `Chip`, `IconButton`, `Primary`, `Secondary`, `Ghost` and `Danger` are links with the
 same look: `Address("/inbox") -> NavItem("Inbox")`. `Sheet` and `Dialog`
 given an `Address` close by going there, from their × or the shade around them,
-so a page served at its own address can show one.
+so a page served at its own address can show one. Given a `Msg`, `Dialog`,
+`Sheet`, `BottomSheet` and `Commands` send it from their × and from a click on
+the shade around them.
 
 Classes are `kit-*`. Override the `--kit-*` custom properties in a
 `<style>` after `Theme()` to change the colours. The text takes the
