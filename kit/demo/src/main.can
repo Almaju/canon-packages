@@ -1,4 +1,4 @@
-Accordion * Actor * Address * Affixed * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Callout * Canvas * Caption * Carousel * Cell * Check * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * Hue * IconButton * Invalid * ItemList * Labelled * Layout * Least * Lightbox * ListItem * Main * Menu * MenuBar * MenuItem * Meter * Metric * Milestone * More * Most * NavCurrent * NavGroup * NavItem * NumberBox * PageCurrent * PageLink * Pages * Pick * Picked * Picker * Pill * Popover * Portion * Presence * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Rating * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Skin * Slide * Slider * Spacer * Sparkline * Spinner * Stack * StackTrace * Step * StepActive * StepDone * StepPending * Stepper * Steps * Suggest * Summary * Swatch * Switch * SwitchOn * Tab * Tabs * Tag * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Trend * Typed * Vacant <- kit
+Accordion * Actor * Address * Affixed * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Callout * Canvas * Caption * Carousel * Cell * Chart * Check * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * Hue * Icon * IconButton * Invalid * ItemList * Labelled * Layout * Least * Lightbox * ListItem * Main * Menu * MenuBar * MenuItem * Meter * Metric * Milestone * More * Most * NavCurrent * NavGroup * NavItem * NumberBox * PageCurrent * PageLink * Pages * Pick * Picked * Picker * Pill * Popover * Portion * Presence * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Rating * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Skin * Slide * Slider * Spacer * Sparkline * Spinner * Stack * StackTrace * Step * StepActive * StepDone * StepPending * Stepper * Steps * Suggest * Summary * Swatch * Switch * SwitchOn * Tab * Tabs * Tag * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Trend * Typed * Vacant <- kit
 
 Choice = Html
 
@@ -143,7 +143,7 @@ Model => Html {
                 Model.Shown -> NavRow(Label("Code and files") * Target("code"))
             }{Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))}`)
         }{
-            Main(`{AppBar(`kit{Caption("0.11.0") -> Tag(Hue(""))}{Spacer()}{Model.Sound -> Mute}`)}{
+            Main(`{AppBar(`kit{Caption("0.12.0") -> Tag(Hue(""))}{Spacer()}{Model.Sound -> Mute}`)}{
                 Model -> Pane
             }{
                 BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
@@ -315,10 +315,14 @@ Model => Pane {
                 Caption("A Tile")
                     -> Tile(
                         `<p>A card under its caption, here with an <code>Avatar</code>, a <code>Rule</code> and <code>Property</code> rows.</p>{
-                            Row(`{Avatar("AL")}{Avatar("CC")}`)
+                            Row(`{Avatar("AL")}{Avatar("CC")}{
+                                Address("dawn.svg") -> Avatar(Caption("Dawn"))
+                            }`)
                         }{Rule()}{Caption("Status") -> Property(Summary("Running"))}{
                             Caption("Model") -> Property(Summary("Smart"))
-                        }{Caption("Used") -> Meter(Portion(62))}{Portion(40) -> Progress}`
+                        }{Caption("Used") -> Meter(Portion(62))}{Portion(40) -> Progress}{
+                            Footer(`{Msg("Noop") -> Ghost("Cancel")}{Msg("Noop") -> Primary("Save")}`)
+                        }`
                     )
             }{Caption("A Fold: press to open") -> Fold("<p>Content folded under its caption.</p>")}{
                 Accordion(`{
@@ -406,6 +410,9 @@ Model => Pane {
                             }`
                         )
                 }`)
+            }{
+                Caption("Visits this month")
+                    -> Chart(List(20 * 26 * 24 * 38 * 35 * 52 * 48 * 61 * 58 * 72 * 69 * 80))
             }{
                 DataTable(`{
                     HeadRow(`{HeadCell("Project")}{HeadCell("State")}{HeadCell("Owner")}{
@@ -769,11 +776,25 @@ Model => Pane {
                     ButtonGroup(`{Msg("Noop") -> ToggleOn("<b>B</b>")}{
                         Msg("Noop") -> Toggle("<i>I</i>")
                     }{Msg("Noop") -> Toggle("<u>U</u>")}`)
-                }{Caption("Add") -> IconButton(Msg("Noop") * "+")}`)
+                }{Caption("Add") -> IconButton(Msg("Noop") * `{Icon("plus")}`)}`)
             }{
                 Row(`{Msg("Noop") -> Primary("Primary")}{Msg("Noop") -> Secondary("Secondary")}{
                     Msg("Noop") -> Ghost("Ghost")
                 }{Msg("Noop") -> Danger("Danger")}`)
+            }{
+                Row(`{Icon("alert")}{Icon("arrow-left")}{Icon("arrow-right")}{Icon("bell")}{
+                    Icon("calendar")
+                }{Icon("check")}{Icon("chevron-down")}{Icon("chevron-left")}{Icon("chevron-right")}{
+                    Icon("chevron-up")
+                }{Icon("clock")}{Icon("close")}{Icon("copy")}{Icon("download")}{Icon("edit")}{
+                    Icon("external")
+                }{Icon("file")}{Icon("filter")}{Icon("folder")}{Icon("home")}{Icon("info")}{
+                    Icon("link")
+                }{Icon("lock")}{Icon("mail")}{Icon("menu")}{Icon("moon")}{Icon("more")}{
+                    Icon("plus")
+                }{Icon("refresh")}{Icon("search")}{Icon("send")}{Icon("settings")}{Icon("star")}{
+                    Icon("sun")
+                }{Icon("trash")}{Icon("user")}<span>An <code>Icon</code> by name: <code>Icon("search")</code>.</span>`)
             }{
                 Row(`{Primary("Disabled")}{Secondary(`{Spinner()} Saving`)}<span>A button with no message is disabled; a Spinner in it says it is busy.</span>`)
             }{

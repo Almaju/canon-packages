@@ -1,5 +1,9 @@
 Avatar = Html
 
+Address * Caption => Avatar {
+    Html(`<span class="kit-avatar"><img src="{Address -> Escaped}" alt="{Caption -> Escaped}" loading="lazy"></span>`)
+}
+
 String => Avatar {
     Html(`<span class="kit-avatar">{String}</span>`)
 }
