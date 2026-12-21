@@ -115,7 +115,7 @@ so a page can show the code beside its prose. A document without one
 gives empty `Code` and `Info`, and itself as `Rest`.
 
 ```canon,run
-Language * Markdown * Excerpt <- markdown
+Excerpt * Language * Markdown <- markdown
 
 Unit => Program {
     Markdown("A step.\n\n```canon\nUnit => Program {\n}\n```\n")
