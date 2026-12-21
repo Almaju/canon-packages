@@ -190,6 +190,14 @@ Unit => CalloutCarriesATitleAndATone {
         -> TestResult
 }
 
+CalloutIsRingedNotStriped = TestResult
+
+Unit => CalloutIsRingedNotStriped {
+    Theme()
+        -> Contains("box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kit-hue,var(--kit-muted)) 22%,transparent);font-size:.9rem}")
+        -> TestResult
+}
+
 CarouselSnapsFromSlideToSlide = TestResult
 
 Unit => CarouselSnapsFromSlideToSlide {
@@ -721,7 +729,7 @@ MoreHidesActionsBehindDots = TestResult
 Unit => MoreHidesActionsBehindDots {
     Caption("More")
         -> More("")
-        -> Eq("<details class=\"kit-more\"><summary title=\"More\">&#8943;</summary><div class=\"kit-menu\"></div></details>")
+        -> Eq("<details class=\"kit-more\" name=\"kit-over\"><summary title=\"More\">&#8943;</summary><div class=\"kit-menu\"></div></details>")
         -> TestResult
 }
 
@@ -868,7 +876,7 @@ PopoverOpensUnderItsButton = TestResult
 Unit => PopoverOpensUnderItsButton {
     Caption("Filters")
         -> Popover("")
-        -> Eq("<details class=\"kit-popover\"><summary class=\"kit-button\">Filters</summary><div class=\"kit-popover-body\"></div></details>")
+        -> Eq("<details class=\"kit-popover\" name=\"kit-over\"><summary class=\"kit-button\">Filters</summary><div class=\"kit-popover-body\"></div></details>")
         -> TestResult
 }
 
@@ -878,6 +886,14 @@ Unit => PresenceDotsAnAvatar {
     Avatar("AL")
         -> Presence(Hue("green"))
         -> Eq("<span class=\"kit-presence kit-hue-green\"><span class=\"kit-avatar\">AL</span><i></i></span>")
+        -> TestResult
+}
+
+PrimaryCastsAShadowOfItsColour = TestResult
+
+Unit => PrimaryCastsAShadowOfItsColour {
+    Theme()
+        -> Contains(":root .kit-button-primary{background:var(--kit-accent);color:var(--kit-on-accent);box-shadow:0 1px 2px rgba(0,0,0,.18),0 4px 12px -3px color-mix(in srgb,var(--kit-accent) 60%,transparent)}")
         -> TestResult
 }
 
