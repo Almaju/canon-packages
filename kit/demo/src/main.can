@@ -779,7 +779,7 @@ Model => Pane {
                             `<div class="demo-sample">{Msg("Noop") -> Primary("Primary")}{
                                 Msg("Noop") -> Secondary("Secondary")
                             }</div><p>Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon</p>{
-                                Msg("Nav:buttons") -> Ghost("Open")
+                                Footer(`{Msg("Nav:buttons") -> Ghost(`Open{Icon("arrow-right")}`)}`)
                             }`
                         )
                 }{
@@ -788,14 +788,14 @@ Model => Pane {
                             `<div class="demo-sample">{
                                 Caption("Name") -> TextBox(Msg("Noop") * Typed(""))
                             }</div><p>TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid</p>{
-                                Msg("Nav:forms") -> Ghost("Open")
+                                Footer(`{Msg("Nav:forms") -> Ghost(`Open{Icon("arrow-right")}`)}`)
                             }`
                         )
                 }{
                     Caption("Text")
                         -> Tile(
                             `<div class="demo-sample"><p>Plain tags given the look of the kit.</p></div><p>Prose, Anchor, Shortcut</p>{
-                                Msg("Nav:text") -> Ghost("Open")
+                                Footer(`{Msg("Nav:text") -> Ghost(`Open{Icon("arrow-right")}`)}`)
                             }`
                         )
                 }{
@@ -804,7 +804,7 @@ Model => Pane {
                             `<div class="demo-sample">{
                                 Avatars(`{Avatar("AL")}{Avatar("GH")}{Avatar("LT")}`)
                             }</div><p>Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar</p>{
-                                Msg("Nav:cards") -> Ghost("Open")
+                                Footer(`{Msg("Nav:cards") -> Ghost(`Open{Icon("arrow-right")}`)}`)
                             }`
                         )
                 }{
@@ -813,7 +813,7 @@ Model => Pane {
                             `<div class="demo-sample">{
                                 List(12 * 30 * 24 * 48 * 40 * 70 * 64) -> Sparkline
                             }</div><p>Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars</p>{
-                                Msg("Nav:data") -> Ghost("Open")
+                                Footer(`{Msg("Nav:data") -> Ghost(`Open{Icon("arrow-right")}`)}`)
                             }`
                         )
                 }{
@@ -822,7 +822,7 @@ Model => Pane {
                             `<div class="demo-sample">{Caption("Running") -> Pill(Hue("blue"))}{
                                 Caption("Done") -> Pill(Hue("green"))
                             }</div><p>Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant</p>{
-                                Msg("Nav:states") -> Ghost("Open")
+                                Footer(`{Msg("Nav:states") -> Ghost(`Open{Icon("arrow-right")}`)}`)
                             }`
                         )
                 }{
@@ -831,7 +831,7 @@ Model => Pane {
                             `<div class="demo-sample">{
                                 Caption("Filters") -> Popover("<p>Open only.</p>")
                             }</div><p>Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast</p>{
-                                Msg("Nav:over") -> Ghost("Open")
+                                Footer(`{Msg("Nav:over") -> Ghost(`Open{Icon("arrow-right")}`)}`)
                             }`
                         )
                 }{
@@ -842,14 +842,16 @@ Model => Pane {
                                     CurrentCrumb("Canon")
                                 }`)
                             }</div><p>MenuBar, Stepper, Breadcrumbs, Tabs, Chips, NavItem, BottomBar, Timeline</p>{
-                                Msg("Nav:navigation") -> Ghost("Open")
+                                Footer(`{
+                                    Msg("Nav:navigation") -> Ghost(`Open{Icon("arrow-right")}`)
+                                }`)
                             }`
                         )
                 }{
                     Caption("Layout")
                         -> Tile(
                             `<div class="demo-sample"><p>The page you are reading is a Layout.</p></div><p>Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer</p>{
-                                Msg("Nav:layout") -> Ghost("Open")
+                                Footer(`{Msg("Nav:layout") -> Ghost(`Open{Icon("arrow-right")}`)}`)
                             }`
                         )
                 }{
@@ -858,7 +860,7 @@ Model => Pane {
                             `<div class="demo-sample">{Swatch("red")}{Swatch("green")}{
                                 Swatch("blue")
                             }{Swatch("purple")}</div><p>Theme, Skin, Hue, Swatch</p>{
-                                Msg("Nav:themes") -> Ghost("Open")
+                                Footer(`{Msg("Nav:themes") -> Ghost(`Open{Icon("arrow-right")}`)}`)
                             }`
                         )
                 }{
@@ -870,14 +872,14 @@ Model => Pane {
                                         `{Caption("adds") -> Check(Hue("green") * Summary(""))}`
                                     )
                             }</div><p>Terminal, Checks, StackTrace, FileTree, Diff</p>{
-                                Msg("Nav:code") -> Ghost("Open")
+                                Footer(`{Msg("Nav:code") -> Ghost(`Open{Icon("arrow-right")}`)}`)
                             }`
                         )
                 }{
                     Caption("Diagrams")
                         -> Tile(
                             `<div class="demo-sample">{FlowDecision("Green?")}</div><p>Flowchart, Sequence</p>{
-                                Msg("Nav:diagrams") -> Ghost("Open")
+                                Footer(`{Msg("Nav:diagrams") -> Ghost(`Open{Icon("arrow-right")}`)}`)
                             }`
                         )
                 }`)
@@ -885,23 +887,29 @@ Model => Pane {
                 Grid(`{
                     Caption("Shop")
                         -> Tile(
-                            `<p>A catalogue with its cart.</p>{Msg("Nav:shop") -> Ghost("Open")}`
+                            `<p>A catalogue with its cart.</p>{
+                                Footer(`{Msg("Nav:shop") -> Ghost(`Open{Icon("arrow-right")}`)}`)
+                            }`
                         )
                 }{
                     Caption("Finance")
                         -> Tile(
                             `<p>Accounts, cash flow, budget.</p>{
-                                Msg("Nav:finance") -> Ghost("Open")
+                                Footer(`{Msg("Nav:finance") -> Ghost(`Open{Icon("arrow-right")}`)}`)
                             }`
                         )
                 }{
                     Caption("Mail")
-                        -> Tile(`<p>An inbox and a message.</p>{Msg("Nav:mail") -> Ghost("Open")}`)
+                        -> Tile(
+                            `<p>An inbox and a message.</p>{
+                                Footer(`{Msg("Nav:mail") -> Ghost(`Open{Icon("arrow-right")}`)}`)
+                            }`
+                        )
                 }{
                     Caption("Dashboard")
                         -> Tile(
                             `<p>Metrics, a deploy, who is on call.</p>{
-                                Msg("Nav:dashboard") -> Ghost("Open")
+                                Footer(`{Msg("Nav:dashboard") -> Ghost(`Open{Icon("arrow-right")}`)}`)
                             }`
                         )
                 }`)

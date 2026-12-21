@@ -1450,6 +1450,14 @@ Unit => TileEndsOnAFooterForItsActions {
         -> TestResult
 }
 
+TileFooterSitsAtTheBottom = TestResult
+
+Unit => TileFooterSitsAtTheBottom {
+    Theme()
+        -> Contains(".kit-tile>.kit-footer{display:flex;justify-content:flex-end;gap:.5rem;margin:auto -1rem -1rem;")
+        -> TestResult
+}
+
 TileIsACardUnderItsCaption = TestResult
 
 Unit => TileIsACardUnderItsCaption {
