@@ -84,3 +84,10 @@ as `-`. The bridge handles `run codex`, `message codex` and
 | `/failed/ID` | the end of the error output | the launch failed |
 | `/sent/ID` | empty | the message was delivered |
 | `/unsent/ID` | the error output | the message was not delivered |
+| `/quota/AGENT` | a whole number, 0 to 100 | how much of its subscription `AGENT` has used: the fuller of its five-hour and weekly windows |
+
+The bridge reports each provider's quota every ten minutes, read with
+its own sign-in: Claude's from the usage the command line's account
+shows, Codex's from `codex app-server`. A host can send its next
+session to the provider with more left. A provider it cannot read is
+not reported.
