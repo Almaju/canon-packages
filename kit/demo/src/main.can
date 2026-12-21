@@ -134,82 +134,79 @@ Overlay => Floating {
                     * `{
                         Caption("Buttons")
                             -> MenuItem(
-                                Msg("Show:buttons")
+                                Msg("Nav:buttons")
                                 * Summary("Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon")
                             )
                     }{
                         Caption("Forms")
                             -> MenuItem(
-                                Msg("Show:forms")
+                                Msg("Nav:forms")
                                 * Summary("TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid")
                             )
                     }{
                         Caption("Text")
-                            -> MenuItem(Msg("Show:text") * Summary("Prose, Anchor, Shortcut"))
+                            -> MenuItem(Msg("Nav:text") * Summary("Prose, Anchor, Shortcut"))
                     }{
                         Caption("Cards and panels")
                             -> MenuItem(
-                                Msg("Show:cards")
+                                Msg("Nav:cards")
                                 * Summary("Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar")
                             )
                     }{
                         Caption("Data")
                             -> MenuItem(
-                                Msg("Show:data")
+                                Msg("Nav:data")
                                 * Summary("Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars")
                             )
                     }{
                         Caption("States")
                             -> MenuItem(
-                                Msg("Show:states")
+                                Msg("Nav:states")
                                 * Summary("Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant")
                             )
                     }{
                         Caption("Over the page")
                             -> MenuItem(
-                                Msg("Show:over")
+                                Msg("Nav:over")
                                 * Summary("Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast")
                             )
                     }{
                         Caption("Navigation")
                             -> MenuItem(
-                                Msg("Show:navigation")
+                                Msg("Nav:navigation")
                                 * Summary("MenuBar, Stepper, Breadcrumbs, Tabs, Chips, NavItem, BottomBar, Timeline")
                             )
                     }{
                         Caption("Layout")
                             -> MenuItem(
-                                Msg("Show:layout")
+                                Msg("Nav:layout")
                                 * Summary("Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer")
                             )
                     }{
                         Caption("Themes and colours")
-                            -> MenuItem(Msg("Show:themes") * Summary("Theme, Skin, Hue, Swatch"))
+                            -> MenuItem(Msg("Nav:themes") * Summary("Theme, Skin, Hue, Swatch"))
                     }{
                         Caption("Code and files")
                             -> MenuItem(
-                                Msg("Show:code")
+                                Msg("Nav:code")
                                 * Summary("Terminal, Checks, StackTrace, FileTree, Diff")
                             )
                     }{
                         Caption("Diagrams")
-                            -> MenuItem(Msg("Show:diagrams") * Summary("Flowchart, Sequence"))
+                            -> MenuItem(Msg("Nav:diagrams") * Summary("Flowchart, Sequence"))
                     }{
                         Caption("Shop")
-                            -> MenuItem(Msg("Show:shop") * Summary("A catalogue with its cart"))
+                            -> MenuItem(Msg("Nav:shop") * Summary("A catalogue with its cart"))
                     }{
                         Caption("Finance")
-                            -> MenuItem(
-                                Msg("Show:finance")
-                                * Summary("Accounts, cash flow, budget")
-                            )
+                            -> MenuItem(Msg("Nav:finance") * Summary("Accounts, cash flow, budget"))
                     }{
                         Caption("Mail")
-                            -> MenuItem(Msg("Show:mail") * Summary("An inbox and a message"))
+                            -> MenuItem(Msg("Nav:mail") * Summary("An inbox and a message"))
                     }{
                         Caption("Dashboard")
                             -> MenuItem(
-                                Msg("Show:dashboard")
+                                Msg("Nav:dashboard")
                                 * Summary("Metrics, a deploy, who is on call")
                             )
                     }`
@@ -256,7 +253,7 @@ Scheme => Forced {
 }
 
 Model => Html {
-    Html(`{Theme()}{Palette()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}.demo-preview{{max-height:24rem;padding:1rem;border-radius:.5rem;background:var(--kit-canvas);overflow:auto;transform:translateZ(0)}}.demo-preview:has(.kit-dialog,.kit-sheet,.kit-lightbox,.kit-toast,.kit-layout,.kit-sidebar){{height:18rem}}.demo-code{{margin:0;padding:.75rem 1rem;border-radius:.5rem;background:var(--kit-soft);overflow:auto;font:.8rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}}.demo-code code{{padding:0;background:none;font-size:1em}}h3{{margin:1.5rem 0 0;font-size:1.1rem}}.demo-sample{{display:flex;align-items:center;gap:.5rem;min-height:3.5rem;padding:.75rem;border-radius:.5rem;background:var(--kit-canvas)}}.demo-sample>*{{flex:1 1 auto}}.demo-sample>.kit-button,.demo-sample>.kit-swatch,.demo-sample>.kit-pill{{flex:none}}.demo-app{{flex:1;display:flex;min-height:0;padding:.75rem}}.demo-app>.kit-layout{{flex:1;border-radius:.9rem;box-shadow:var(--kit-pop);overflow:hidden;transform:translateZ(0)}}.demo-app .kit-appbar .kit-input{{max-width:16rem}}.demo-app .kit-tile small{{color:var(--kit-muted)}}.demo-app h2{{margin:0 0 1rem}}.demo-app .kit-canvas>*+*{{margin-top:1rem}}.demo-app .demo-big{{display:block;color:var(--kit-fg);font-weight:600;font-size:1.5rem;letter-spacing:-.02em}}.demo-shot{{aspect-ratio:4/3;border-radius:.5rem;background:linear-gradient(135deg,color-mix(in srgb,var(--kit-hue) 45%,var(--kit-soft)),color-mix(in srgb,var(--kit-hue) 12%,var(--kit-soft)))}}.demo-center{{display:flex;justify-content:center;padding:.5rem}}.demo-split{{display:grid;grid-template-columns:minmax(15rem,1fr) 1.4fr;gap:1rem;align-items:start}}@media (max-width:720px){{.demo-split{{grid-template-columns:1fr}}}}h2{{margin:0;font-size:1.75rem;letter-spacing:-.02em}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
+    Html(`{Theme()}{Palette()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}.demo-preview{{max-height:24rem;padding:1rem;border-radius:.5rem;background:var(--kit-canvas);overflow:auto;transform:translateZ(0)}}.demo-preview:has(.kit-dialog,.kit-sheet,.kit-lightbox,.kit-toast,.kit-layout,.kit-sidebar){{height:18rem}}.demo-code{{margin:0;padding:.75rem 1rem;border-radius:.5rem;background:var(--kit-soft);overflow:auto;font:.8rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}}.demo-code code{{padding:0;background:none;font-size:1em}}h3{{margin:1.5rem 0 0;font-size:1.1rem}}.demo-sample{{display:flex;align-items:center;gap:.5rem;min-height:3.5rem;padding:.75rem;border-radius:.5rem;background:var(--kit-canvas)}}.demo-sample>*{{flex:1 1 auto}}.demo-sample>.kit-button,.demo-sample>.kit-swatch,.demo-sample>.kit-pill{{flex:none}}.demo-app{{flex:1;display:flex;min-height:0;padding:.75rem}}.demo-app>.kit-layout{{flex:1;border-radius:.9rem;box-shadow:var(--kit-pop);overflow:hidden;transform:translateZ(0)}}.demo-app .kit-appbar .kit-input{{max-width:16rem}}.demo-app .kit-tile small{{color:var(--kit-muted)}}.demo-app h2{{margin:0 0 1rem}}.demo-app .kit-canvas>*+*{{margin-top:1rem}}.demo-app .demo-big{{display:block;color:var(--kit-fg);font-weight:600;font-size:1.5rem;letter-spacing:-.02em}}.demo-shot{{aspect-ratio:4/3;border-radius:.5rem;background:linear-gradient(135deg,color-mix(in srgb,var(--kit-hue) 45%,var(--kit-soft)),color-mix(in srgb,var(--kit-hue) 12%,var(--kit-soft)))}}.demo-center{{display:flex;justify-content:center;padding:.5rem}}.demo-mail{{display:grid;grid-template-columns:minmax(18rem,24rem) 1fr;flex:1;min-height:0}}.demo-mail>section{{display:flex;flex-direction:column;min-width:0;min-height:0}}.demo-mail-list{{border-right:1px solid var(--kit-line)}}.demo-mail-search{{padding:.75rem}}.demo-mail-rows{{display:flex;flex-direction:column;gap:.5rem;padding:0 .75rem .75rem;overflow-y:auto}}.demo-mail-row{{display:flex;flex-direction:column;gap:.3rem;padding:.75rem;border:1px solid var(--kit-line);border-radius:.6rem;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background-color .15s}}.demo-mail-row:hover{{background:var(--kit-hover)}}.demo-mail-row.demo-mail-on{{background:var(--kit-soft)}}.demo-mail-row>div{{display:flex;align-items:center;gap:.4rem;font-size:.875rem}}.demo-mail-row b{{font-weight:500}}.demo-mail-unread b{{font-weight:650;color:var(--kit-strong)}}.demo-mail-row i{{width:.45rem;height:.45rem;border-radius:50%;background:var(--kit-accent)}}.demo-mail-row time{{margin-left:auto;color:var(--kit-muted);font-size:.75rem}}.demo-mail-unread time{{color:var(--kit-fg)}}.demo-mail-row strong{{font-size:.8rem;font-weight:500}}.demo-mail-row p{{margin:0;color:var(--kit-muted);font-size:.8rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}.demo-mail-row span{{display:flex;gap:.25rem}}.demo-mail-row span:empty{{display:none}}.demo-mail .kit-appbar{{gap:.25rem}}.demo-sep{{width:1px;height:1.25rem;margin:0 .25rem;background:var(--kit-line)}}.demo-mail-head{{display:flex;align-items:flex-start;gap:.75rem;padding:1rem;border-bottom:1px solid var(--kit-line)}}.demo-mail-head>div{{display:flex;flex-direction:column;gap:.1rem;font-size:.85rem}}.demo-mail-head b{{color:var(--kit-strong);font-weight:600}}.demo-mail-head small{{color:var(--kit-muted);font-size:.75rem}}.demo-mail-head time{{margin-left:auto;color:var(--kit-muted);font-size:.75rem;white-space:nowrap}}.demo-mail-body{{flex:1;min-height:0;padding:1rem;overflow-y:auto;font-size:.9rem}}.demo-mail-reply{{display:flex;flex-direction:column;gap:.5rem;padding:1rem;border-top:1px solid var(--kit-line)}}.demo-mail-reply .kit-textarea{{min-height:5rem}}.demo-count{{margin-left:auto;color:var(--kit-muted);font-size:.75rem;font-weight:400}}.demo-app .kit-sidebar .kit-icon{{opacity:.75}}@media (max-width:720px){{.demo-mail{{grid-template-columns:1fr}}.demo-mail-read{{display:none}}}}.demo-split{{display:grid;grid-template-columns:minmax(15rem,1fr) 1.4fr;gap:1rem;align-items:start}}@media (max-width:720px){{.demo-split{{grid-template-columns:1fr}}}}h2{{margin:0;font-size:1.75rem;letter-spacing:-.02em}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
         Model.Scheme -> Forced
     }{
         Layout(`{
@@ -284,10 +281,10 @@ Model => Html {
                 Model.Shown -> NavRow(Label("Finance") * Target("finance"))
             }{Model.Shown -> NavRow(Label("Mail") * Target("mail"))}{
                 Model.Shown -> NavRow(Label("Dashboard") * Target("dashboard"))
-            }`)
+            }{Footer(`{Avatar("AL")}Ada Lovelace`)}`)
         }{
             Main(`{
-                AppBar(`kit{Caption("0.15.0") -> Tag(Hue(""))}{Spacer()}{
+                AppBar(`kit{Caption("0.18.0") -> Tag(Hue(""))}{Spacer()}{
                     Caption("Search") -> IconButton(Msg("Over:search") * `{Icon("search")}`)
                 }{Caption("Theme") -> Popover(Model.Worn -> Wardrobe)}{Model.Scheme -> Flip}`)
             }{Model -> Pane}{
@@ -347,6 +344,21 @@ Model * Msg => Model {
                     * Model.Worn
                 )
         }
+        * "Nav:" {
+            Msg
+                -> Substring(From(5) * Msg -> Length -> To)
+                -> Shown
+                -> Model(
+                    Model.Chosen
+                    * Model.Level
+                    * Overlay("none")
+                    * Model.Scheme
+                    * Model.Sound
+                    * Model.Tabbed
+                    * Model.Typed
+                    * Model.Worn
+                )
+        }
         * "Over" {
             Msg
                 -> Substring(From(6) * Msg -> Length -> To)
@@ -371,21 +383,6 @@ Model * Msg => Model {
                     * Model.Level
                     * Overlay("none")
                     * Model.Shown
-                    * Model.Sound
-                    * Model.Tabbed
-                    * Model.Typed
-                    * Model.Worn
-                )
-        }
-        * "Show" {
-            Msg
-                -> Substring(From(6) * Msg -> Length -> To)
-                -> Shown
-                -> Model(
-                    Model.Chosen
-                    * Model.Level
-                    * Overlay("none")
-                    * Model.Scheme
                     * Model.Sound
                     * Model.Tabbed
                     * Model.Typed
@@ -465,7 +462,7 @@ Sound => Mute {
 
 Label * Shown * Target => NavRow {
     Shown -> Eq(Target) -> (
-        * False { Msg(`Show:{Target}`) -> NavItem(Label) }
+        * False { Msg(`Nav:{Target}`) -> NavItem(Label) }
         * True { Label -> NavCurrent }
     )
 }
@@ -777,65 +774,58 @@ Model => Pane {
         * "home" {
             Canvas(`<h2>kit</h2><p>Components for web apps in pure Canon: no script, light and dark, one <code>Theme()</code>. Each page shows the components of a family, then every example with its code, taken from the tests of kit.</p>{
                 Grid(`{
-                    Caption("Buttons")
+                    Address("#buttons")
                         -> Tile(
-                            `<div class="demo-sample">{Msg("Noop") -> Primary("Primary")}{
+                            Caption("Buttons")
+                            * `<div class="demo-sample">{Msg("Noop") -> Primary("Primary")}{
                                 Msg("Noop") -> Secondary("Secondary")
-                            }</div><p>Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon</p>{
-                                Msg("Show:buttons") -> Ghost("Open")
-                            }`
+                            }</div><p>Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon</p>`
                         )
                 }{
-                    Caption("Forms")
+                    Address("#forms")
                         -> Tile(
-                            `<div class="demo-sample">{
+                            Caption("Forms")
+                            * `<div class="demo-sample">{
                                 Caption("Name") -> TextBox(Msg("Noop") * Typed(""))
-                            }</div><p>TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid</p>{
-                                Msg("Show:forms") -> Ghost("Open")
-                            }`
+                            }</div><p>TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid</p>`
                         )
                 }{
-                    Caption("Text")
+                    Address("#text")
                         -> Tile(
-                            `<div class="demo-sample"><p>Plain tags given the look of the kit.</p></div><p>Prose, Anchor, Shortcut</p>{
-                                Msg("Show:text") -> Ghost("Open")
-                            }`
+                            Caption("Text")
+                            * "<div class=\"demo-sample\"><p>Plain tags given the look of the kit.</p></div><p>Prose, Anchor, Shortcut</p>"
                         )
                 }{
-                    Caption("Cards and panels")
+                    Address("#cards")
                         -> Tile(
-                            `<div class="demo-sample">{
+                            Caption("Cards and panels")
+                            * `<div class="demo-sample">{
                                 Avatars(`{Avatar("AL")}{Avatar("GH")}{Avatar("LT")}`)
-                            }</div><p>Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar</p>{
-                                Msg("Show:cards") -> Ghost("Open")
-                            }`
+                            }</div><p>Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar</p>`
                         )
                 }{
-                    Caption("Data")
+                    Address("#data")
                         -> Tile(
-                            `<div class="demo-sample">{
+                            Caption("Data")
+                            * `<div class="demo-sample">{
                                 List(12 * 30 * 24 * 48 * 40 * 70 * 64) -> Sparkline
-                            }</div><p>Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars</p>{
-                                Msg("Show:data") -> Ghost("Open")
-                            }`
+                            }</div><p>Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars</p>`
                         )
                 }{
-                    Caption("States")
+                    Address("#states")
                         -> Tile(
-                            `<div class="demo-sample">{Caption("Running") -> Pill(Hue("blue"))}{
+                            Caption("States")
+                            * `<div class="demo-sample">{Caption("Running") -> Pill(Hue("blue"))}{
                                 Caption("Done") -> Pill(Hue("green"))
-                            }</div><p>Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant</p>{
-                                Msg("Show:states") -> Ghost("Open")
-                            }`
+                            }</div><p>Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant</p>`
                         )
                 }{
-                    Caption("Over the page")
+                    Address("#over")
                         -> Tile(
-                            `<div class="demo-sample">{
+                            Caption("Over the page")
+                            * `<div class="demo-sample">{
                                 Caption("Filters") -> Popover("<p>Open only.</p>")
-                            }</div><p>Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast</p>{
-                                Msg("Show:over") -> Ghost("Open")
-                            }`
+                            }</div><p>Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast</p>`
                         )
                 }{
                     Caption("Navigation")
@@ -845,68 +835,52 @@ Model => Pane {
                                     CurrentCrumb("Canon")
                                 }`)
                             }</div><p>MenuBar, Stepper, Breadcrumbs, Tabs, Chips, NavItem, BottomBar, Timeline</p>{
-                                Msg("Show:navigation") -> Ghost("Open")
+                                Footer(`{
+                                    Msg("Nav:navigation") -> Ghost(`Open{Icon("arrow-right")}`)
+                                }`)
                             }`
                         )
                 }{
-                    Caption("Layout")
+                    Address("#layout")
                         -> Tile(
-                            `<div class="demo-sample"><p>The page you are reading is a Layout.</p></div><p>Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer</p>{
-                                Msg("Show:layout") -> Ghost("Open")
-                            }`
+                            Caption("Layout")
+                            * "<div class=\"demo-sample\"><p>The page you are reading is a Layout.</p></div><p>Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer</p>"
                         )
                 }{
-                    Caption("Themes and colours")
+                    Address("#themes")
                         -> Tile(
-                            `<div class="demo-sample">{Swatch("red")}{Swatch("green")}{
+                            Caption("Themes and colours")
+                            * `<div class="demo-sample">{Swatch("red")}{Swatch("green")}{
                                 Swatch("blue")
-                            }{Swatch("purple")}</div><p>Theme, Skin, Hue, Swatch</p>{
-                                Msg("Show:themes") -> Ghost("Open")
-                            }`
+                            }{Swatch("purple")}</div><p>Theme, Skin, Hue, Swatch</p>`
                         )
                 }{
-                    Caption("Code and files")
+                    Address("#code")
                         -> Tile(
-                            `<div class="demo-sample">{
+                            Caption("Code and files")
+                            * `<div class="demo-sample">{
                                 Caption("2 passed")
                                     -> Checks(
                                         `{Caption("adds") -> Check(Hue("green") * Summary(""))}`
                                     )
-                            }</div><p>Terminal, Checks, StackTrace, FileTree, Diff</p>{
-                                Msg("Show:code") -> Ghost("Open")
-                            }`
+                            }</div><p>Terminal, Checks, StackTrace, FileTree, Diff</p>`
                         )
                 }{
-                    Caption("Diagrams")
+                    Address("#diagrams")
                         -> Tile(
-                            `<div class="demo-sample">{FlowDecision("Green?")}</div><p>Flowchart, Sequence</p>{
-                                Msg("Show:diagrams") -> Ghost("Open")
-                            }`
+                            Caption("Diagrams")
+                            * `<div class="demo-sample">{FlowDecision("Green?")}</div><p>Flowchart, Sequence</p>`
                         )
                 }`)
             }<h3>Showcases</h3><p>Whole apps made of kit, to see how it holds together.</p>{
                 Grid(`{
-                    Caption("Shop")
-                        -> Tile(
-                            `<p>A catalogue with its cart.</p>{Msg("Show:shop") -> Ghost("Open")}`
-                        )
+                    Address("#shop") -> Tile(Caption("Shop") * "<p>A catalogue with its cart.</p>")
                 }{
-                    Caption("Finance")
-                        -> Tile(
-                            `<p>Accounts, cash flow, budget.</p>{
-                                Msg("Show:finance") -> Ghost("Open")
-                            }`
-                        )
-                }{
-                    Caption("Mail")
-                        -> Tile(`<p>An inbox and a message.</p>{Msg("Show:mail") -> Ghost("Open")}`)
-                }{
-                    Caption("Dashboard")
-                        -> Tile(
-                            `<p>Metrics, a deploy, who is on call.</p>{
-                                Msg("Show:dashboard") -> Ghost("Open")
-                            }`
-                        )
+                    Address("#finance")
+                        -> Tile(Caption("Finance") * "<p>Accounts, cash flow, budget.</p>")
+                }{Address("#mail") -> Tile(Caption("Mail") * "<p>An inbox and a message.</p>")}{
+                    Address("#dashboard")
+                        -> Tile(Caption("Dashboard") * "<p>Metrics, a deploy, who is on call.</p>")
                 }`)
             }`)
         }
@@ -1139,7 +1113,7 @@ Tabbed => Strip {
 
 Label * Shown * Target => Thumb {
     Shown -> Eq(Target) -> (
-        * False { Msg(`Show:{Target}`) -> BottomItem(Label) }
+        * False { Msg(`Nav:{Target}`) -> BottomItem(Label) }
         * True { Label -> BottomCurrent }
     )
 }

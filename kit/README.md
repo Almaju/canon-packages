@@ -34,15 +34,15 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Theme` | nothing | the `<style>` every element needs, once per page: colours as `--kit-*` custom properties on `:root`, light and dark |
 | `Skin` | a name | a ready-made set of colours to put after `Theme()`: `zinc` (black and white), `ocean`, `forest`, `violet`, `rose`, `amber`; any other name leaves the theme as it is (clay) |
 | `Layout` | content | the root of an app: a `Sidebar`, a `Main` and an `Aside`, side by side (stacked on a phone) |
-| `Sidebar`, `Brand`, `NavGroup`, `NavItem`, `NavCurrent` | content; content; `Caption`; `Msg` and a label; a label | the navigation column, with its name, headings and entries; on a phone a drawer behind a menu button at the top left |
+| `Sidebar`, `Brand`, `NavGroup`, `NavItem`, `NavCurrent` | content; content; `Caption`; `Msg` and a label; a label | the navigation column, with its name, headings and entries (an `Icon` first in a label sits muted before it); on a phone a drawer behind a menu button at the top left |
 | `Main`, `AppBar`, `Canvas`, `Footer` | content | the page beside the sidebar: a bar at the top, a column that scrolls, a line at the bottom (at the end of a `Tile`, its bar of buttons) |
 | `Aside`, `Beside` | content | a pane right of the canvas, under it on a phone: beside `Main` in the `Layout`, or beside the `Canvas` inside a `Beside` to keep the `AppBar` across both |
 | `BottomBar`, `BottomItem`, `BottomCurrent` | content; `Msg` and a label; a label | the navigation at the bottom of a phone, hidden on a wider screen |
 | `Stack`, `Row`, `Grid`, `Spacer` | content; content; content; nothing | content piled, lined up, or in as many columns as fit; a gap that pushes the rest of a row or bar to the end |
 | `Primary`, `Secondary`, `Ghost`, `Danger` | `Msg` and a label, or a label alone | a button, in four weights; with no `Msg` it is disabled (put a `Spinner` in its label while a request runs) |
-| `Tile`, `Fold` | `Caption` and content (a `Tile` may take `Actions` too) | a card under its caption, its actions beside it; content folded under it |
+| `Tile`, `Fold` | `Caption` and content (a `Tile` may take `Actions`, or an `Address` that the whole card opens) | a card under its caption, its actions beside it; content folded under it |
 | `Avatar`, `Rule` | content, or `Address * Caption`; nothing | initials in a circle, or a photo named by its caption; a line between two parts |
-| `Icon` | a name: `alert`, `arrow-left`, `arrow-right`, `bell`, `calendar`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clock`, `close`, `copy`, `download`, `edit`, `external`, `file`, `filter`, `folder`, `home`, `info`, `link`, `lock`, `mail`, `menu`, `moon`, `more`, `plus`, `refresh`, `search`, `send`, `settings`, `star`, `sun`, `trash`, `user` | a line icon in the colour of the text (`Icon("search")`), nothing for another name |
+| `Icon` | a name: `alert`, `arrow-left`, `arrow-right`, `bell`, `calendar`, `chart`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clock`, `close`, `copy`, `download`, `edit`, `external`, `file`, `filter`, `folder`, `home`, `info`, `link`, `lock`, `mail`, `menu`, `moon`, `more`, `plus`, `refresh`, `search`, `send`, `settings`, `star`, `sun`, `trash`, `user` | a line icon in the colour of the text (`Icon("search")`), nothing for another name |
 | `ButtonGroup`, `IconButton`, `Toggle`, `ToggleOn` | content; `Caption * Msg` and content; `Msg` and a label | buttons joined in one bar; a square button named by its caption; a button that stays pressed |
 | `Form`, `Fill`, `Memo`, `Submit` | `Address` and content; `Caption * Named * Typed`; the same; a label, or `Named * Typed` and a label | a form that posts its named fields to an address as `text/plain` (`name=value` per line), for a page a server renders: a line, several lines, the button that sends, and a button that sends its own value |
 | `Anchor`, `Shortcut` | `Address` and content; content | a link in the text; a key to press |
@@ -91,7 +91,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `TreeLink`, `TreeCurrent` | `Address * Level` and content; `Level` and content | a tree as flat rows indented by depth, like a folder pane: a row that opens its address, and the row you are on; an `Aside` of them beside `Main` hides on a phone, so the page keeps the whole screen |
 | `Diff`, `DiffAdded`, `DiffRemoved`, `DiffKept` | `Caption` and content; a line | a file's changes, line by line, escaped |
 | `Compare`, `Side` | content; `Caption` and content | two or more results side by side (stacked on a phone): before and after, one agent and another |
-| `Menu`, `MenuItem`, `More` | content; `Caption * Msg * Summary`; `Caption` and content | a list of commands or mentions over the field; the three dots that hide the rarer `Action`s |
+| `Menu`, `MenuItem`, `More` | content; `Caption * Msg * Summary` or `Address * Caption * Summary` (a link); `Caption` and content | a list of commands or mentions over the field; the three dots that hide the rarer `Action`s, a `Form` inside them showing its buttons as menu items |
 | `MenuBar` | content | `Popover`s on one bar, each a menu under its name |
 | `Breadcrumbs`, `Crumb`, `CurrentCrumb` | content; `Msg` and a label; content | where the thread sits, each level a button |
 | `Chips`, `Chip`, `ChipOn` | content; `Msg` and a label; the same | filters, the active one filled |
@@ -99,7 +99,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Thumbnail`, `Lightbox` | `Address * Caption * Msg` | a picture that sends its `Msg` when pressed; the same picture over the whole page, closed by a press |
 | `Toast` | content | a short notice at the top of the page, gone after four seconds |
 
-Given an `Address` in place of a `Msg`, `NavItem`, `BottomItem`, `Crumb`,
+Given an `Address` in place of a `Msg`, `NavItem`, `MenuItem`, `BottomItem`, `Crumb`,
 `Chip`, `Primary`, `Secondary`, `Ghost` and `Danger` are links with the
 same look: `Address("/inbox") -> NavItem("Inbox")`.
 
