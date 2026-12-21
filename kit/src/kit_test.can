@@ -39,6 +39,15 @@ Unit => AsideSitsBesideTheCanvas {
         -> TestResult
 }
 
+AvatarShowsAPhotoNamedByItsCaption = TestResult
+
+Unit => AvatarShowsAPhotoNamedByItsCaption {
+    Address("/ada.jpg")
+        -> Avatar(Caption("Ada"))
+        -> Eq("<span class=\"kit-avatar\"><img src=\"/ada.jpg\" alt=\"Ada\" loading=\"lazy\"></span>")
+        -> TestResult
+}
+
 AvatarShowsInitials = TestResult
 
 Unit => AvatarShowsInitials {
@@ -194,6 +203,15 @@ CellHoldsAValue = TestResult
 Unit => CellHoldsAValue {
     Cell("Ada")
         -> Eq("<td>Ada</td>")
+        -> TestResult
+}
+
+ChartDrawsALineOnItsAxes = TestResult
+
+Unit => ChartDrawsALineOnItsAxes {
+    Caption("Visits")
+        -> Chart(List(10 * 40))
+        -> Contains("<figure class=\"kit-chart\"><figcaption>Visits</figcaption><div><span>100</span><span>50</span><span>0</span><svg class=\"kit-sparkline\"")
         -> TestResult
 }
 
@@ -535,6 +553,30 @@ Unit => IconButtonIsNamedByItsCaption {
     Caption("Close")
         -> IconButton(Msg("Shut") * "x")
         -> Eq("<button class=\"kit-button kit-button-icon\" title=\"Close\" aria-label=\"Close\" data-msg=\"Shut\">x</button>")
+        -> TestResult
+}
+
+IconButtonStaysSquare = TestResult
+
+Unit => IconButtonStaysSquare {
+    Theme()
+        -> Contains(":root .kit-button-icon{width:2.1rem;height:2.1rem;padding:0}")
+        -> TestResult
+}
+
+IconDrawsAGlyphByName = TestResult
+
+Unit => IconDrawsAGlyphByName {
+    Icon("plus")
+        -> Eq("<svg class=\"kit-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>")
+        -> TestResult
+}
+
+IconOfAnUnknownNameDrawsNothing = TestResult
+
+Unit => IconOfAnUnknownNameDrawsNothing {
+    Icon("unicorn")
+        -> Eq("<svg class=\"kit-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"\"/></svg>")
         -> TestResult
 }
 
@@ -1274,6 +1316,14 @@ Unit => ThumbnailOpensItsPicture {
     Caption("Dawn")
         -> Thumbnail(Address("dawn.svg") * Msg("Zoom"))
         -> Eq("<button class=\"kit-thumbnail\" data-msg=\"Zoom\"><img src=\"dawn.svg\" alt=\"Dawn\" loading=\"lazy\"></button>")
+        -> TestResult
+}
+
+TileEndsOnAFooterForItsActions = TestResult
+
+Unit => TileEndsOnAFooterForItsActions {
+    Theme()
+        -> Contains(".kit-tile>.kit-footer{display:flex;justify-content:flex-end")
         -> TestResult
 }
 
