@@ -1132,6 +1132,15 @@ Unit => ShortcutIsAKeyToPress {
         -> TestResult
 }
 
+SidebarHidesItsScrollbarAndFadesWhereItScrolls = TestResult
+
+Unit => SidebarHidesItsScrollbarAndFadesWhereItScrolls {
+    Theme()
+        -> Contains(".kit-sidebar{scrollbar-width:none}")
+        -> And(Theme() -> Contains("animation:kit-shade linear both;animation-timeline:scroll()"))
+        -> TestResult
+}
+
 SidebarKeepsItsBrandAndFooterInView = TestResult
 
 Unit => SidebarKeepsItsBrandAndFooterInView {
