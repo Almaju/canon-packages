@@ -720,7 +720,7 @@ MoreHidesActionsBehindDots = TestResult
 Unit => MoreHidesActionsBehindDots {
     Caption("More")
         -> More("")
-        -> Eq("<details class=\"kit-more\"><summary title=\"More\">&#8943;</summary><div class=\"kit-menu\"></div></details>")
+        -> Eq("<details class=\"kit-more\" name=\"kit-over\"><summary title=\"More\">&#8943;</summary><div class=\"kit-menu\"></div></details>")
         -> TestResult
 }
 
@@ -858,7 +858,7 @@ PopoverOpensUnderItsButton = TestResult
 Unit => PopoverOpensUnderItsButton {
     Caption("Filters")
         -> Popover("")
-        -> Eq("<details class=\"kit-popover\"><summary class=\"kit-button\">Filters</summary><div class=\"kit-popover-body\"></div></details>")
+        -> Eq("<details class=\"kit-popover\" name=\"kit-over\"><summary class=\"kit-button\">Filters</summary><div class=\"kit-popover-body\"></div></details>")
         -> TestResult
 }
 

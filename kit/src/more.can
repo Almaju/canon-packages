@@ -1,5 +1,5 @@
 More = Html
 
 Caption * String => More {
-    Html(`<details class="kit-more"><summary title="{Caption -> Escaped}">&#8943;</summary><div class="kit-menu">{String}</div></details>`)
+    Html(`<details class="kit-more" name="kit-over"><summary title="{Caption -> Escaped}">&#8943;</summary><div class="kit-menu">{String}</div></details>`)
 }
