@@ -63,7 +63,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Accordion`, `Carousel`, `Slide`, `Scroll`, `Resizable` | content | folds stacked; panels that snap sideways; a box that scrolls; a box dragged wider |
 | `Sheet`, `BottomSheet`, `Commands` | `Caption * Msg` and content | a panel from the side or the bottom, and a command palette (`Caption` its placeholder, `MenuItem`s inside), each with its close `Msg` |
 | `Popover`, `HoverCard` | `Caption` and content | content under a button; a card shown on hover |
-| `Success`, `Failure`, `Avatars`, `Prose` | content | a banner in green or red; avatars overlapping; plain tags (`h1`, `p`, `ul`, `blockquote`) given the look of the kit |
+| `Avatars`, `Prose` | content | avatars overlapping; plain tags (`h1`, `p`, `ul`, `blockquote`) given the look of the kit |
 | `Callout`, `Presence` | `Caption * Hue` and content; `Avatar * Hue` | a titled note tinted with a colour of the palette; a dot of that colour on an avatar (online, away) |
 | `Switch`, `SwitchOn` | `Msg` and a label | a switch, off and on: each sends the `Msg` that flips it |
 | `Dialog`, `Tooltip` | `Caption * Msg` and content; `Caption` and content | a question over the page, with its close `Msg`; a hint shown on hover |
@@ -72,17 +72,16 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Tabs`, `Tab`, `CurrentTab` | content; `Msg` and a label; content | a row of tabs, the current one raised |
 | `Badge` | content | a count beside a label |
 | `Swatch` | a tone (`orange`, `green`, `blue`, `purple`, `red`, `pink`, `yellow`, `teal`) | a small coloured square before a label, to tell the entries of a list apart |
-| `Hued` | `Caption * Hue` | a tag tinted with a colour of the palette (`Hue("blue")`) |
+| `Tag`, `Pill` | `Caption * Hue` | a small label, and a state with its dot (queued, running, done), tinted with a colour of the palette (`Hue("blue")`), grey with `Hue("")` |
 | `Section`, `Property` | `Caption` and content; `Caption * Summary` | a titled part of a panel; a name and its value on one row |
-| `PillQueued`, `PillRunning`, `PillDone`, `PillFailed` | content | the state of a run, as a pill with its dot |
-| `Banner`, `Warning` | content | a line across the top of the thread; the same, alerting |
+| `Banner` | `Hue` and content | a line across the top of the page, tinted (`Hue("yellow")` to alert) |
 | `Progress`, `Meter` | `Portion`; `Caption * Portion` | a bar filled to a percent; the same with its label and number |
 | `Skeleton`, `Spinner`, `Vacant` | nothing; nothing; content | text still loading; work under way; nothing here yet |
 | `Flowchart`, `FlowNode`, `FlowDecision`, `FlowEnd`, `FlowArrow`, `FlowBranches`, `FlowBranch` | content, except `FlowArrow`: `Caption` | a flowchart, top to bottom, its branches side by side, drawn without a script |
 | `Sequence`, `Actor`, `Signal` | `Tracks` and content; content; `Receiver * Sender` and a label | a sequence diagram: a lane per actor, a signal from lane to lane, dashed when it goes back |
 | `Bars`, `Bar` | content; `Caption * Portion` | a bar chart |
 | `Terminal` | `Entered * Printout` | a command and what it printed, escaped |
-| `Checks`, `CheckPassed`, `CheckFailed`, `CheckSkipped` | `Caption` and content; content; `Caption * Summary`; content | test results under their summary, a failure with its reason |
+| `Checks`, `Check` | `Caption` and content; `Caption * Hue * Summary` | test results under their summary, each a dot of its colour and its reason (none with `Summary("")`) |
 | `StackTrace` | `Caption * Summary` | an error, its trace folded under it, escaped |
 | `FileTree`, `TreeFolder`, `TreeFile` | content; `Caption` and content; `Caption * Msg` | files and folders, a file sending its `Msg` |
 | `Diff`, `DiffAdded`, `DiffRemoved`, `DiffKept` | `Caption` and content; a line | a file's changes, line by line, escaped |
@@ -90,7 +89,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Menu`, `MenuItem`, `More` | content; `Caption * Msg * Summary`; `Caption` and content | a list of commands or mentions over the field; the three dots that hide the rarer `Action`s |
 | `MenuBar` | content | `Popover`s on one bar, each a menu under its name |
 | `Breadcrumbs`, `Crumb`, `CurrentCrumb` | content; `Msg` and a label; content | where the thread sits, each level a button |
-| `Chips`, `Chip`, `ChipOn`, `Tagged` | content; `Msg` and a label; the same; content | filters, the active one filled; a small label |
+| `Chips`, `Chip`, `ChipOn` | content; `Msg` and a label; the same | filters, the active one filled |
 | `Timeline`, `Milestone`, `MilestoneLink` | content; `Caption * Summary`; `Address * Caption * Summary` | what happened, in order; a milestone whose caption is a link |
 | `Thumbnail`, `Lightbox` | `Address * Caption * Msg` | a picture that sends its `Msg` when pressed; the same picture over the whole page, closed by a press |
 | `Toast` | content | a short notice at the top of the page, gone after four seconds |
@@ -109,7 +108,7 @@ page's font. A page that uses `Layout` gives it its height
 `Theme()` declares three layers of custom properties on `:root`:
 
 - neutrals: `--kit-bg`, `--kit-canvas`, `--kit-sunken`, `--kit-soft`, `--kit-line`, `--kit-fg`, `--kit-muted`;
-- roles: `--kit-accent` and `--kit-on-accent` (primary buttons, links, what is on), `--kit-tint` (a wash of the accent), `--kit-info`, `--kit-ok`, `--kit-danger`;
-- a palette of eight colours that read on light and dark: `--kit-red`, `--kit-orange`, `--kit-yellow`, `--kit-green`, `--kit-teal`, `--kit-blue`, `--kit-purple`, `--kit-pink`. `Swatch` and `Hued` take them by name.
+- roles: `--kit-accent` and `--kit-on-accent` (primary buttons, links, what is on), `--kit-tint` (a wash of the accent);
+- a palette of eight colours that read on light and dark: `--kit-red`, `--kit-orange`, `--kit-yellow`, `--kit-green`, `--kit-teal`, `--kit-blue`, `--kit-purple`, `--kit-pink`. `Swatch` takes them by name, and every component with a `Hue` (`Callout`, `Banner`, `Tag`, `Pill`, `Check`, `Presence`) by its `Hue`: red for an error, green for success, blue for information.
 
 A `Skin` sets the roles and the neutrals together, for light and for dark. An app with its own colours writes the same properties in a `<style>` after `Theme()`.

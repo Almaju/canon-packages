@@ -63,11 +63,12 @@ Unit => BadgeCountsWhatIsUnread {
         -> TestResult
 }
 
-BannerSpansTheThread = TestResult
+BannerTintsTheBandWithAHue = TestResult
 
-Unit => BannerSpansTheThread {
-    Banner("Offline")
-        -> Eq("<div class=\"kit-banner\">Offline</div>")
+Unit => BannerTintsTheBandWithAHue {
+    Hue("yellow")
+        -> Banner("Rate limited")
+        -> Eq("<div class=\"kit-banner kit-hue-yellow\">Rate limited</div>")
         -> TestResult
 }
 
@@ -196,20 +197,12 @@ Unit => CellHoldsAValue {
         -> TestResult
 }
 
-CheckFailedSaysWhy = TestResult
+CheckSaysWhyItFailed = TestResult
 
-Unit => CheckFailedSaysWhy {
+Unit => CheckSaysWhyItFailed {
     Caption("divides")
-        -> CheckFailed(Summary("expected 2, got 3"))
-        -> Eq("<li class=\"kit-check kit-check-failed\">divides<pre>expected 2, got 3</pre></li>")
-        -> TestResult
-}
-
-CheckSkippedIsMuted = TestResult
-
-Unit => CheckSkippedIsMuted {
-    CheckSkipped("slow")
-        -> Eq("<li class=\"kit-check kit-check-skipped\">slow</li>")
+        -> Check(Hue("red") * Summary("expected 2, got 3"))
+        -> Eq("<li class=\"kit-check kit-hue-red\">divides<pre>expected 2, got 3</pre></li>")
         -> TestResult
 }
 
@@ -235,8 +228,8 @@ ChecksListTestResults = TestResult
 
 Unit => ChecksListTestResults {
     Caption("2 passed")
-        -> Checks(CheckPassed("adds"))
-        -> Eq("<details class=\"kit-fold kit-checks\" open><summary>2 passed</summary><ul><li class=\"kit-check kit-check-passed\">adds</li></ul></details>")
+        -> Checks(Caption("adds") -> Check(Hue("green") * Summary("")))
+        -> Eq("<details class=\"kit-fold kit-checks\" open><summary>2 passed</summary><ul><li class=\"kit-check kit-hue-green\">adds<pre></pre></li></ul></details>")
         -> TestResult
 }
 
@@ -393,14 +386,6 @@ Unit => EveryControlShowsItsFocus {
         -> TestResult
 }
 
-FailureSaysItWentWrong = TestResult
-
-Unit => FailureSaysItWentWrong {
-    Failure("Lost")
-        -> Eq("<div class=\"kit-banner kit-failure\">Lost</div>")
-        -> TestResult
-}
-
 FileTreeNestsFoldersAndFiles = TestResult
 
 Unit => FileTreeNestsFoldersAndFiles {
@@ -544,15 +529,6 @@ Unit => HoverFadesInRatherThanSnaps {
         -> TestResult
 }
 
-HuedTintsATagWithAColourOfThePalette = TestResult
-
-Unit => HuedTintsATagWithAColourOfThePalette {
-    Caption("Objective")
-        -> Hued(Hue("blue"))
-        -> Eq("<span class=\"kit-tag kit-hued kit-hue-blue\">Objective</span>")
-        -> TestResult
-}
-
 IconButtonIsNamedByItsCaption = TestResult
 
 Unit => IconButtonIsNamedByItsCaption {
@@ -630,8 +606,8 @@ MarkedItemPutsTagsUnderItsCaption = TestResult
 
 Unit => MarkedItemPutsTagsUnderItsCaption {
     Caption("Map")
-        -> MarkedItem(Marks(`{Caption("Objective") -> Hued(Hue("blue"))}`) * "")
-        -> Eq("<div class=\"kit-item\"><div><b>Map</b><small><span class=\"kit-tag kit-hued kit-hue-blue\">Objective</span></small></div></div>")
+        -> MarkedItem(Marks(`{Caption("Objective") -> Tag(Hue("blue"))}`) * "")
+        -> Eq("<div class=\"kit-item\"><div><b>Map</b><small><span class=\"kit-tag kit-hue-blue\">Objective</span></small></div></div>")
         -> TestResult
 }
 
@@ -818,35 +794,12 @@ Unit => PickerSendsTheOptionPicked {
         -> TestResult
 }
 
-PillDoneIsGreen = TestResult
+PillShowsAStateInAHue = TestResult
 
-Unit => PillDoneIsGreen {
-    PillDone("Done")
-        -> Eq("<span class=\"kit-pill kit-pill-done\">Done</span>")
-        -> TestResult
-}
-
-PillFailedIsRed = TestResult
-
-Unit => PillFailedIsRed {
-    PillFailed("Failed")
-        -> Eq("<span class=\"kit-pill kit-pill-failed\">Failed</span>")
-        -> TestResult
-}
-
-PillQueuedWaitsItsTurn = TestResult
-
-Unit => PillQueuedWaitsItsTurn {
-    PillQueued("Queued")
-        -> Eq("<span class=\"kit-pill kit-pill-queued\">Queued</span>")
-        -> TestResult
-}
-
-PillRunningBlinks = TestResult
-
-Unit => PillRunningBlinks {
-    PillRunning("Running")
-        -> Eq("<span class=\"kit-pill kit-pill-running\">Running</span>")
+Unit => PillShowsAStateInAHue {
+    Caption("Done")
+        -> Pill(Hue("green"))
+        -> Eq("<span class=\"kit-pill kit-hue-green\">Done</span>")
         -> TestResult
 }
 
@@ -1183,14 +1136,6 @@ Unit => SubmitCarriesTheValueItSends {
         -> TestResult
 }
 
-SuccessSaysItWentWell = TestResult
-
-Unit => SuccessSaysItWentWell {
-    Success("Saved")
-        -> Eq("<div class=\"kit-banner kit-success\">Saved</div>")
-        -> TestResult
-}
-
 SuggestOffersValuesAsYouType = TestResult
 
 Unit => SuggestOffersValuesAsYouType {
@@ -1243,11 +1188,21 @@ Unit => TabsHoldThePanelTabs {
         -> TestResult
 }
 
-TaggedLabelsAThing = TestResult
+TagTintsWithAColourOfThePalette = TestResult
 
-Unit => TaggedLabelsAThing {
-    Tagged("beta")
-        -> Eq("<span class=\"kit-tag\">beta</span>")
+Unit => TagTintsWithAColourOfThePalette {
+    Caption("Objective")
+        -> Tag(Hue("blue"))
+        -> Eq("<span class=\"kit-tag kit-hue-blue\">Objective</span>")
+        -> TestResult
+}
+
+TagWithoutAHueIsNeutral = TestResult
+
+Unit => TagWithoutAHueIsNeutral {
+    Caption("beta")
+        -> Tag(Hue(""))
+        -> Eq("<span class=\"kit-tag kit-hue-\">beta</span>")
         -> TestResult
 }
 
@@ -1391,13 +1346,5 @@ VacantSaysNothingIsThereYet = TestResult
 Unit => VacantSaysNothingIsThereYet {
     Vacant("No files yet")
         -> Eq("<div class=\"kit-empty\">No files yet</div>")
-        -> TestResult
-}
-
-WarningIsABannerThatAlerts = TestResult
-
-Unit => WarningIsABannerThatAlerts {
-    Warning("Rate limited")
-        -> Eq("<div class=\"kit-banner kit-warning\">Rate limited</div>")
         -> TestResult
 }
