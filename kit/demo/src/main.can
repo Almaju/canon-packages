@@ -1,8 +1,11 @@
-Accordion * Actor * Address * Affixed * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Callout * Canvas * Caption * Carousel * Cell * Chart * Check * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * Hue * Icon * IconButton * Invalid * ItemList * Labelled * Layout * Least * Lightbox * ListItem * Main * Menu * MenuBar * MenuItem * Meter * Metric * Milestone * More * Most * NavCurrent * NavGroup * NavItem * NumberBox * PageCurrent * PageLink * Pages * Pick * Picked * Picker * Pill * Popover * Portion * Presence * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Rating * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Skin * Slide * Slider * Spacer * Sparkline * Spinner * Stack * StackTrace * Step * StepActive * StepDone * StepPending * Stepper * Steps * Suggest * Summary * Swatch * Switch * SwitchOn * Tab * Tabs * Tag * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Trend * Typed * Vacant <- kit
+Highlighted * Palette * Syntax <- highlight
+Accordion * Actor * Address * Affixed * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Callout * Canvas * Caption * Carousel * Cell * Chart * Check * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * Hue * Icon * IconButton * Invalid * ItemList * Labelled * Layout * Least * Level * Lightbox * ListItem * Main * Menu * MenuBar * MenuItem * Meter * Metric * Milestone * More * Most * NavCurrent * NavGroup * NavItem * NumberBox * PageCurrent * PageLink * Pages * Pick * Picked * Picker * Pill * Popover * Portion * Presence * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Rating * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Skin * Slide * Slider * Spacer * Sparkline * Spinner * Stack * StackTrace * Step * StepActive * StepDone * StepPending * Stepper * Steps * Suggest * Summary * Swatch * Switch * SwitchOn * Tab * Tabs * Tag * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Trend * Typed * Vacant <- kit
 
 Choice = Html
 
 Chosen = String
+
+Example = Html
 
 Flip = Html
 
@@ -13,8 +16,6 @@ Forced = Html
 Init = Model
 
 Label = String
-
-Level = String
 
 Model = Chosen * Level * Overlay * Scheme * Shown * Sound * Tabbed * Typed * Worn
 
@@ -55,6 +56,17 @@ Chosen * Label * Target => Choice {
         * False { Label -> Caption -> Pick -> Html -> Choice }
         * True { Label -> Caption -> Picked -> Html -> Choice }
     )
+}
+
+Caption * Code * Html => Example {
+    Caption
+        -> Tile(
+            `<div class="demo-preview">{Html}</div><pre class="demo-code"><code>{
+                Code -> Highlighted(Syntax("canon"))
+            }</code></pre>`
+        )
+        -> Html
+        -> Example
 }
 
 Scheme => Flip {
@@ -113,6 +125,78 @@ Overlay => Floating {
                 -> Html
                 -> Floating
         }
+        * "search" {
+            Caption("Go to a family of components")
+                -> Commands(
+                    Msg("Over:none")
+                    * `{
+                        Caption("Buttons")
+                            -> MenuItem(
+                                Msg("Show:buttons")
+                                * Summary("Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon")
+                            )
+                    }{
+                        Caption("Forms")
+                            -> MenuItem(
+                                Msg("Show:forms")
+                                * Summary("TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid")
+                            )
+                    }{
+                        Caption("Text")
+                            -> MenuItem(Msg("Show:text") * Summary("Prose, Anchor, Shortcut"))
+                    }{
+                        Caption("Cards and panels")
+                            -> MenuItem(
+                                Msg("Show:cards")
+                                * Summary("Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar")
+                            )
+                    }{
+                        Caption("Data")
+                            -> MenuItem(
+                                Msg("Show:data")
+                                * Summary("Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars")
+                            )
+                    }{
+                        Caption("States")
+                            -> MenuItem(
+                                Msg("Show:states")
+                                * Summary("Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant")
+                            )
+                    }{
+                        Caption("Over the page")
+                            -> MenuItem(
+                                Msg("Show:over")
+                                * Summary("Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast")
+                            )
+                    }{
+                        Caption("Navigation")
+                            -> MenuItem(
+                                Msg("Show:navigation")
+                                * Summary("MenuBar, Stepper, Breadcrumbs, Tabs, Chips, NavItem, BottomBar, Timeline")
+                            )
+                    }{
+                        Caption("Layout")
+                            -> MenuItem(
+                                Msg("Show:layout")
+                                * Summary("Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer")
+                            )
+                    }{
+                        Caption("Themes and colours")
+                            -> MenuItem(Msg("Show:themes") * Summary("Theme, Skin, Hue, Swatch"))
+                    }{
+                        Caption("Code and files")
+                            -> MenuItem(
+                                Msg("Show:code")
+                                * Summary("Terminal, Checks, StackTrace, FileTree, Diff")
+                            )
+                    }{
+                        Caption("Diagrams")
+                            -> MenuItem(Msg("Show:diagrams") * Summary("Flowchart, Sequence"))
+                    }`
+                )
+                -> Html
+                -> Floating
+        }
         * "sheet" {
             Caption("Edit profile")
                 -> Sheet(
@@ -152,11 +236,13 @@ Scheme => Forced {
 }
 
 Model => Html {
-    Html(`{Theme()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}h2{{margin:0;font-size:1.75rem;letter-spacing:-.02em}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
+    Html(`{Theme()}{Palette()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}.demo-preview{{max-height:24rem;padding:1rem;border-radius:.5rem;background:var(--kit-canvas);overflow:auto;transform:translateZ(0)}}.demo-preview:has(.kit-dialog,.kit-sheet,.kit-lightbox,.kit-toast,.kit-layout,.kit-sidebar){{height:18rem}}.demo-code{{margin:0;padding:.75rem 1rem;border-radius:.5rem;background:var(--kit-soft);overflow:auto;font:.8rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}}.demo-code code{{padding:0;background:none;font-size:1em}}h3{{margin:1.5rem 0 0;font-size:1.1rem}}.demo-sample{{display:flex;align-items:center;gap:.5rem;min-height:3.5rem;padding:.75rem;border-radius:.5rem;background:var(--kit-canvas)}}.demo-sample>*{{flex:1 1 auto}}.demo-sample>.kit-button,.demo-sample>.kit-swatch,.demo-sample>.kit-pill{{flex:none}}h2{{margin:0;font-size:1.75rem;letter-spacing:-.02em}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
         Model.Scheme -> Forced
     }{
         Layout(`{
-            Sidebar(`{Brand(`{Avatar("K")}kit`)}{Caption("Actions and inputs") -> NavGroup}{
+            Sidebar(`{Brand(`{Avatar("K")}kit`)}{
+                Model.Shown -> NavRow(Label("Overview") * Target("home"))
+            }{Caption("Actions and inputs") -> NavGroup}{
                 Model.Shown -> NavRow(Label("Buttons") * Target("buttons"))
             }{Model.Shown -> NavRow(Label("Forms") * Target("forms"))}{
                 Caption("Content") -> NavGroup
@@ -175,9 +261,9 @@ Model => Html {
             }{Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))}`)
         }{
             Main(`{
-                AppBar(`kit{Caption("0.13.0") -> Tag(Hue(""))}{Spacer()}{Model.Scheme -> Flip}{
-                    Model.Sound -> Mute
-                }`)
+                AppBar(`kit{Caption("0.13.1") -> Tag(Hue(""))}{Spacer()}{
+                    Caption("Search") -> IconButton(Msg("Over:search") * `{Icon("search")}`)
+                }{Model.Scheme -> Flip}{Model.Sound -> Mute}`)
             }{Model -> Pane}{
                 BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
                     Model.Shown -> Thumb(Label("Forms") * Target("forms"))
@@ -195,7 +281,7 @@ Unit => Init {
             Chosen("Pro")
             * Level("40")
             * Scheme("")
-            * Shown("buttons")
+            * Shown("home")
             * Sound("off")
             * Tabbed("overview")
             * Typed("")
@@ -401,7 +487,7 @@ Model => Pane {
                     Caption("After")
                         -> Side(`{Caption("78 passed") -> Pill(Hue("green"))}<p>The other.</p>`)
                 }`)
-            }`)
+            }{Examples("cards")}`)
         }
         * "code" {
             Canvas(`<h2>Code and files</h2>{
@@ -441,7 +527,7 @@ Model => Pane {
                             DiffAdded("    font-size: .875rem")
                         }`
                     )
-            }`)
+            }{Examples("code")}`)
         }
         * "data" {
             Canvas(`<h2>Data</h2>{
@@ -540,7 +626,7 @@ Model => Pane {
                             * `{Caption("Pro") -> Tag(Hue(""))}`
                         )
                 }`)
-            }`)
+            }{Examples("data")}`)
         }
         * "diagrams" {
             Canvas(`<h2>Diagrams</h2>{
@@ -568,7 +654,7 @@ Model => Pane {
                 Timeline(`{Caption("Asked") -> Milestone(Summary("12:03"))}{
                     Caption("Reviewed") -> Milestone(Summary("12:04"))
                 }{Caption("Merged") -> Milestone(Summary("12:06"))}`)
-            }`)
+            }{Examples("diagrams")}`)
         }
         * "forms" {
             Canvas(`<h2>Forms</h2>{
@@ -656,7 +742,121 @@ Model => Pane {
             }{
                 Caption("Volume")
                     -> Labelled(Summary("A Slider sends its percent") * Model.Level -> Volume)
-            }{Rule()}{Row(`{Msg("Noop") -> Primary("Save")}{Msg("Noop") -> Ghost("Cancel")}`)}`)
+            }{Rule()}{Row(`{Msg("Noop") -> Primary("Save")}{Msg("Noop") -> Ghost("Cancel")}`)}{
+                Examples("forms")
+            }`)
+        }
+        * "home" {
+            Canvas(`<h2>kit</h2><p>Components for web apps in pure Canon: no script, light and dark, one <code>Theme()</code>. Each page shows the components of a family, then every example with its code, taken from the tests of kit.</p>{
+                Grid(`{
+                    Caption("Buttons")
+                        -> Tile(
+                            `<div class="demo-sample">{Msg("Noop") -> Primary("Primary")}{
+                                Msg("Noop") -> Secondary("Secondary")
+                            }</div><p>Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon</p>{
+                                Msg("Show:buttons") -> Ghost("Open")
+                            }`
+                        )
+                }{
+                    Caption("Forms")
+                        -> Tile(
+                            `<div class="demo-sample">{
+                                Caption("Name") -> TextBox(Msg("Noop") * Typed(""))
+                            }</div><p>TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid</p>{
+                                Msg("Show:forms") -> Ghost("Open")
+                            }`
+                        )
+                }{
+                    Caption("Text")
+                        -> Tile(
+                            `<div class="demo-sample"><p>Plain tags given the look of the kit.</p></div><p>Prose, Anchor, Shortcut</p>{
+                                Msg("Show:text") -> Ghost("Open")
+                            }`
+                        )
+                }{
+                    Caption("Cards and panels")
+                        -> Tile(
+                            `<div class="demo-sample">{
+                                Avatars(`{Avatar("AL")}{Avatar("GH")}{Avatar("LT")}`)
+                            }</div><p>Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar</p>{
+                                Msg("Show:cards") -> Ghost("Open")
+                            }`
+                        )
+                }{
+                    Caption("Data")
+                        -> Tile(
+                            `<div class="demo-sample">{
+                                List(12 * 30 * 24 * 48 * 40 * 70 * 64) -> Sparkline
+                            }</div><p>Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars</p>{
+                                Msg("Show:data") -> Ghost("Open")
+                            }`
+                        )
+                }{
+                    Caption("States")
+                        -> Tile(
+                            `<div class="demo-sample">{Caption("Running") -> Pill(Hue("blue"))}{
+                                Caption("Done") -> Pill(Hue("green"))
+                            }</div><p>Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant</p>{
+                                Msg("Show:states") -> Ghost("Open")
+                            }`
+                        )
+                }{
+                    Caption("Over the page")
+                        -> Tile(
+                            `<div class="demo-sample">{
+                                Caption("Filters") -> Popover("<p>Open only.</p>")
+                            }</div><p>Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast</p>{
+                                Msg("Show:over") -> Ghost("Open")
+                            }`
+                        )
+                }{
+                    Caption("Navigation")
+                        -> Tile(
+                            `<div class="demo-sample">{
+                                Breadcrumbs(`{Msg("Noop") -> Crumb("Projects")}{
+                                    CurrentCrumb("Canon")
+                                }`)
+                            }</div><p>MenuBar, Stepper, Breadcrumbs, Tabs, Chips, NavItem, BottomBar, Timeline</p>{
+                                Msg("Show:navigation") -> Ghost("Open")
+                            }`
+                        )
+                }{
+                    Caption("Layout")
+                        -> Tile(
+                            `<div class="demo-sample"><p>The page you are reading is a Layout.</p></div><p>Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer</p>{
+                                Msg("Show:layout") -> Ghost("Open")
+                            }`
+                        )
+                }{
+                    Caption("Themes and colours")
+                        -> Tile(
+                            `<div class="demo-sample">{Swatch("red")}{Swatch("green")}{
+                                Swatch("blue")
+                            }{Swatch("purple")}</div><p>Theme, Skin, Hue, Swatch</p>{
+                                Msg("Show:themes") -> Ghost("Open")
+                            }`
+                        )
+                }{
+                    Caption("Code and files")
+                        -> Tile(
+                            `<div class="demo-sample">{
+                                Caption("2 passed")
+                                    -> Checks(
+                                        `{Caption("adds") -> Check(Hue("green") * Summary(""))}`
+                                    )
+                            }</div><p>Terminal, Checks, StackTrace, FileTree, Diff</p>{
+                                Msg("Show:code") -> Ghost("Open")
+                            }`
+                        )
+                }{
+                    Caption("Diagrams")
+                        -> Tile(
+                            `<div class="demo-sample">{FlowDecision("Green?")}</div><p>Flowchart, Sequence</p>{
+                                Msg("Show:diagrams") -> Ghost("Open")
+                            }`
+                        )
+                }`)
+            }`)
         }
         * "layout" {
             Beside(`{
@@ -674,7 +874,7 @@ Model => Pane {
                     Stack(`{Caption("First") -> Tile("<p>A Tile.</p>")}{
                         Caption("Second") -> Tile("<p>A Tile.</p>")
                     }`)
-                }{Footer("A Footer ends the page.")}`)
+                }{Footer("A Footer ends the page.")}{Examples("layout")}`)
             }{
                 Aside(`{
                     Caption("An Aside")
@@ -724,7 +924,7 @@ Model => Pane {
                 Menu(`{Caption("/clear") -> MenuItem(Msg("Noop") * Summary("Start over"))}{
                     Caption("/model") -> MenuItem(Msg("Noop") * Summary("Pick another model"))
                 }`)
-            }`)
+            }{Examples("navigation")}`)
         }
         * "over" {
             Canvas(`<h2>Over the page</h2>{
@@ -749,7 +949,7 @@ Model => Pane {
                             `{Row(`{Avatar("AL")}<b>Ada Lovelace</b>`)}<span>A <code>HoverCard</code> shows on hover.</span>`
                         )
                 }`)
-            }`)
+            }{Examples("over")}`)
         }
         * "states" {
             Canvas(`<h2>States</h2>{
@@ -775,7 +975,7 @@ Model => Pane {
                 Steps(`{StepDone("Read the brief")}{StepActive("Draft the answer")}{
                     StepPending("Check the sources")
                 }`)
-            }`)
+            }{Examples("states")}`)
         }
         * "text" {
             Canvas(`<h2>Text</h2>{
@@ -784,7 +984,7 @@ Model => Pane {
                 Shortcut("Ctrl")
             } {Shortcut("K")}.</p>{
                 Scroll("<p>A <code>Scroll</code> keeps long content in a box.</p><p>Line two.</p><p>Line three.</p><p>Line four.</p><p>Line five.</p><p>Line six.</p><p>Line seven.</p><p>Line eight.</p>")
-            }`)
+            }{Examples("text")}`)
         }
         * "themes" {
             Canvas(`<h2>Themes and colours</h2><p><code>Theme()</code> is clay. <code>Skin("ocean")</code> after it changes the accent, its tint and the neutrals; it follows light and dark.</p>{
@@ -821,7 +1021,7 @@ Model => Pane {
                             Swatch("blue")
                         }blue</span><span>{Swatch("purple")}purple</span><span>{Swatch("pink")}pink</span>`)
                     )
-            }`)
+            }{Examples("themes")}`)
         }
         * String {
             Canvas(`<h2>Buttons</h2>{
@@ -859,7 +1059,9 @@ Model => Pane {
                     Caption("A Tooltip, shown on hover")
                         -> Tooltip(Msg("Noop") -> Secondary("Hover me"))
                 }{Model.Sound -> Mute}`)
-            }<p>Styled components in pure Canon: this page is a Canon program, and no script draws it. The switch is also in the bar above.</p>`)
+            }<p>Styled components in pure Canon: this page is a Canon program, and no script draws it. The switch is also in the bar above.</p>{
+                Examples("buttons")
+            }`)
         }
     )
 }

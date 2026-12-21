@@ -1,8 +1,10 @@
 AccordionStacksFolds = TestResult
 
 Unit => AccordionStacksFolds {
-    Accordion("")
-        -> Eq("<div class=\"kit-accordion\"></div>")
+    Accordion(`{Caption("What is kit?") -> Fold("<p>Components in pure Canon.</p>")}{
+        Caption("Is it scripted?") -> Fold("<p>No.</p>")
+    }`)
+        -> Eq("<div class=\"kit-accordion\"><details class=\"kit-fold\"><summary>What is kit?</summary><div class=\"kit-fold-body\"><p>Components in pure Canon.</p></div></details><details class=\"kit-fold\"><summary>Is it scripted?</summary><div class=\"kit-fold-body\"><p>No.</p></div></details></div>")
         -> TestResult
 }
 
@@ -34,8 +36,8 @@ Unit => AnchorIsALinkInTheText {
 AsideSitsBesideTheCanvas = TestResult
 
 Unit => AsideSitsBesideTheCanvas {
-    Aside("")
-        -> Eq("<aside class=\"kit-aside\"></aside>")
+    Aside(`{Caption("Status") -> Property(Summary("Running"))}`)
+        -> Eq("<aside class=\"kit-aside\"><div class=\"kit-property\"><span>Status</span><b>Running</b></div></aside>")
         -> TestResult
 }
 
@@ -59,8 +61,8 @@ Unit => AvatarShowsInitials {
 AvatarsOverlapAsAGroup = TestResult
 
 Unit => AvatarsOverlapAsAGroup {
-    Avatars("")
-        -> Eq("<span class=\"kit-avatars\"></span>")
+    Avatars(`{Avatar("AL")}{Avatar("GH")}{Avatar("LT")}`)
+        -> Eq("<span class=\"kit-avatars\"><span class=\"kit-avatar\">AL</span><span class=\"kit-avatar\">GH</span><span class=\"kit-avatar\">LT</span></span>")
         -> TestResult
 }
 
@@ -93,16 +95,16 @@ Unit => BarDrawsItsPercent {
 BarsStackIntoAChart = TestResult
 
 Unit => BarsStackIntoAChart {
-    Bars("")
-        -> Eq("<div class=\"kit-bars\"></div>")
+    Bars(`{Caption("Canon") -> Bar(Portion(80))}{Caption("Rust") -> Bar(Portion(45))}`)
+        -> Eq("<div class=\"kit-bars\"><div class=\"kit-bar\"><span>Canon</span><i style=\"width:80%\"></i><b>80</b></div><div class=\"kit-bar\"><span>Rust</span><i style=\"width:45%\"></i><b>45</b></div></div>")
         -> TestResult
 }
 
 BesidePutsTheAsideNextToTheCanvas = TestResult
 
 Unit => BesidePutsTheAsideNextToTheCanvas {
-    Beside("")
-        -> Eq("<div class=\"kit-beside\"></div>")
+    Beside(`{Canvas("<p>The page.</p>")}{Aside("<p>Beside it.</p>")}`)
+        -> Eq("<div class=\"kit-beside\"><div class=\"kit-canvas\"><div class=\"kit-canvas-column\"><p>The page.</p></div></div><aside class=\"kit-aside\"><p>Beside it.</p></aside></div>")
         -> TestResult
 }
 
@@ -118,8 +120,8 @@ BottomSheetRisesFromTheBottom = TestResult
 
 Unit => BottomSheetRisesFromTheBottom {
     Caption("Share")
-        -> BottomSheet(Msg("Shut") * "")
-        -> Eq("<div class=\"kit-sheet kit-sheet-bottom\"><div role=\"dialog\"><div class=\"kit-dialog-head\">Share<button data-msg=\"Shut\">&#215;</button></div></div></div>")
+        -> BottomSheet(Msg("Shut") * "<p>Copy the link.</p>")
+        -> Eq("<div class=\"kit-sheet kit-sheet-bottom\"><div role=\"dialog\"><div class=\"kit-dialog-head\">Share<button data-msg=\"Shut\">&#215;</button></div><p>Copy the link.</p></div></div>")
         -> TestResult
 }
 
@@ -162,8 +164,8 @@ Unit => ButtonGroupCastsOneShadow {
 ButtonGroupJoinsItsButtons = TestResult
 
 Unit => ButtonGroupJoinsItsButtons {
-    ButtonGroup("")
-        -> Eq("<div class=\"kit-group\" role=\"group\"></div>")
+    ButtonGroup(`{Msg("Day") -> Secondary("Day")}{Msg("Week") -> Secondary("Week")}`)
+        -> Eq("<div class=\"kit-group\" role=\"group\"><button class=\"kit-button\" data-msg=\"Day\">Day</button><button class=\"kit-button\" data-msg=\"Week\">Week</button></div>")
         -> TestResult
 }
 
@@ -188,8 +190,12 @@ CalendarLaysAMonthOnSevenColumns = TestResult
 
 Unit => CalendarLaysAMonthOnSevenColumns {
     Caption("December")
-        -> Calendar("")
-        -> Eq("<div class=\"kit-calendar\"><b>December</b><div class=\"kit-days\"></div></div>")
+        -> Calendar(
+            `{DayName("Mo")}{DayName("Tu")}{DayOff("30")}{DayPicked("1")}{
+                Msg("Day:2") -> DayLink("2")
+            }`
+        )
+        -> Eq("<div class=\"kit-calendar\"><b>December</b><div class=\"kit-days\"><span class=\"kit-weekday\">Mo</span><span class=\"kit-weekday\">Tu</span><span class=\"kit-day kit-day-off\">30</span><span class=\"kit-day kit-day-picked\">1</span><button class=\"kit-day\" data-msg=\"Day:2\">2</button></div></div>")
         -> TestResult
 }
 
@@ -213,8 +219,8 @@ Unit => CalloutIsRingedNotStriped {
 CarouselSnapsFromSlideToSlide = TestResult
 
 Unit => CarouselSnapsFromSlideToSlide {
-    Carousel("")
-        -> Eq("<div class=\"kit-carousel\"></div>")
+    Carousel(`{Slide("One")}{Slide("Two")}{Slide("Three")}`)
+        -> Eq("<div class=\"kit-carousel\"><div class=\"kit-slide\">One</div><div class=\"kit-slide\">Two</div><div class=\"kit-slide\">Three</div></div>")
         -> TestResult
 }
 
@@ -283,8 +289,11 @@ CommandsListWhatCanBeDone = TestResult
 
 Unit => CommandsListWhatCanBeDone {
     Caption("Search")
-        -> Commands(Msg("Shut") * "")
-        -> Eq("<div class=\"kit-dialog kit-commands\"><div role=\"dialog\"><div class=\"kit-commands-head\"><input class=\"kit-input\" placeholder=\"Search\"><button data-msg=\"Shut\">esc</button></div><div class=\"kit-commands-list\"></div></div></div>")
+        -> Commands(
+            Msg("Shut")
+            * `{Caption("New file") -> MenuItem(Msg("New") * Summary("Ctrl N"))}`
+        )
+        -> Eq("<div class=\"kit-dialog kit-commands\"><div role=\"dialog\"><div class=\"kit-commands-head\"><input class=\"kit-input\" placeholder=\"Search\"><button data-msg=\"Shut\">esc</button></div><div class=\"kit-commands-list\"><button class=\"kit-menu-item\" type=\"button\" data-msg=\"New\"><b>New file</b><small>Ctrl N</small></button></div></div></div>")
         -> TestResult
 }
 
@@ -326,16 +335,18 @@ Unit => DangerWarnsBeforeAPress {
 DataRowIsALineOfCells = TestResult
 
 Unit => DataRowIsALineOfCells {
-    DataRow("")
-        -> Eq("<tr></tr>")
+    DataRow(`{Cell("Canon")}{Cell("Ada")}`)
+        -> Eq("<tr><td>Canon</td><td>Ada</td></tr>")
         -> TestResult
 }
 
 DataTableScrollsSideways = TestResult
 
 Unit => DataTableScrollsSideways {
-    DataTable("")
-        -> Eq("<div class=\"kit-table\"><table></table></div>")
+    DataTable(`{HeadRow(`{HeadCell("Project")}{HeadCell("Owner")}`)}{
+        DataRow(`{Cell("Canon")}{Cell("Ada")}`)
+    }`)
+        -> Eq("<div class=\"kit-table\"><table><thead><tr><th>Project</th><th>Owner</th></tr></thead><tr><td>Canon</td><td>Ada</td></tr></table></div>")
         -> TestResult
 }
 
@@ -393,14 +404,17 @@ DialogAsksOverThePage = TestResult
 
 Unit => DialogAsksOverThePage {
     Caption("Sure?")
-        -> Dialog(Msg("Close") * "")
-        -> Eq("<div class=\"kit-dialog\"><div role=\"dialog\"><div class=\"kit-dialog-head\">Sure?<button data-msg=\"Close\">&#215;</button></div></div></div>")
+        -> Dialog(
+            Msg("Close")
+            * `<p>The file goes for good.</p>{Msg("Delete") -> Danger("Delete")}`
+        )
+        -> Eq("<div class=\"kit-dialog\"><div role=\"dialog\"><div class=\"kit-dialog-head\">Sure?<button data-msg=\"Close\">&#215;</button></div><p>The file goes for good.</p><button class=\"kit-button kit-button-danger\" data-msg=\"Delete\">Delete</button></div></div>")
         -> TestResult
 }
 
-DiffMarksAddedAndRemovedMemo = TestResult
+DiffMarksAddedAndRemovedLines = TestResult
 
-Unit => DiffMarksAddedAndRemovedMemo {
+Unit => DiffMarksAddedAndRemovedLines {
     Caption("a.can")
         -> Diff(`{DiffKept("x")}{DiffRemoved("a < b")}{DiffAdded("a > b")}`)
         -> Eq("<div class=\"kit-diff\"><div class=\"kit-diff-name\">a.can</div><pre><span class=\"kit-diff-kept\">x</span><span class=\"kit-diff-removed\">a &lt; b</span><span class=\"kit-diff-added\">a &gt; b</span></pre></div>")
@@ -446,16 +460,16 @@ Unit => FlowArrowCarriesALabel {
 FlowBranchIsOneWayOutOfADecision = TestResult
 
 Unit => FlowBranchIsOneWayOutOfADecision {
-    FlowBranch("")
-        -> Eq("<div class=\"kit-flow kit-flow-branch\"></div>")
+    FlowBranch(`{Caption("yes") -> FlowArrow}{FlowEnd("Ship")}`)
+        -> Eq("<div class=\"kit-flow kit-flow-branch\"><div class=\"kit-flow-arrow\"><span>yes</span></div><div class=\"kit-flow-node kit-flow-end\">Ship</div></div>")
         -> TestResult
 }
 
 FlowBranchesSitSideBySide = TestResult
 
 Unit => FlowBranchesSitSideBySide {
-    FlowBranches("")
-        -> Eq("<div class=\"kit-flow-branches\"></div>")
+    FlowBranches(`{FlowEnd("Ship") -> FlowBranch}{FlowEnd("Fix") -> FlowBranch}`)
+        -> Eq("<div class=\"kit-flow-branches\"><div class=\"kit-flow kit-flow-branch\"><div class=\"kit-flow-node kit-flow-end\">Ship</div></div><div class=\"kit-flow kit-flow-branch\"><div class=\"kit-flow-node kit-flow-end\">Fix</div></div></div>")
         -> TestResult
 }
 
@@ -486,8 +500,8 @@ Unit => FlowNodeIsOneStep {
 FlowchartRunsTopToBottom = TestResult
 
 Unit => FlowchartRunsTopToBottom {
-    Flowchart("")
-        -> Eq("<div class=\"kit-flow\"></div>")
+    Flowchart(`{FlowNode("Build")}{Caption("then") -> FlowArrow}{FlowDecision("Green?")}`)
+        -> Eq("<div class=\"kit-flow\"><div class=\"kit-flow-node\">Build</div><div class=\"kit-flow-arrow\"><span>then</span></div><div class=\"kit-flow-node kit-flow-decision\">Green?</div></div>")
         -> TestResult
 }
 
@@ -529,8 +543,8 @@ Unit => GhostHasNoBorder {
 GridFillsColumnsThatFit = TestResult
 
 Unit => GridFillsColumnsThatFit {
-    Grid("")
-        -> Eq("<div class=\"kit-grid\"></div>")
+    Grid(`{Caption("One") -> Tile("<p>A Tile.</p>")}{Caption("Two") -> Tile("<p>A Tile.</p>")}`)
+        -> Eq("<div class=\"kit-grid\"><div class=\"kit-tile\"><b>One</b><p>A Tile.</p></div><div class=\"kit-tile\"><b>Two</b><p>A Tile.</p></div></div>")
         -> TestResult
 }
 
@@ -545,8 +559,8 @@ Unit => HeadCellNamesAColumn {
 HeadRowNamesTheColumns = TestResult
 
 Unit => HeadRowNamesTheColumns {
-    HeadRow("")
-        -> Eq("<thead><tr></tr></thead>")
+    HeadRow(`{HeadCell("Project")}{HeadCell("Owner")}`)
+        -> Eq("<thead><tr><th>Project</th><th>Owner</th></tr></thead>")
         -> TestResult
 }
 
@@ -554,8 +568,8 @@ HoverCardShowsACardOnHover = TestResult
 
 Unit => HoverCardShowsACardOnHover {
     Caption("@ada")
-        -> HoverCard("")
-        -> Eq("<span class=\"kit-hover\"><span class=\"kit-hover-on\" tabindex=\"0\">@ada</span><span class=\"kit-hover-card\"></span></span>")
+        -> HoverCard("<b>Ada Lovelace</b>")
+        -> Eq("<span class=\"kit-hover\"><span class=\"kit-hover-on\" tabindex=\"0\">@ada</span><span class=\"kit-hover-card\"><b>Ada Lovelace</b></span></span>")
         -> TestResult
 }
 
@@ -612,8 +626,10 @@ Unit => InvalidFieldSaysWhatIsWrong {
 ItemListPutsRowsUnderOneBorder = TestResult
 
 Unit => ItemListPutsRowsUnderOneBorder {
-    ItemList("")
-        -> Eq("<div class=\"kit-items\"></div>")
+    ItemList(`{
+        Caption("Sound") -> ListItem(Summary("Play on reply") * `{Msg("Sound") -> Switch("Sound")}`)
+    }`)
+        -> Eq("<div class=\"kit-items\"><div class=\"kit-item\"><div><b>Sound</b><small>Play on reply</small></div><button class=\"kit-switch\" role=\"switch\" aria-checked=\"false\" data-msg=\"Sound\">Sound</button></div></div>")
         -> TestResult
 }
 
@@ -621,8 +637,11 @@ LabelledPutsAControlUnderItsLabelAndOverItsHint = TestResult
 
 Unit => LabelledPutsAControlUnderItsLabelAndOverItsHint {
     Caption("Email")
-        -> Labelled(Summary("Never shared") * "")
-        -> Eq("<label class=\"kit-field\"><span>Email</span><small>Never shared</small></label>")
+        -> Labelled(
+            Summary("Never shared")
+            * `{Caption("ada@example.com") -> TextBox(Msg("Email:") * Typed(""))}`
+        )
+        -> Eq("<label class=\"kit-field\"><span>Email</span><input class=\"kit-input\" placeholder=\"ada@example.com\" value=\"\" data-msg-input=\"Email:\"><small>Never shared</small></label>")
         -> TestResult
 }
 
@@ -658,8 +677,8 @@ ListItemIsARowWithItsControlAtTheEnd = TestResult
 
 Unit => ListItemIsARowWithItsControlAtTheEnd {
     Caption("Sound")
-        -> ListItem(Summary("Play on reply") * "")
-        -> Eq("<div class=\"kit-item\"><div><b>Sound</b><small>Play on reply</small></div></div>")
+        -> ListItem(Summary("Play on reply") * `{Msg("Sound") -> Switch("Sound")}`)
+        -> Eq("<div class=\"kit-item\"><div><b>Sound</b><small>Play on reply</small></div><button class=\"kit-switch\" role=\"switch\" aria-checked=\"false\" data-msg=\"Sound\">Sound</button></div>")
         -> TestResult
 }
 
@@ -667,9 +686,9 @@ MainStacksTheBarAndTheCanvas = TestResult
 
 Unit => MainStacksTheBarAndTheCanvas {
     AppBar("Home")
-        -> Joined(Canvas(""))
+        -> Joined(Canvas("<p>The page.</p>"))
         -> Main
-        -> Eq("<main class=\"kit-main\"><header class=\"kit-appbar\">Home</header><div class=\"kit-canvas\"><div class=\"kit-canvas-column\"></div></div></main>")
+        -> Eq("<main class=\"kit-main\"><header class=\"kit-appbar\">Home</header><div class=\"kit-canvas\"><div class=\"kit-canvas-column\"><p>The page.</p></div></div></main>")
         -> TestResult
 }
 
@@ -682,9 +701,9 @@ Unit => MarkedItemPutsTagsUnderItsCaption {
         -> TestResult
 }
 
-MemoTakesSeveralNamedMemo = TestResult
+MemoTakesSeveralNamedLines = TestResult
 
-Unit => MemoTakesSeveralNamedMemo {
+Unit => MemoTakesSeveralNamedLines {
     Caption("Say more")
         -> Memo(Named("body") * Typed("a<b"))
         -> Eq("<textarea class=\"kit-input kit-textarea\" name=\"body\" placeholder=\"Say more\">a&lt;b</textarea>")
@@ -694,8 +713,11 @@ Unit => MemoTakesSeveralNamedMemo {
 MenuBarLinesUpItsMenus = TestResult
 
 Unit => MenuBarLinesUpItsMenus {
-    MenuBar("")
-        -> Eq("<nav class=\"kit-menubar\"></nav>")
+    MenuBar(`{
+        Caption("File")
+            -> Popover(Menu(`{Caption("New") -> MenuItem(Msg("New") * Summary("A blank file"))}`))
+    }`)
+        -> Eq("<nav class=\"kit-menubar\"><details class=\"kit-popover\" name=\"kit-over\"><summary class=\"kit-button\">File</summary><div class=\"kit-popover-body\"><div class=\"kit-menu\"><button class=\"kit-menu-item\" type=\"button\" data-msg=\"New\"><b>New</b><small>A blank file</small></button></div></div></details></nav>")
         -> TestResult
 }
 
@@ -740,8 +762,8 @@ MoreHidesActionsBehindDots = TestResult
 
 Unit => MoreHidesActionsBehindDots {
     Caption("More")
-        -> More("")
-        -> Eq("<details class=\"kit-more\" name=\"kit-over\"><summary title=\"More\">&#8943;</summary><div class=\"kit-menu\"></div></details>")
+        -> More(`{Msg("Rename") -> Ghost("Rename")}`)
+        -> Eq("<details class=\"kit-more\" name=\"kit-over\"><summary title=\"More\">&#8943;</summary><div class=\"kit-menu\"><button class=\"kit-button kit-button-ghost\" data-msg=\"Rename\">Rename</button></div></details>")
         -> TestResult
 }
 
@@ -842,8 +864,8 @@ Unit => PageLinkSendsItsMsg {
 PagesLineUpThePageLinks = TestResult
 
 Unit => PagesLineUpThePageLinks {
-    Pages("")
-        -> Eq("<nav class=\"kit-pages\"></nav>")
+    Pages(`{PageCurrent("1")}{Msg("Page:2") -> PageLink("2")}`)
+        -> Eq("<nav class=\"kit-pages\"><span class=\"kit-page kit-page-current\" aria-current=\"page\">1</span><button class=\"kit-page\" data-msg=\"Page:2\">2</button></nav>")
         -> TestResult
 }
 
@@ -869,8 +891,8 @@ PickerSendsTheOptionPicked = TestResult
 
 Unit => PickerSendsTheOptionPicked {
     Msg("Size:")
-        -> Picker("")
-        -> Eq("<select class=\"kit-input kit-picker\" data-msg-input=\"Size:\"></select>")
+        -> Picker(`{Caption("Small") -> Picked}{Caption("Large") -> Pick}`)
+        -> Eq("<select class=\"kit-input kit-picker\" data-msg-input=\"Size:\"><option selected>Small</option><option>Large</option></select>")
         -> TestResult
 }
 
@@ -887,8 +909,8 @@ PopoverOpensUnderItsButton = TestResult
 
 Unit => PopoverOpensUnderItsButton {
     Caption("Filters")
-        -> Popover("")
-        -> Eq("<details class=\"kit-popover\" name=\"kit-over\"><summary class=\"kit-button\">Filters</summary><div class=\"kit-popover-body\"></div></details>")
+        -> Popover("<p>Open only.</p>")
+        -> Eq("<details class=\"kit-popover\" name=\"kit-over\"><summary class=\"kit-button\">Filters</summary><div class=\"kit-popover-body\"><p>Open only.</p></div></details>")
         -> TestResult
 }
 
@@ -973,8 +995,8 @@ Unit => RadioSendsItsMsg {
 RadiosGroupOneChoice = TestResult
 
 Unit => RadiosGroupOneChoice {
-    Radios("")
-        -> Eq("<div class=\"kit-radios\" role=\"radiogroup\"></div>")
+    Radios(`{RadioOn("Free")}{Msg("Plan:pro") -> Radio("Pro")}`)
+        -> Eq("<div class=\"kit-radios\" role=\"radiogroup\"><span class=\"kit-radio kit-radio-on\" role=\"radio\" aria-checked=\"true\">Free</span><button class=\"kit-radio\" role=\"radio\" aria-checked=\"false\" data-msg=\"Plan:pro\">Pro</button></div>")
         -> TestResult
 }
 
@@ -991,16 +1013,16 @@ Unit => RatingFillsTheStarsGiven {
 ResizableIsDraggedWider = TestResult
 
 Unit => ResizableIsDraggedWider {
-    Resizable("")
-        -> Eq("<div class=\"kit-resizable\"></div>")
+    Resizable("<p>Drag the corner.</p>")
+        -> Eq("<div class=\"kit-resizable\"><p>Drag the corner.</p></div>")
         -> TestResult
 }
 
-RowMemoUpItsContent = TestResult
+RowLinesUpItsContent = TestResult
 
-Unit => RowMemoUpItsContent {
-    Row("")
-        -> Eq("<div class=\"kit-row\"></div>")
+Unit => RowLinesUpItsContent {
+    Row(`{Msg("Back") -> Secondary("Back")}{Msg("Next") -> Primary("Next")}`)
+        -> Eq("<div class=\"kit-row\"><button class=\"kit-button\" data-msg=\"Back\">Back</button><button class=\"kit-button kit-button-primary\" data-msg=\"Next\">Next</button></div>")
         -> TestResult
 }
 
@@ -1015,8 +1037,8 @@ Unit => RuleSeparatesTwoParts {
 ScrollKeepsLongContentInABox = TestResult
 
 Unit => ScrollKeepsLongContentInABox {
-    Scroll("")
-        -> Eq("<div class=\"kit-scroll\"></div>")
+    Scroll("<p>A long log.</p>")
+        -> Eq("<div class=\"kit-scroll\"><p>A long log.</p></div>")
         -> TestResult
 }
 
@@ -1033,17 +1055,19 @@ SectionTitlesAPartOfThePanel = TestResult
 
 Unit => SectionTitlesAPartOfThePanel {
     Caption("Files")
-        -> Section("")
-        -> Eq("<section class=\"kit-section\"><h3>Files</h3></section>")
+        -> Section(`{Vacant("No files yet.")}`)
+        -> Eq("<section class=\"kit-section\"><h3>Files</h3><div class=\"kit-empty\">No files yet.</div></section>")
         -> TestResult
 }
 
 SequenceSetsItsLanes = TestResult
 
 Unit => SequenceSetsItsLanes {
-    Tracks(3)
-        -> Sequence("")
-        -> Eq("<div class=\"kit-sequence\" style=\"--kit-lanes:3\"></div>")
+    Tracks(2)
+        -> Sequence(
+            `{Actor("Browser")}{Actor("Server")}{Sender(1) -> Signal(Receiver(2) * "GET /")}`
+        )
+        -> Eq("<div class=\"kit-sequence\" style=\"--kit-lanes:2\"><div class=\"kit-actor\">Browser</div><div class=\"kit-actor\">Server</div><div class=\"kit-signal\" style=\"grid-column:1/span 2;--kit-span:2\">GET /</div></div>")
         -> TestResult
 }
 
@@ -1051,8 +1075,8 @@ SheetSlidesInFromTheSide = TestResult
 
 Unit => SheetSlidesInFromTheSide {
     Caption("Edit")
-        -> Sheet(Msg("Shut") * "")
-        -> Eq("<div class=\"kit-sheet\"><div role=\"dialog\"><div class=\"kit-dialog-head\">Edit<button data-msg=\"Shut\">&#215;</button></div></div></div>")
+        -> Sheet(Msg("Shut") * "<p>The form.</p>")
+        -> Eq("<div class=\"kit-sheet\"><div role=\"dialog\"><div class=\"kit-dialog-head\">Edit<button data-msg=\"Shut\">&#215;</button></div><p>The form.</p></div></div>")
         -> TestResult
 }
 
@@ -1117,8 +1141,8 @@ Unit => SkinUnknownLeavesTheThemeAsItIs {
 SlideIsOnePanelOfACarousel = TestResult
 
 Unit => SlideIsOnePanelOfACarousel {
-    Slide("")
-        -> Eq("<div class=\"kit-slide\"></div>")
+    Slide("One")
+        -> Eq("<div class=\"kit-slide\">One</div>")
         -> TestResult
 }
 
@@ -1160,8 +1184,8 @@ Unit => SpinnerTurns {
 StackPilesItsContent = TestResult
 
 Unit => StackPilesItsContent {
-    Stack("")
-        -> Eq("<div class=\"kit-stack\"></div>")
+    Stack(`{Caption("First") -> Tile("<p>A Tile.</p>")}{Caption("Second") -> Tile("<p>A Tile.</p>")}`)
+        -> Eq("<div class=\"kit-stack\"><div class=\"kit-tile\"><b>First</b><p>A Tile.</p></div><div class=\"kit-tile\"><b>Second</b><p>A Tile.</p></div></div>")
         -> TestResult
 }
 
@@ -1210,8 +1234,8 @@ Unit => StepperLaysStepsInARow {
 StepsListAPlan = TestResult
 
 Unit => StepsListAPlan {
-    Steps("")
-        -> Eq("<ol class=\"kit-steps\"></ol>")
+    Steps(`{StepDone("Read")}{StepActive("Draft")}{StepPending("Send")}`)
+        -> Eq("<ol class=\"kit-steps\"><li class=\"kit-step kit-step-done\">Read</li><li class=\"kit-step kit-step-active\">Draft</li><li class=\"kit-step kit-step-pending\">Send</li></ol>")
         -> TestResult
 }
 
@@ -1271,8 +1295,8 @@ Unit => TabSwitchesThePanel {
 TabsHoldThePanelTabs = TestResult
 
 Unit => TabsHoldThePanelTabs {
-    Tabs("")
-        -> Eq("<div class=\"kit-tabs\"></div>")
+    Tabs(`{CurrentTab("Overview")}{Msg("Tab:files") -> Tab("Files")}`)
+        -> Eq("<div class=\"kit-tabs\"><span class=\"kit-tab kit-tab-current\">Overview</span><button class=\"kit-tab\" data-msg=\"Tab:files\">Files</button></div>")
         -> TestResult
 }
 
@@ -1303,9 +1327,9 @@ Unit => TerminalShowsACommandAndItsOutput {
         -> TestResult
 }
 
-TextAreaTakesSeveralMemo = TestResult
+TextAreaTakesSeveralLines = TestResult
 
-Unit => TextAreaTakesSeveralMemo {
+Unit => TextAreaTakesSeveralLines {
     Caption("Notes")
         -> TextArea(Msg("Note:") * Typed("a<b"))
         -> Eq("<textarea class=\"kit-input kit-textarea\" placeholder=\"Notes\" data-msg-input=\"Note:\">a&lt;b</textarea>")
