@@ -55,6 +55,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Calendar`, `DayName`, `DayLink`, `DayOff`, `DayPicked` | `Caption` and content; content; `Msg` and a label; content | a month on seven columns: the app lays out the days |
 | `Metric`, `Donut` | `Caption * Summary` and a value; `Caption * Portion` | a number under its name; a ring filled to a percent |
 | `ItemList`, `ListItem` | content; `Caption * Summary` and a control | settings rows under one border, the control at the end |
+| `MarkedItem` | `Caption * Marks` and a control | a row whose second line is markup: tags, pills |
 | `Accordion`, `Carousel`, `Slide`, `Scroll`, `Resizable` | content | folds stacked; panels that snap sideways; a box that scrolls; a box dragged wider |
 | `Sheet`, `BottomSheet`, `Commands` | `Caption * Msg` and content | a panel from the side or the bottom, and a command palette (`Caption` its placeholder, `MenuItem`s inside), each with its close `Msg` |
 | `Popover`, `HoverCard` | `Caption` and content | content under a button; a card shown on hover |

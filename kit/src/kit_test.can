@@ -551,6 +551,15 @@ Unit => MainStacksTheBarAndTheCanvas {
         -> TestResult
 }
 
+MarkedItemPutsTagsUnderItsCaption = TestResult
+
+Unit => MarkedItemPutsTagsUnderItsCaption {
+    Caption("Map")
+        -> MarkedItem(Marks(`{Caption("Objective") -> Hued(Hue("blue"))}`) * "")
+        -> Eq("<div class=\"kit-item\"><div><b>Map</b><small><span class=\"kit-tag kit-hued kit-hue-blue\">Objective</span></small></div></div>")
+        -> TestResult
+}
+
 MemoTakesSeveralNamedMemo = TestResult
 
 Unit => MemoTakesSeveralNamedMemo {
