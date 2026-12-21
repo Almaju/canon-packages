@@ -821,6 +821,14 @@ Unit => NavItemGivenAnAddressIsALink {
         -> TestResult
 }
 
+NavItemLinesUpAnIconAndACount = TestResult
+
+Unit => NavItemLinesUpAnIconAndACount {
+    Theme()
+        -> Contains(":root .kit-nav-item:has(>*){display:flex;align-items:center;gap:.5rem}")
+        -> TestResult
+}
+
 NavItemSendsItsMsg = TestResult
 
 Unit => NavItemSendsItsMsg {
