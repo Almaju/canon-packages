@@ -134,82 +134,79 @@ Overlay => Floating {
                     * `{
                         Caption("Buttons")
                             -> MenuItem(
-                                Msg("Show:buttons")
+                                Msg("Nav:buttons")
                                 * Summary("Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon")
                             )
                     }{
                         Caption("Forms")
                             -> MenuItem(
-                                Msg("Show:forms")
+                                Msg("Nav:forms")
                                 * Summary("TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid")
                             )
                     }{
                         Caption("Text")
-                            -> MenuItem(Msg("Show:text") * Summary("Prose, Anchor, Shortcut"))
+                            -> MenuItem(Msg("Nav:text") * Summary("Prose, Anchor, Shortcut"))
                     }{
                         Caption("Cards and panels")
                             -> MenuItem(
-                                Msg("Show:cards")
+                                Msg("Nav:cards")
                                 * Summary("Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar")
                             )
                     }{
                         Caption("Data")
                             -> MenuItem(
-                                Msg("Show:data")
+                                Msg("Nav:data")
                                 * Summary("Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars")
                             )
                     }{
                         Caption("States")
                             -> MenuItem(
-                                Msg("Show:states")
+                                Msg("Nav:states")
                                 * Summary("Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant")
                             )
                     }{
                         Caption("Over the page")
                             -> MenuItem(
-                                Msg("Show:over")
+                                Msg("Nav:over")
                                 * Summary("Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast")
                             )
                     }{
                         Caption("Navigation")
                             -> MenuItem(
-                                Msg("Show:navigation")
+                                Msg("Nav:navigation")
                                 * Summary("MenuBar, Stepper, Breadcrumbs, Tabs, Chips, NavItem, BottomBar, Timeline")
                             )
                     }{
                         Caption("Layout")
                             -> MenuItem(
-                                Msg("Show:layout")
+                                Msg("Nav:layout")
                                 * Summary("Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer")
                             )
                     }{
                         Caption("Themes and colours")
-                            -> MenuItem(Msg("Show:themes") * Summary("Theme, Skin, Hue, Swatch"))
+                            -> MenuItem(Msg("Nav:themes") * Summary("Theme, Skin, Hue, Swatch"))
                     }{
                         Caption("Code and files")
                             -> MenuItem(
-                                Msg("Show:code")
+                                Msg("Nav:code")
                                 * Summary("Terminal, Checks, StackTrace, FileTree, Diff")
                             )
                     }{
                         Caption("Diagrams")
-                            -> MenuItem(Msg("Show:diagrams") * Summary("Flowchart, Sequence"))
+                            -> MenuItem(Msg("Nav:diagrams") * Summary("Flowchart, Sequence"))
                     }{
                         Caption("Shop")
-                            -> MenuItem(Msg("Show:shop") * Summary("A catalogue with its cart"))
+                            -> MenuItem(Msg("Nav:shop") * Summary("A catalogue with its cart"))
                     }{
                         Caption("Finance")
-                            -> MenuItem(
-                                Msg("Show:finance")
-                                * Summary("Accounts, cash flow, budget")
-                            )
+                            -> MenuItem(Msg("Nav:finance") * Summary("Accounts, cash flow, budget"))
                     }{
                         Caption("Mail")
-                            -> MenuItem(Msg("Show:mail") * Summary("An inbox and a message"))
+                            -> MenuItem(Msg("Nav:mail") * Summary("An inbox and a message"))
                     }{
                         Caption("Dashboard")
                             -> MenuItem(
-                                Msg("Show:dashboard")
+                                Msg("Nav:dashboard")
                                 * Summary("Metrics, a deploy, who is on call")
                             )
                     }`
@@ -284,10 +281,10 @@ Model => Html {
                 Model.Shown -> NavRow(Label("Finance") * Target("finance"))
             }{Model.Shown -> NavRow(Label("Mail") * Target("mail"))}{
                 Model.Shown -> NavRow(Label("Dashboard") * Target("dashboard"))
-            }`)
+            }{Footer(`{Avatar("AL")}Ada Lovelace`)}`)
         }{
             Main(`{
-                AppBar(`kit{Caption("0.15.0") -> Tag(Hue(""))}{Spacer()}{
+                AppBar(`kit{Caption("0.16.0") -> Tag(Hue(""))}{Spacer()}{
                     Caption("Search") -> IconButton(Msg("Over:search") * `{Icon("search")}`)
                 }{Caption("Theme") -> Popover(Model.Worn -> Wardrobe)}{Model.Scheme -> Flip}`)
             }{Model -> Pane}{
@@ -347,6 +344,21 @@ Model * Msg => Model {
                     * Model.Worn
                 )
         }
+        * "Nav:" {
+            Msg
+                -> Substring(From(5) * Msg -> Length -> To)
+                -> Shown
+                -> Model(
+                    Model.Chosen
+                    * Model.Level
+                    * Overlay("none")
+                    * Model.Scheme
+                    * Model.Sound
+                    * Model.Tabbed
+                    * Model.Typed
+                    * Model.Worn
+                )
+        }
         * "Over" {
             Msg
                 -> Substring(From(6) * Msg -> Length -> To)
@@ -371,21 +383,6 @@ Model * Msg => Model {
                     * Model.Level
                     * Overlay("none")
                     * Model.Shown
-                    * Model.Sound
-                    * Model.Tabbed
-                    * Model.Typed
-                    * Model.Worn
-                )
-        }
-        * "Show" {
-            Msg
-                -> Substring(From(6) * Msg -> Length -> To)
-                -> Shown
-                -> Model(
-                    Model.Chosen
-                    * Model.Level
-                    * Overlay("none")
-                    * Model.Scheme
                     * Model.Sound
                     * Model.Tabbed
                     * Model.Typed
@@ -465,7 +462,7 @@ Sound => Mute {
 
 Label * Shown * Target => NavRow {
     Shown -> Eq(Target) -> (
-        * False { Msg(`Show:{Target}`) -> NavItem(Label) }
+        * False { Msg(`Nav:{Target}`) -> NavItem(Label) }
         * True { Label -> NavCurrent }
     )
 }
@@ -782,7 +779,7 @@ Model => Pane {
                             `<div class="demo-sample">{Msg("Noop") -> Primary("Primary")}{
                                 Msg("Noop") -> Secondary("Secondary")
                             }</div><p>Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon</p>{
-                                Msg("Show:buttons") -> Ghost("Open")
+                                Msg("Nav:buttons") -> Ghost("Open")
                             }`
                         )
                 }{
@@ -791,14 +788,14 @@ Model => Pane {
                             `<div class="demo-sample">{
                                 Caption("Name") -> TextBox(Msg("Noop") * Typed(""))
                             }</div><p>TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid</p>{
-                                Msg("Show:forms") -> Ghost("Open")
+                                Msg("Nav:forms") -> Ghost("Open")
                             }`
                         )
                 }{
                     Caption("Text")
                         -> Tile(
                             `<div class="demo-sample"><p>Plain tags given the look of the kit.</p></div><p>Prose, Anchor, Shortcut</p>{
-                                Msg("Show:text") -> Ghost("Open")
+                                Msg("Nav:text") -> Ghost("Open")
                             }`
                         )
                 }{
@@ -807,7 +804,7 @@ Model => Pane {
                             `<div class="demo-sample">{
                                 Avatars(`{Avatar("AL")}{Avatar("GH")}{Avatar("LT")}`)
                             }</div><p>Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar</p>{
-                                Msg("Show:cards") -> Ghost("Open")
+                                Msg("Nav:cards") -> Ghost("Open")
                             }`
                         )
                 }{
@@ -816,7 +813,7 @@ Model => Pane {
                             `<div class="demo-sample">{
                                 List(12 * 30 * 24 * 48 * 40 * 70 * 64) -> Sparkline
                             }</div><p>Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars</p>{
-                                Msg("Show:data") -> Ghost("Open")
+                                Msg("Nav:data") -> Ghost("Open")
                             }`
                         )
                 }{
@@ -825,7 +822,7 @@ Model => Pane {
                             `<div class="demo-sample">{Caption("Running") -> Pill(Hue("blue"))}{
                                 Caption("Done") -> Pill(Hue("green"))
                             }</div><p>Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant</p>{
-                                Msg("Show:states") -> Ghost("Open")
+                                Msg("Nav:states") -> Ghost("Open")
                             }`
                         )
                 }{
@@ -834,7 +831,7 @@ Model => Pane {
                             `<div class="demo-sample">{
                                 Caption("Filters") -> Popover("<p>Open only.</p>")
                             }</div><p>Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast</p>{
-                                Msg("Show:over") -> Ghost("Open")
+                                Msg("Nav:over") -> Ghost("Open")
                             }`
                         )
                 }{
@@ -845,14 +842,14 @@ Model => Pane {
                                     CurrentCrumb("Canon")
                                 }`)
                             }</div><p>MenuBar, Stepper, Breadcrumbs, Tabs, Chips, NavItem, BottomBar, Timeline</p>{
-                                Msg("Show:navigation") -> Ghost("Open")
+                                Msg("Nav:navigation") -> Ghost("Open")
                             }`
                         )
                 }{
                     Caption("Layout")
                         -> Tile(
                             `<div class="demo-sample"><p>The page you are reading is a Layout.</p></div><p>Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer</p>{
-                                Msg("Show:layout") -> Ghost("Open")
+                                Msg("Nav:layout") -> Ghost("Open")
                             }`
                         )
                 }{
@@ -861,7 +858,7 @@ Model => Pane {
                             `<div class="demo-sample">{Swatch("red")}{Swatch("green")}{
                                 Swatch("blue")
                             }{Swatch("purple")}</div><p>Theme, Skin, Hue, Swatch</p>{
-                                Msg("Show:themes") -> Ghost("Open")
+                                Msg("Nav:themes") -> Ghost("Open")
                             }`
                         )
                 }{
@@ -873,14 +870,14 @@ Model => Pane {
                                         `{Caption("adds") -> Check(Hue("green") * Summary(""))}`
                                     )
                             }</div><p>Terminal, Checks, StackTrace, FileTree, Diff</p>{
-                                Msg("Show:code") -> Ghost("Open")
+                                Msg("Nav:code") -> Ghost("Open")
                             }`
                         )
                 }{
                     Caption("Diagrams")
                         -> Tile(
                             `<div class="demo-sample">{FlowDecision("Green?")}</div><p>Flowchart, Sequence</p>{
-                                Msg("Show:diagrams") -> Ghost("Open")
+                                Msg("Nav:diagrams") -> Ghost("Open")
                             }`
                         )
                 }`)
@@ -888,23 +885,23 @@ Model => Pane {
                 Grid(`{
                     Caption("Shop")
                         -> Tile(
-                            `<p>A catalogue with its cart.</p>{Msg("Show:shop") -> Ghost("Open")}`
+                            `<p>A catalogue with its cart.</p>{Msg("Nav:shop") -> Ghost("Open")}`
                         )
                 }{
                     Caption("Finance")
                         -> Tile(
                             `<p>Accounts, cash flow, budget.</p>{
-                                Msg("Show:finance") -> Ghost("Open")
+                                Msg("Nav:finance") -> Ghost("Open")
                             }`
                         )
                 }{
                     Caption("Mail")
-                        -> Tile(`<p>An inbox and a message.</p>{Msg("Show:mail") -> Ghost("Open")}`)
+                        -> Tile(`<p>An inbox and a message.</p>{Msg("Nav:mail") -> Ghost("Open")}`)
                 }{
                     Caption("Dashboard")
                         -> Tile(
                             `<p>Metrics, a deploy, who is on call.</p>{
-                                Msg("Show:dashboard") -> Ghost("Open")
+                                Msg("Nav:dashboard") -> Ghost("Open")
                             }`
                         )
                 }`)
@@ -1139,7 +1136,7 @@ Tabbed => Strip {
 
 Label * Shown * Target => Thumb {
     Shown -> Eq(Target) -> (
-        * False { Msg(`Show:{Target}`) -> BottomItem(Label) }
+        * False { Msg(`Nav:{Target}`) -> BottomItem(Label) }
         * True { Label -> BottomCurrent }
     )
 }
