@@ -8,3 +8,4 @@ sqlite/component/target/
 *.db
 *.db.lock/
 /canon/
+kit/demo/src/examples.can

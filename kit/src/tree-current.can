@@ -1,0 +1,5 @@
+TreeCurrent = Html
+
+Level * String => TreeCurrent {
+    Html(`<b class="kit-tree-link kit-tree-current kit-tree-level-{Level -> Escaped}">{String}</b>`)
+}

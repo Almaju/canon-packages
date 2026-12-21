@@ -27,7 +27,7 @@ tags, `kit` gives components with their look; the
 [`chat`](https://almaju.github.io/canon-packages/chat/) package builds
 on the same colours.
 
-Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/demo/).
+Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/demo/). Each example there shows its code, taken from `src/kit_test.can`: a test is both an example and its proof.
 
 | Component | Built from | What it is |
 |---|---|---|
@@ -61,6 +61,8 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Trend`, `Sparkline` | `Portion`; a `List<Portion>` | ▲ or ▼ and the percent, green up and red down; a line through percents, one point each |
 | `ItemList`, `ListItem` | content; `Caption * Summary` and a control | settings rows under one border, the control at the end |
 | `MarkedItem` | `Caption * Marks` and a control | a row whose second line is markup: tags, pills |
+| `LinkedItem` | `Address * Caption * Marks` and a control | a row that opens its address wherever it is clicked; its controls still work |
+| `Nested` | `Level` and rows | rows indented by their depth in a tree, `1` to `9` |
 | `Accordion`, `Carousel`, `Slide`, `Scroll`, `Resizable` | content | folds stacked; panels that snap sideways; a box that scrolls; a box dragged wider |
 | `Sheet`, `BottomSheet`, `Commands` | `Caption * Msg` and content | a panel from the side or the bottom, and a command palette (`Caption` its placeholder, `MenuItem`s inside), each with its close `Msg` |
 | `Popover`, `HoverCard` | `Caption` and content | content under a button; a card shown on hover |
@@ -86,6 +88,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Checks`, `Check` | `Caption` and content; `Caption * Hue * Summary` | test results under their summary, each a dot of its colour and its reason (none with `Summary("")`) |
 | `StackTrace` | `Caption * Summary` | an error, its trace folded under it, escaped |
 | `FileTree`, `TreeFolder`, `TreeFile` | content; `Caption` and content; `Caption * Msg` | files and folders, a file sending its `Msg` |
+| `TreeLink`, `TreeCurrent` | `Address * Level` and content; `Level` and content | a tree as flat rows indented by depth, like a folder pane: a row that opens its address, and the row you are on; an `Aside` of them beside `Main` hides on a phone, so the page keeps the whole screen |
 | `Diff`, `DiffAdded`, `DiffRemoved`, `DiffKept` | `Caption` and content; a line | a file's changes, line by line, escaped |
 | `Compare`, `Side` | content; `Caption` and content | two or more results side by side (stacked on a phone): before and after, one agent and another |
 | `Menu`, `MenuItem`, `More` | content; `Caption * Msg * Summary`; `Caption` and content | a list of commands or mentions over the field; the three dots that hide the rarer `Action`s |

@@ -90,7 +90,11 @@ vendor() {
 }
 
 for demo in */demo; do
+    # A demo may write part of its source first (kit's examples, from its
+    # tests); `--fix` gives that part its imports and its layout.
+    if [ -x "$demo/examples.sh" ]; then "$demo/examples.sh"; fi
     vendor "$demo/src"
+    canon check --fix "$demo" >/dev/null
     canon build "$demo" >/dev/null
     rm -rf "$demo"/src/*@*/
     mv "$demo/build" "_site/$demo"
