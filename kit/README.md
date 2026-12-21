@@ -35,13 +35,14 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Skin` | a name | a ready-made set of colours to put after `Theme()`: `zinc` (black and white), `ocean`, `forest`, `violet`, `rose`, `amber`; any other name leaves the theme as it is (clay) |
 | `Layout` | content | the root of an app: a `Sidebar`, a `Main` and an `Aside`, side by side (stacked on a phone) |
 | `Sidebar`, `Brand`, `NavGroup`, `NavItem`, `NavCurrent` | content; content; `Caption`; `Msg` and a label; a label | the navigation column, with its name, headings and entries; on a phone a drawer behind a menu button at the top left |
-| `Main`, `AppBar`, `Canvas`, `Footer` | content | the page beside the sidebar: a bar at the top, a column that scrolls, a line at the bottom |
+| `Main`, `AppBar`, `Canvas`, `Footer` | content | the page beside the sidebar: a bar at the top, a column that scrolls, a line at the bottom (at the end of a `Tile`, its bar of buttons) |
 | `Aside`, `Beside` | content | a pane right of the canvas, under it on a phone: beside `Main` in the `Layout`, or beside the `Canvas` inside a `Beside` to keep the `AppBar` across both |
 | `BottomBar`, `BottomItem`, `BottomCurrent` | content; `Msg` and a label; a label | the navigation at the bottom of a phone, hidden on a wider screen |
 | `Stack`, `Row`, `Grid`, `Spacer` | content; content; content; nothing | content piled, lined up, or in as many columns as fit; a gap that pushes the rest of a row or bar to the end |
 | `Primary`, `Secondary`, `Ghost`, `Danger` | `Msg` and a label, or a label alone | a button, in four weights; with no `Msg` it is disabled (put a `Spinner` in its label while a request runs) |
 | `Tile`, `Fold` | `Caption` and content | a card under its caption; content folded under it |
-| `Avatar`, `Rule` | content; nothing | initials in a circle; a line between two parts |
+| `Avatar`, `Rule` | content, or `Address * Caption`; nothing | initials in a circle, or a photo named by its caption; a line between two parts |
+| `Icon` | a name: `alert`, `arrow-left`, `arrow-right`, `bell`, `calendar`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clock`, `close`, `copy`, `download`, `edit`, `external`, `file`, `filter`, `folder`, `home`, `info`, `link`, `lock`, `mail`, `menu`, `moon`, `more`, `plus`, `refresh`, `search`, `send`, `settings`, `star`, `sun`, `trash`, `user` | a line icon in the colour of the text (`Icon("search")`), nothing for another name |
 | `ButtonGroup`, `IconButton`, `Toggle`, `ToggleOn` | content; `Caption * Msg` and content; `Msg` and a label | buttons joined in one bar; a square button named by its caption; a button that stays pressed |
 | `Form`, `Fill`, `Memo`, `Submit` | `Address` and content; `Caption * Named * Typed`; the same; a label, or `Named * Typed` and a label | a form that posts its named fields to an address as `text/plain` (`name=value` per line), for a page a server renders: a line, several lines, the button that sends, and a button that sends its own value |
 | `Anchor`, `Shortcut` | `Address` and content; content | a link in the text; a key to press |
@@ -80,6 +81,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Flowchart`, `FlowNode`, `FlowDecision`, `FlowEnd`, `FlowArrow`, `FlowBranches`, `FlowBranch` | content, except `FlowArrow`: `Caption` | a flowchart, top to bottom, its branches side by side, drawn without a script |
 | `Sequence`, `Actor`, `Signal` | `Tracks` and content; content; `Receiver * Sender` and a label | a sequence diagram: a lane per actor, a signal from lane to lane, dashed when it goes back |
 | `Bars`, `Bar` | content; `Caption * Portion` | a bar chart |
+| `Chart` | `Caption * List<Portion>` | a line over its axes (0, 50, 100), under its caption |
 | `Terminal` | `Entered * Printout` | a command and what it printed, escaped |
 | `Checks`, `Check` | `Caption` and content; `Caption * Hue * Summary` | test results under their summary, each a dot of its colour and its reason (none with `Summary("")`) |
 | `StackTrace` | `Caption * Summary` | an error, its trace folded under it, escaped |
