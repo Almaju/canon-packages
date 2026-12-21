@@ -19,7 +19,7 @@ String => Card {
         -> Class("card")
 }
 
-Unit => Program {
+Unit => Run {
     Card("a <b>user</b> wrote this") -> Print
     Ok()
 }

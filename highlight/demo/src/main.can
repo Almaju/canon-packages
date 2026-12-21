@@ -73,7 +73,7 @@ Picked => Sample {
             "#include <stdio.h>\n\n/* entry */\nint main(int argc, char **argv) {\n    const char *s = \"hi\"; char c = 'x';\n    for (int i = 0; i < 10; i++) printf(\"%d\\n\", i); // loop\n    return 0;\n}"
         }
         * "canon" {
-            "Greeting <- greet\n\nBool = False + True\n\nGreeting => Loud {\n    Greeting -> Joined(\"!\")\n}\n\nUnit => Program {\n    `count is {3 -> Sum(4)}` -> Print\n    List(1 * 2 * 3) -> List((Int) => Int { Int -> Product(2) })\n    Ok()\n}"
+            "Greeting <- greet\n\nBool = False + True\n\nGreeting => Loud {\n    Greeting -> Joined(\"!\")\n}\n\nUnit => Run {\n    `count is {3 -> Sum(4)}` -> Print\n    List(1 * 2 * 3) -> List((Int) => Int { Int -> Product(2) })\n    Ok()\n}"
         }
         * "css" {
             "/* card */\n@media (min-width: 48rem) {\n  .card > a:hover, #main {\n    color: #0a3069;\n    margin: 0 auto 1.5rem;\n    font-family: \"Inter\", sans-serif;\n    background: url(https://x.test/a.png) no-repeat;\n  }\n}"
