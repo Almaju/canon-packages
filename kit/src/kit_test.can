@@ -1132,6 +1132,15 @@ Unit => ShortcutIsAKeyToPress {
         -> TestResult
 }
 
+SidebarHidesItsScrollbarAndFadesWhereItScrolls = TestResult
+
+Unit => SidebarHidesItsScrollbarAndFadesWhereItScrolls {
+    Theme()
+        -> Contains(".kit-sidebar{scrollbar-width:none}")
+        -> And(Theme() -> Contains("animation:kit-shade linear both;animation-timeline:scroll()"))
+        -> TestResult
+}
+
 SidebarKeepsItsBrandAndFooterInView = TestResult
 
 Unit => SidebarKeepsItsBrandAndFooterInView {
@@ -1410,8 +1419,8 @@ ThemeLayersPageCanvasAndCards = TestResult
 
 Unit => ThemeLayersPageCanvasAndCards {
     Theme()
-        -> Contains(".kit-layout>.kit-main{margin:.5rem;border-radius:.9rem;box-shadow:var(--kit-shadow);overflow:hidden}")
-        -> And(Theme() -> Contains("--kit-canvas:light-dark(#f4f2eb,#1c1c1b)"))
+        -> Contains(".kit-layout>.kit-main{position:relative;z-index:1;margin:.5rem;border-radius:.9rem;box-shadow:0 0 0 1px")
+        -> And(Theme() -> Contains("--kit-canvas:light-dark(#f4f2eb,#201f1d)"))
         -> TestResult
 }
 
