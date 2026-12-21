@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Attribute * Child * Exported * Failed * Span <- opentelemetry
 
-Unit => Program {
+Unit => Run {
     Span("checkout")
         -> Attribute("cart.items" * "3")
         -> Checkout?

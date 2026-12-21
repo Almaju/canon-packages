@@ -17,7 +17,7 @@ is how the Canon docs site renders itself.
 ```canon,run
 Markdown <- markdown
 
-Unit => Program {
+Unit => Run {
     Markdown("# Canon Docs\nRendered by Canon itself.\n\n## Why\nThe docs compile through the same pipeline as programs.")
         -> Html
         -> Print
@@ -37,7 +37,7 @@ Interfaces), a whole file renders at runtime in one pipe:
 ```canon
 Markdown <- markdown
 
-Unit => Program {
+Unit => Run {
     Path("notes.md")
         -> File
         -> Read?
@@ -117,8 +117,8 @@ gives empty `Code` and `Info`, and itself as `Rest`.
 ```canon,run
 Excerpt * Language * Markdown <- markdown
 
-Unit => Program {
-    Markdown("A step.\n\n```canon\nUnit => Program {\n}\n```\n")
+Unit => Run {
+    Markdown("A step.\n\n```canon\nUnit => Run {\n}\n```\n")
         -> Excerpt(Language("canon"))
         -> Shown
         -> Print

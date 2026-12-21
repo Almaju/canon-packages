@@ -3,8 +3,6 @@ Accordion * Actor * Address * Affixed * Anchor * AppBar * Aside * Avatar * Avata
 
 Choice = Html
 
-Chosen = String
-
 Example = Html
 
 Flip = Html
@@ -17,7 +15,7 @@ Init = Model
 
 Label = String
 
-Model = Chosen * Level * Overlay * Scheme * Shown * Sound * Tabbed * Typed * Worn
+Model = Level * Overlay * Scheme * Selected * Shown * Sound * Tabbed * Typed * Worn
 
 Mute = Html
 
@@ -34,6 +32,8 @@ Plan = Html
 Prefix = String
 
 Scheme = String
+
+Selected = String
 
 Shown = String
 
@@ -53,8 +53,8 @@ Wardrobe = Html
 
 Worn = String
 
-Chosen * Label * Target => Choice {
-    Chosen -> Eq(Target) -> (
+Selected * Label * Target => Choice {
+    Selected -> Eq(Target) -> (
         * False { Label -> Caption -> Pick -> Html -> Choice }
         * True { Label -> Caption -> Picked -> Html -> Choice }
     )
@@ -301,7 +301,7 @@ Model => Html {
 Unit => Init {
     Overlay("none")
         -> Model(
-            Chosen("Pro")
+            Selected("Pro")
             * Level("40")
             * Scheme("")
             * Shown("home")
@@ -317,7 +317,7 @@ Model * Msg => Model {
         * "Chos" {
             Msg
                 -> Substring(From(6) * Msg -> Length -> To)
-                -> Chosen
+                -> Selected
                 -> Model(
                     Model.Level
                     * Overlay("none")
@@ -334,7 +334,7 @@ Model * Msg => Model {
                 -> Substring(From(6) * Msg -> Length -> To)
                 -> Level
                 -> Model(
-                    Model.Chosen
+                    Model.Selected
                     * Overlay("none")
                     * Model.Scheme
                     * Model.Shown
@@ -349,7 +349,7 @@ Model * Msg => Model {
                 -> Substring(From(5) * Msg -> Length -> To)
                 -> Shown
                 -> Model(
-                    Model.Chosen
+                    Model.Selected
                     * Model.Level
                     * Overlay("none")
                     * Model.Scheme
@@ -364,7 +364,7 @@ Model * Msg => Model {
                 -> Substring(From(6) * Msg -> Length -> To)
                 -> Overlay
                 -> Model(
-                    Model.Chosen
+                    Model.Selected
                     * Model.Level
                     * Model.Scheme
                     * Model.Shown
@@ -379,7 +379,7 @@ Model * Msg => Model {
                 -> Substring(From(6) * Msg -> Length -> To)
                 -> Scheme
                 -> Model(
-                    Model.Chosen
+                    Model.Selected
                     * Model.Level
                     * Overlay("none")
                     * Model.Shown
@@ -394,7 +394,7 @@ Model * Msg => Model {
                 -> Substring(From(6) * Msg -> Length -> To)
                 -> Sound
                 -> Model(
-                    Model.Chosen
+                    Model.Selected
                     * Model.Level
                     * Overlay("none")
                     * Model.Scheme
@@ -409,7 +409,7 @@ Model * Msg => Model {
                 -> Substring(From(6) * Msg -> Length -> To)
                 -> Tabbed
                 -> Model(
-                    Model.Chosen
+                    Model.Selected
                     * Model.Level
                     * Overlay("none")
                     * Model.Scheme
@@ -424,7 +424,7 @@ Model * Msg => Model {
                 -> Substring(From(6) * Msg -> Length -> To)
                 -> Typed
                 -> Model(
-                    Model.Chosen
+                    Model.Selected
                     * Model.Level
                     * Overlay("none")
                     * Model.Scheme
@@ -439,7 +439,7 @@ Model * Msg => Model {
                 -> Substring(From(6) * Msg -> Length -> To)
                 -> Worn
                 -> Model(
-                    Model.Chosen
+                    Model.Selected
                     * Model.Level
                     * Overlay("none")
                     * Model.Scheme
@@ -708,9 +708,9 @@ Model => Pane {
                             Summary("A Picker: the radios below follow it")
                             * Msg("Chos:")
                                 -> Picker(
-                                    `{Model.Chosen -> Choice(Label("Free") * Target("Free"))}{
-                                        Model.Chosen -> Choice(Label("Pro") * Target("Pro"))
-                                    }{Model.Chosen -> Choice(Label("Team") * Target("Team"))}`
+                                    `{Model.Selected -> Choice(Label("Free") * Target("Free"))}{
+                                        Model.Selected -> Choice(Label("Pro") * Target("Pro"))
+                                    }{Model.Selected -> Choice(Label("Team") * Target("Team"))}`
                                 )
                         )
                 }`)
@@ -757,9 +757,9 @@ Model => Pane {
                         )
                 }`)
             }<p>Last value sent: <code>{Model.Typed -> Escaped}</code></p>{
-                Radios(`{Model.Chosen -> Plan(Label("Free") * Target("Free"))}{
-                    Model.Chosen -> Plan(Label("Pro") * Target("Pro"))
-                }{Model.Chosen -> Plan(Label("Team") * Target("Team"))}`)
+                Radios(`{Model.Selected -> Plan(Label("Free") * Target("Free"))}{
+                    Model.Selected -> Plan(Label("Pro") * Target("Pro"))
+                }{Model.Selected -> Plan(Label("Team") * Target("Team"))}`)
             }{
                 Row(`{Msg("Noop") -> CheckboxOn("A CheckboxOn")}{
                     Msg("Noop") -> Checkbox("A Checkbox")
@@ -1088,8 +1088,8 @@ Model => Pane {
     )
 }
 
-Chosen * Label * Target => Plan {
-    Chosen -> Eq(Target) -> (
+Selected * Label * Target => Plan {
+    Selected -> Eq(Target) -> (
         * False { Msg(`Chos:{Target}`) -> Radio(Label) -> Html -> Plan }
         * True { Label -> RadioOn -> Html -> Plan }
     )

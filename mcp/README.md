@@ -27,7 +27,7 @@ Unit => Greeter {
         )
 }
 
-Unit => Program {
+Unit => Run {
     Rpc("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"greet\",\"arguments\":{\"who\":\"Ada\"}}}")
         -> Reply(Greeter().Server) -> (
         * Answer => Unit { Answer -> Print }

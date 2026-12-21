@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 TraceInsert * TraceTable <- trace
 
-Unit => Program {
+Unit => Run {
     TraceTable() -> Print
     TraceInsert() -> Print
     Ok()

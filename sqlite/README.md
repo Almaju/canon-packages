@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Claimed * Database * Enqueued * Finished * Job * Lease * Migrated * Name * Parameters * Payload * Queue * Ran * Schema * Statement * Steps * Whole <- sqlite
 
-Unit => Program {
+Unit => Run {
     Name("notes")
         -> Database?
         -> Migrated(

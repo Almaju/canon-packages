@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Label * Token * Tokens <- python
 
-Unit => Program {
+Unit => Run {
     Tokens("def f():\n    return 1  # one\n")
         -> Folded(
             0

@@ -24,7 +24,7 @@ Kind => Commented {
     )
 }
 
-Unit => Program {
+Unit => Run {
     Tokens("/// Adds one.\nfn inc(x: i32) -> i32 { x + 1 } // done")
         -> Folded(
             0

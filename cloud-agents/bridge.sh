@@ -41,6 +41,34 @@ claude_write() {
     fi
 }
 
+claude_quota() {
+    token=$(jq -r '.claudeAiOauth.accessToken // empty' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.credentials.json") &&
+        [ -n "$token" ] &&
+        curl -fsS -m 20 -H "Authorization: Bearer $token" -H "anthropic-beta: oauth-2025-04-20" \
+            https://api.anthropic.com/api/oauth/usage |
+        jq -r '[.five_hour.utilization, .seven_day.utilization, 0] | map(select(. != null)) | max | floor'
+}
+
+codex_quota() {
+    { printf '%s\n' '{"id":1,"method":"initialize","params":{"clientInfo":{"name":"cloud-agents","version":"0"}}}' \
+        '{"method":"initialized"}' '{"id":2,"method":"account/rateLimits/read"}'; sleep 15; } |
+        timeout 20 codex app-server 2>/dev/null |
+        jq -r 'select(.id == 2) | .result // empty | if .ordinaryUsageAllowed == false then 100
+            else [.rateLimits.primary.usedPercent, .rateLimits.secondary.usedPercent, 0] | map(select(. != null)) | max | floor end'
+}
+
+quotas() {
+    while :; do
+        for agent in claude codex; do
+            used=$("${agent}_quota" 2>/dev/null)
+            [ -n "$used" ] && printf %s "$used" | report "quota/$agent"
+        done
+        sleep 600
+    done
+}
+
+quotas &
+
 while sleep "${AGENTS_EVERY:-5}"; do
     job=$(curl -sS -H "$auth" "$AGENTS_URL/next") || continue
     [ -n "$job" ] || continue
