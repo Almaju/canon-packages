@@ -1,4 +1,4 @@
-Accordion * Actor * Address * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Canvas * Caption * Carousel * Cell * CheckFailed * CheckPassed * CheckSkipped * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * Failure * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * Hue * Hued * IconButton * ItemList * Labelled * Layout * Lightbox * ListItem * Main * Menu * MenuItem * Meter * Metric * Milestone * More * NavCurrent * NavGroup * NavItem * PageCurrent * PageLink * Pages * Pick * Picked * Picker * PillDone * PillFailed * PillQueued * PillRunning * Popover * Portion * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Skin * Slide * Slider * Spacer * Spinner * Stack * StackTrace * StepActive * StepDone * StepPending * Steps * Success * Summary * Swatch * Switch * SwitchOn * Tab * Tabs * Tagged * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Typed * Vacant * Warning <- kit
+Accordion * Actor * Address * Affixed * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Callout * Canvas * Caption * Carousel * Cell * CheckFailed * CheckPassed * CheckSkipped * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * Failure * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * Hue * Hued * IconButton * ItemList * Labelled * Layout * Least * Lightbox * ListItem * Main * Menu * MenuBar * MenuItem * Meter * Metric * Milestone * More * Most * NavCurrent * NavGroup * NavItem * NumberBox * PageCurrent * PageLink * Pages * Pick * Picked * Picker * PillDone * PillFailed * PillQueued * PillRunning * Popover * Portion * Presence * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Rating * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Skin * Slide * Slider * Spacer * Sparkline * Spinner * Stack * StackTrace * Step * StepActive * StepDone * StepPending * Stepper * Steps * Success * Suggest * Summary * Swatch * Switch * SwitchOn * Tab * Tabs * Tagged * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Trend * Typed * Vacant * Warning <- kit
 
 Choice = Html
 
@@ -143,7 +143,7 @@ Model => Html {
                 Model.Shown -> NavRow(Label("Code and files") * Target("code"))
             }{Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))}`)
         }{
-            Main(`{AppBar(`kit{Tagged("0.9.0")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
+            Main(`{AppBar(`kit{Tagged("0.10.0")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
                 BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
                     Model.Shown -> Thumb(Label("Forms") * Target("forms"))
                 }{Model.Shown -> Thumb(Label("Data") * Target("data"))}{
@@ -378,6 +378,25 @@ Model => Pane {
                     Caption("Sessions") -> Metric(Summary("3 running") * "128")
                 }{Caption("Errors") -> Metric(Summary("none today") * "0")}`)
             }{
+                Grid(`{
+                    Caption("Visits this week")
+                        -> Tile(
+                            `{List(12 * 30 * 24 * 48 * 40 * 70 * 64) -> Sparkline}{
+                                Portion(12) -> Trend
+                            }`
+                        )
+                }{
+                    Caption("Bounce rate")
+                        -> Tile(
+                            `{List(60 * 52 * 58 * 44 * 40 * 36 * 30) -> Sparkline}{
+                                0
+                                    -> Difference(8)
+                                    -> Portion
+                                    -> Trend
+                            }`
+                        )
+                }`)
+            }{
                 DataTable(`{
                     HeadRow(`{HeadCell("Project")}{HeadCell("State")}{HeadCell("Owner")}{
                         HeadCell("Updated")
@@ -504,6 +523,41 @@ Model => Pane {
                                 )
                         )
                 }`)
+            }{
+                Grid(`{
+                    Caption("Website")
+                        -> Labelled(
+                            Summary("An Affixed field: text beside the input")
+                            * Affixed(`<span>https://</span>{
+                                Caption("example.com") -> TextBox(Msg("Type:") * Typed(""))
+                            }`)
+                        )
+                }{
+                    Caption("Language")
+                        -> Labelled(
+                            Summary("A Suggest offers values as you type")
+                            * Caption("Pick or type")
+                                -> Suggest(
+                                    Msg("Type:")
+                                    * Typed("")
+                                    * `{Caption("Canon") -> Pick}{Caption("Rust") -> Pick}{
+                                        Caption("Python") -> Pick
+                                    }`
+                                )
+                        )
+                }{
+                    Caption("Seats")
+                        -> Labelled(
+                            Summary("A NumberBox, from 1 to 50")
+                            * Msg("Type:") -> NumberBox(Least(1) * Most(50) * Step(1) * Typed("5"))
+                        )
+                }{
+                    Caption("Your rating")
+                        -> Labelled(
+                            Summary("A Rating sends the star pressed")
+                            * Msg("Type:") -> Rating(4)
+                        )
+                }`)
             }<p>Last value sent: <code>{Model.Typed -> Escaped}</code></p>{
                 Radios(`{Model.Chosen -> Plan(Label("Free") * Target("Free"))}{
                     Model.Chosen -> Plan(Label("Pro") * Target("Pro"))
@@ -541,6 +595,30 @@ Model => Pane {
         }
         * "navigation" {
             Canvas(`<h2>Navigation</h2>{
+                MenuBar(`{
+                    Caption("File")
+                        -> Popover(
+                            Menu(`{
+                                Caption("New") -> MenuItem(Msg("Noop") * Summary("A blank file"))
+                            }{Caption("Open") -> MenuItem(Msg("Noop") * Summary("From disk"))}`)
+                        )
+                }{
+                    Caption("Edit")
+                        -> Popover(
+                            Menu(`{
+                                Caption("Undo")
+                                    -> MenuItem(Msg("Noop") * Summary("The last change"))
+                            }{Caption("Redo") -> MenuItem(Msg("Noop") * Summary("What was undone"))}`)
+                        )
+                }{
+                    Caption("View")
+                        -> Popover(
+                            Menu(`{
+                                Caption("Zoom in") -> MenuItem(Msg("Noop") * Summary("Larger text"))
+                            }`)
+                        )
+                }`)
+            }{Stepper(`{StepDone("Account")}{StepActive("Workspace")}{StepPending("Invite")}`)}{
                 Breadcrumbs(`{Msg("Noop") -> Crumb("Projects")}{Msg("Noop") -> Crumb("Canon")}{
                     CurrentCrumb("Packages")
                 }`)
@@ -586,6 +664,15 @@ Model => Pane {
         }
         * "states" {
             Canvas(`<h2>States</h2>{
+                Caption("Heads up")
+                    -> Callout(Hue("blue") * "A <code>Callout</code> carries a title and a tone.")
+            }{Caption("Saved") -> Callout(Hue("green") * "Every change is on the server.")}{
+                Caption("Check this") -> Callout(Hue("orange") * "The key expires in three days.")
+            }{Caption("Failed") -> Callout(Hue("red") * "The build stopped at step two.")}{
+                Row(`{Avatar("AL") -> Presence(Hue("green"))}{
+                    Avatar("GH") -> Presence(Hue("orange"))
+                }{Avatar("LT") -> Presence(Hue(""))}<span>A <code>Presence</code> dot: online, away, offline</span>`)
+            }{
                 Row(`{PillQueued("Queued")}{PillRunning("Running")}{PillDone("Done")}{
                     PillFailed("Failed")
                 }{Tagged("beta")}<span>Inbox{Badge("3")}</span>{Spinner()}`)

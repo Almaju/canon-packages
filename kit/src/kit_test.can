@@ -14,6 +14,14 @@ Unit => ActorHeadsALane {
         -> TestResult
 }
 
+AffixedSetsTextBesideAField = TestResult
+
+Unit => AffixedSetsTextBesideAField {
+    Affixed("<span>https://</span>")
+        -> Eq("<div class=\"kit-affixed\"><span>https://</span></div>")
+        -> TestResult
+}
+
 AnchorIsALinkInTheText = TestResult
 
 Unit => AnchorIsALinkInTheText {
@@ -152,6 +160,15 @@ Unit => CalendarLaysAMonthOnSevenColumns {
     Caption("December")
         -> Calendar("")
         -> Eq("<div class=\"kit-calendar\"><b>December</b><div class=\"kit-days\"></div></div>")
+        -> TestResult
+}
+
+CalloutCarriesATitleAndATone = TestResult
+
+Unit => CalloutCarriesATitleAndATone {
+    Caption("Saved")
+        -> Callout(Hue("green") * "Done.")
+        -> Eq("<div class=\"kit-callout kit-hue-green\"><b>Saved</b><div>Done.</div></div>")
         -> TestResult
 }
 
@@ -586,6 +603,14 @@ Unit => MemoTakesSeveralNamedMemo {
         -> TestResult
 }
 
+MenuBarLinesUpItsMenus = TestResult
+
+Unit => MenuBarLinesUpItsMenus {
+    MenuBar("")
+        -> Eq("<nav class=\"kit-menubar\"></nav>")
+        -> TestResult
+}
+
 MenuItemNamesACommand = TestResult
 
 Unit => MenuItemNamesACommand {
@@ -680,6 +705,15 @@ NestedTileLiesFlatOnItsCard = TestResult
 Unit => NestedTileLiesFlatOnItsCard {
     Theme()
         -> Contains(":is(.kit-tile,.kit-fold,.kit-accordion,.kit-metric,.kit-items,.kit-compare-side,.kit-calendar,.kit-scroll,.kit-resizable,.kit-table,.kit-tree,.kit-diff){background:var(--kit-soft);box-shadow:none}")
+        -> TestResult
+}
+
+NumberBoxKeepsANumberWithinBounds = TestResult
+
+Unit => NumberBoxKeepsANumberWithinBounds {
+    Msg("Seats:")
+        -> NumberBox(Least(1) * Most(50) * Step(1) * Typed("5"))
+        -> Eq("<input class=\"kit-input kit-number\" type=\"number\" min=\"1\" max=\"50\" step=\"1\" value=\"5\" data-msg-input=\"Seats:\">")
         -> TestResult
 }
 
@@ -784,6 +818,15 @@ Unit => PopoverOpensUnderItsButton {
         -> TestResult
 }
 
+PresenceDotsAnAvatar = TestResult
+
+Unit => PresenceDotsAnAvatar {
+    Avatar("AL")
+        -> Presence(Hue("green"))
+        -> Eq("<span class=\"kit-presence kit-hue-green\"><span class=\"kit-avatar\">AL</span><i></i></span>")
+        -> TestResult
+}
+
 PrimaryGivenAnAddressIsALink = TestResult
 
 Unit => PrimaryGivenAnAddressIsALink {
@@ -850,6 +893,16 @@ RadiosGroupOneChoice = TestResult
 Unit => RadiosGroupOneChoice {
     Radios("")
         -> Eq("<div class=\"kit-radios\" role=\"radiogroup\"></div>")
+        -> TestResult
+}
+
+RatingFillsTheStarsGiven = TestResult
+
+Unit => RatingFillsTheStarsGiven {
+    Msg("Rate:")
+        -> Rating(2)
+        -> Contains("<span class=\"kit-rating kit-rated-2\"><button type=\"button\" data-msg=\"Rate:1\">")
+        -> And(Msg("Rate:") -> Rating(2) -> Contains("data-msg=\"Rate:5\">&#9733;</button></span>"))
         -> TestResult
 }
 
@@ -1004,6 +1057,16 @@ Unit => SpacerPushesTheRestToTheEnd {
         -> TestResult
 }
 
+SparklineDrawsOnePointPerValue = TestResult
+
+Unit => SparklineDrawsOnePointPerValue {
+    List(10 * 40 * 20)
+        -> Sparkline
+        -> Contains("viewBox=\"0 0 2 100\"")
+        -> And(List(10 * 40 * 20) -> Sparkline -> Contains("points=\"0,10 1,40 2,20 \""))
+        -> TestResult
+}
+
 SpinnerTurns = TestResult
 
 Unit => SpinnerTurns {
@@ -1053,6 +1116,15 @@ Unit => StepPendingIsStillAhead {
         -> TestResult
 }
 
+StepperLaysStepsInARow = TestResult
+
+Unit => StepperLaysStepsInARow {
+    StepDone("Account")
+        -> Stepper
+        -> Eq("<ol class=\"kit-steps kit-stepper\"><li class=\"kit-step kit-step-done\">Account</li></ol>")
+        -> TestResult
+}
+
 StepsListAPlan = TestResult
 
 Unit => StepsListAPlan {
@@ -1075,6 +1147,15 @@ SuccessSaysItWentWell = TestResult
 Unit => SuccessSaysItWentWell {
     Success("Saved")
         -> Eq("<div class=\"kit-banner kit-success\">Saved</div>")
+        -> TestResult
+}
+
+SuggestOffersValuesAsYouType = TestResult
+
+Unit => SuggestOffersValuesAsYouType {
+    Caption("Language")
+        -> Suggest(Msg("Lang:") * Typed("") * "<option>Canon</option>")
+        -> Eq("<input class=\"kit-input\" list=\"kit-suggest-Lang:\" placeholder=\"Language\" value=\"\" data-msg-input=\"Lang:\"><datalist id=\"kit-suggest-Lang:\"><option>Canon</option></datalist>")
         -> TestResult
 }
 
@@ -1241,6 +1322,26 @@ Unit => TooltipExplainsOnHover {
     Caption("Copy")
         -> Tooltip("x")
         -> Eq("<span class=\"kit-tooltip\">x<span role=\"tooltip\">Copy</span></span>")
+        -> TestResult
+}
+
+TrendFallsBelowZero = TestResult
+
+Unit => TrendFallsBelowZero {
+    0
+        -> Difference(8)
+        -> Portion
+        -> Trend
+        -> Eq("<span class=\"kit-trend kit-trend-down\">&#9660; 8%</span>")
+        -> TestResult
+}
+
+TrendRisesFromZero = TestResult
+
+Unit => TrendRisesFromZero {
+    Portion(12)
+        -> Trend
+        -> Eq("<span class=\"kit-trend kit-trend-up\">&#9650; 12%</span>")
         -> TestResult
 }
 

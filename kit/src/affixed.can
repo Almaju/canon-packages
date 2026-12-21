@@ -1,0 +1,5 @@
+Affixed = Html
+
+String => Affixed {
+    Html(`<div class="kit-affixed">{String}</div>`)
+}
