@@ -141,7 +141,7 @@ Model => Html {
                 Model.Shown -> NavRow(Label("Themes and colours") * Target("themes"))
             }`)
         }{
-            Main(`{AppBar(`kit{Tagged("0.7.0")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
+            Main(`{AppBar(`kit{Tagged("0.8.0")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
                 BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
                     Model.Shown -> Thumb(Label("Forms") * Target("forms"))
                 }{Model.Shown -> Thumb(Label("Data") * Target("data"))}{
