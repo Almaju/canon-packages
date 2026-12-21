@@ -284,7 +284,7 @@ Model => Html {
             }{Footer(`{Avatar("AL")}Ada Lovelace`)}`)
         }{
             Main(`{
-                AppBar(`kit{Caption("0.18.0") -> Tag(Hue(""))}{Spacer()}{
+                AppBar(`kit{Release() -> Caption -> Tag(Hue(""))}{Spacer()}{
                     Caption("Search") -> IconButton(Msg("Over:search") * `{Icon("search")}`)
                 }{Caption("Theme") -> Popover(Model.Worn -> Wardrobe)}{Model.Scheme -> Flip}`)
             }{Model -> Pane}{
