@@ -103,10 +103,12 @@ done
 
 vendor site/src
 tags=$(git tag --list '*@v*' --sort=version:refname)
-canon run site $tags
-# The reference pages, a run per package: each holds its own memory.
+# Compiled once, run once for the index and once per package for its
+# reference pages: each run holds its own memory.
+canon build site >/dev/null
+canon run site/build/site.wasm $tags
 for pages in _site/*/pages.txt; do
     pkg=${pages#_site/}
-    canon run site api "./${pkg%/pages.txt}" $tags
+    canon run site/build/site.wasm api "./${pkg%/pages.txt}" $tags
 done
-rm -rf site/src/*@*/ canon
+rm -rf site/src/*@*/ site/build canon
