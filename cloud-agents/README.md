@@ -49,7 +49,7 @@ things, and each of them reports to the host program:
 |---|---|---|
 | Launch a brief | `Brief -> Session(Routine)`, from Canon | `codex exec --cloud`, by the bridge |
 | Write to a session | `claude -p --cloud`, by the bridge | `codex exec resume --cloud`, by the bridge |
-| Result | the session reports by itself, as its brief tells it to | the final answer, relayed by the bridge |
+| Result | the session reports by itself, as its brief tells it to; its answer to a message is relayed by the bridge | the final answer, relayed by the bridge |
 | Proof | the session's address | the session's id |
 
 ## The bridge
