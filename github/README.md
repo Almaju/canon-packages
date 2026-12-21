@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Comment * Description * Issue * Issues * Repository * Title <- github
 
-Unit => Program {
+Unit => Run {
     Repository("acme/app")
         -> Issue(
             Description("`canon run` stops on an empty file")

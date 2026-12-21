@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Claude * Prompt * Reply <- anthropic
 
-Unit => Program {
+Unit => Run {
     Claude("claude-opus-5-5")
         -> Reply(Prompt("Write a haiku about WebAssembly"))?
         -> Print

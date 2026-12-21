@@ -1,5 +1,9 @@
 NavCurrent = Html
 
+Address * String => NavCurrent {
+    Html(`<a class="kit-nav-item kit-nav-current" href="{Address -> Escaped}" aria-current="page">{String}</a>`)
+}
+
 String => NavCurrent {
     Html(`<button class="kit-nav-item kit-nav-current" disabled>{String}</button>`)
 }

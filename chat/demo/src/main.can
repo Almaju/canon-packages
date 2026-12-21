@@ -744,7 +744,7 @@ Model => View {
                             }`
                         )
                 }{
-                    Code("Unit => Program {\n    \"hello\" -> Print\n    Ok()\n}")
+                    Code("Unit => Run {\n    \"hello\" -> Print\n    Ok()\n}")
                         -> CodeBlock(Language("canon"))
                 }{
                     Gallery(`{Alt("Dawn") -> Picture(Link("dawn.svg"))}{

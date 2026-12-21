@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Assignment * Expiration * Found * Key * Lookup * Missing * Password * Redis * Text * TimeToLive <- redis
 
-Unit => Program {
+Unit => Run {
     Host("localhost")
         -> Redis(Port(6379))?
         -> Password("secret")?

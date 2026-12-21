@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Brief * Routine * RoutineToken * Session <- cloud-agents
 
-Unit => Program {
+Unit => Run {
     Brief("Find why the export button does nothing on Safari, and open a pull request")
         -> Session(
             EnvironmentVariable("CLAUDE_ROUTINE_TOKEN")

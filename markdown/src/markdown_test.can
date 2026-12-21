@@ -11,10 +11,10 @@ Unit => ExcerptLeavesADocumentWithoutOneWhole {
 ExcerptLiftsTheFirstBlockInALanguage = TestResult
 
 Unit => ExcerptLiftsTheFirstBlockInALanguage {
-    Markdown("Intro.\n\n```text\nnot this\n```\n\n```canon,run\nUnit => Program {\n}\n```\n\nAfter.")
+    Markdown("Intro.\n\n```text\nnot this\n```\n\n```canon,run\nUnit => Run {\n}\n```\n\nAfter.")
         -> Excerpt(Language("canon"))
         -> Lifted
-        -> Eq("Unit => Program {\n}\n|canon,run|Intro.\n\n```text\nnot this\n```\n\n\nAfter.")
+        -> Eq("Unit => Run {\n}\n|canon,run|Intro.\n\n```text\nnot this\n```\n\n\nAfter.")
         -> TestResult
 }
 

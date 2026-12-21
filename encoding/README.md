@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Base64 * Base64Decoded * Base64Encoded * HexEncoded <- encoding
 
-Unit => Program {
+Unit => Run {
     Base64Encoded("Canon") -> Print
     Base64("Q2Fub24=")
         -> Base64Decoded?
