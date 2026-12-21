@@ -21,6 +21,15 @@ Unit => HmacSignsAMessage {
         -> TestResult
 }
 
+OctetsOfARandomU64AreItsLowSixBytes = TestResult
+
+Unit => OctetsOfARandomU64AreItsLowSixBytes {
+    GetRandomU64(258)
+        -> Octets
+        -> Eq(List(0 * 0 * 0 * 0 * 1 * 2))
+        -> TestResult
+}
+
 SaltedPasswordStretchesAPassword = TestResult
 
 Unit => SaltedPasswordStretchesAPassword {

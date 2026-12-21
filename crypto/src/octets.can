@@ -49,12 +49,12 @@ Text => Octets {
         )
 }
 
-Random => Octets {
+GetRandomU64 => Octets {
     List(40 * 32 * 24 * 16 * 8 * 0)
         -> Folded(
             List() -> Octets
             * (Octets * Shift) => Octets {
-                Octets -> Append(Random -> ShiftedRight(Shift) -> BitAnd(255))
+                Octets -> Append(GetRandomU64 -> ShiftedRight(Shift) -> BitAnd(255))
             }
         )
 }
