@@ -1,0 +1,5 @@
+Presence = Html
+
+Avatar * Hue => Presence {
+    Html(`<span class="kit-presence kit-hue-{Hue -> Escaped}">{Avatar}<i></i></span>`)
+}

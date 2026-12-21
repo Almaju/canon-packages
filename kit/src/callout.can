@@ -1,0 +1,5 @@
+Callout = Html
+
+Caption * Hue * String => Callout {
+    Html(`<div class="kit-callout kit-hue-{Hue -> Escaped}"><b>{Caption -> Escaped}</b><div>{String}</div></div>`)
+}
