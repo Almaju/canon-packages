@@ -1,7 +1,27 @@
+ExcerptLeavesADocumentWithoutOneWhole = TestResult
+
+Unit => ExcerptLeavesADocumentWithoutOneWhole {
+    Markdown("Just prose.")
+        -> Excerpt(Language("canon"))
+        -> Lifted
+        -> Eq("||Just prose.")
+        -> TestResult
+}
+
+ExcerptLiftsTheFirstBlockInALanguage = TestResult
+
+Unit => ExcerptLiftsTheFirstBlockInALanguage {
+    Markdown("Intro.\n\n```text\nnot this\n```\n\n```canon,run\nUnit => Program {\n}\n```\n\nAfter.")
+        -> Excerpt(Language("canon"))
+        -> Lifted
+        -> Eq("Unit => Program {\n}\n|canon,run|Intro.\n\n```text\nnot this\n```\n\n\nAfter.")
+        -> TestResult
+}
+
 Lifted = String
 
-Snippet => Lifted {
-    `{Snippet.Code}|{Snippet.Info}|{Snippet.Rest}`
+Excerpt => Lifted {
+    `{Excerpt.Code}|{Excerpt.Info}|{Excerpt.Rest}`
 }
 
 MarkdownEscapesInline = TestResult
@@ -163,25 +183,5 @@ Unit => MarkdownWrapsParagraph {
     Markdown("plain text")
         -> Html
         -> Eq("<p>plain text</p>")
-        -> TestResult
-}
-
-SnippetLeavesADocumentWithoutOneWhole = TestResult
-
-Unit => SnippetLeavesADocumentWithoutOneWhole {
-    Markdown("Just prose.")
-        -> Snippet(Language("canon"))
-        -> Lifted
-        -> Eq("||Just prose.")
-        -> TestResult
-}
-
-SnippetLiftsTheFirstBlockInALanguage = TestResult
-
-Unit => SnippetLiftsTheFirstBlockInALanguage {
-    Markdown("Intro.\n\n```text\nnot this\n```\n\n```canon,run\nUnit => Program {\n}\n```\n\nAfter.")
-        -> Snippet(Language("canon"))
-        -> Lifted
-        -> Eq("Unit => Program {\n}\n|canon,run|Intro.\n\n```text\nnot this\n```\n\n\nAfter.")
         -> TestResult
 }
