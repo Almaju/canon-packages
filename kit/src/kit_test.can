@@ -429,6 +429,15 @@ Unit => DiffMarksAddedAndRemovedLines {
         -> TestResult
 }
 
+DockedOpensBesideTheMainColumn = TestResult
+
+Unit => DockedOpensBesideTheMainColumn {
+    Address("/inbox")
+        -> Docked(Caption("Thread") * "<p>The messages.</p>")
+        -> Eq("<aside class=\"kit-docked\"><div class=\"kit-dialog-head\">Thread<a href=\"/inbox\" aria-label=\"Close\">&#215;</a></div><div class=\"kit-docked-body\"><p>The messages.</p></div></aside>")
+        -> TestResult
+}
+
 DonutIsARingFilledToAPercent = TestResult
 
 Unit => DonutIsARingFilledToAPercent {

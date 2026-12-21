@@ -65,6 +65,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `LinkedItem` | `Address * Caption * Marks` and a control | a row that opens its address wherever it is clicked; its controls still work |
 | `Nested` | `Level` and rows | rows indented by their depth in a tree, `1` to `9` |
 | `Accordion`, `Carousel`, `Slide`, `Scroll`, `Resizable` | content | folds stacked; panels that snap sideways; a box that scrolls; a box dragged wider |
+| `Docked` | `Address * Caption` and content | a full-height panel beside the main column, its × a link to `Address`; full screen on a phone. For a thread or a detail opened next to the page, like a conversation in a side panel |
 | `Sheet`, `BottomSheet`, `Commands` | `Caption * Msg` and content | a panel from the side or the bottom, and a command palette (`Caption` its placeholder, `MenuItem`s inside), each with its close `Msg` |
 | `Popover`, `HoverCard` | `Caption` and content | content under a button; a card shown on hover |
 | `Avatars`, `Prose` | content | avatars overlapping; plain tags (`h1`, `p`, `ul`, `blockquote`, `pre`) given the look of the kit; a button inside a `pre` sits in its corner and shows on hover |

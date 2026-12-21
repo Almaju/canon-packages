@@ -65,6 +65,7 @@ two are made to be used together: put `kit`'s `Theme()` beside
 | `Checkpoint` | `Msg` and a label | a line across the thread whose button goes back to that point |
 | `Queue`, `Queued` | content; `Msg` and content | messages written during a run, above the composer, each with its cross |
 | `Subagent`, `Author` | `Detail * Name` and content; `Detail * Name` | another agent's work, folded under its name and state; who wrote a message |
+| `ThreadLink` | `Link * Title * Detail` and a status | a small link to another thread inside a message, with a card on hover or focus: the status, the title and a line such as what it waits for |
 | `Quote`, `Quoted`, `Mention` | content; `Msg` and content; content | a passage cited in a message; the same waiting in the `Tray`, with its cross; a name in the text |
 | `Reactions`, `Reaction`, `Reacted` | content; `Msg` and a label | emoji counts under a message, the ones already given outlined; given a `Link`, `Reactions` is a form and `Label * Name` makes each a button that posts its label |
 | `Inset` | content | a composer, reactions or a question placed inside a page that is not a chat: no fade, no shadow, the width of what holds it |
