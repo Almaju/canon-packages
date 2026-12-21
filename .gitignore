@@ -7,4 +7,5 @@ sqlite/component/target/
 /site/src/*@*/
 *.db
 *.db.lock/
+/canon/
 kit/demo/src/examples.can
