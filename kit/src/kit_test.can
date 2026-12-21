@@ -721,6 +721,18 @@ Unit => MenuBarLinesUpItsMenus {
         -> TestResult
 }
 
+MenuItemCutsALongSummaryShort = TestResult
+
+Unit => MenuItemCutsALongSummaryShort {
+    Theme()
+        -> Contains(".kit-menu-item small{min-width:0;overflow:hidden;text-overflow:ellipsis;")
+        -> And(
+            Theme()
+                -> Contains(".kit-commands-list{display:flex;flex-direction:column;max-height:50vh;padding:.3rem;overflow:hidden auto}")
+        )
+        -> TestResult
+}
+
 MenuItemNamesACommand = TestResult
 
 Unit => MenuItemNamesACommand {
