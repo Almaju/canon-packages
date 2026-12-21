@@ -470,6 +470,14 @@ Unit => HoverCardShowsACardOnHover {
         -> TestResult
 }
 
+HoverFadesInRatherThanSnaps = TestResult
+
+Unit => HoverFadesInRatherThanSnaps {
+    Theme()
+        -> Contains("{transition:background-color .15s,border-color .15s,box-shadow .15s,color .15s,opacity .15s}")
+        -> TestResult
+}
+
 IconButtonIsNamedByItsCaption = TestResult
 
 Unit => IconButtonIsNamedByItsCaption {
@@ -589,6 +597,14 @@ Unit => MoreHidesActionsBehindDots {
         -> TestResult
 }
 
+MotionStopsWhenTheReaderAsks = TestResult
+
+Unit => MotionStopsWhenTheReaderAsks {
+    Theme()
+        -> Contains("@media (prefers-reduced-motion:reduce){")
+        -> TestResult
+}
+
 NavCurrentIsWhereYouAre = TestResult
 
 Unit => NavCurrentIsWhereYouAre {
@@ -629,6 +645,14 @@ NestedTileLiesFlatOnItsCard = TestResult
 Unit => NestedTileLiesFlatOnItsCard {
     Theme()
         -> Contains(":is(.kit-tile,.kit-fold,.kit-accordion,.kit-metric,.kit-items,.kit-compare-side,.kit-calendar,.kit-scroll,.kit-resizable,.kit-table,.kit-tree,.kit-diff){background:var(--kit-soft);box-shadow:none}")
+        -> TestResult
+}
+
+OverlayRisesIntoPlace = TestResult
+
+Unit => OverlayRisesIntoPlace {
+    Theme()
+        -> Contains(".kit-menu,.kit-popover-body,.kit-dialog>div{animation:kit-rise .15s ease-out}")
         -> TestResult
 }
 
