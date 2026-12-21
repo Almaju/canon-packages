@@ -622,6 +622,14 @@ Unit => IconDrawsAGlyphByName {
         -> TestResult
 }
 
+IconDrawsTheGithubMark = TestResult
+
+Unit => IconDrawsTheGithubMark {
+    Icon("github")
+        -> Contains("M9 19c-5 1.5-5-2.5-7-3")
+        -> TestResult
+}
+
 IconOfAnUnknownNameDrawsNothing = TestResult
 
 Unit => IconOfAnUnknownNameDrawsNothing {
