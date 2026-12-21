@@ -1,0 +1,7 @@
+Span = Attributes * Failure * Name * Parent * SpanId * Start * TraceId
+
+String => Span {
+    List()
+        -> Attributes
+        -> Span(None() -> Failure * Parent("") * SpanId() * Start() * String -> Name * TraceId())
+}

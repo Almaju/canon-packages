@@ -1,0 +1,5 @@
+End = Int
+
+Unit => End {
+    Start() -> End
+}

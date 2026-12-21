@@ -1,0 +1,63 @@
+AChildSharesItsParentsTrace = TestResult
+
+AFailedSpanCarriesAnErrorStatus = TestResult
+
+AnAttributeIsAStringKeyValue = TestResult
+
+ChildAndParent = Bool
+
+ChildOfItsParent = Bool
+
+PayloadNamesTheService = TestResult
+
+TraceIdIs32HexDigits = TestResult
+
+Unit => AChildSharesItsParentsTrace {
+    Span("checkout")
+        -> ChildAndParent
+        -> TestResult
+}
+
+Unit => AFailedSpanCarriesAnErrorStatus {
+    Span("charge")
+        -> Failed("card declined")
+        -> Payload(End(0) * Service("shop"))
+        -> Contains("\"status\":{\"code\":2,\"message\":\"card declined\"}")
+        -> TestResult
+}
+
+Unit => AnAttributeIsAStringKeyValue {
+    Span("checkout")
+        -> Attribute("cart.items" * "3")
+        -> Payload(End(0) * Service("shop"))
+        -> Contains("\"attributes\":[{\"key\":\"cart.items\",\"value\":{\"stringValue\":\"3\"}}]")
+        -> TestResult
+}
+
+Span => ChildAndParent {
+    Span
+        -> Child("charge")
+        -> ChildOfItsParent(Span)
+        -> ChildAndParent
+}
+
+Span^2 => ChildOfItsParent {
+    Span.1.Parent
+        -> Eq(Span.2.SpanId)
+        -> And(Span.1.TraceId -> Eq(Span.2.TraceId))
+        -> ChildOfItsParent
+}
+
+Unit => PayloadNamesTheService {
+    Span("checkout")
+        -> Payload(End(0) * Service("shop"))
+        -> Contains("{\"key\":\"service.name\",\"value\":{\"stringValue\":\"shop\"}}")
+        -> TestResult
+}
+
+Unit => TraceIdIs32HexDigits {
+    TraceId()
+        -> Length
+        -> Eq(32)
+        -> TestResult
+}

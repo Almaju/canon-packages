@@ -1,0 +1,14 @@
+Child = String
+
+Child * Span => Span {
+    Child
+        -> Name
+        -> Span(
+            List() -> Attributes
+            * None() -> Failure
+            * Span.SpanId -> Parent
+            * Span.TraceId
+            * SpanId()
+            * Start()
+        )
+}

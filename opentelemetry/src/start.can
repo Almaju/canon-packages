@@ -1,0 +1,10 @@
+Now <- canon.wasi.clocks.system-clock
+
+Start = Int
+
+Unit => Start {
+    SystemClock -> Now.Instant.Seconds
+        -> Product(1000000000)
+        -> Sum(SystemClock -> Now.Instant.Nanoseconds)
+        -> Start
+}

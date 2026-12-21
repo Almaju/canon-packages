@@ -1,0 +1,15 @@
+Hex = String
+
+Int => Hex {
+    Int
+        -> GetRandomBytes
+        -> Folded(
+            Hex("")
+            * (Hex * Int) => Hex {
+                Hex
+                    -> Joined(Int -> Quotient(16) -> HexDigit)
+                    -> Joined(Int -> Remainder(16) -> HexDigit)
+                    -> Hex
+            }
+        )
+}

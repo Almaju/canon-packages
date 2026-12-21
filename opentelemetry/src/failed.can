@@ -1,0 +1,8 @@
+Failed = String
+
+Failed * Span => Span {
+    Failed
+        -> Some
+        -> Failure
+        -> Span(Span.Attributes * Span.Name * Span.Parent * Span.SpanId * Span.Start * Span.TraceId)
+}

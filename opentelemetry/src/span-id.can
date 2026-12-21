@@ -1,0 +1,5 @@
+SpanId = String
+
+Unit => SpanId {
+    Hex(8) -> SpanId
+}
