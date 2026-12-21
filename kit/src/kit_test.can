@@ -1410,7 +1410,7 @@ ThemeLayersPageCanvasAndCards = TestResult
 
 Unit => ThemeLayersPageCanvasAndCards {
     Theme()
-        -> Contains(".kit-layout>.kit-main{margin:.5rem;border-radius:.9rem;box-shadow:var(--kit-shadow);overflow:hidden}")
+        -> Contains(".kit-layout>.kit-main{position:relative;z-index:1;margin:.5rem;border-radius:.9rem;box-shadow:var(--kit-shadow);overflow:hidden}")
         -> And(Theme() -> Contains("--kit-canvas:light-dark(#f4f2eb,#1c1c1b)"))
         -> TestResult
 }
