@@ -33,6 +33,14 @@ Unit => AnchorIsALinkInTheText {
         -> TestResult
 }
 
+AppBarKeepsTheLastCrumbAndAShortSearchOnAPhone = TestResult
+
+Unit => AppBarKeepsTheLastCrumbAndAShortSearchOnAPhone {
+    Theme()
+        -> Contains(".kit-appbar .kit-input{width:6.5rem}.kit-appbar .kit-crumb:not(:last-child),.kit-appbar .kit-crumb:last-child::before{display:none}")
+        -> TestResult
+}
+
 AsideSitsBesideTheCanvas = TestResult
 
 Unit => AsideSitsBesideTheCanvas {
@@ -1147,6 +1155,10 @@ Unit => SidebarHidesItsScrollbarAndFadesWhereItScrolls {
     Theme()
         -> Contains(".kit-sidebar{scrollbar-width:none}")
         -> And(Theme() -> Contains("animation:kit-shade linear both;animation-timeline:scroll()"))
+        -> And(
+            Theme()
+                -> Contains("@supports not (animation-timeline:scroll()){.kit-sidebar>.kit-footer::before{opacity:1}}")
+        )
         -> TestResult
 }
 
