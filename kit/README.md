@@ -114,3 +114,5 @@ page's font. A page that uses `Layout` gives it its height
 - a palette of eight colours that read on light and dark: `--kit-red`, `--kit-orange`, `--kit-yellow`, `--kit-green`, `--kit-teal`, `--kit-blue`, `--kit-purple`, `--kit-pink`. `Swatch` takes them by name, and every component with a `Hue` (`Callout`, `Banner`, `Tag`, `Pill`, `Check`, `Presence`) by its `Hue`: red for an error, green for success, blue for information.
 
 A `Skin` sets the roles and the neutrals together, for light and for dark. An app with its own colours writes the same properties in a `<style>` after `Theme()`.
+
+Each colour is a `light-dark()` pair, so the page follows the system's light or dark mode; a page that offers its own switch sets `color-scheme` on `:root` (`<style>:root{color-scheme:dark}</style>` after `Theme()`).
