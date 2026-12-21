@@ -125,23 +125,25 @@ Overlay => Floating {
 Model => Html {
     Html(`{Theme()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}h2{{margin:0;font-size:1.25rem}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
         Layout(`{
-            Sidebar(`{Brand(`{Avatar("K")}kit`)}{Caption("Components") -> NavGroup}{
+            Sidebar(`{Brand(`{Avatar("K")}kit`)}{Caption("Actions and inputs") -> NavGroup}{
                 Model.Shown -> NavRow(Label("Buttons") * Target("buttons"))
             }{Model.Shown -> NavRow(Label("Forms") * Target("forms"))}{
-                Model.Shown -> NavRow(Label("Navigation") * Target("navigation"))
+                Caption("Content") -> NavGroup
+            }{Model.Shown -> NavRow(Label("Text") * Target("text"))}{
+                Model.Shown -> NavRow(Label("Cards and panels") * Target("cards"))
             }{Model.Shown -> NavRow(Label("Data") * Target("data"))}{
-                Model.Shown -> NavRow(Label("Text") * Target("text"))
-            }{Model.Shown -> NavRow(Label("Cards and panels") * Target("cards"))}{
-                Model.Shown -> NavRow(Label("States") * Target("states"))
-            }{Model.Shown -> NavRow(Label("Code and files") * Target("code"))}{
-                Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))
-            }{Model.Shown -> NavRow(Label("Over the page") * Target("over"))}{
-                Caption("Structure") -> NavGroup
+                Caption("Feedback") -> NavGroup
+            }{Model.Shown -> NavRow(Label("States") * Target("states"))}{
+                Model.Shown -> NavRow(Label("Over the page") * Target("over"))
+            }{Caption("Structure and style") -> NavGroup}{
+                Model.Shown -> NavRow(Label("Navigation") * Target("navigation"))
             }{Model.Shown -> NavRow(Label("Layout") * Target("layout"))}{
                 Model.Shown -> NavRow(Label("Themes and colours") * Target("themes"))
-            }`)
+            }{Caption("Developer tools") -> NavGroup}{
+                Model.Shown -> NavRow(Label("Code and files") * Target("code"))
+            }{Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))}`)
         }{
-            Main(`{AppBar(`kit{Tagged("0.8.0")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
+            Main(`{AppBar(`kit{Tagged("0.8.1")}{Spacer()}{Model.Sound -> Mute}`)}{Model -> Pane}{
                 BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
                     Model.Shown -> Thumb(Label("Forms") * Target("forms"))
                 }{Model.Shown -> Thumb(Label("Data") * Target("data"))}{
