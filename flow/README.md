@@ -39,7 +39,9 @@ comes back to `update` as a `Msg`, which `Edit` applies:
 - dragging a node moves it, dragging the canvas pans it (the
   [web target](https://github.com/Almaju/canon/blob/main/docs/src/reference/web-target.md#events)'s
   `data-msg-drag`);
-- clicking a node's output, then another node's input, wires them;
+- dragging from a node's output to another node's input wires them,
+  a dashed wire following the pointer until it is released
+  (`data-msg-drop`); clicking the output, then the input, does too;
   clicking a wire removes it;
 - the `+` and `−` buttons zoom between 30 % and 200 %;
 - `Add:` followed by a label adds a node at the top left of the view,

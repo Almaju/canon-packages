@@ -780,7 +780,7 @@ Package => Wasi {
             <section><h2>Without Canon</h2>
             <p>Every release is also a WebAssembly component, for any language with a component host: <code>wkg oci pull ghcr.io/almaju/canon-packages/{Package.Name}:{
                 Package.Name -> Version(Package.Tags)
-            } -o {Package.Name}.wasm</code> fetches it. It exports this interface (<a href="interface.wit">interface.wit</a>):</p>
+            } -o {Package.Name}.wasm</code> fetches it, and the one built from main is served here as <a href="{Package.Name}.wasm">{Package.Name}.wasm</a>. It exports this interface (<a href="interface.wit">interface.wit</a>):</p>
             <pre><code>{Package.Wit -> Highlighted(Syntax("wit"))}</code></pre></section>
         }
         * True { "" }

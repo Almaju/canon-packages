@@ -3,6 +3,6 @@ Armed = String
 Pending => Armed {
     Pending -> (
         * None { "" }
-        * Some<Source> { Source -> Armed }
+        * Some<Lead> { Lead.Source -> Armed }
     )
 }

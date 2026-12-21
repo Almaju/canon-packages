@@ -82,6 +82,21 @@ Unit => DraggingANodeMovesIt {
         -> TestResult
 }
 
+DraggingFromAnOutputTrailsAWire = TestResult
+
+Unit => DraggingFromAnOutputTrailsAWire {
+    List(
+        Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80)))
+        * Label("Post") -> Node(Id("post") * X(300) -> Spot(Y(80)))
+    )
+        -> Nodes
+        -> Graph
+        -> Edit("Wiring:fetch 60,10")
+        -> Editor
+        -> Contains("<path class=\"flow-loose\" d=\"M200 102C280 102 27 97 107 97\"/>")
+        -> TestResult
+}
+
 DraggingTheCanvasPansIt = TestResult
 
 Unit => DraggingTheCanvasPansIt {
@@ -94,6 +109,39 @@ Unit => DraggingTheCanvasPansIt {
         -> TestResult
 }
 
+DroppingElsewhereLetsTheWireGo = TestResult
+
+Unit => DroppingElsewhereLetsTheWireGo {
+    List(
+        Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80)))
+        * Label("Post") -> Node(Id("post") * X(300) -> Spot(Y(80)))
+    )
+        -> Nodes
+        -> Graph
+        -> Edit("Wiring:fetch 60,10")
+        -> Edit("Drop:")
+        -> Editor
+        -> Contains("<path class=\"flow-loose\"")
+        -> Not
+        -> TestResult
+}
+
+DroppingOnAnInputWiresIt = TestResult
+
+Unit => DroppingOnAnInputWiresIt {
+    List(
+        Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80)))
+        * Label("Post") -> Node(Id("post") * X(300) -> Spot(Y(80)))
+    )
+        -> Nodes
+        -> Graph
+        -> Edit("Wiring:fetch 60,10")
+        -> Edit("In:post")
+        -> Editor
+        -> Contains("data-msg=\"Cut:fetch post\"")
+        -> TestResult
+}
+
 EditorDrawsANode = TestResult
 
 Unit => EditorDrawsANode {
@@ -101,7 +149,7 @@ Unit => EditorDrawsANode {
         -> Nodes
         -> Graph
         -> Editor
-        -> Contains("<div class=\"flow-node\" data-msg-drag=\"Moved:fetch \" style=\"left:40px;top:80px\"><button class=\"flow-in\" data-msg=\"In:fetch\"></button>Fetch<button class=\"flow-out\" data-msg=\"Out:fetch\"></button></div>")
+        -> Contains("<div class=\"flow-node\" data-msg-drag=\"Moved:fetch \" style=\"left:40px;top:80px\"><button class=\"flow-in\" data-msg=\"In:fetch\" data-msg-drop=\"In:fetch\"></button><span class=\"flow-label\" title=\"Fetch\">Fetch</span><button class=\"flow-out\" data-msg=\"Out:fetch\" data-msg-drag=\"Wiring:fetch \"></button></div>")
         -> TestResult
 }
 
@@ -121,7 +169,7 @@ Unit => TypingACaptionAddsANode {
         -> Graph
         -> Edit("Add:Post")
         -> Editor
-        -> Contains("data-msg=\"Out:node-2\"></button></div>")
+        -> Contains("data-msg=\"Out:node-2\" data-msg-drag=\"Wiring:node-2 \"></button></div>")
         -> TestResult
 }
 
