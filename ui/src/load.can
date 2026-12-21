@@ -1,7 +1,7 @@
 Load = Html
 
 Endpoint * Msg => Load {
-    Html(`<div data-fetch-msg="{Msg}" data-load="{Endpoint -> Escaped}"></div>`)
+    Html(`<div data-fetch-msg="{Msg -> Escaped}" data-load="{Endpoint -> Escaped}"></div>`)
 }
 
 Every * Load => Load {

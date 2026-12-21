@@ -5,5 +5,5 @@ Address * String => BottomItem {
 }
 
 Msg * String => BottomItem {
-    Html(`<button class="kit-bottom-item" data-msg="{Msg}">{String}</button>`)
+    Html(`<button class="kit-bottom-item" data-msg="{Msg -> Escaped}">{String}</button>`)
 }

@@ -1,7 +1,7 @@
 Composer = Html
 
 Hint * Msg => Composer {
-    Html(`<form class="chat-composer" data-msg-form="{Msg}"><input id="chat-input" autocomplete="off" placeholder="{
+    Html(`<form class="chat-composer" data-msg-form="{Msg -> Escaped}"><input id="chat-input" autocomplete="off" placeholder="{
         Hint -> Escaped
     }"><button class="chat-send">&#8593;</button></form>`)
 }

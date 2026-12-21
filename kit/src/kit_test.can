@@ -837,6 +837,15 @@ Unit => NavItemLinesUpAnIconAndACount {
         -> TestResult
 }
 
+NavItemSendsAJsonMsgWhole = TestResult
+
+Unit => NavItemSendsAJsonMsgWhole {
+    Msg("{\"nav\":\"home\"}")
+        -> NavItem("Home")
+        -> Eq("<button class=\"kit-nav-item\" data-msg=\"{&quot;nav&quot;:&quot;home&quot;}\">Home</button>")
+        -> TestResult
+}
+
 NavItemSendsItsMsg = TestResult
 
 Unit => NavItemSendsItsMsg {

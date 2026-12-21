@@ -1,5 +1,5 @@
 Checkpoint = Html
 
 Msg * String => Checkpoint {
-    Html(`<div class="chat-checkpoint"><button class="chat-action" data-msg="{Msg}">{String}</button></div>`)
+    Html(`<div class="chat-checkpoint"><button class="chat-action" data-msg="{Msg -> Escaped}">{String}</button></div>`)
 }
