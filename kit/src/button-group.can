@@ -1,0 +1,5 @@
+ButtonGroup = Html
+
+String => ButtonGroup {
+    Html(`<div class="kit-group" role="group">{String}</div>`)
+}

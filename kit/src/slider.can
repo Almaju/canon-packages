@@ -1,0 +1,5 @@
+Slider = Html
+
+Msg * Portion => Slider {
+    Html(`<input class="kit-slider" type="range" min="0" max="100" value="{Portion}" data-msg-input="{Msg}">`)
+}

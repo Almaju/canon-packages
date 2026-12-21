@@ -1,0 +1,5 @@
+Failure = Html
+
+String => Failure {
+    Html(`<div class="kit-banner kit-failure">{String}</div>`)
+}

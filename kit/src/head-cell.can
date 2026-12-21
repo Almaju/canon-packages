@@ -1,0 +1,5 @@
+HeadCell = Html
+
+String => HeadCell {
+    Html(`<th>{String}</th>`)
+}

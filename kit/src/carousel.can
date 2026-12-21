@@ -1,0 +1,5 @@
+Carousel = Html
+
+String => Carousel {
+    Html(`<div class="kit-carousel">{String}</div>`)
+}

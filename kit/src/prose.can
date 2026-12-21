@@ -1,0 +1,5 @@
+Prose = Html
+
+String => Prose {
+    Html(`<div class="kit-prose">{String}</div>`)
+}

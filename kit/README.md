@@ -1,6 +1,6 @@
 # kit
 
-Styled components for web apps: buttons, tabs, cards, menus, states, diagrams.
+Styled components for web apps: layout, buttons, forms, tables, cards, menus, overlays, states, diagrams.
 
 Install it with the command and version on [the package index](https://almaju.github.io/canon-packages/#kit).
 
@@ -41,6 +41,22 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Primary`, `Secondary`, `Ghost`, `Danger` | `Msg` and a label | a button, in four weights |
 | `Tile`, `Fold` | `Caption` and content | a card under its caption; content folded under it |
 | `Avatar`, `Rule` | content; nothing | initials in a circle; a line between two parts |
+| `ButtonGroup`, `IconButton`, `Toggle`, `ToggleOn` | content; `Caption * Msg` and content; `Msg` and a label | buttons joined in one bar; a square button named by its caption; a button that stays pressed |
+| `Anchor`, `Shortcut` | `Address` and content; content | a link in the text; a key to press |
+| `Labelled` | `Caption * Summary` and a control | a control under its label and over its hint |
+| `TextBox`, `TextArea`, `DateBox` | `Caption * Msg * Typed`; the same; `Msg * Typed` | a line, several lines, a day: each sends `Msg` + its value on change, `Caption` being the placeholder |
+| `Picker`, `Pick`, `Picked` | `Msg` and options; `Caption` | a select that sends `Msg` + the option picked; an option, and the one shown |
+| `Checkbox`, `CheckboxOn`, `Radios`, `Radio`, `RadioOn` | `Msg` and a label; content; `Msg` and a label; a label | a tick box, off and on; one choice among several |
+| `Slider` | `Msg * Portion` | a percent to drag, sent as `Msg` + its value |
+| `DataTable`, `HeadRow`, `DataRow`, `HeadCell`, `Cell` | content | a table that scrolls sideways on a phone |
+| `Pages`, `PageLink`, `PageCurrent` | content; `Msg` and a label; content | pagination |
+| `Calendar`, `DayName`, `DayLink`, `DayOff`, `DayPicked` | `Caption` and content; content; `Msg` and a label; content | a month on seven columns: the app lays out the days |
+| `Metric`, `Donut` | `Caption * Summary` and a value; `Caption * Portion` | a number under its name; a ring filled to a percent |
+| `ItemList`, `ListItem` | content; `Caption * Summary` and a control | settings rows under one border, the control at the end |
+| `Accordion`, `Carousel`, `Slide`, `Scroll`, `Resizable` | content | folds stacked; panels that snap sideways; a box that scrolls; a box dragged wider |
+| `Sheet`, `BottomSheet`, `Commands` | `Caption * Msg` and content | a panel from the side or the bottom, and a command palette (`Caption` its placeholder, `MenuItem`s inside), each with its close `Msg` |
+| `Popover`, `HoverCard` | `Caption` and content | content under a button; a card shown on hover |
+| `Success`, `Failure`, `Avatars`, `Prose` | content | a banner in green or red; avatars overlapping; plain tags (`h1`, `p`, `ul`, `blockquote`) given the look of the kit |
 | `Switch`, `SwitchOn` | `Msg` and a label | a switch, off and on: each sends the `Msg` that flips it |
 | `Dialog`, `Tooltip` | `Caption * Msg` and content; `Caption` and content | a question over the page, with its close `Msg`; a hint shown on hover |
 | `Steps`, `StepDone`, `StepActive`, `StepPending` | content | a plan and where the run is in it |

@@ -1,0 +1,7 @@
+IconButton = Html
+
+Caption * Msg * String => IconButton {
+    Html(`<button class="kit-button kit-button-icon" title="{Caption -> Escaped}" aria-label="{
+        Caption -> Escaped
+    }" data-msg="{Msg}">{String}</button>`)
+}

@@ -1,0 +1,5 @@
+Donut = Html
+
+Caption * Portion => Donut {
+    Html(`<div class="kit-donut" style="--kit-portion:{Portion}"><span>{Caption -> Escaped}</span></div>`)
+}

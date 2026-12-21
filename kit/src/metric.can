@@ -1,0 +1,7 @@
+Metric = Html
+
+Caption * String * Summary => Metric {
+    Html(`<div class="kit-metric"><small>{Caption -> Escaped}</small><b>{String}</b><span>{
+        Summary -> Escaped
+    }</span></div>`)
+}

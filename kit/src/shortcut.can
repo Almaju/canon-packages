@@ -1,0 +1,5 @@
+Shortcut = Html
+
+String => Shortcut {
+    Html(`<kbd class="kit-kbd">{String}</kbd>`)
+}

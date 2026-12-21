@@ -1,0 +1,5 @@
+Accordion = Html
+
+String => Accordion {
+    Html(`<div class="kit-accordion">{String}</div>`)
+}
