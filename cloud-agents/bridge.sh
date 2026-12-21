@@ -21,7 +21,12 @@ codex_events() {
 }
 
 codex_launch() {
-    codex exec --cloud --json "$3" 2>"/tmp/codex-$1.err" | codex_events launch "$2" ||
+    dir=.
+    if [ "$4" != - ]; then
+        dir="${TMPDIR:-/tmp}/cloud-agents/$4"
+        [ -d "$dir/.git" ] || { git init -q -b main "$dir" && git -C "$dir" remote add origin "https://github.com/$4.git"; }
+    fi
+    (cd "$dir" && codex exec --cloud --json "$3") 2>"/tmp/codex-$1.err" | codex_events launch "$2" ||
         tail -c 2000 "/tmp/codex-$1.err" | report "failed/$1"
 }
 
@@ -75,7 +80,7 @@ while sleep "${AGENTS_EVERY:-5}"; do
     read -r kind id agent session run <<<"${job%%$'\n'*}"
     text=${job#*$'\n'}
     case "$kind $agent" in
-    "run codex") codex_launch "$id" "$run" "$text" & ;;
+    "run codex") codex_launch "$id" "$run" "$text" "$session" & ;;
     "message codex") codex_write "$id" "$run" "$session" "$text" & ;;
     "message claude") claude_write "$id" "$run" "$session" "$text" ;;
     esac
