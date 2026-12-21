@@ -107,7 +107,7 @@ rendered to HTML entirely in Canon with no JavaScript and no bundler.
 
 ## Lifting a code block out
 
-`Language * Markdown => Fence` finds the first fenced block whose
+`Language * Markdown => Snippet` finds the first fenced block whose
 language (the first word of its info string, aliases folded as
 [highlight](https://almaju.github.io/canon-packages/#highlight) folds them) is the one asked, and gives its
 `Code`, its `Info` string and the `Rest` of the document without it,
@@ -115,11 +115,11 @@ so a page can show the code beside its prose. A document without one
 gives empty `Code` and `Info`, and itself as `Rest`.
 
 ```canon,run
-Fence * Language * Markdown <- markdown
+Language * Markdown * Snippet <- markdown
 
 Unit => Program {
     Markdown("A step.\n\n```canon\nUnit => Program {\n}\n```\n")
-        -> Fence(Language("canon"))
+        -> Snippet(Language("canon"))
         -> Shown
         -> Print
     Ok()
@@ -127,8 +127,8 @@ Unit => Program {
 
 Shown = String
 
-Fence => Shown {
-    `{Fence.Code}{Fence.Rest -> Html}`
+Snippet => Shown {
+    `{Snippet.Code}{Snippet.Rest -> Html}`
 }
 ```
 

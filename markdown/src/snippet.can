@@ -2,40 +2,40 @@ Syntax <- highlight
 
 Code = String
 
-Fence = Code * Info * Rest
-
-FenceAt = Int
-
 Info = String
 
 Language = String
 
 Rest = Markdown
 
-Language * Markdown => Fence {
+Snippet = Code * Info * Rest
+
+SnippetAt = Int
+
+Language * Markdown => Snippet {
     1
-        -> FenceAt(Language * Markdown)
-        -> Fence(Markdown)
+        -> SnippetAt(Language * Markdown)
+        -> Snippet(Markdown)
 }
 
-FenceAt * Markdown => Fence {
-    FenceAt -> Eq(0) -> (
+SnippetAt * Markdown => Snippet {
+    SnippetAt -> Eq(0) -> (
         * False {
-            FenceAt
+            SnippetAt
                 -> FenceInfo(Markdown)
                 -> Info
-                -> Fence(
-                    FenceAt
+                -> Snippet(
+                    SnippetAt
                         -> LineEnd(Markdown)
                         -> Sum(1)
                         -> FenceBody(Markdown)
                         -> Code
                     * Markdown
-                        -> Substring(From(1) * FenceAt -> Difference(1) -> To)
+                        -> Substring(From(1) * SnippetAt -> Difference(1) -> To)
                         -> Joined(
                             Markdown
                                 -> Substring(
-                                    FenceAt
+                                    SnippetAt
                                         -> LineEnd(Markdown)
                                         -> Sum(1)
                                         -> FenceEnd(Markdown)
@@ -48,15 +48,15 @@ FenceAt * Markdown => Fence {
                         -> Rest
                 )
         }
-        * True { Code("") -> Fence(Info("") * Markdown -> Rest) }
+        * True { Code("") -> Snippet(Info("") * Markdown -> Rest) }
     )
 }
 
-Int * Language * Markdown => FenceAt {
+Int * Language * Markdown => SnippetAt {
     Int -> Gt(Markdown -> Length) -> (
         * False {
             Int -> IsFence(Markdown) -> (
-                * False { Int -> LineEnd(Markdown) -> Sum(1) -> FenceAt(Language * Markdown) }
+                * False { Int -> LineEnd(Markdown) -> Sum(1) -> SnippetAt(Language * Markdown) }
                 * True {
                     Int -> FenceInfo(Markdown) -> Syntax -> Eq(Language -> Syntax) -> (
                         * False {
@@ -64,7 +64,7 @@ Int * Language * Markdown => FenceAt {
                                 -> LineEnd(Markdown)
                                 -> Sum(1)
                                 -> FenceEnd(Markdown)
-                                -> FenceAt(Language * Markdown)
+                                -> SnippetAt(Language * Markdown)
                         }
                         * True { Int }
                     )

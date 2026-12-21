@@ -1,27 +1,7 @@
-FenceLeavesADocumentWithoutOneWhole = TestResult
-
-Unit => FenceLeavesADocumentWithoutOneWhole {
-    Markdown("Just prose.")
-        -> Fence(Language("canon"))
-        -> Lifted
-        -> Eq("||Just prose.")
-        -> TestResult
-}
-
-FenceLiftsTheFirstBlockInALanguage = TestResult
-
-Unit => FenceLiftsTheFirstBlockInALanguage {
-    Markdown("Intro.\n\n```text\nnot this\n```\n\n```canon,run\nUnit => Program {\n}\n```\n\nAfter.")
-        -> Fence(Language("canon"))
-        -> Lifted
-        -> Eq("Unit => Program {\n}\n|canon,run|Intro.\n\n```text\nnot this\n```\n\n\nAfter.")
-        -> TestResult
-}
-
 Lifted = String
 
-Fence => Lifted {
-    `{Fence.Code}|{Fence.Info}|{Fence.Rest}`
+Snippet => Lifted {
+    `{Snippet.Code}|{Snippet.Info}|{Snippet.Rest}`
 }
 
 MarkdownEscapesInline = TestResult
@@ -183,5 +163,25 @@ Unit => MarkdownWrapsParagraph {
     Markdown("plain text")
         -> Html
         -> Eq("<p>plain text</p>")
+        -> TestResult
+}
+
+SnippetLeavesADocumentWithoutOneWhole = TestResult
+
+Unit => SnippetLeavesADocumentWithoutOneWhole {
+    Markdown("Just prose.")
+        -> Snippet(Language("canon"))
+        -> Lifted
+        -> Eq("||Just prose.")
+        -> TestResult
+}
+
+SnippetLiftsTheFirstBlockInALanguage = TestResult
+
+Unit => SnippetLiftsTheFirstBlockInALanguage {
+    Markdown("Intro.\n\n```text\nnot this\n```\n\n```canon,run\nUnit => Program {\n}\n```\n\nAfter.")
+        -> Snippet(Language("canon"))
+        -> Lifted
+        -> Eq("Unit => Program {\n}\n|canon,run|Intro.\n\n```text\nnot this\n```\n\n\nAfter.")
         -> TestResult
 }
