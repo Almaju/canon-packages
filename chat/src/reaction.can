@@ -3,3 +3,7 @@ Reaction = Html
 Msg * String => Reaction {
     Html(`<button class="chat-reaction" data-msg="{Msg}">{String}</button>`)
 }
+
+Label * Name * String => Reaction {
+    Html(`<button class="chat-reaction" name="{Name -> Escaped}" value="{Label -> Escaped}">{String}</button>`)
+}

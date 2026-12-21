@@ -1,5 +1,9 @@
 Danger = Html
 
+Address * String => Danger {
+    Html(`<a class="kit-button kit-button-danger" href="{Address -> Escaped}">{String}</a>`)
+}
+
 Msg * String => Danger {
     Html(`<button class="kit-button kit-button-danger" data-msg="{Msg}">{String}</button>`)
 }

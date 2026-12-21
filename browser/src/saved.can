@@ -1,0 +1,7 @@
+Load <- ui
+
+Saved = Key<String>
+
+Saved * Msg => Load {
+    Html(`<div data-fetch-msg="{Msg}" data-saved="{Saved -> Escaped}"></div>`)
+}

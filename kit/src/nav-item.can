@@ -1,5 +1,9 @@
 NavItem = Html
 
+Address * String => NavItem {
+    Html(`<a class="kit-nav-item" href="{Address -> Escaped}">{String}</a>`)
+}
+
 Msg * String => NavItem {
     Html(`<button class="kit-nav-item" data-msg="{Msg}">{String}</button>`)
 }

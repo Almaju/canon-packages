@@ -1,0 +1,7 @@
+MilestoneLink = Html
+
+Address * Caption * Summary => MilestoneLink {
+    Html(`<li class="kit-milestone"><a class="kit-anchor" href="{Address -> Escaped}"><b>{
+        Caption -> Escaped
+    }</b></a><small>{Summary -> Escaped}</small></li>`)
+}
