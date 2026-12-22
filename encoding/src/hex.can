@@ -1,102 +1,64 @@
-DecodedPairs = HexDecoded
-
 Hex = String
 
-HexByte = HexEncoded
+HexBlock = HexDigits
 
-HexChar = String
+HexDecoded = HexRead
 
-HexDecoded = String
+HexDigits = String
 
 HexEncoded = Hex
 
-HexTail = HexEncoded
+HexLetter = Byte
+
+HexNumber = Int
+
+HexRead = String
+
+HexSymbol = String
+
+HexValue = Int
+
+HexWidth = Int
 
 MalformedHex = String
 
-Nibble = Int
+HexNumber * HexWidth => HexBlock
 
-Int * Hex => Result<DecodedPairs, MalformedHex> {
-    Int -> Gt(Hex -> Length) -> (
-        * False {
-            Int -> Sum(2) -> DecodedPairs(Hex) -> (
-                * Err<MalformedHex> { MalformedHex -> Err }
-                * Ok<DecodedPairs> {
-                    Hex
-                        -> ByteAt(Int)
-                        -> Nibble?
-                        -> Product(16)
-                        -> Sum(Hex -> ByteAt(Int -> Sum(1)) -> Nibble?)
-                        -> Byte
-                        -> String
-                        -> Joined(DecodedPairs)
-                        -> Ok
-                }
-            )
-        }
-        * True { Ok("") }
-    )
-}
+Hex => Result<HexDecoded, MalformedHex>
 
-Int => HexByte {
-    Int
-        -> Quotient(16)
-        -> HexChar
-        -> Joined(Int -> Remainder(16) -> HexChar)
-}
+String => Option<HexDigits>
 
-Int => HexChar {
-    "0123456789abcdef" -> Substring(Int -> Sum(1) -> From * Int -> Sum(1) -> To)
-}
+String => HexEncoded
 
-Hex => Result<HexDecoded, MalformedHex> {
-    Hex -> Length -> Remainder(2) -> (
-        * 0 { 1 -> DecodedPairs(Hex) }
-        * Int { MalformedHex("odd number of hex digits") -> Err }
-    )
-}
+Int => Option<HexLetter>
 
-String => HexEncoded {
-    1 -> HexTail(String)
-}
+HexDigits => HexNumber
 
-Int * String => HexTail {
-    String -> ByteAt(Int) -> (
-        * None { "" }
-        * Some<Byte> { Byte -> HexByte -> Joined(Int -> Sum(1) -> HexTail(String)) }
-    )
-}
+Hex => Result<HexRead, MalformedHex>
 
-Int => Result<Nibble, MalformedHex> {
-    Int -> IsIntDigit -> (
-        * False {
-            Int -> Ge(65) -> (
-                * False { MalformedHex("not a hex digit") -> Err }
-                * True {
-                    Int -> Le(70) -> (
-                        * False {
-                            Int -> Ge(97) -> (
-                                * False { MalformedHex("not a hex digit") -> Err }
-                                * True {
-                                    Int -> Le(102) -> (
-                                        * False { MalformedHex("not a hex digit") -> Err }
-                                        * True { Int -> Difference(87) -> Ok }
-                                    )
-                                }
-                            )
-                        }
-                        * True { Int -> Difference(55) -> Ok }
-                    )
-                }
-            )
-        }
-        * True { Int -> Difference(48) -> Ok }
-    )
-}
+String => Option<HexSymbol>
 
-(Option<Byte>) => Result<Nibble, MalformedHex> {
-    Option -> (
-        * None { MalformedHex("missing hex digit") -> Err }
-        * Some<Byte> { Byte -> Nibble }
-    )
-}
+HexSymbol => HexValue
+
+Hex -> HexDecoded = Hex -> Lowercased -> Hex -> HexRead? -> Ok
+HexDigits(`{HexDigits}{HexSymbol}`) = Some(`{HexDigits}{HexSymbol}`)
+HexDigits(`{HexSymbol}`) = Some(`{HexSymbol}`)
+HexEncoded("") = ""
+HexEncoded(`{Byte}{String}`) = `{Byte -> HexNumber -> HexBlock(HexWidth(2))}{String -> HexEncoded}`
+HexLetter -> Ge(97) = True()
+HexLetter -> Le(102) = True()
+HexNumber -> Ge(0) = True()
+HexNumber -> HexBlock(HexWidth) -> HexNumber = HexNumber
+HexNumber -> HexBlock(HexWidth) -> Length -> Ge(HexWidth) = True()
+HexNumber(`{HexDigits}{HexSymbol}`) = HexDigits
+    -> HexNumber
+    -> Product(16)
+    -> Sum(HexSymbol -> HexValue)
+HexNumber(`{HexSymbol}`) = HexSymbol
+    -> HexValue
+    -> HexNumber
+HexSymbol(`{HexLetter}`) = Some(`{HexLetter}`)
+HexSymbol(`{IntDigit}`) = Some(`{IntDigit}`)
+HexValue(`{HexLetter}`) = HexLetter -> Difference(87)
+HexValue(`{IntDigit}`) = IntDigit -> Difference(48)
+String -> HexEncoded -> HexRead = String -> Ok

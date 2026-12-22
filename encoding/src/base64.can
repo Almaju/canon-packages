@@ -1,236 +1,86 @@
 Base64 = String
 
-Base64Char = String
+Base64Block = Base64Digits
+
+Base64Capital = Byte
 
 Base64Decoded = String
 
+Base64Digit = String
+
+Base64Digits = String
+
 Base64Encoded = Base64
 
-Base64Tail = Base64Encoded
+Base64Number = Int
 
-DecodedBlocks = Base64Decoded
+Base64Small = Byte
 
-DecodedOne = Base64Decoded
+Base64Value = Int
 
-DecodedThree = Base64Decoded
-
-DecodedTwo = Base64Decoded
-
-EncodedOne = Base64Encoded
-
-EncodedThree = Base64Encoded
-
-EncodedTwo = Base64Encoded
+Base64Width = Int
 
 MalformedBase64 = String
 
-Sextet = Int
+Base64Number * Base64Width => Base64Block
 
-Int => Base64Char {
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
-        -> Substring(Int -> Sum(1) -> From * Int -> Sum(1) -> To)
-}
+Int => Option<Base64Capital>
 
-Base64 => Result<Base64Decoded, MalformedBase64> {
-    Base64 -> Length -> Remainder(4) -> (
-        * 0 { 1 -> DecodedBlocks(Base64) }
-        * Int { MalformedBase64("length is not a multiple of 4") -> Err }
-    )
-}
+Base64 => Result<Base64Decoded, MalformedBase64>
 
-String => Base64Encoded {
-    1 -> Base64Tail(String)
-}
+String => Option<Base64Digit>
 
-None => Base64Tail {
-    ""
-}
+String => Option<Base64Digits>
 
-Int * String => Base64Tail {
-    Int -> Gt(String -> Length) -> (
-        * False {
-            Int -> Sum(1) -> Gt(String -> Length) -> (
-                * False {
-                    Int -> Sum(2) -> Gt(String -> Length) -> (
-                        * False {
-                            String
-                                -> ByteAt(Int)?
-                                -> Product(65536)
-                                -> Sum(String -> ByteAt(Int -> Sum(1))? -> Product(256))
-                                -> Sum(String -> ByteAt(Int -> Sum(2))?)
-                                -> EncodedThree
-                                -> Joined(Int -> Sum(3) -> Base64Tail(String))
-                        }
-                        * True {
-                            String
-                                -> ByteAt(Int)?
-                                -> Product(65536)
-                                -> Sum(String -> ByteAt(Int -> Sum(1))? -> Product(256))
-                                -> EncodedTwo
-                        }
-                    )
-                }
-                * True { String -> ByteAt(Int)? -> Product(65536) -> EncodedOne }
-            )
-        }
-        * True { "" }
-    )
-}
+String => Base64Encoded
 
-Int * Base64 => Result<DecodedBlocks, MalformedBase64> {
-    Int -> Gt(Base64 -> Length) -> (
-        * False {
-            Base64 -> ByteAt(Int -> Sum(3)) -> Required("truncated block")? -> Eq(61) -> (
-                * False {
-                    Int -> Sum(4) -> DecodedBlocks(Base64) -> (
-                        * Err<MalformedBase64> { MalformedBase64 -> Err }
-                        * Ok<DecodedBlocks> {
-                            Base64
-                                -> ByteAt(Int)
-                                -> Sextet?
-                                -> Product(262144)
-                                -> Sum(Base64 -> ByteAt(Int -> Sum(1)) -> Sextet? -> Product(4096))
-                                -> Sum(Base64 -> ByteAt(Int -> Sum(2)) -> Sextet? -> Product(64))
-                                -> Sum(Base64 -> ByteAt(Int -> Sum(3)) -> Sextet?)
-                                -> DecodedThree
-                                -> Joined(DecodedBlocks)
-                                -> Ok
-                        }
-                    )
-                }
-                * True {
-                    Int -> Sum(3) -> Eq(Base64 -> Length) -> (
-                        * False { MalformedBase64("padding before end of input") -> Err }
-                        * True {
-                            Base64
-                                -> ByteAt(Int -> Sum(2))
-                                -> Required("truncated block")?
-                                -> Eq(61) -> (
-                                * False {
-                                    Base64
-                                        -> ByteAt(Int)
-                                        -> Sextet?
-                                        -> Product(262144)
-                                        -> Sum(
-                                            Base64
-                                                -> ByteAt(Int -> Sum(1))
-                                                -> Sextet?
-                                                -> Product(4096)
-                                        )
-                                        -> Sum(
-                                            Base64
-                                                -> ByteAt(Int -> Sum(2))
-                                                -> Sextet?
-                                                -> Product(64)
-                                        )
-                                        -> DecodedTwo
-                                        -> Ok
-                                }
-                                * True {
-                                    Base64
-                                        -> ByteAt(Int)
-                                        -> Sextet?
-                                        -> Product(262144)
-                                        -> Sum(
-                                            Base64
-                                                -> ByteAt(Int -> Sum(1))
-                                                -> Sextet?
-                                                -> Product(4096)
-                                        )
-                                        -> DecodedOne
-                                        -> Ok
-                                }
-                            )
-                        }
-                    )
-                }
-            )
-        }
-        * True { Ok("") }
-    )
-}
+Base64Digits => Base64Number
 
-Int => DecodedOne {
-    Int
-        -> Quotient(65536)
-        -> Byte
-        -> String
-}
+Int => Option<Base64Small>
 
-Int => DecodedThree {
-    Int
-        -> DecodedTwo
-        -> Joined(Int -> Remainder(256) -> Byte -> String)
-}
+Base64Digit => Base64Value
 
-Int => DecodedTwo {
-    Int
-        -> DecodedOne
-        -> Joined(Int -> Quotient(256) -> Remainder(256) -> Byte -> String)
-}
-
-Int => EncodedOne {
-    `{Int -> Quotient(262144) -> Base64Char}{Int -> Quotient(4096) -> Remainder(64) -> Base64Char}==`
-}
-
-Int => EncodedThree {
-    Int
-        -> Quotient(262144)
-        -> Base64Char
-        -> Joined(Int -> Quotient(4096) -> Remainder(64) -> Base64Char)
-        -> Joined(Int -> Quotient(64) -> Remainder(64) -> Base64Char)
-        -> Joined(Int -> Remainder(64) -> Base64Char)
-}
-
-Int => EncodedTwo {
-    `{Int -> Quotient(262144) -> Base64Char}{Int -> Quotient(4096) -> Remainder(64) -> Base64Char}{
-        Int
-            -> Quotient(64)
-            -> Remainder(64)
-            -> Base64Char
-    }=`
-}
-
-Int => Result<Sextet, MalformedBase64> {
-    Int -> (
-        * 43 { Ok(62) }
-        * 47 { Ok(63) }
-        * Int {
-            Int -> IsIntDigit -> (
-                * False {
-                    Int -> Ge(65) -> (
-                        * False { MalformedBase64("invalid base64 character") -> Err }
-                        * True {
-                            Int -> Le(90) -> (
-                                * False {
-                                    Int -> Ge(97) -> (
-                                        * False {
-                                            MalformedBase64("invalid base64 character") -> Err
-                                        }
-                                        * True {
-                                            Int -> Le(122) -> (
-                                                * False {
-                                                    MalformedBase64("invalid base64 character")
-                                                        -> Err
-                                                }
-                                                * True { Int -> Difference(71) -> Ok }
-                                            )
-                                        }
-                                    )
-                                }
-                                * True { Int -> Difference(65) -> Ok }
-                            )
-                        }
-                    )
-                }
-                * True { Int -> Sum(4) -> Ok }
-            )
-        }
-    )
-}
-
-(Option<Byte>) => Result<Sextet, MalformedBase64> {
-    Option
-        -> Required("missing base64 character")?
-        -> Sextet
-}
+Base64Capital -> Ge(65) = True()
+Base64Capital -> Le(90) = True()
+Base64Digit("+") = Some("+")
+Base64Digit("/") = Some("/")
+Base64Digit(`{Base64Capital}`) = Some(`{Base64Capital}`)
+Base64Digit(`{Base64Small}`) = Some(`{Base64Small}`)
+Base64Digit(`{IntDigit}`) = Some(`{IntDigit}`)
+Base64Digits(`{Base64Digits}{Base64Digit}`) = Some(`{Base64Digits}{Base64Digit}`)
+Base64Digits(`{Base64Digit}`) = Some(`{Base64Digit}`)
+Base64Encoded("") = ""
+Base64Encoded(`{Byte.1}{Byte.2}`) = `{
+    Byte.1
+        -> Product(1024)
+        -> Sum(Byte.2 -> Product(4))
+        -> Base64Number
+        -> Base64Block(Base64Width(3))
+}=`
+Base64Encoded(`{Byte.1}{Byte.2}{Byte.3}{String}`) = `{
+    Byte.1
+        -> Product(65536)
+        -> Sum(Byte.2 -> Product(256))
+        -> Sum(Byte.3)
+        -> Base64Number
+        -> Base64Block(Base64Width(4))
+}{String -> Base64Encoded}`
+Base64Encoded(`{Byte}`) = `{Byte -> Product(16) -> Base64Number -> Base64Block(Base64Width(2))}==`
+Base64Number -> Base64Block(Base64Width) -> Base64Number = Base64Number
+Base64Number -> Base64Block(Base64Width) -> Length -> Ge(Base64Width) = True()
+Base64Number -> Ge(0) = True()
+Base64Number(`{Base64Digits}{Base64Digit}`) = Base64Digits
+    -> Base64Number
+    -> Product(64)
+    -> Sum(Base64Digit -> Base64Value)
+Base64Number(`{Base64Digit}`) = Base64Digit
+    -> Base64Value
+    -> Base64Number
+Base64Small -> Ge(97) = True()
+Base64Small -> Le(122) = True()
+Base64Value("+") = 62
+Base64Value("/") = 63
+Base64Value(`{Base64Capital}`) = Base64Capital -> Difference(65)
+Base64Value(`{Base64Small}`) = Base64Small -> Difference(71)
+Base64Value(`{IntDigit}`) = IntDigit -> Sum(4)
+String -> Base64Encoded -> Base64Decoded = String -> Ok
