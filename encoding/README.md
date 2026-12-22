@@ -24,5 +24,6 @@ base64 with padding, lowercase hex octets — in pure Canon. Decoding is
 the validating direction: tag the received text (`Base64(s)` /
 `Hex(s)`) and pipe `-> Base64Decoded?` / `-> HexDecoded?`; bad length,
 characters outside the alphabet, or padding before the end are the
-module's `MalformedBase64` / `MalformedHex` error. Uppercase hex
-digits decode fine; encoding always emits lowercase.
+module's `MalformedBase64` / `MalformedHex` error, which says where. A
+base64 text that no string encodes to, like `Zh==`, is refused too.
+Uppercase hex digits decode fine; encoding always emits lowercase.
