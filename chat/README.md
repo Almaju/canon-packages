@@ -45,6 +45,7 @@ two are made to be used together: put `kit`'s `Theme()` beside
 | `Divider`, `Note` | `Label`; content | a labelled line between two days; a small line under a message |
 | `Composer` | `Hint * Msg` | the field: Enter or the button sends the prefix and the text |
 | `Waiting` | `Hint * Msg` | the composer during a run: its button sends the `Msg` that stops it |
+| `Stop` | `Label * Msg` | in a `Toolbar`: takes the place of the send button during a run |
 | `PromptBox`, `Tray`, `Toolbar` | `Hint * Msg * Toolbar * Tray`; content; content | the composer with files above the field and tools under it |
 | `Attach`, `Dictate`, `Dictating` | `Msg` | the paperclip; the microphone, idle and recording; a `Dictate` built from a `Dictation` (a language, `"fr-FR"`) and its `Label` writes what the browser hears into the field |
 | `Attached`, `Attachment`, `Attachments` | `Detail * Msg * Name`; `Detail * Name`; content | a file in the tray, with its cross; a file on a sent message; their row |

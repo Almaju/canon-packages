@@ -617,6 +617,15 @@ Unit => StatsSayWhatAReplyCost {
         -> TestResult
 }
 
+StopSendsItsMsg = TestResult
+
+Unit => StopSendsItsMsg {
+    Label("Stop")
+        -> Stop(Msg("Halt"))
+        -> eq("<button class=\"chat-send chat-stop\" type=\"button\" title=\"Stop\" aria-label=\"Stop\" data-msg=\"Halt\"></button>")
+        -> TestResult
+}
+
 StreamingEndsWithACaret = TestResult
 
 Unit => StreamingEndsWithACaret {
