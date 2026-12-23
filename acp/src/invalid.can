@@ -1,0 +1,8 @@
+Invalid = Refusal
+
+Unit => Invalid
+
+Invalid() = 0
+    -> difference(32600)
+    -> FaultCode
+    -> Refusal(None() -> Details * Id("null") * Reason("Invalid request"))

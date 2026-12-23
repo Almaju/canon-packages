@@ -1,0 +1,5 @@
+MessageId = String
+
+MessageId => JsonKey
+
+MessageId -> JsonKey = "messageId"

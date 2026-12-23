@@ -1,0 +1,17 @@
+Verdict = Chosen + Dismissed
+
+Outcome => Result<Verdict, MalformedJson>
+
+Outcome -> Verdict
+    = Outcome -> Field("outcome")? -> Field("outcome")? -> Decoded? -> String -> (
+        * "selected" => Result<Verdict, MalformedJson> {
+            Outcome
+                -> Field("outcome")?
+                -> Field("optionId")?
+                -> Decoded?
+                -> OptionId
+                -> Chosen
+                -> Ok
+        }
+        * String => Result<Verdict, MalformedJson> { Dismissed() -> Ok }
+    )

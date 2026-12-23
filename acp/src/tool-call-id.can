@@ -1,0 +1,5 @@
+ToolCallId = String
+
+ToolCallId => JsonKey
+
+ToolCallId -> JsonKey = "toolCallId"

@@ -1,0 +1,97 @@
+Update = Chunk
+  + Idle
+  + Message
+  + ReplayComplete
+  + RequiresAction
+  + Running
+  + Titled
+  + ToolCall
+  + Unknown
+
+asChunk = Payload * Speaker => Result<Update, MalformedJson>
+
+asMessage = Payload * Speaker => Result<Update, MalformedJson>
+
+asSeen = Payload => Result<Update, MalformedJson>
+
+asState = Payload => Result<Update, MalformedJson>
+
+asStopReason = Payload => Result<StopReason, MalformedJson>
+
+asTitled = Payload => Result<Update, MalformedJson>
+
+Payload => Update
+
+Payload -> Update
+    = Payload -> asSeen -> (
+        * Err<MalformedJson> => Update { Payload -> Unknown }
+        * Ok<Update> => Update { Update }
+    )
+Payload -> asChunk(Speaker)
+    = Payload
+        -> Field("content")?
+        -> Block
+        -> Chunk(Payload -> Field("messageId")? -> Decoded? -> MessageId * Speaker)
+        -> Ok
+Payload -> asMessage(Speaker)
+    = Payload
+        -> Field("content")?
+        -> Content?
+        -> Message(Payload -> Field("messageId")? -> Decoded? -> MessageId * Speaker)
+        -> Ok
+Payload -> asSeen
+    = Payload -> Field("sessionUpdate")? -> Decoded? -> String -> (
+        * "agent_message" => Result<Update, MalformedJson> {
+            Payload -> asMessage(Agent() -> Speaker)
+        }
+        * "agent_message_chunk" => Result<Update, MalformedJson> {
+            Payload -> asChunk(Agent() -> Speaker)
+        }
+        * "agent_thought" => Result<Update, MalformedJson> {
+            Payload -> asMessage(Thought() -> Speaker)
+        }
+        * "agent_thought_chunk" => Result<Update, MalformedJson> {
+            Payload -> asChunk(Thought() -> Speaker)
+        }
+        * "replay_complete" => Result<Update, MalformedJson> { ReplayComplete() -> Ok }
+        * "session_info_update" => Result<Update, MalformedJson> { Payload -> asTitled }
+        * "state_update" => Result<Update, MalformedJson> { Payload -> asState }
+        * "tool_call_update" => Result<Update, MalformedJson> { Payload -> ToolCall? -> Ok }
+        * "user_message" => Result<Update, MalformedJson> {
+            Payload -> asMessage(User() -> Speaker)
+        }
+        * "user_message_chunk" => Result<Update, MalformedJson> {
+            Payload -> asChunk(User() -> Speaker)
+        }
+        * String => Result<Update, MalformedJson> { Payload -> Unknown -> Ok }
+    )
+Payload -> asState
+    = Payload -> Field("state")? -> Decoded? -> String -> (
+        * "idle" => Result<Update, MalformedJson> { Payload -> asStopReason? -> Idle -> Ok }
+        * "requires_action" => Result<Update, MalformedJson> { RequiresAction() -> Ok }
+        * "running" => Result<Update, MalformedJson> { Running() -> Ok }
+        * String => Result<Update, MalformedJson> { Payload -> Unknown -> Ok }
+    )
+Payload -> asStopReason
+    = Payload -> Field("stopReason") -> (
+        * Err<MalformedJson> => Result<StopReason, MalformedJson> { None() -> StopReason -> Ok }
+        * Ok<Field> => Result<StopReason, MalformedJson> {
+            Field -> Decoded -> (
+                * Err<MalformedJson> { None() -> StopReason -> Ok }
+                * Ok<Decoded> { Decoded -> String -> Some -> StopReason -> Ok }
+            )
+        }
+    )
+Payload -> asTitled
+    = Payload -> Field("title")? -> (
+        * "null" => Result<Update, MalformedJson> { None() -> Title -> Titled -> Ok }
+        * Field => Result<Update, MalformedJson> {
+            Field
+                -> Decoded?
+                -> String
+                -> Some
+                -> Title
+                -> Titled
+                -> Ok
+        }
+    )

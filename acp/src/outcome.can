@@ -1,0 +1,35 @@
+Outcome = Json
+
+Form => Outcome
+
+MessageId => Outcome
+
+Introduction => Outcome
+
+Json => Outcome
+
+SessionId => Outcome
+
+Page => Outcome
+
+Unit => Outcome
+
+Verdict => Outcome
+
+Form -> Outcome
+    = Form -> (
+        * Declined => Outcome { {"action":"decline"} }
+        * Filled => Outcome { {"action":"accept","content":Filled.Json} }
+        * Skipped => Outcome { {"action":"cancel"} }
+    )
+Introduction -> Outcome = Introduction -> Encoded -> Outcome
+Json -> Outcome = Json
+MessageId -> Outcome = {"messageId":MessageId}
+Outcome() = {}
+Page -> Outcome = Page -> Encoded -> Outcome
+SessionId -> Outcome = {"sessionId":SessionId}
+Verdict -> Outcome
+    = Verdict -> (
+        * Chosen => Outcome { {"outcome":{"outcome":"selected","optionId":Chosen.OptionId}} }
+        * Dismissed => Outcome { {"outcome":{"outcome":"cancelled"}} }
+    )

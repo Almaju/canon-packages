@@ -1,0 +1,9 @@
+Misfit = Refusal
+
+Id * MalformedJson => Misfit
+
+Id -> Misfit(MalformedJson)
+    = 0
+        -> difference(32602)
+        -> FaultCode
+        -> Refusal(None() -> Details * Id * Reason(`Invalid params: {MalformedJson}`))

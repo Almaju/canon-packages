@@ -1,0 +1,23 @@
+Declined = Unit
+
+Filled = Json
+
+Form = Declined
+  + Filled
+  + Skipped
+
+Skipped = Unit
+
+Outcome => Result<Form, MalformedJson>
+
+Outcome -> Form
+    = Outcome -> Field("action")? -> Decoded? -> String -> (
+        * "accept" => Result<Form, MalformedJson> {
+            Outcome -> Field("content") -> (
+                * Err<MalformedJson> { {} -> Filled -> Ok }
+                * Ok<Field> { Field.Json -> Filled -> Ok }
+            )
+        }
+        * "decline" => Result<Form, MalformedJson> { Declined() -> Ok }
+        * String => Result<Form, MalformedJson> { Skipped() -> Ok }
+    )

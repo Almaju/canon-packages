@@ -1,0 +1,5 @@
+IdempotencyKey = Option<String>
+
+IdempotencyKey => JsonKey
+
+IdempotencyKey -> JsonKey = "idempotencyKey"

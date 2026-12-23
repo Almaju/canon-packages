@@ -1,0 +1,5 @@
+Schema = Json
+
+Schema => JsonKey
+
+Schema -> JsonKey = "requestedSchema"

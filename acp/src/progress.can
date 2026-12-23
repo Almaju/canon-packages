@@ -1,0 +1,5 @@
+Progress = Option<String>
+
+Progress => JsonKey
+
+Progress -> JsonKey = "status"

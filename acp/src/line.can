@@ -1,0 +1,14 @@
+Flat = String
+
+Line = String
+
+Rpc => Flat
+
+Rpc => Line
+
+Rpc -> Flat
+    = Rpc
+        -> String
+        -> Lines
+        -> folded(Flat("") * (Flat * String) => Flat { Flat -> joined(String) })
+Rpc -> Line = `{Rpc -> Flat}\n`

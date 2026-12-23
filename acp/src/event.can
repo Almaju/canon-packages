@@ -1,0 +1,5 @@
+Event = String
+
+Rpc => Event
+
+Rpc -> Event = `data: {Rpc -> Line}\n`

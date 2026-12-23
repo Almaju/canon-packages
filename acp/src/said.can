@@ -1,0 +1,18 @@
+Said = String
+
+Block => Said
+
+Content => Said
+
+Block -> Said
+    = Block -> Field("text") -> (
+        * Err<MalformedJson> => Said { "" }
+        * Ok<Field> => Said {
+            Field -> Decoded -> (
+                * Err<MalformedJson> { "" }
+                * Ok<Decoded> { Decoded -> Said }
+            )
+        }
+    )
+Content -> Said
+    = Content -> folded(Said("") * (Block * Said) => Said { Said -> joined(Block -> Said) })

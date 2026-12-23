@@ -1,0 +1,5 @@
+NextCursor = Option<String>
+
+NextCursor => JsonKey
+
+NextCursor -> JsonKey = "nextCursor"

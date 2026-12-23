@@ -1,0 +1,42 @@
+Attribute = String
+
+Payload = Json
+
+Progress => Attribute
+
+Title => Attribute
+
+Update => Payload
+
+Progress -> Attribute
+    = Progress -> (
+        * None => Attribute { "" }
+        * Some<String> => Attribute { `,"status":{String -> Encoded}` }
+    )
+Title -> Attribute
+    = Title -> (
+        * None => Attribute { "" }
+        * Some<String> => Attribute { `,"title":{String -> Encoded}` }
+    )
+Update -> Payload
+    = Update -> (
+        * Chunk => Payload {
+            {"sessionUpdate":`{Chunk.Speaker -> Role}_chunk`,"messageId":Chunk.MessageId,"content":Chunk.Block}
+        }
+        * Idle => Payload {
+            {"sessionUpdate":"state_update","state":"idle","stopReason":Idle.StopReason}
+        }
+        * Message => Payload {
+            {"sessionUpdate":Message.Speaker -> Role,"messageId":Message.MessageId,"content":Message.Content}
+        }
+        * ReplayComplete => Payload { {"sessionUpdate":"replay_complete"} }
+        * RequiresAction => Payload { {"sessionUpdate":"state_update","state":"requires_action"} }
+        * Running => Payload { {"sessionUpdate":"state_update","state":"running"} }
+        * Titled => Payload { {"sessionUpdate":"session_info_update","title":Titled.Title} }
+        * ToolCall => Payload {
+            `{{"sessionUpdate":"tool_call_update","toolCallId":{ToolCall.ToolCallId -> Encoded}{
+                ToolCall.Title -> Attribute
+            }{ToolCall.Progress -> Attribute}}}`
+        }
+        * Unknown => Payload { Unknown.Payload }
+    )
