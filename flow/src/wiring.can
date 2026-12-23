@@ -1,21 +1,10 @@
-Wiring = String
+Wiring = Source * Spot
 
-strung = Wiring * Graph => Graph
+Node * Wiring => Spot
 
-Wiring -> strung(Graph)
-    = Separator(" ") -> tail(Wiring) -> Coords -> Spot -> (
-        * Err<MalformedInt> => Graph { Graph }
-        * Ok<Spot> => Graph {
-            Graph.Edges
-                -> Graph(
-                    Graph.Nodes
-                    * Graph.Pan
-                    * Graph.Zoom
-                    * Separator(" ")
-                        -> head(Wiring)
-                        -> Id
-                        -> reeled(Graph.Nodes * Spot.X -> sum(7) -> X * Spot.Y -> sum(7) -> Y)
-                        -> Pending
-                )
-        }
-    )
+Node -> Spot(Wiring)
+    = Node.Spot.X
+        -> sum(Wiring.Spot.X)
+        -> sum(7)
+        -> X
+        -> Spot(Node.Spot.Y -> sum(Wiring.Spot.Y) -> sum(7) -> Y)

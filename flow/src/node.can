@@ -1,1 +1,5 @@
 Node = Id * Label * Spot
+
+Nodes * Source => Option<Node>
+
+Nodes -> Node(Source) = Nodes -> filter((Node) => Bool { Node.Id -> eq(Source) }) -> first

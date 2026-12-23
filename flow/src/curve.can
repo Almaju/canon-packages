@@ -1,0 +1,6 @@
+Curve = String
+
+Inlet * Outlet => Curve
+
+Inlet -> Curve(Outlet)
+    = `M{Outlet.X} {Outlet.Y}C{Outlet.X -> sum(80)} {Outlet.Y} {Inlet.X -> difference(80)} {Inlet.Y} {Inlet.X} {Inlet.Y}`

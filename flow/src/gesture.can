@@ -1,0 +1,78 @@
+Added = Label
+
+Dropped = Unit
+
+Gesture = Added
+  + Cut
+  + Dropped
+  + Moved
+  + Panned
+  + Reached
+  + Step
+  + Wiring
+
+Name = String
+
+NameByte = Byte
+
+Panned = Spot
+
+Edit => Option<Gesture>
+
+String => Option<Name>
+
+Int => Option<NameByte>
+
+Edit -> Gesture = None()
+Gesture("Drop:") = Dropped()
+    -> Gesture
+    -> Some
+Gesture("Zoom:in") = Step(10)
+    -> Gesture
+    -> Some
+Gesture("Zoom:out") = 0
+    -> difference(10)
+    -> Step
+    -> Gesture
+    -> Some
+Gesture(`Add:{String}`) = String
+    -> Label
+    -> Added
+    -> Gesture
+    -> Some
+Gesture(`Cut:{Name.1} {Name.2}`) = Name.1
+    -> Source
+    -> Edge(Name.2 -> Target)
+    -> Cut
+    -> Gesture
+    -> Some
+Gesture(`In:{Name}`) = Name
+    -> Target
+    -> Reached
+    -> Gesture
+    -> Some
+Gesture(`Moved:{Name} {String}`) = Name
+    -> Id
+    -> Moved(String -> Spot?)
+    -> Gesture
+    -> Some
+Gesture(`Out:{Name}`) = Name
+    -> Source
+    -> Wiring(X(153) -> Spot(Y(15)))
+    -> Gesture
+    -> Some
+Gesture(`Panned:{String}`) = String
+    -> Spot?
+    -> Panned
+    -> Gesture
+    -> Some
+Gesture(`Wiring:{Name} {String}`) = Name
+    -> Source
+    -> Wiring(String -> Spot?)
+    -> Gesture
+    -> Some
+Name(`{NameByte}`) = Some(`{NameByte}`)
+Name(`{NameByte}{Name}`) = Some(`{NameByte}{Name}`)
+NameByte -> eq(32) = False()
+NameByte -> ge(0) = True()
+NameByte -> le(255) = True()

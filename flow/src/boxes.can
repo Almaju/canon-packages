@@ -1,18 +1,9 @@
-Boxes = Html
+Boxes = List<Box>
 
-Armed * Nodes => Boxes
+Nodes * Pending => Boxes
 
-Armed -> Boxes(Nodes)
-    = Nodes
-        -> List(
-            (Node) => Piece {
-                Html(`<div class="flow-node" data-msg-drag="Moved:{Node.Id} " style="left:{Node.Spot.X}px;top:{Node.Spot.Y}px"><button class="flow-in" data-msg="In:{Node.Id}" data-msg-drop="In:{Node.Id}"></button><span class="flow-label" title="{Node.Label}">{Node.Label}</span><button class="flow-out{
-                    Armed -> eq(Node.Id) -> (
-                        * False => String { "" }
-                        * True => String { " flow-armed" }
-                    )
-                }" data-msg="Out:{Node.Id}" data-msg-drag="Wiring:{Node.Id} "></button></div>`)
-                    -> Piece
-            }
-        )
-        -> folded(Html("") * (Html * Piece) => Html { Html(`{Html}{Piece -> Html}`) })
+Boxes => Html
+
+Boxes -> Html = Boxes -> folded(Html("") * (Box * Html) => Html { Html(`{Html}{Box -> Html}`) })
+Nodes -> Boxes(Pending)
+    = Nodes -> List((Node) => Box { Node -> Box(Node -> Port(Pending)) }) -> Boxes

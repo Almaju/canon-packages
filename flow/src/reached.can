@@ -1,0 +1,13 @@
+Reached = Target
+
+Reached * Graph => Graph
+
+Graph -> Reached(Reached)
+    = Graph.Pending -> (
+        * None => Graph { Graph }
+        * Some<Lead> => Graph {
+            Graph
+                -> connect(Lead.Source * Reached -> Target)
+                -> Gesture(Dropped())
+        }
+    )

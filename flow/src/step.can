@@ -1,0 +1,5 @@
+Step = Int
+
+Step * Zoom => Zoom
+
+Zoom -> Step(Step) = Zoom -> sum(Step) -> minimum(200) -> maximum(30)

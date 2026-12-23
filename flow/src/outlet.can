@@ -1,0 +1,5 @@
+Outlet = X * Y
+
+Node => Outlet
+
+Node -> Outlet = Node.Spot.X -> sum(160) -> X -> Outlet(Node.Spot.Y -> sum(22) -> Y)

@@ -1,1 +1,5 @@
 Pan = X * Y
+
+Spot => Pan
+
+Spot -> Pan = Spot.X -> Pan(Spot.Y)

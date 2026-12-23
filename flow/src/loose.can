@@ -1,0 +1,16 @@
+Loose = Curve
+
+Loose => Html
+
+Graph => Option<Loose>
+
+Lead * Nodes => Option<Loose>
+
+Graph -> Loose
+    = Graph.Pending -> (
+        * None => Option<Loose> { None() }
+        * Some<Lead> => Option<Loose> { Lead -> Loose(Graph.Nodes) }
+    )
+Lead -> Loose(Nodes)
+    = Lead.Spot -> Inlet -> Curve(Nodes -> Node(Lead.Source)? -> Outlet) -> Loose -> Some
+Loose -> Html = <path class="flow-loose" d="{Loose}"/>

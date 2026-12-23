@@ -1,1 +1,5 @@
 Lead = Source * Spot
+
+Node * Wiring => Lead
+
+Node -> Lead(Wiring) = Wiring.Source -> Lead(Node -> Spot(Wiring))

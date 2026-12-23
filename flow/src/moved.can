@@ -1,33 +1,12 @@
-Moved = String
+Moved = Id * Spot
 
-placed = Moved * Graph => Graph
+Moved * Node => Node
 
-shifted = Id * Nodes * X * Y => Nodes
+Moved * Nodes => Nodes
 
-Id -> shifted(Nodes * X * Y)
-    = Nodes
-        -> List(
-            (Node) => Node {
-                Node.Id -> eq(Id) -> (
-                    * False { Node }
-                    * True { Node.Label -> Node(Node.Id * X -> Spot(Y)) }
-                )
-            }
-        )
-Moved -> placed(Graph)
-    = Separator(" ") -> tail(Moved) -> Coords -> Spot -> (
-        * Err<MalformedInt> => Graph { Graph }
-        * Ok<Spot> => Graph {
-            Graph.Edges
-                -> Graph(
-                    Separator(" ")
-                        -> head(Moved)
-                        -> Id
-                        -> shifted(Graph.Nodes * Spot.X * Spot.Y)
-                        -> Nodes
-                    * Graph.Pan
-                    * Graph.Pending
-                    * Graph.Zoom
-                )
-        }
+Node -> Moved(Moved)
+    = Node.Id -> eq(Moved.Id) -> (
+        * False => Node { Node }
+        * True => Node { Node.Label -> Node(Moved.Id * Moved.Spot) }
     )
+Nodes -> Moved(Moved) = Nodes -> List((Node) => Node { Node -> Moved(Moved) }) -> Nodes

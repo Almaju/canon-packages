@@ -1,11 +1,8 @@
 Spot = X * Y
 
-Coords => Result<Spot, MalformedInt>
+String => Option<Spot>
 
-Coords -> Spot
-    = Separator(",")
-        -> head(Coords)
-        -> Int?
-        -> X
-        -> Spot(Separator(",") -> tail(Coords) -> Int? -> Y)
-        -> Ok
+Spot => String
+
+Spot -> String -> Spot = Spot -> Some
+Spot -> String = `{Spot.X},{Spot.Y}`

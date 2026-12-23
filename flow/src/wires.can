@@ -1,8 +1,19 @@
-Wires = Html
+Wires = List<Wire>
+
+Wires => Html
 
 Edges * Nodes => Wires
 
 Edges -> Wires(Nodes)
     = Edges
-        -> List((Edge) => Piece { Nodes -> Wire(Edge.Source * Edge.Target) -> Piece })
-        -> folded(Html("") * (Html * Piece) => Html { Html(`{Html}{Piece -> Html}`) })
+        -> folded(
+            List()
+            * (Edge * List<Wire>) => List<Wire> {
+                Edge -> Wire(Nodes) -> (
+                    * None { List }
+                    * Some<Wire> { List -> append(Wire) }
+                )
+            }
+        )
+        -> Wires
+Wires -> Html = Wires -> folded(Html("") * (Html * Wire) => Html { Html(`{Html}{Wire -> Html}`) })

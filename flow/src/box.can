@@ -1,0 +1,32 @@
+Armed = Unit
+
+Box = Node * Port
+
+Idle = Unit
+
+Port = Armed + Idle
+
+PortClass = String
+
+Box => Html
+
+Node * Pending => Port
+
+Port => PortClass
+
+Armed() -> PortClass = "flow-out flow-armed"
+Box -> Html
+    = Html(`<div class="flow-node" data-msg-drag="Moved:{Box.Node.Id} " style="left:{Box.Node.Spot.X}px;top:{Box.Node.Spot.Y}px"><button class="flow-in" data-msg="In:{Box.Node.Id}" data-msg-drop="In:{Box.Node.Id}"></button><span class="flow-label" title="{Box.Node.Label}">{Box.Node.Label}</span><button class="{
+        Box.Port -> PortClass
+    }" data-msg="Out:{Box.Node.Id}" data-msg-drag="Wiring:{Box.Node.Id} "></button></div>`)
+Idle() -> PortClass = "flow-out"
+Node -> Port(Pending)
+    = Pending -> (
+        * None => Port { Idle() }
+        * Some<Lead> => Port {
+            Lead.Source -> eq(Node.Id) -> (
+                * False { Idle() }
+                * True { Armed() }
+            )
+        }
+    )

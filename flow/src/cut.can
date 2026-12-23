@@ -1,0 +1,5 @@
+Cut = Edge
+
+Cut * Edges => Edges
+
+Edges -> Cut(Cut) = Edges -> filter((Edge) => Bool { Edge -> eq(Cut) -> not }) -> Edges

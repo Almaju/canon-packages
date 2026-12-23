@@ -1,1 +1,9 @@
 Edit = String
+
+Edit * Graph => Graph
+
+Graph -> Edit(Edit)
+    = Edit -> Gesture -> (
+        * None => Graph { Graph }
+        * Some<Gesture> => Graph { Graph -> Gesture(Gesture) }
+    )

@@ -1,0 +1,8 @@
+Inlet = X * Y
+
+Node => Inlet
+
+Spot => Inlet
+
+Node -> Inlet = Node.Spot.X -> Inlet(Node.Spot.Y -> sum(22) -> Y)
+Spot -> Inlet = Spot.X -> Inlet(Spot.Y)
