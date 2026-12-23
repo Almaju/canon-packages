@@ -1,9 +1,10 @@
 BottomItem = Html
 
-Address * String => BottomItem {
-    Html(`<a class="kit-bottom-item" href="{Address -> Escaped}">{String}</a>`)
-}
+Address * String => BottomItem
 
-Msg * String => BottomItem {
-    Html(`<button class="kit-bottom-item" data-msg="{Msg -> Escaped}">{String}</button>`)
-}
+Msg * String => BottomItem
+
+Address -> BottomItem(String)
+    = Html(`<a class="kit-bottom-item" href="{Address -> Escaped}">{String}</a>`)
+Msg -> BottomItem(String)
+    = Html(`<button class="kit-bottom-item" data-msg="{Msg -> Escaped}">{String}</button>`)

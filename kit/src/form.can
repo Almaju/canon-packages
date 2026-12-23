@@ -1,7 +1,8 @@
 Form = Html
 
-Address * String => Form {
-    Html(`<form class="kit-form" method="post" action="{Address -> Escaped}" enctype="text/plain" data-fetch="{
+Address * String => Form
+
+Address -> Form(String)
+    = Html(`<form class="kit-form" method="post" action="{Address -> Escaped}" enctype="text/plain" data-fetch="{
         Address -> Escaped
     }">{String}</form>`)
-}

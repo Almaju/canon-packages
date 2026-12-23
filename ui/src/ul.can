@@ -1,5 +1,5 @@
 Ul = Html
 
-String => Ul {
-    Html(`<ul>{String}</ul>`)
-}
+String => Ul
+
+String -> Ul = Html(`<ul>{String}</ul>`)

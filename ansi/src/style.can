@@ -13,19 +13,17 @@ Style = Black
   + White
   + Yellow
 
-Style => Sgr {
-    Style -> (
-        * Black { 30 }
-        * Blue { 34 }
-        * Bold { 1 }
-        * Cyan { 36 }
-        * Dim { 2 }
-        * Green { 32 }
-        * Italic { 3 }
-        * Magenta { 35 }
-        * Red { 31 }
-        * Underline { 4 }
-        * White { 37 }
-        * Yellow { 33 }
-    )
-}
+Style => Sgr
+
+Black() -> Sgr = 30
+Blue() -> Sgr = 34
+Bold() -> Sgr = 1
+Cyan() -> Sgr = 36
+Dim() -> Sgr = 2
+Green() -> Sgr = 32
+Italic() -> Sgr = 3
+Magenta() -> Sgr = 35
+Red() -> Sgr = 31
+Underline() -> Sgr = 4
+White() -> Sgr = 37
+Yellow() -> Sgr = 33

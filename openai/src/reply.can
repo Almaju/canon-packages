@@ -1,27 +1,30 @@
 Reply = String
 
-Answer => Result<Reply, String> {
-    Answer.Status -> Eq("completed") -> (
-        * False { Err(`the response is {Answer.Status}`) }
-        * True {
+Answer => Result<Reply, String>
+
+Client * Environment * Gpt * Prompt => Result<Reply, String>
+
+Parts => Reply
+
+Answer -> Reply
+    = Answer.Status -> Eq("completed") -> (
+        * False => Result<Reply, String> { Err(`the response is {Answer.Status}`) }
+        * True => Result<Reply, String> {
             Answer -> Parts -> Refused -> Eq("") -> (
                 * False { Answer -> Parts -> Refused -> Err }
                 * True { Answer -> Parts -> Reply -> Ok }
             )
         }
     )
-}
-
-Gpt * Prompt => Result<Reply, String> {
-    EnvironmentVariable("OPENAI_API_KEY")
+Client -> Reply(Environment * Gpt * Prompt)
+    = Environment
+        -> EnvironmentVariable("OPENAI_API_KEY")
         -> Required("OPENAI_API_KEY is not set")?
         -> ApiKey
-        -> Answer(Gpt * Prompt)?
+        -> Answer(Client * Gpt * Prompt)?
         -> Reply
-}
-
-Parts => Reply {
-    Parts
+Parts -> Reply
+    = Parts
         -> Folded(
             Reply("")
             * (Part * Reply) => Reply {
@@ -31,4 +34,3 @@ Parts => Reply {
                 )
             }
         )
-}

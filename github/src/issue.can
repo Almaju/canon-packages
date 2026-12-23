@@ -1,8 +1,14 @@
 Issue = Endpoint * Link * State * Title
 
-Description * Repository * Title => Result<Issue, String> {
-    {"body":Description,"title":Title}
+Client * Description * Environment * Repository * Title => Result<Issue, String>
+
+Client -> Issue(Description * Environment * Repository * Title)
+    = {"body":Description,"title":Title}
         -> Body
-        -> Answer(Endpoint(`https://api.github.com/repos/{Repository}/issues`) * Method("POST"))?
+        -> Answer(
+            Client
+            * Environment
+            * Endpoint(`https://api.github.com/repos/{Repository}/issues`)
+            * Method("POST")
+        )?
         -> Issue
-}

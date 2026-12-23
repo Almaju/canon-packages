@@ -1,8 +1,11 @@
 BranchStep = Html
 
-Branch * Branches * Msg * String => BranchStep {
-    Branch -> Ge(1) -> And(Branch -> Le(Branches)) -> (
-        * False { Html(`<button class="chat-action" disabled>{String}</button>`) }
-        * True { Html(`<button class="chat-action" data-msg="{Msg -> Escaped}">{String}</button>`) }
+Branch * Branches * Msg * String => BranchStep
+
+Branch -> BranchStep(Branches * Msg * String)
+    = Branch -> Ge(1) -> And(Branch -> Le(Branches)) -> (
+        * False => BranchStep { Html(`<button class="chat-action" disabled>{String}</button>`) }
+        * True => BranchStep {
+            Html(`<button class="chat-action" data-msg="{Msg -> Escaped}">{String}</button>`)
+        }
     )
-}

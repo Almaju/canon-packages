@@ -1,18 +1,16 @@
 Streamed = Response
 
-Answer * Model => Streamed {
-    List(Answer -> Delta(Model) -> Joined(Model -> Finished))
-        -> Stream
-        -> Chunks
-        -> Streamed
-}
+Answer * Model => Streamed
 
-Chunks => Streamed {
-    Chunks
+Chunks => Streamed
+
+Answer -> Streamed(Model)
+    = List(Answer -> Delta(Model) -> Joined(Model -> Finished)) -> Stream -> Chunks -> Streamed
+Chunks -> Streamed
+    = Chunks
         -> Response(
             Headers()
                 .set("cache-control" * "no-cache")
                 .set("content-type" * "text/event-stream")
             * Status(200)
         )
-}

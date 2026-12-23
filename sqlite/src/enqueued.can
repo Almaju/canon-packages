@@ -2,14 +2,19 @@ Text * Value <- spin.sqlite.sqlite.value
 
 Enqueued = JobId
 
-Database * Payload * Queue => Result<Enqueued, String> {
-    Database -> Queued?
-    Database
-        -> Ran(
-            List(Queue -> Text -> Value * Payload -> Text -> Value) -> Parameters
-            * Statement("INSERT INTO job (queue, payload) VALUES (?, ?) RETURNING id")
-        )?
-        -> Whole
-        -> Enqueued
-        -> Ok
-}
+Database * Payload * Queue => Result<Enqueued, String>
+
+Database -> Enqueued(Payload * Queue)
+    = Database -> Queued -> (
+        * Err<String> => Result<Enqueued, String> { String -> Err }
+        * Ok<Queued> => Result<Enqueued, String> {
+            Database
+                -> Ran(
+                    List(Queue -> Text -> Value * Payload -> Text -> Value) -> Parameters
+                    * Statement("INSERT INTO job (queue, payload) VALUES (?, ?) RETURNING id")
+                )?
+                -> Whole
+                -> Enqueued
+                -> Ok
+        }
+    )

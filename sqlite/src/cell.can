@@ -3,10 +3,12 @@ Blob * Integer * Null * Real * Text * Value <- spin.sqlite.sqlite.value
 
 Cell = String
 
-Column * RowResult => Cell {
-    RowResult -> At(Column) -> (
-        * None { "" }
-        * Some<Value> {
+Column * RowResult => Cell
+
+Column -> Cell(RowResult)
+    = RowResult -> At(Column) -> (
+        * None => Cell { "" }
+        * Some<Value> => Cell {
             Value -> (
                 * Blob { "" }
                 * Integer { `{Integer}` }
@@ -16,4 +18,3 @@ Column * RowResult => Cell {
             )
         }
     )
-}

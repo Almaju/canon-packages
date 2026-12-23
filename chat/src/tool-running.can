@@ -1,7 +1,8 @@
 ToolRunning = Html
 
-Arguments * Tool => ToolRunning {
-    Html(`<details class="chat-fold chat-tool chat-running"><summary>{Tool -> Escaped}</summary><pre>{
+Arguments * Tool => ToolRunning
+
+Arguments -> ToolRunning(Tool)
+    = Html(`<details class="chat-fold chat-tool chat-running"><summary>{Tool -> Escaped}</summary><pre>{
         Arguments -> Escaped
     }</pre></details>`)
-}

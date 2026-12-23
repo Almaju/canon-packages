@@ -1,7 +1,8 @@
 Renaming = Html
 
-Draft * Msg => Renaming {
-    Html(`<form class="chat-renaming" data-msg-form="{Msg -> Escaped}"><input id="chat-rename" autocomplete="off" value="{
+Draft * Msg => Renaming
+
+Draft -> Renaming(Msg)
+    = Html(`<form class="chat-renaming" data-msg-form="{Msg -> Escaped}"><input id="chat-rename" autocomplete="off" value="{
         Draft -> Escaped
     }"></form>`)
-}

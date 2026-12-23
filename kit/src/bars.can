@@ -1,5 +1,5 @@
 Bars = Html
 
-String => Bars {
-    Html(`<div class="kit-bars">{String}</div>`)
-}
+String => Bars
+
+String -> Bars = Html(`<div class="kit-bars">{String}</div>`)

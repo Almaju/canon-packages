@@ -1,5 +1,5 @@
 Attachments = Html
 
-String => Attachments {
-    Html(`<div class="chat-attachments">{String}</div>`)
-}
+String => Attachments
+
+String -> Attachments = Html(`<div class="chat-attachments">{String}</div>`)

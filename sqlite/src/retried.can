@@ -4,12 +4,15 @@ Delay = Int
 
 Retried = Unit
 
-Database * Delay * JobId * Reason => Result<Retried, String> {
-    Database
+Database * Delay * JobId * Reason => Result<Retried, String>
+
+Database -> Retried(Delay * JobId * Reason)
+    = Database
         -> Ran(
             List(Delay -> Integer -> Value * Reason -> Text -> Value * JobId -> Integer -> Value)
                 -> Parameters
             * Statement("UPDATE job SET state = 'queued', due = datetime('now', '+' || ?1 || ' seconds'), reason = ?2 WHERE id = ?3")
-        )?
-    Ok()
-}
+        ) -> (
+        * Err<String> => Result<Retried, String> { String -> Err }
+        * Ok<Ran> => Result<Retried, String> { Ok() }
+    )

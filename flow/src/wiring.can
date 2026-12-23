@@ -2,10 +2,12 @@ Strung = Graph
 
 Wiring = String
 
-Wiring * Graph => Strung {
-    Separator(" ") -> Tail(Wiring) -> Coords -> Spot -> (
-        * Err<MalformedInt> { Graph }
-        * Ok<Spot> {
+Wiring * Graph => Strung
+
+Wiring -> Strung(Graph)
+    = Separator(" ") -> Tail(Wiring) -> Coords -> Spot -> (
+        * Err<MalformedInt> => Strung { Graph }
+        * Ok<Spot> => Strung {
             Graph.Edges
                 -> Graph(
                     Graph.Nodes
@@ -19,4 +21,3 @@ Wiring * Graph => Strung {
                 )
         }
     )
-}

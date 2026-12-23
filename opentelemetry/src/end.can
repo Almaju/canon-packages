@@ -1,5 +1,5 @@
 End = Int
 
-Unit => End {
-    Start() -> End
-}
+SystemClock => End
+
+SystemClock -> End = SystemClock -> Start -> End

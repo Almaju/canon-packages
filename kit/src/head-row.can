@@ -1,5 +1,5 @@
 HeadRow = Html
 
-String => HeadRow {
-    Html(`<thead><tr>{String}</tr></thead>`)
-}
+String => HeadRow
+
+String -> HeadRow = Html(`<thead><tr>{String}</tr></thead>`)

@@ -1,5 +1,5 @@
 Thread = Html
 
-String => Thread {
-    Html(`<main class="chat-thread">{String}</main>`)
-}
+String => Thread
+
+String -> Thread = Html(`<main class="chat-thread">{String}</main>`)

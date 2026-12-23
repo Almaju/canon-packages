@@ -1,9 +1,9 @@
 Form = Html
 
-Msg * String => Form {
-    Html(`<form data-msg-form="{Msg -> Escaped}">{String}</form>`)
-}
+Msg * String => Form
 
-Endpoint * Msg * String => Form {
-    Html(`<form data-fetch="{Endpoint -> Escaped}" data-fetch-msg="{Msg -> Escaped}">{String}</form>`)
-}
+Endpoint * Msg * String => Form
+
+Endpoint -> Form(Msg * String)
+    = Html(`<form data-fetch="{Endpoint -> Escaped}" data-fetch-msg="{Msg -> Escaped}">{String}</form>`)
+Msg -> Form(String) = Html(`<form data-msg-form="{Msg -> Escaped}">{String}</form>`)

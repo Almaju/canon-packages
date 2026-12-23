@@ -1,5 +1,5 @@
 Header = Html
 
-String => Header {
-    Html(`<header class="chat-header">{String}</header>`)
-}
+String => Header
+
+String -> Header = Html(`<header class="chat-header">{String}</header>`)

@@ -1,18 +1,15 @@
-Nodes => Graph {
-    List()
-        -> Edges
-        -> Graph(Nodes * None() -> Pending * X(0) -> Pan(Y(0)) * Zoom(100))
-}
+Nodes => Graph
 
-Connect * Graph => Graph {
-    Graph.Edges
-        -> Append(Connect.Source -> Edge(Connect.Target))
-        -> Edges
-        -> Graph(Graph.Nodes * Graph.Pan * Graph.Pending * Graph.Zoom)
-}
+Connect * Graph => Graph
 
-Add * Graph => Graph {
-    Graph.Edges
+Add * Graph => Graph
+
+Graph = Edges * Nodes * Pan * Pending * Zoom
+
+Edit * Graph => Graph
+
+Graph -> Add(Add)
+    = Graph.Edges
         -> Graph(
             Graph.Nodes
                 -> Append(Add.Label -> Node(Add.Id * Add.Spot))
@@ -21,13 +18,14 @@ Add * Graph => Graph {
             * Graph.Pending
             * Graph.Zoom
         )
-}
-
-Graph = Edges * Nodes * Pan * Pending * Zoom
-
-Edit * Graph => Graph {
-    Separator(":") -> Head(Edit) -> (
-        * "Add" {
+Graph -> Connect(Connect)
+    = Graph.Edges
+        -> Append(Connect.Source -> Edge(Connect.Target))
+        -> Edges
+        -> Graph(Graph.Nodes * Graph.Pan * Graph.Pending * Graph.Zoom)
+Graph -> Edit(Edit)
+    = Separator(":") -> Head(Edit) -> (
+        * "Add" => Graph {
             Graph
                 -> Add(
                     Separator(":")
@@ -40,7 +38,7 @@ Edit * Graph => Graph {
                         -> Spot(40 -> Difference(Graph.Pan.Y) -> Y)
                 )
         }
-        * "Cut" {
+        * "Cut" => Graph {
             Graph.Edges
                 -> Filter(
                     (Edge) => Bool {
@@ -52,8 +50,10 @@ Edit * Graph => Graph {
                 -> Edges
                 -> Graph(Graph.Nodes * Graph.Pan * Graph.Pending * Graph.Zoom)
         }
-        * "Drop" { Graph.Edges -> Graph(Graph.Nodes * Graph.Pan * Graph.Zoom * None() -> Pending) }
-        * "In" {
+        * "Drop" => Graph {
+            Graph.Edges -> Graph(Graph.Nodes * Graph.Pan * Graph.Zoom * None() -> Pending)
+        }
+        * "In" => Graph {
             Graph.Pending -> (
                 * None { Graph }
                 * Some<Lead> {
@@ -64,8 +64,8 @@ Edit * Graph => Graph {
                 }
             )
         }
-        * "Moved" { Separator(":") -> Tail(Edit) -> Moved -> Placed(Graph) }
-        * "Out" {
+        * "Moved" => Graph { Separator(":") -> Tail(Edit) -> Moved -> Placed(Graph) }
+        * "Out" => Graph {
             Graph.Edges
                 -> Graph(
                     Graph.Nodes
@@ -78,7 +78,7 @@ Edit * Graph => Graph {
                         -> Pending
                 )
         }
-        * "Panned" {
+        * "Panned" => Graph {
             Separator(":") -> Tail(Edit) -> Coords -> Spot -> (
                 * Err<MalformedInt> { Graph }
                 * Ok<Spot> {
@@ -87,8 +87,8 @@ Edit * Graph => Graph {
                 }
             )
         }
-        * "Wiring" { Separator(":") -> Tail(Edit) -> Wiring -> Strung(Graph) }
-        * "Zoom" {
+        * "Wiring" => Graph { Separator(":") -> Tail(Edit) -> Wiring -> Strung(Graph) }
+        * "Zoom" => Graph {
             Separator(":") -> Tail(Edit) -> Eq("in") -> (
                 * False {
                     Graph.Edges
@@ -116,6 +116,6 @@ Edit * Graph => Graph {
                 }
             )
         }
-        * String { Graph }
+        * String => Graph { Graph }
     )
-}
+Nodes -> Graph = List() -> Edges -> Graph(Nodes * None() -> Pending * X(0) -> Pan(Y(0)) * Zoom(100))

@@ -1,11 +1,12 @@
 Listed = String
 
-Catalog => Listed {
-    `{{"object":"list","data":[{
+Catalog => Listed
+
+Catalog -> Listed
+    = `{{"object":"list","data":[{
         Catalog
             -> Folded(
                 Entries("")
                 * (Entries * Model) => Entries { Entries -> Entry(Model) -> Entries }
             )
     }]}}`
-}

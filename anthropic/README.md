@@ -9,15 +9,15 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Claude * Prompt * Reply <- anthropic
 
-Unit => Run {
+Client * Environment * Stdout => Run {
     Claude("claude-opus-5-5")
-        -> Reply(Prompt("Write a haiku about WebAssembly"))?
-        -> Print
+        -> Reply(Client * Environment * Prompt("Write a haiku about WebAssembly"))?
+        -> Print(Stdout)
     Ok()
 }
 ```
 
-`Claude(model) -> Reply(Prompt(text))?` sends one user message to the
+`Claude(model) -> Reply(Client * Environment * Prompt(text))?` sends one user message to the
 [Messages API](https://platform.claude.com/docs/en/api/messages) with
 the key in `ANTHROPIC_API_KEY`, and answers with the text of the reply,
 every text block joined. An unset key, a failed request (the

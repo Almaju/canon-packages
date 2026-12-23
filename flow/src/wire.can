@@ -12,14 +12,18 @@ StartY = Int
 
 Wire = Html
 
-EndX * EndY * StartX * StartY => Curve {
-    `M{StartX} {StartY}C{StartX -> Sum(80)} {StartY} {EndX -> Difference(80)} {EndY} {EndX} {EndY}`
-}
+EndX * EndY * StartX * StartY => Curve
 
-Nodes * Source * StartX * StartY * Target => Reached {
-    Nodes -> Filter((Node) => Bool { Node.Id -> Eq(Target) }) -> First -> (
-        * None { Html("") }
-        * Some<Node> {
+Nodes * Source * StartX * StartY * Target => Reached
+
+Nodes * Source * Target => Wire
+
+EndX -> Curve(EndY * StartX * StartY)
+    = `M{StartX} {StartY}C{StartX -> Sum(80)} {StartY} {EndX -> Difference(80)} {EndY} {EndX} {EndY}`
+Nodes -> Reached(Source * StartX * StartY * Target)
+    = Nodes -> Filter((Node) => Bool { Node.Id -> Eq(Target) }) -> First -> (
+        * None => Reached { Html("") }
+        * Some<Node> => Reached {
             Html(`<g class="flow-cut" data-msg="Cut:{Source} {Target}"><path class="flow-hit" d="{
                 StartX -> Curve(StartY * Node.Spot.X -> EndX * Node.Spot.Y -> Sum(22) -> EndY)
             }"/><path class="flow-wire" d="{
@@ -27,12 +31,10 @@ Nodes * Source * StartX * StartY * Target => Reached {
             }"/></g>`)
         }
     )
-}
-
-Nodes * Source * Target => Wire {
-    Nodes -> Filter((Node) => Bool { Node.Id -> Eq(Source) }) -> First -> (
-        * None { Html("") }
-        * Some<Node> {
+Nodes -> Wire(Source * Target)
+    = Nodes -> Filter((Node) => Bool { Node.Id -> Eq(Source) }) -> First -> (
+        * None => Wire { Html("") }
+        * Some<Node> => Wire {
             Nodes
                 -> Reached(
                     Source
@@ -47,4 +49,3 @@ Nodes * Source * Target => Wire {
                 -> Wire
         }
     )
-}

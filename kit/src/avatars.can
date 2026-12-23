@@ -1,5 +1,5 @@
 Avatars = Html
 
-String => Avatars {
-    Html(`<span class="kit-avatars">{String}</span>`)
-}
+String => Avatars
+
+String -> Avatars = Html(`<span class="kit-avatars">{String}</span>`)

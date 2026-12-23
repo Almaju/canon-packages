@@ -1,9 +1,10 @@
 Rating = Html
 
-Int * Msg => Rating {
-    Html(`<span class="kit-rating kit-rated-{Int}"><button type="button" data-msg="{Msg -> Escaped}1">&#9733;</button><button type="button" data-msg="{
+Int * Msg => Rating
+
+Int -> Rating(Msg)
+    = Html(`<span class="kit-rating kit-rated-{Int}"><button type="button" data-msg="{Msg -> Escaped}1">&#9733;</button><button type="button" data-msg="{
         Msg -> Escaped
     }2">&#9733;</button><button type="button" data-msg="{Msg -> Escaped}3">&#9733;</button><button type="button" data-msg="{
         Msg -> Escaped
     }4">&#9733;</button><button type="button" data-msg="{Msg -> Escaped}5">&#9733;</button></span>`)
-}

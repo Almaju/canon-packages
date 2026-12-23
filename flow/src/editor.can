@@ -1,7 +1,8 @@
 Editor = Html
 
-Graph => Editor {
-    Html(`{Style()}<div class="flow" data-msg-drop="Drop:" style="background-position:{Graph.Pan.X}px {Graph.Pan.Y}px"><div class="flow-world" data-msg-drag="Panned:" style="left:{Graph.Pan.X}px;top:{Graph.Pan.Y}px;transform:scale({Graph.Zoom}%)"><svg class="flow-edges">{
+Graph => Editor
+
+Graph -> Editor
+    = Html(`{Style()}<div class="flow" data-msg-drop="Drop:" style="background-position:{Graph.Pan.X}px {Graph.Pan.Y}px"><div class="flow-world" data-msg-drag="Panned:" style="left:{Graph.Pan.X}px;top:{Graph.Pan.Y}px;transform:scale({Graph.Zoom}%)"><svg class="flow-edges">{
         Graph.Edges -> Wires(Graph.Nodes)
     }{Graph.Nodes -> Trailing(Graph.Pending)}</svg>{Graph.Pending -> Armed -> Boxes(Graph.Nodes)}</div><div class="flow-controls"><button data-msg="Zoom:in">+</button><button data-msg="Zoom:out">−</button></div></div>`)
-}

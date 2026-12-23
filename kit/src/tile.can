@@ -1,15 +1,15 @@
 Tile = Html
 
-Actions * Caption * String => Tile {
-    Html(`<div class="kit-tile"><header class="kit-tile-head"><b>{Caption -> Escaped}</b><span>{Actions}</span></header>{String}</div>`)
-}
+Actions * Caption * String => Tile
 
-Address * Caption * String => Tile {
-    Html(`<div class="kit-tile kit-tile-linked"><a class="kit-tile-press" href="{Address -> Escaped}">{
+Address * Caption * String => Tile
+
+Caption * String => Tile
+
+Actions -> Tile(Caption * String)
+    = Html(`<div class="kit-tile"><header class="kit-tile-head"><b>{Caption -> Escaped}</b><span>{Actions}</span></header>{String}</div>`)
+Address -> Tile(Caption * String)
+    = Html(`<div class="kit-tile kit-tile-linked"><a class="kit-tile-press" href="{Address -> Escaped}">{
         Caption -> Escaped
     }</a>{String}</div>`)
-}
-
-Caption * String => Tile {
-    Html(`<div class="kit-tile"><b>{Caption -> Escaped}</b>{String}</div>`)
-}
+Caption -> Tile(String) = Html(`<div class="kit-tile"><b>{Caption -> Escaped}</b>{String}</div>`)

@@ -1,7 +1,9 @@
 Tail = String
 
-Separator * String => Tail {
-    String
+Separator * String => Tail
+
+Separator -> Tail(String)
+    = String
         -> Substring(
             Separator
                 -> SplitAt(String)
@@ -11,4 +13,3 @@ Separator * String => Tail {
                 -> Length
                 -> To
         )
-}

@@ -1,5 +1,5 @@
 FlowBranches = Html
 
-String => FlowBranches {
-    Html(`<div class="kit-flow-branches">{String}</div>`)
-}
+String => FlowBranches
+
+String -> FlowBranches = Html(`<div class="kit-flow-branches">{String}</div>`)

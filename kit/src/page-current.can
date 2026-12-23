@@ -1,5 +1,6 @@
 PageCurrent = Html
 
-String => PageCurrent {
-    Html(`<span class="kit-page kit-page-current" aria-current="page">{String}</span>`)
-}
+String => PageCurrent
+
+String -> PageCurrent
+    = Html(`<span class="kit-page kit-page-current" aria-current="page">{String}</span>`)

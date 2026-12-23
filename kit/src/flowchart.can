@@ -1,5 +1,5 @@
 Flowchart = Html
 
-String => Flowchart {
-    Html(`<div class="kit-flow">{String}</div>`)
-}
+String => Flowchart
+
+String -> Flowchart = Html(`<div class="kit-flow">{String}</div>`)

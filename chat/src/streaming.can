@@ -1,5 +1,6 @@
 Streaming = Html
 
-String => Streaming {
-    Html(`<div class="chat-assistant chat-streaming">{String}<span class="chat-caret"></span></div>`)
-}
+String => Streaming
+
+String -> Streaming
+    = Html(`<div class="chat-assistant chat-streaming">{String}<span class="chat-caret"></span></div>`)

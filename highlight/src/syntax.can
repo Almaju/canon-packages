@@ -2,66 +2,67 @@ Leading = String
 
 Syntax = String
 
-Separator * String => Leading {
-    Separator -> SplitAt(String) -> (
-        * 0 { String }
-        * Int { String -> Substring(From(1) * Int -> Difference(1) -> To) }
-    )
-}
+Separator * String => Leading
 
-String => Syntax {
-    String -> Lowercased -> Leading(Separator(",")) -> Leading(Separator(" ")) -> (
-        * "bash" { "shell" }
-        * "c" { "c" }
-        * "c#" { "c" }
-        * "c++" { "c" }
-        * "can" { "canon" }
-        * "canon" { "canon" }
-        * "console" { "shell" }
-        * "cpp" { "c" }
-        * "cs" { "c" }
-        * "csharp" { "c" }
-        * "css" { "css" }
-        * "diff" { "diff" }
-        * "go" { "go" }
-        * "golang" { "go" }
-        * "h" { "c" }
-        * "htm" { "html" }
-        * "html" { "html" }
-        * "ini" { "toml" }
-        * "java" { "c" }
-        * "javascript" { "javascript" }
-        * "js" { "javascript" }
-        * "json" { "json" }
-        * "jsonc" { "json" }
-        * "jsx" { "javascript" }
-        * "kotlin" { "c" }
-        * "mjs" { "javascript" }
-        * "mysql" { "sql" }
-        * "patch" { "diff" }
-        * "php" { "c" }
-        * "postgres" { "sql" }
-        * "postgresql" { "sql" }
-        * "py" { "python" }
-        * "python" { "python" }
-        * "rs" { "rust" }
-        * "rust" { "rust" }
-        * "scss" { "css" }
-        * "sh" { "shell" }
-        * "shell" { "shell" }
-        * "sql" { "sql" }
-        * "sqlite" { "sql" }
-        * "svg" { "html" }
-        * "swift" { "c" }
-        * "toml" { "toml" }
-        * "ts" { "javascript" }
-        * "tsx" { "javascript" }
-        * "typescript" { "javascript" }
-        * "wit" { "wit" }
-        * "xml" { "html" }
-        * "yaml" { "yaml" }
-        * "yml" { "yaml" }
-        * "zsh" { "shell" }
-        * String { "plain" }
+String => Syntax
+
+Separator -> Leading(String)
+    = Separator -> SplitAt(String) -> (
+        * 0 => Leading { String }
+        * Int => Leading { String -> Substring(From(1) * Int -> Difference(1) -> To) }
     )
-}
+String -> Syntax
+    = String -> Lowercased -> Leading(Separator(",")) -> Leading(Separator(" ")) -> (
+        * "bash" => Syntax { "shell" }
+        * "c" => Syntax { "c" }
+        * "c#" => Syntax { "c" }
+        * "c++" => Syntax { "c" }
+        * "can" => Syntax { "canon" }
+        * "canon" => Syntax { "canon" }
+        * "console" => Syntax { "shell" }
+        * "cpp" => Syntax { "c" }
+        * "cs" => Syntax { "c" }
+        * "csharp" => Syntax { "c" }
+        * "css" => Syntax { "css" }
+        * "diff" => Syntax { "diff" }
+        * "go" => Syntax { "go" }
+        * "golang" => Syntax { "go" }
+        * "h" => Syntax { "c" }
+        * "htm" => Syntax { "html" }
+        * "html" => Syntax { "html" }
+        * "ini" => Syntax { "toml" }
+        * "java" => Syntax { "c" }
+        * "javascript" => Syntax { "javascript" }
+        * "js" => Syntax { "javascript" }
+        * "json" => Syntax { "json" }
+        * "jsonc" => Syntax { "json" }
+        * "jsx" => Syntax { "javascript" }
+        * "kotlin" => Syntax { "c" }
+        * "mjs" => Syntax { "javascript" }
+        * "mysql" => Syntax { "sql" }
+        * "patch" => Syntax { "diff" }
+        * "php" => Syntax { "c" }
+        * "postgres" => Syntax { "sql" }
+        * "postgresql" => Syntax { "sql" }
+        * "py" => Syntax { "python" }
+        * "python" => Syntax { "python" }
+        * "rs" => Syntax { "rust" }
+        * "rust" => Syntax { "rust" }
+        * "scss" => Syntax { "css" }
+        * "sh" => Syntax { "shell" }
+        * "shell" => Syntax { "shell" }
+        * "sql" => Syntax { "sql" }
+        * "sqlite" => Syntax { "sql" }
+        * "svg" => Syntax { "html" }
+        * "swift" => Syntax { "c" }
+        * "toml" => Syntax { "toml" }
+        * "ts" => Syntax { "javascript" }
+        * "tsx" => Syntax { "javascript" }
+        * "typescript" => Syntax { "javascript" }
+        * "wit" => Syntax { "wit" }
+        * "xml" => Syntax { "html" }
+        * "yaml" => Syntax { "yaml" }
+        * "yml" => Syntax { "yaml" }
+        * "zsh" => Syntax { "shell" }
+        * String => Syntax { "plain" }
+    )

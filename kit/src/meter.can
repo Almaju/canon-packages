@@ -1,5 +1,6 @@
 Meter = Html
 
-Caption * Portion => Meter {
-    Html(`<div class="kit-meter"><span>{Caption -> Escaped}</span><div class="kit-progress"><i style="width:{Portion}%"></i></div><span>{Portion}%</span></div>`)
-}
+Caption * Portion => Meter
+
+Caption -> Meter(Portion)
+    = Html(`<div class="kit-meter"><span>{Caption -> Escaped}</span><div class="kit-progress"><i style="width:{Portion}%"></i></div><span>{Portion}%</span></div>`)

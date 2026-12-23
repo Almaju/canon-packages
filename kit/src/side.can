@@ -1,5 +1,6 @@
 Side = Html
 
-Caption * String => Side {
-    Html(`<div class="kit-compare-side"><small>{Caption -> Escaped}</small>{String}</div>`)
-}
+Caption * String => Side
+
+Caption -> Side(String)
+    = Html(`<div class="kit-compare-side"><small>{Caption -> Escaped}</small>{String}</div>`)

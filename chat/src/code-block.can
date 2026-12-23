@@ -2,8 +2,9 @@ Highlighted * Syntax <- highlight
 
 CodeBlock = Html
 
-Code * Language => CodeBlock {
-    Html(`<div class="chat-code"><div class="chat-code-head"><span>{Language -> Escaped}</span><button class="chat-action" onclick="navigator.clipboard.writeText(this.closest('.chat-code').querySelector('code').innerText)"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div><pre><code>{
+Code * Language => CodeBlock
+
+Code -> CodeBlock(Language)
+    = Html(`<div class="chat-code"><div class="chat-code-head"><span>{Language -> Escaped}</span><button class="chat-action" onclick="navigator.clipboard.writeText(this.closest('.chat-code').querySelector('code').innerText)"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div><pre><code>{
         Code -> Highlighted(Language -> Syntax)
     }</code></pre></div>`)
-}

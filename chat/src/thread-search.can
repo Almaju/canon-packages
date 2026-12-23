@@ -1,7 +1,8 @@
 ThreadSearch = Html
 
-Hint * Msg => ThreadSearch {
-    Html(`<input class="chat-search" id="chat-search" type="search" autocomplete="off" data-msg-input="{
+Hint * Msg => ThreadSearch
+
+Hint -> ThreadSearch(Msg)
+    = Html(`<input class="chat-search" id="chat-search" type="search" autocomplete="off" data-msg-input="{
         Msg -> Escaped
     }" placeholder="{Hint -> Escaped}">`)
-}

@@ -1,19 +1,17 @@
 Accepted = Reply
 
-Outcome * Reply => Result<Accepted, String> {
-    Outcome.Succeeded -> (
-        * False {
+Outcome * Reply => Result<Accepted, String>
+
+Reply => Result<Accepted, String>
+
+Outcome -> Accepted(Reply)
+    = Outcome.Succeeded -> (
+        * False => Result<Accepted, String> {
             Outcome.Problem -> (
                 * None { Err("Slack refused the call") }
                 * Some<String> { String -> Err }
             )
         }
-        * True { Reply -> Ok }
+        * True => Result<Accepted, String> { Reply -> Ok }
     )
-}
-
-Reply => Result<Accepted, String> {
-    Reply
-        -> Outcome?
-        -> Accepted(Reply)
-}
+Reply -> Accepted = Reply -> Outcome? -> Accepted(Reply)
