@@ -1,9 +1,9 @@
 Input = Html
 
-Placeholder => Input {
-    Html(`<input placeholder="{Placeholder -> Escaped}">`)
-}
+Placeholder => Input
 
-Msg * Placeholder => Input {
-    Html(`<input data-msg-input="{Msg -> Escaped}" placeholder="{Placeholder -> Escaped}">`)
-}
+Msg * Placeholder => Input
+
+Msg -> Input(Placeholder)
+    = Html(`<input data-msg-input="{Msg -> Escaped}" placeholder="{Placeholder -> Escaped}">`)
+Placeholder -> Input = Html(`<input placeholder="{Placeholder -> Escaped}">`)

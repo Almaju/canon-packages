@@ -1,14 +1,12 @@
 Models = Response
 
-Catalog => Models {
-    Catalog
+Catalog => Models
+
+Model => Models
+
+Catalog -> Models
+    = Catalog
         -> Listed
         -> Body
         -> Response(Headers().set("content-type" * "application/json") * Status(200))
-}
-
-Model => Models {
-    List(Model)
-        -> Catalog
-        -> Models
-}
+Model -> Models = List(Model) -> Catalog -> Models

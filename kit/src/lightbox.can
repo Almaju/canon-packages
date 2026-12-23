@@ -1,7 +1,8 @@
 Lightbox = Html
 
-Address * Caption * Msg => Lightbox {
-    Html(`<button class="kit-lightbox" data-msg="{Msg -> Escaped}"><img src="{Address -> Escaped}" alt="{
+Address * Caption * Msg => Lightbox
+
+Address -> Lightbox(Caption * Msg)
+    = Html(`<button class="kit-lightbox" data-msg="{Msg -> Escaped}"><img src="{Address -> Escaped}" alt="{
         Caption -> Escaped
     }"></button>`)
-}

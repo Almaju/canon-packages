@@ -2,10 +2,14 @@ Trailed = Html
 
 Trailing = Html
 
-EndX * EndY * Nodes * Source => Trailed {
-    Nodes -> Filter((Node) => Bool { Node.Id -> Eq(Source) }) -> First -> (
-        * None { Html("") }
-        * Some<Node> {
+EndX * EndY * Nodes * Source => Trailed
+
+Nodes * Pending => Trailing
+
+EndX -> Trailed(EndY * Nodes * Source)
+    = Nodes -> Filter((Node) => Bool { Node.Id -> Eq(Source) }) -> First -> (
+        * None => Trailed { Html("") }
+        * Some<Node> => Trailed {
             Html(`<path class="flow-loose" d="{
                 Node.Spot.X
                     -> Sum(160)
@@ -14,16 +18,13 @@ EndX * EndY * Nodes * Source => Trailed {
             }"/>`)
         }
     )
-}
-
-Nodes * Pending => Trailing {
-    Pending -> (
-        * None { Html("") }
-        * Some<Lead> {
+Nodes -> Trailing(Pending)
+    = Pending -> (
+        * None => Trailing { Html("") }
+        * Some<Lead> => Trailing {
             Lead.Spot.X
                 -> EndX
                 -> Trailed(Lead.Spot.Y -> EndY * Nodes * Lead.Source)
                 -> Trailing
         }
     )
-}

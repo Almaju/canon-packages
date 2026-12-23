@@ -1,5 +1,5 @@
 Description = String
 
-Description => JsonKey {
-    "body"
-}
+Description => JsonKey
+
+Description -> JsonKey = "body"

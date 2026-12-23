@@ -9,10 +9,10 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Caption * Primary * Tile <- kit
 
-Unit => Run {
+Stdout => Run {
     Caption("Plan")
         -> Tile(Msg("Buy") -> Primary("Buy now"))
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 ```
@@ -39,7 +39,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Main`, `AppBar`, `Canvas`, `Footer` | content | the page beside the sidebar: a bar at the top, a column that scrolls, a line at the bottom (at the end of a `Tile`, its bar of buttons) |
 | `Aside`, `Beside` | content | a pane right of the canvas, under it on a phone: beside `Main` in the `Layout`, or beside the `Canvas` inside a `Beside` to keep the `AppBar` across both |
 | `BottomBar`, `BottomItem`, `BottomCurrent` | content; `Msg` and a label; a label | the navigation at the bottom of a phone, hidden on a wider screen |
-| `Stack`, `Row`, `Grid`, `Spacer` | content; content; content; nothing | content piled, lined up, or in as many columns as fit; a gap that pushes the rest of a row or bar to the end |
+| `Stack`, `Row`, `Grid`, `Spacer` | content; content; content; nothing | content piled, lined up, or in as many columns as fit (an image or video in a grid fills its column); a gap that pushes the rest of a row or bar to the end |
 | `Primary`, `Secondary`, `Ghost`, `Danger` | `Msg` and a label, or a label alone | a button, in four weights; with no `Msg` it is disabled (put a `Spinner` in its label while a request runs) |
 | `Tile`, `Fold` | `Caption` and content (a `Tile` may take `Actions`, or an `Address` that the whole card opens) | a card under its caption, its actions beside it; content folded under it |
 | `Avatar`, `Rule` | content, or `Address * Caption`; nothing | initials in a circle, or a photo named by its caption; a line between two parts |

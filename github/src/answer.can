@@ -1,9 +1,13 @@
 Answer = Json
 
-Body * Endpoint * Method => Result<Answer, String> {
-    Body
+Body * Client * Endpoint * Environment * Method => Result<Answer, String>
+
+Body -> Answer(Client * Endpoint * Environment * Method)
+    = Body
         -> Fetched(
-            EnvironmentVariable("GITHUB_TOKEN")
+            Client
+            * Environment
+                -> EnvironmentVariable("GITHUB_TOKEN")
                 -> Required("GITHUB_TOKEN is not set")?
                 -> Token
                 -> Authorization
@@ -13,4 +17,3 @@ Body * Endpoint * Method => Result<Answer, String> {
         )?
         -> Answer
         -> Ok
-}

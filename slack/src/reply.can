@@ -1,10 +1,14 @@
 Reply = Json
 
-Body * Endpoint => Result<Reply, String> {
-    Body
+Body * Client * Endpoint * Environment => Result<Reply, String>
+
+Body -> Reply(Client * Endpoint * Environment)
+    = Body
         -> Fetched(
-            Method("POST")
-            * EnvironmentVariable("SLACK_TOKEN")
+            Client
+            * Method("POST")
+            * Environment
+                -> EnvironmentVariable("SLACK_TOKEN")
                 -> Required("SLACK_TOKEN is not set")?
                 -> Token
                 -> Authorization
@@ -15,4 +19,3 @@ Body * Endpoint => Result<Reply, String> {
         -> Accepted?
         -> Reply
         -> Ok
-}

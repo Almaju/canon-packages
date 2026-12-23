@@ -1,5 +1,5 @@
 HeadCell = Html
 
-String => HeadCell {
-    Html(`<th>{String}</th>`)
-}
+String => HeadCell
+
+String -> HeadCell = Html(`<th>{String}</th>`)

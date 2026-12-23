@@ -1,5 +1,5 @@
 NavGroup = Html
 
-Caption => NavGroup {
-    Html(`<div class="kit-nav-group">{Caption -> Escaped}</div>`)
-}
+Caption => NavGroup
+
+Caption -> NavGroup = Html(`<div class="kit-nav-group">{Caption -> Escaped}</div>`)

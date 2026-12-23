@@ -1,5 +1,5 @@
 Badge = Html
 
-String => Badge {
-    Html(`<span class="kit-badge">{String}</span>`)
-}
+String => Badge
+
+String -> Badge = Html(`<span class="kit-badge">{String}</span>`)

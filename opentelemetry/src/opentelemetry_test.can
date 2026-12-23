@@ -4,22 +4,24 @@ AFailedSpanCarriesAnErrorStatus = TestResult
 
 AnAttributeIsAStringKeyValue = TestResult
 
+Checkout = Span
+
 ChildAndParent = Bool
 
 ChildOfItsParent = Bool
 
+HexWritesTwoDigitsPerByte = TestResult
+
 PayloadNamesTheService = TestResult
 
-TraceIdIs32HexDigits = TestResult
-
 Unit => AChildSharesItsParentsTrace {
-    Span("checkout")
+    Checkout()
         -> ChildAndParent
         -> TestResult
 }
 
 Unit => AFailedSpanCarriesAnErrorStatus {
-    Span("charge")
+    Checkout()
         -> Failed("card declined")
         -> Payload(End(0) * Service("shop"))
         -> Contains("\"status\":{\"code\":2,\"message\":\"card declined\"}")
@@ -27,16 +29,30 @@ Unit => AFailedSpanCarriesAnErrorStatus {
 }
 
 Unit => AnAttributeIsAStringKeyValue {
-    Span("checkout")
+    Checkout()
         -> Attribute("cart.items" * "3")
         -> Payload(End(0) * Service("shop"))
         -> Contains("\"attributes\":[{\"key\":\"cart.items\",\"value\":{\"stringValue\":\"3\"}}]")
         -> TestResult
 }
 
+Unit => Checkout {
+    List()
+        -> Attributes
+        -> Span(
+            None() -> Failure
+            * Name("checkout")
+            * Parent("")
+            * SpanId("00f067aa0ba902b7")
+            * Start(1)
+            * TraceId("4bf92f3577b34da6a3ce929d0e0e4736")
+        )
+        -> Checkout
+}
+
 Span => ChildAndParent {
     Span
-        -> Child("charge")
+        -> Child(Name("charge") * SpanId("b7ad6b7169203331") * Start(2))
         -> ChildOfItsParent(Span)
         -> ChildAndParent
 }
@@ -48,16 +64,17 @@ Span^2 => ChildOfItsParent {
         -> ChildOfItsParent
 }
 
-Unit => PayloadNamesTheService {
-    Span("checkout")
-        -> Payload(End(0) * Service("shop"))
-        -> Contains("{\"key\":\"service.name\",\"value\":{\"stringValue\":\"shop\"}}")
+Unit => HexWritesTwoDigitsPerByte {
+    List(0 * 255 * 16)
+        -> GetRandomBytes
+        -> Hex
+        -> Eq("00ff10")
         -> TestResult
 }
 
-Unit => TraceIdIs32HexDigits {
-    TraceId()
-        -> Length
-        -> Eq(32)
+Unit => PayloadNamesTheService {
+    Checkout()
+        -> Payload(End(0) * Service("shop"))
+        -> Contains("{\"key\":\"service.name\",\"value\":{\"stringValue\":\"shop\"}}")
         -> TestResult
 }

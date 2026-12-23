@@ -1,5 +1,6 @@
 Sources = Html
 
-Label * String => Sources {
-    Html(`<details class="chat-fold chat-sources"><summary>{Label -> Escaped}</summary><div class="chat-source-list">{String}</div></details>`)
-}
+Label * String => Sources
+
+Label -> Sources(String)
+    = Html(`<details class="chat-fold chat-sources"><summary>{Label -> Escaped}</summary><div class="chat-source-list">{String}</div></details>`)

@@ -11,11 +11,11 @@ Every element, live: [the demo](https://almaju.github.io/canon-packages/chat/dem
 ```canon,run
 AssistantMessage * Composer * Hint * Messages * Thread * UserMessage <- chat
 
-Unit => Run {
+Stdout => Run {
     Thread(`{Messages(`{Escaped("Hi <there>") -> UserMessage}{AssistantMessage("<p>Hello!</p>")}`)}{
         Hint("Ask anything") -> Composer(Msg("Send:"))
     }`)
-        -> Print
+        -> Print(Stdout)
     Ok()
 }
 ```

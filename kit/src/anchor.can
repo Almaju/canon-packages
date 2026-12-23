@@ -1,5 +1,5 @@
 Anchor = Html
 
-Address * String => Anchor {
-    Html(`<a class="kit-anchor" href="{Address -> Escaped}">{String}</a>`)
-}
+Address * String => Anchor
+
+Address -> Anchor(String) = Html(`<a class="kit-anchor" href="{Address -> Escaped}">{String}</a>`)

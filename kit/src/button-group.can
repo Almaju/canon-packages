@@ -1,5 +1,5 @@
 ButtonGroup = Html
 
-String => ButtonGroup {
-    Html(`<div class="kit-group" role="group">{String}</div>`)
-}
+String => ButtonGroup
+
+String -> ButtonGroup = Html(`<div class="kit-group" role="group">{String}</div>`)

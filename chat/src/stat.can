@@ -1,5 +1,6 @@
 Stat = Html
 
-Detail * Name => Stat {
-    Html(`<span class="chat-stat"><b>{Detail -> Escaped}</b> {Name -> Escaped}</span>`)
-}
+Detail * Name => Stat
+
+Detail -> Stat(Name)
+    = Html(`<span class="chat-stat"><b>{Detail -> Escaped}</b> {Name -> Escaped}</span>`)

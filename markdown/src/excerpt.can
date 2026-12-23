@@ -12,15 +12,15 @@ Language = String
 
 Rest = Markdown
 
-Language * Markdown => Excerpt {
-    1
-        -> ExcerptAt(Language * Markdown)
-        -> Excerpt(Markdown)
-}
+Language * Markdown => Excerpt
 
-ExcerptAt * Markdown => Excerpt {
-    ExcerptAt -> Eq(0) -> (
-        * False {
+ExcerptAt * Markdown => Excerpt
+
+Int * Language * Markdown => ExcerptAt
+
+ExcerptAt -> Excerpt(Markdown)
+    = ExcerptAt -> Eq(0) -> (
+        * False => Excerpt {
             ExcerptAt
                 -> FenceInfo(Markdown)
                 -> Info
@@ -48,13 +48,11 @@ ExcerptAt * Markdown => Excerpt {
                         -> Rest
                 )
         }
-        * True { Code("") -> Excerpt(Info("") * Markdown -> Rest) }
+        * True => Excerpt { Code("") -> Excerpt(Info("") * Markdown -> Rest) }
     )
-}
-
-Int * Language * Markdown => ExcerptAt {
-    Int -> Gt(Markdown -> Length) -> (
-        * False {
+Int -> ExcerptAt(Language * Markdown)
+    = Int -> Gt(Markdown -> Length) -> (
+        * False => ExcerptAt {
             Int -> IsFence(Markdown) -> (
                 * False { Int -> LineEnd(Markdown) -> Sum(1) -> ExcerptAt(Language * Markdown) }
                 * True {
@@ -71,6 +69,6 @@ Int * Language * Markdown => ExcerptAt {
                 }
             )
         }
-        * True { 0 }
+        * True => ExcerptAt { 0 }
     )
-}
+Language -> Excerpt(Markdown) = 1 -> ExcerptAt(Language * Markdown) -> Excerpt(Markdown)

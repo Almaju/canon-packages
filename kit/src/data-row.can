@@ -1,5 +1,5 @@
 DataRow = Html
 
-String => DataRow {
-    Html(`<tr>{String}</tr>`)
-}
+String => DataRow
+
+String -> DataRow = Html(`<tr>{String}</tr>`)

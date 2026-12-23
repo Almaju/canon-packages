@@ -1,7 +1,8 @@
 LinkedItem = Html
 
-Address * Caption * Marks * String => LinkedItem {
-    Html(`<div class="kit-item kit-item-linked"><div><a href="{Address -> Escaped}"><b>{
+Address * Caption * Marks * String => LinkedItem
+
+Address -> LinkedItem(Caption * Marks * String)
+    = Html(`<div class="kit-item kit-item-linked"><div><a href="{Address -> Escaped}"><b>{
         Caption -> Escaped
     }</b></a><small>{Marks}</small></div>{String}</div>`)
-}

@@ -2,12 +2,13 @@ AccessDenied * DatabaseFull * Error * InvalidConnection * Io * NoSuchDatabase <-
 
 Reason = String
 
-Error => Reason {
-    Error -> (
-        * AccessDenied { "sqlite: access denied" }
-        * DatabaseFull { "sqlite: database full" }
-        * InvalidConnection { "sqlite: invalid connection" }
-        * Io { `sqlite: {Io}` }
-        * NoSuchDatabase { "sqlite: no such database" }
+Error => Reason
+
+Error -> Reason
+    = Error -> (
+        * AccessDenied => Reason { "sqlite: access denied" }
+        * DatabaseFull => Reason { "sqlite: database full" }
+        * InvalidConnection => Reason { "sqlite: invalid connection" }
+        * Io => Reason { `sqlite: {Io}` }
+        * NoSuchDatabase => Reason { "sqlite: no such database" }
     )
-}

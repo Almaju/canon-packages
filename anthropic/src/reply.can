@@ -1,16 +1,19 @@
 Reply = String
 
-Claude * Prompt => Result<Reply, String> {
-    EnvironmentVariable("ANTHROPIC_API_KEY")
+Claude * Client * Environment * Prompt => Result<Reply, String>
+
+Message => Result<Reply, String>
+
+Claude -> Reply(Client * Environment * Prompt)
+    = Environment
+        -> EnvironmentVariable("ANTHROPIC_API_KEY")
         -> Required("ANTHROPIC_API_KEY is not set")?
         -> ApiKey
-        -> Message(Claude * Prompt)?
+        -> Message(Claude * Client * Prompt)?
         -> Reply
-}
-
-Message => Result<Reply, String> {
-    Message.StopReason -> Eq("refusal") -> (
-        * False {
+Message -> Reply
+    = Message.StopReason -> Eq("refusal") -> (
+        * False => Result<Reply, String> {
             Message.Content
                 -> Folded(
                     Reply("")
@@ -23,6 +26,5 @@ Message => Result<Reply, String> {
                 )
                 -> Ok
         }
-        * True { Err("Claude declined to answer") }
+        * True => Result<Reply, String> { Err("Claude declined to answer") }
     )
-}

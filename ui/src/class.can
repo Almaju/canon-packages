@@ -1,5 +1,5 @@
 Class = String
 
-Html * Class => Html {
-    Html -> ClassAt(Class * Html -> TagEnd(Offset(1)))
-}
+Html * Class => Html
+
+Html -> Class(Class) = Html -> ClassAt(Class * Html -> TagEnd(Offset(1)))

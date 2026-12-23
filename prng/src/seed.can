@@ -1,9 +1,11 @@
 Seed = Int
 
-String => Seed {
-    String -> ByteAt(String -> Length) -> (
-        * None { 0 }
-        * Some<Byte> {
+String => Seed
+
+String -> Seed
+    = String -> ByteAt(String -> Length) -> (
+        * None => Seed { 0 }
+        * Some<Byte> => Seed {
             String
                 -> Substring(From(1) * String -> Length -> Difference(1) -> To)
                 -> Seed
@@ -12,4 +14,3 @@ String => Seed {
                 -> Remainder(2147483648)
         }
     )
-}

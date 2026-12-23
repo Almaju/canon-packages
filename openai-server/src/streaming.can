@@ -1,5 +1,5 @@
 Streaming = Option<Bool>
 
-Streaming => JsonKey {
-    "stream"
-}
+Streaming => JsonKey
+
+Streaming -> JsonKey = "stream"

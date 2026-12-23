@@ -1,7 +1,8 @@
 Fill = Html
 
-Caption * Named * Typed => Fill {
-    Html(`<input class="kit-input" name="{Named -> Escaped}" placeholder="{Caption -> Escaped}" value="{
+Caption * Named * Typed => Fill
+
+Caption -> Fill(Named * Typed)
+    = Html(`<input class="kit-input" name="{Named -> Escaped}" placeholder="{Caption -> Escaped}" value="{
         Typed -> Escaped
     }" autocomplete="off">`)
-}

@@ -3,9 +3,10 @@ Error <- spin.sqlite.sqlite.error
 
 Database = Open
 
-Name => Result<Database, String> {
-    Name -> Open -> (
-        * Err<Error> { Error -> Reason -> Err }
-        * Ok<Open> { Open -> Database -> Ok }
+Name => Result<Database, String>
+
+Name -> Database
+    = Name -> Open -> (
+        * Err<Error> => Result<Database, String> { Error -> Reason -> Err }
+        * Ok<Open> => Result<Database, String> { Open -> Database -> Ok }
     )
-}

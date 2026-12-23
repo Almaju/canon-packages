@@ -1,5 +1,5 @@
 Banner = Html
 
-Hue * String => Banner {
-    Html(`<div class="kit-banner kit-hue-{Hue -> Escaped}">{String}</div>`)
-}
+Hue * String => Banner
+
+Hue -> Banner(String) = Html(`<div class="kit-banner kit-hue-{Hue -> Escaped}">{String}</div>`)

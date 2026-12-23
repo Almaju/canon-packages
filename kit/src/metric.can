@@ -1,7 +1,8 @@
 Metric = Html
 
-Caption * String * Summary => Metric {
-    Html(`<div class="kit-metric"><small>{Caption -> Escaped}</small><b>{String}</b><span>{
+Caption * String * Summary => Metric
+
+Caption -> Metric(String * Summary)
+    = Html(`<div class="kit-metric"><small>{Caption -> Escaped}</small><b>{String}</b><span>{
         Summary -> Escaped
     }</span></div>`)
-}
