@@ -1,5 +1,5 @@
 Footer = Html
 
-String => Footer {
-    Html(`<footer class="kit-footer">{String}</footer>`)
-}
+String => Footer
+
+String -> Footer = Html(`<footer class="kit-footer">{String}</footer>`)

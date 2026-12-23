@@ -5,30 +5,35 @@ Claimed = Option<Job>
 
 Lease = Int
 
-Database * Lease * Queue => Result<Claimed, String> {
-    Database -> Queued?
-    Database
-        -> Ran(
-            List(Queue -> Text -> Value * Lease -> Integer -> Value) -> Parameters
-            * Statement("UPDATE job SET state = 'claimed', attempt = attempt + 1, due = datetime('now', '+' || ?2 || ' seconds') WHERE id = (SELECT id FROM job WHERE queue = ?1 AND state IN ('queued', 'claimed') AND due <= datetime('now') ORDER BY id LIMIT 1) RETURNING id, attempt, payload")
-        )?
-        -> First -> (
-        * None { None() -> Claimed -> Ok }
-        * Some<RowResult> {
-            RowResult
-                -> Whole(Column(2))
-                -> Attempt
-                -> Job(
+Database * Lease * Queue => Result<Claimed, String>
+
+Database -> Claimed(Lease * Queue)
+    = Database -> Queued -> (
+        * Err<String> => Result<Claimed, String> { String -> Err }
+        * Ok<Queued> => Result<Claimed, String> {
+            Database
+                -> Ran(
+                    List(Queue -> Text -> Value * Lease -> Integer -> Value) -> Parameters
+                    * Statement("UPDATE job SET state = 'claimed', attempt = attempt + 1, due = datetime('now', '+' || ?2 || ' seconds') WHERE id = (SELECT id FROM job WHERE queue = ?1 AND state IN ('queued', 'claimed') AND due <= datetime('now') ORDER BY id LIMIT 1) RETURNING id, attempt, payload")
+                )?
+                -> First -> (
+                * None { None() -> Claimed -> Ok }
+                * Some<RowResult> {
                     RowResult
-                        -> Whole(Column(1))
-                        -> JobId
-                    * RowResult
-                        -> Cell(Column(3))
-                        -> Payload
-                )
-                -> Some
-                -> Claimed
-                -> Ok
+                        -> Whole(Column(2))
+                        -> Attempt
+                        -> Job(
+                            RowResult
+                                -> Whole(Column(1))
+                                -> JobId
+                            * RowResult
+                                -> Cell(Column(3))
+                                -> Payload
+                        )
+                        -> Some
+                        -> Claimed
+                        -> Ok
+                }
+            )
         }
     )
-}

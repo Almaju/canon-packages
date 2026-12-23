@@ -1,15 +1,16 @@
 Sheet = Html
 
-Address * Caption * String => Sheet {
-    Html(`<div class="kit-sheet"><a class="kit-sheet-shade" href="{Address -> Escaped}" aria-label="Close"></a><div role="dialog"><div class="kit-dialog-head">{
+Address * Caption * String => Sheet
+
+Caption * Msg * String => Sheet
+
+Address -> Sheet(Caption * String)
+    = Html(`<div class="kit-sheet"><a class="kit-sheet-shade" href="{Address -> Escaped}" aria-label="Close"></a><div role="dialog"><div class="kit-dialog-head">{
         Caption -> Escaped
     }<a href="{Address -> Escaped}" aria-label="Close">&#215;</a></div>{String}</div></div>`)
-}
-
-Caption * Msg * String => Sheet {
-    Html(`<div class="kit-sheet" data-msg-escape="{Msg -> Escaped}"><button class="kit-sheet-shade" data-msg="{
+Caption -> Sheet(Msg * String)
+    = Html(`<div class="kit-sheet" data-msg-escape="{Msg -> Escaped}"><button class="kit-sheet-shade" data-msg="{
         Msg -> Escaped
     }" aria-label="Close" tabindex="-1"></button><div role="dialog"><div class="kit-dialog-head">{
         Caption -> Escaped
     }<button data-msg="{Msg -> Escaped}">&#215;</button></div>{String}</div></div>`)
-}

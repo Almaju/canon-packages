@@ -1,5 +1,6 @@
 Dictating = Html
 
-Msg => Dictating {
-    Html(`<button class="chat-tool-button chat-recording" type="button" data-msg="{Msg -> Escaped}"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm-7-3a7 7 0 0 0 14 0M12 19v3"/></svg></button>`)
-}
+Msg => Dictating
+
+Msg -> Dictating
+    = Html(`<button class="chat-tool-button chat-recording" type="button" data-msg="{Msg -> Escaped}"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm-7-3a7 7 0 0 0 14 0M12 19v3"/></svg></button>`)

@@ -1,5 +1,6 @@
 Checks = Html
 
-Caption * String => Checks {
-    Html(`<details class="kit-fold kit-checks" open><summary>{Caption -> Escaped}</summary><ul>{String}</ul></details>`)
-}
+Caption * String => Checks
+
+Caption -> Checks(String)
+    = Html(`<details class="kit-fold kit-checks" open><summary>{Caption -> Escaped}</summary><ul>{String}</ul></details>`)

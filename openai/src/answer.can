@@ -1,7 +1,9 @@
 Answer = Output * Status
 
-ApiKey * Client * Gpt * Prompt => Result<Answer, String> {
-    Gpt
+ApiKey * Client * Gpt * Prompt => Result<Answer, String>
+
+ApiKey -> Answer(Client * Gpt * Prompt)
+    = Gpt
         -> RequestBody(Prompt)
         -> Body
         -> Fetched(
@@ -12,4 +14,3 @@ ApiKey * Client * Gpt * Prompt => Result<Answer, String> {
         )?
         -> Json?
         -> Answer
-}

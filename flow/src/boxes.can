@@ -1,7 +1,9 @@
 Boxes = Html
 
-Armed * Nodes => Boxes {
-    Nodes
+Armed * Nodes => Boxes
+
+Armed -> Boxes(Nodes)
+    = Nodes
         -> List(
             (Node) => Piece {
                 Html(`<div class="flow-node" data-msg-drag="Moved:{Node.Id} " style="left:{Node.Spot.X}px;top:{Node.Spot.Y}px"><button class="flow-in" data-msg="In:{Node.Id}" data-msg-drop="In:{Node.Id}"></button><span class="flow-label" title="{Node.Label}">{Node.Label}</span><button class="flow-out{
@@ -14,4 +16,3 @@ Armed * Nodes => Boxes {
             }
         )
         -> Folded(Html("") * (Html * Piece) => Html { Html(`{Html}{Piece -> Html}`) })
-}

@@ -1,7 +1,9 @@
 Refused = String
 
-Parts => Refused {
-    Parts
+Parts => Refused
+
+Parts -> Refused
+    = Parts
         -> Folded(
             Refused("")
             * (Part * Refused) => Refused {
@@ -11,4 +13,3 @@ Parts => Refused {
                 )
             }
         )
-}

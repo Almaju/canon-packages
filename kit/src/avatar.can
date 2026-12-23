@@ -1,9 +1,9 @@
 Avatar = Html
 
-Address * Caption => Avatar {
-    Html(`<span class="kit-avatar"><img src="{Address -> Escaped}" alt="{Caption -> Escaped}" loading="lazy"></span>`)
-}
+Address * Caption => Avatar
 
-String => Avatar {
-    Html(`<span class="kit-avatar">{String}</span>`)
-}
+String => Avatar
+
+Address -> Avatar(Caption)
+    = Html(`<span class="kit-avatar"><img src="{Address -> Escaped}" alt="{Caption -> Escaped}" loading="lazy"></span>`)
+String -> Avatar = Html(`<span class="kit-avatar">{String}</span>`)

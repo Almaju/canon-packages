@@ -1,7 +1,9 @@
 Child = Name * SpanId * Start
 
-Child * Span => Span {
-    Child.Name
+Child * Span => Span
+
+Span -> Child(Child)
+    = Child.Name
         -> Span(
             List() -> Attributes
             * None() -> Failure
@@ -10,4 +12,3 @@ Child * Span => Span {
             * Child.Start
             * Span.TraceId
         )
-}

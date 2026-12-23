@@ -1,9 +1,10 @@
 BottomSheet = Html
 
-Caption * Msg * String => BottomSheet {
-    Html(`<div class="kit-sheet kit-sheet-bottom" data-msg-escape="{Msg -> Escaped}"><button class="kit-sheet-shade" data-msg="{
+Caption * Msg * String => BottomSheet
+
+Caption -> BottomSheet(Msg * String)
+    = Html(`<div class="kit-sheet kit-sheet-bottom" data-msg-escape="{Msg -> Escaped}"><button class="kit-sheet-shade" data-msg="{
         Msg -> Escaped
     }" aria-label="Close" tabindex="-1"></button><div role="dialog"><div class="kit-dialog-head">{
         Caption -> Escaped
     }<button data-msg="{Msg -> Escaped}">&#215;</button></div>{String}</div></div>`)
-}

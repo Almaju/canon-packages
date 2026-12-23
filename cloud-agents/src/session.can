@@ -1,7 +1,9 @@
 Session = ClaudeCodeSessionId * ClaudeCodeSessionUrl
 
-Brief * Client * Routine => Result<Session, String> {
-    Brief
+Brief * Client * Routine => Result<Session, String>
+
+Brief -> Session(Client * Routine)
+    = Brief
         -> LaunchBody
         -> Body
         -> Fetched(
@@ -12,4 +14,3 @@ Brief * Client * Routine => Result<Session, String> {
         )?
         -> Json?
         -> Session
-}

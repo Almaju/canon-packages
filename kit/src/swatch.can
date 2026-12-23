@@ -1,5 +1,5 @@
 Swatch = Html
 
-String => Swatch {
-    Html(`<i class="kit-swatch kit-swatch-{String -> Escaped}"></i>`)
-}
+String => Swatch
+
+String -> Swatch = Html(`<i class="kit-swatch kit-swatch-{String -> Escaped}"></i>`)

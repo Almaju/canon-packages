@@ -1,5 +1,5 @@
 Approved = Html
 
-String => Approved {
-    Html(`<div class="chat-settled chat-approved">{String}</div>`)
-}
+String => Approved
+
+String -> Approved = Html(`<div class="chat-settled chat-approved">{String}</div>`)

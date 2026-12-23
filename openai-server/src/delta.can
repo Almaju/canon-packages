@@ -1,7 +1,8 @@
 Delta = String
 
-Answer * Model => Delta {
-    `data: {{"id":"chatcmpl-0","object":"chat.completion.chunk","created":0,"model":{
+Answer * Model => Delta
+
+Answer -> Delta(Model)
+    = `data: {{"id":"chatcmpl-0","object":"chat.completion.chunk","created":0,"model":{
         Model -> Encoded
     },"choices":[{{"index":0,"delta":{{"role":"assistant","content":{Answer -> Encoded}}},"finish_reason":null}}]}}\n\n`
-}

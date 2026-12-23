@@ -1,13 +1,14 @@
 IconButton = Html
 
-Address * Caption * String => IconButton {
-    Html(`<a class="kit-button kit-button-icon" href="{Address -> Escaped}" title="{
+Address * Caption * String => IconButton
+
+Caption * Msg * String => IconButton
+
+Address -> IconButton(Caption * String)
+    = Html(`<a class="kit-button kit-button-icon" href="{Address -> Escaped}" title="{
         Caption -> Escaped
     }" aria-label="{Caption -> Escaped}">{String}</a>`)
-}
-
-Caption * Msg * String => IconButton {
-    Html(`<button class="kit-button kit-button-icon" title="{Caption -> Escaped}" aria-label="{
+Caption -> IconButton(Msg * String)
+    = Html(`<button class="kit-button kit-button-icon" title="{Caption -> Escaped}" aria-label="{
         Caption -> Escaped
     }" data-msg="{Msg -> Escaped}">{String}</button>`)
-}

@@ -1,5 +1,5 @@
 Mention = Html
 
-String => Mention {
-    Html(`<span class="chat-mention">{String}</span>`)
-}
+String => Mention
+
+String -> Mention = Html(`<span class="chat-mention">{String}</span>`)

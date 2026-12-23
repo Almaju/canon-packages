@@ -1,7 +1,5 @@
 SpanId = String
 
-Random => SpanId {
-    Random
-        -> Hex(8)
-        -> SpanId
-}
+Random => SpanId
+
+Random -> SpanId = Random -> Hex(8) -> SpanId

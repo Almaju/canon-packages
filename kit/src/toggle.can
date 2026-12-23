@@ -1,5 +1,6 @@
 Toggle = Html
 
-Msg * String => Toggle {
-    Html(`<button class="kit-button kit-toggle" aria-pressed="false" data-msg="{Msg -> Escaped}">{String}</button>`)
-}
+Msg * String => Toggle
+
+Msg -> Toggle(String)
+    = Html(`<button class="kit-button kit-toggle" aria-pressed="false" data-msg="{Msg -> Escaped}">{String}</button>`)

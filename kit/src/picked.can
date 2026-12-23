@@ -1,5 +1,5 @@
 Picked = Html
 
-Caption => Picked {
-    Html(`<option selected>{Caption -> Escaped}</option>`)
-}
+Caption => Picked
+
+Caption -> Picked = Html(`<option selected>{Caption -> Escaped}</option>`)

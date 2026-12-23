@@ -1,9 +1,10 @@
 Reaction = Html
 
-Msg * String => Reaction {
-    Html(`<button class="chat-reaction" data-msg="{Msg -> Escaped}">{String}</button>`)
-}
+Msg * String => Reaction
 
-Label * Name * String => Reaction {
-    Html(`<button class="chat-reaction" name="{Name -> Escaped}" value="{Label -> Escaped}">{String}</button>`)
-}
+Label * Name * String => Reaction
+
+Label -> Reaction(Name * String)
+    = Html(`<button class="chat-reaction" name="{Name -> Escaped}" value="{Label -> Escaped}">{String}</button>`)
+Msg -> Reaction(String)
+    = Html(`<button class="chat-reaction" data-msg="{Msg -> Escaped}">{String}</button>`)

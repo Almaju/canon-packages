@@ -10,54 +10,66 @@ Step = Int
 
 Stepped = Unit
 
-Database * Schema => Result<Applied, String> {
-    Database -> Ran(Parameters() * Statement("BEGIN IMMEDIATE"))?
-    Database -> Pending(Schema) -> (
-        * Err<String> {
-            Database -> Ran(Parameters() * Statement("ROLLBACK"))?
-            String -> Err
-        }
-        * Ok<Pending> {
-            Database
-                -> Stepped(
-                    Schema.Name
-                    * Schema.Steps
-                        -> Length
-                        -> Difference(Pending -> Length)
-                        -> Sum(1)
-                        -> Step
-                    * Pending -> Steps
-                ) -> (
+Database * Schema => Result<Applied, String>
+
+Database * Schema => Result<Migrated, String>
+
+Database * Schema => Result<Pending, String>
+
+Database * Name * Step * Steps => Result<Stepped, String>
+
+Database -> Applied(Schema)
+    = Database -> Ran(Parameters() * Statement("BEGIN IMMEDIATE")) -> (
+        * Err<String> => Result<Applied, String> { String -> Err }
+        * Ok<Ran> => Result<Applied, String> {
+            Database -> Pending(Schema) -> (
                 * Err<String> {
                     Database -> Ran(Parameters() * Statement("ROLLBACK"))?
                     String -> Err
                 }
-                * Ok<Stepped> {
-                    Database -> Ran(Parameters() * Statement("COMMIT"))?
+                * Ok<Pending> {
+                    Database
+                        -> Stepped(
+                            Schema.Name
+                            * Schema.Steps
+                                -> Length
+                                -> Difference(Pending -> Length)
+                                -> Sum(1)
+                                -> Step
+                            * Pending -> Steps
+                        ) -> (
+                        * Err<String> {
+                            Database -> Ran(Parameters() * Statement("ROLLBACK"))?
+                            String -> Err
+                        }
+                        * Ok<Stepped> {
+                            Database -> Ran(Parameters() * Statement("COMMIT"))?
+                            Ok()
+                        }
+                    )
+                }
+            )
+        }
+    )
+Database -> Migrated(Schema)
+    = Database
+        -> Ran(
+            Parameters()
+            * Statement("CREATE TABLE IF NOT EXISTS migration (schema TEXT NOT NULL, step INTEGER NOT NULL, at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (schema, step))")
+        ) -> (
+        * Err<String> => Result<Migrated, String> { String -> Err }
+        * Ok<Ran> => Result<Migrated, String> {
+            Database -> Pending(Schema)? -> Length -> (
+                * 0 { Ok() }
+                * Int {
+                    Database -> Applied(Schema)?
                     Ok()
                 }
             )
         }
     )
-}
-
-Database * Schema => Result<Migrated, String> {
-    Database
-        -> Ran(
-            Parameters()
-            * Statement("CREATE TABLE IF NOT EXISTS migration (schema TEXT NOT NULL, step INTEGER NOT NULL, at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (schema, step))")
-        )?
-    Database -> Pending(Schema)? -> Length -> (
-        * 0 { Ok() }
-        * Int {
-            Database -> Applied(Schema)?
-            Ok()
-        }
-    )
-}
-
-Database * Schema => Result<Pending, String> {
-    Schema.Steps
+Database -> Pending(Schema)
+    = Schema.Steps
         -> Skip(
             Database
                 -> Ran(
@@ -68,12 +80,10 @@ Database * Schema => Result<Pending, String> {
         )
         -> Pending
         -> Ok
-}
-
-Database * Name * Step * Steps => Result<Stepped, String> {
-    Steps -> First -> (
-        * None { Ok() }
-        * Some<Statement> {
+Database -> Stepped(Name * Step * Steps)
+    = Steps -> First -> (
+        * None => Result<Stepped, String> { Ok() }
+        * Some<Statement> => Result<Stepped, String> {
             Database -> Ran(Parameters() * Statement) -> (
                 * Err<String> { Err(`{Name}, step {Step}: {String}`) }
                 * Ok<Ran> {
@@ -87,4 +97,3 @@ Database * Name * Step * Steps => Result<Stepped, String> {
             )
         }
     )
-}

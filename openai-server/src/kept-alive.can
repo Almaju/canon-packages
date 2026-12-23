@@ -1,5 +1,5 @@
 KeptAlive = String
 
-Unit => KeptAlive {
-    ": keep-alive\n\n"
-}
+Unit => KeptAlive
+
+KeptAlive() = ": keep-alive\n\n"

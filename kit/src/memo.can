@@ -1,7 +1,8 @@
 Memo = Html
 
-Caption * Named * Typed => Memo {
-    Html(`<textarea class="kit-input kit-textarea" name="{Named -> Escaped}" placeholder="{
+Caption * Named * Typed => Memo
+
+Caption -> Memo(Named * Typed)
+    = Html(`<textarea class="kit-input kit-textarea" name="{Named -> Escaped}" placeholder="{
         Caption -> Escaped
     }">{Typed -> Escaped}</textarea>`)
-}

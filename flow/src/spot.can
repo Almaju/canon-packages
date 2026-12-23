@@ -1,10 +1,11 @@
 Spot = X * Y
 
-Coords => Result<Spot, MalformedInt> {
-    Separator(",")
+Coords => Result<Spot, MalformedInt>
+
+Coords -> Spot
+    = Separator(",")
         -> Head(Coords)
         -> Int?
         -> X
         -> Spot(Separator(",") -> Tail(Coords) -> Int? -> Y)
         -> Ok
-}
