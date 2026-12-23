@@ -23,7 +23,7 @@ WireDigits(`{WireDigits}{WireByte}`) = Some(`{WireDigits}{WireByte}`)
 WireNumber -> WireBlock(WireWidth) -> WireNumber = WireNumber
 WireNumber -> WireBlock(WireWidth) -> length -> ge(WireWidth) = True()
 WireNumber -> ge(0) = True()
-WireNumber(`{WireByte}`) = WireByte -> sum(0)
+WireNumber(`{WireByte}`) = WireByte
 WireNumber(`{WireDigits}{WireByte}`) = WireDigits
     -> WireNumber
     -> product(256)

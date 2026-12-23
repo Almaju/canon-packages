@@ -34,8 +34,6 @@ Heading = String
 
 Hub = Html
 
-Inside = String
-
 Install = Html
 
 Kept = String
@@ -53,8 +51,6 @@ Links = Html
 Modules = List<String>
 
 Name = String
-
-Named = String
 
 Opening = String
 
@@ -126,7 +122,7 @@ Environment => Run {
     )
 }
 
-String => Inside
+inside = String => String
 
 Readme = String
 
@@ -140,7 +136,7 @@ Unit => Links
 
 Folder => Modules
 
-String => Named
+named = String => String
 
 Folder => Output
 
@@ -158,7 +154,7 @@ String => Plain
 
 Package => Pull
 
-String => Recolored
+recolored = String => Html
 
 Folder * Tags => Referenced
 
@@ -167,8 +163,6 @@ Package => Referenced
 Package => Rendered
 
 Leaf => Root
-
-Recolored = Html
 
 Referenced = Run
 
@@ -222,11 +216,7 @@ Tags = List<String>
 
 Terminal = Html
 
-Titled = String
-
 Types = String
-
-Unlinked = String
 
 Up = String
 
@@ -238,13 +228,13 @@ Output => Terminal
 
 Chunks => Terminal
 
-String => Titled
+titled = String => String
 
 Folder => Types
 
 Wasi = Html
 
-Chunks => Unlinked
+unlinked = Chunks => String
 
 Name => Usage
 
@@ -297,7 +287,7 @@ Chunks -> Colored(Opening)
                                         -> difference(1)
                                         -> To
                                 )
-                                -> Recolored
+                                -> recolored
                         }{
                             String
                                 -> substring(
@@ -329,10 +319,10 @@ Chunks -> Terminal
         * None => Terminal { Terminal("") }
         * Some<String> => Terminal { String -> Escaped -> Terminal }
     ) -> joined(Chunks -> skip(1) -> List((String) => Escape { String -> Escape }) -> folded(Terminal("") * (Escape * Terminal) => Terminal { Terminal -> joined(Escape) }))
-Chunks -> Unlinked
+Chunks -> unlinked
     = Chunks -> first -> (
-        * None => Unlinked { Unlinked("") }
-        * Some<String> => Unlinked {
+        * None => String { "" }
+        * Some<String> => String {
             Chunks
                 -> skip(1)
                 -> folded(
@@ -352,7 +342,7 @@ Chunks -> Unlinked
                         }`
                     }
                 )
-                -> Unlinked
+                -> unlinked
         }
     )
 Find -> Swapped(Put * String) = String -> Split(Find -> Separator) -> Chunks -> Swapped(Put)
@@ -419,7 +409,7 @@ Leaf -> Wrapped(Package)
                     Html(`<div class="doc">{
                         Read
                             -> String
-                            -> Inside
+                            -> inside
                             -> Colored(Opening("<code class=\"sig\">"))
                             -> Colored(Opening("<pre class=\"def\"><code>"))
                     }</div>`)
@@ -428,7 +418,7 @@ Leaf -> Wrapped(Package)
                     * Package -> Side(Leaf -> Root)
                     * Read
                         -> String
-                        -> Titled
+                        -> titled
                         -> Heading
                     * Up(`{Leaf -> Root}../`)
                 )
@@ -574,8 +564,8 @@ Package -> Pull
         * True => Pull { "" }
     )
 Package -> Referenced
-    = Package -> Pages -> List((Leaf) => Wrapped { Leaf -> Wrapped(Package) }) -> length -> (
-        * Int => Referenced { Ok() }
+    = Package -> Pages -> List((Leaf) => Wrapped { Leaf -> Wrapped(Package) }) -> (
+        * List<Wrapped> => Referenced { Ok() }
     )
 Package -> Rendered
     = Package.Output -> eq("") -> (
@@ -693,69 +683,17 @@ String -> Following
         )
         -> Markdown
         -> Html
-String -> Inside
-    = String
-        -> substring(
-            String
-                -> SplitAt(Separator("<main class=\"main\">"))
-                -> sum(19)
-                -> From
-            * String
-                -> SplitAt(Separator("</main>"))
-                -> difference(1)
-                -> To
-        )
-String -> Named
-    = String
-        -> substring(
-            String
-                -> SplitAt(Separator("\">"))
-                -> sum(2)
-                -> From
-            * String
-                -> SplitAt(Separator("</a>"))
-                -> difference(1)
-                -> To
-        )
 String -> Plain
     = String
         -> Split(Separator("<a href=\""))
         -> Chunks
-        -> Unlinked
+        -> unlinked
         -> Swapped(Find("</a>") * Put(""))
         -> Swapped(Find("&lt;") * Put("<"))
         -> Swapped(Find("&gt;") * Put(">"))
         -> Swapped(Find("&quot;") * Put("\""))
         -> Swapped(Find("&#39;") * Put("'"))
         -> Swapped(Find("&amp;") * Put("&"))
-String -> Recolored
-    = String
-        -> Split(Separator("<a href=\""))
-        -> skip(1)
-        -> folded(
-            String
-                -> Plain
-                -> Highlighted(Syntax("canon"))
-                -> Linked
-            * (Linked * String) => Linked {
-                Linked
-                    -> Swapped(
-                        Find(`>{String -> Named}</span>`)
-                        * Put(`><a href="{
-                            String
-                                -> substring(
-                                    From(1)
-                                    * String
-                                        -> SplitAt(Separator("\""))
-                                        -> difference(1)
-                                        -> To
-                                )
-                        }">{String -> Named}</a></span>`)
-                    )
-                    -> Linked
-            }
-        )
-        -> Html
 String -> Segment = Html(`{String -> Snippet}{String -> Following}`)
 String -> Sgr
     = String -> (
@@ -777,7 +715,59 @@ String -> Snippet
             )
             -> Highlighted(Syntax("canon"))
     }</code></pre>`)
-String -> Titled
+String -> inside
+    = String
+        -> substring(
+            String
+                -> SplitAt(Separator("<main class=\"main\">"))
+                -> sum(19)
+                -> From
+            * String
+                -> SplitAt(Separator("</main>"))
+                -> difference(1)
+                -> To
+        )
+String -> named
+    = String
+        -> substring(
+            String
+                -> SplitAt(Separator("\">"))
+                -> sum(2)
+                -> From
+            * String
+                -> SplitAt(Separator("</a>"))
+                -> difference(1)
+                -> To
+        )
+String -> recolored
+    = String
+        -> Split(Separator("<a href=\""))
+        -> skip(1)
+        -> folded(
+            String
+                -> Plain
+                -> Highlighted(Syntax("canon"))
+                -> Linked
+            * (Linked * String) => Linked {
+                Linked
+                    -> Swapped(
+                        Find(`>{String -> named}</span>`)
+                        * Put(`><a href="{
+                            String
+                                -> substring(
+                                    From(1)
+                                    * String
+                                        -> SplitAt(Separator("\""))
+                                        -> difference(1)
+                                        -> To
+                                )
+                        }">{String -> named}</a></span>`)
+                    )
+                    -> Linked
+            }
+        )
+        -> Html
+String -> titled
     = String
         -> substring(
             String
