@@ -1,1 +1,1 @@
-Prompt = Content * Id * IdempotencyKey * SessionId
+Prompt = Content * Id * IdempotencyKey * Meta * SessionId

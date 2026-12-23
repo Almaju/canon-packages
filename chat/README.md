@@ -37,7 +37,7 @@ two are made to be used together: put `kit`'s `Theme()` beside
 | `Shell` | content | the root: holds the colours (light and dark), the `ThreadList`, the `Thread` and a `Panel` |
 | `Stylesheet` | nothing | the `<style>` every element needs, once per page |
 | `Thread`, `Header` | content | a `Header`, `Messages` and a composer, top to bottom |
-| `Messages` | content | the scrolling column, pinned to the latest message |
+| `Messages` | content | the scrolling column, pinned to the latest message, fading under what stands above it and above the composer |
 | `UserMessage`, `AssistantMessage` | content | a bubble; a reply, with its Markdown styled |
 | `Streaming` | content | a reply still arriving, a caret at its end |
 | `Typing`, `Shimmer` | nothing; content | three dots for a reply that has not started; a line of text that shimmers while work runs |

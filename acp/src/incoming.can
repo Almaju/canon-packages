@@ -184,7 +184,7 @@ Id -> asSubmitted(Params * Submission)
     = Params
         -> Field("prompt")?
         -> Content?
-        -> Prompt(Id * Submission.IdempotencyKey * Submission.SessionId)
+        -> Prompt(Id * Submission.IdempotencyKey * Params -> asMeta * Submission.SessionId)
         -> Ok
 Json -> Identified
     = Json -> Field("id") -> (

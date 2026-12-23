@@ -1,1 +1,1 @@
-Message = Content * MessageId * Speaker
+Message = Content * MessageId * Meta * Speaker

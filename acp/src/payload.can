@@ -2,12 +2,15 @@ Attribute = String
 
 Payload = Json
 
+Meta => Attribute
+
 Progress => Attribute
 
 Title => Attribute
 
 Update => Payload
 
+Meta -> Attribute = Meta -> ( * "" => Attribute { "" } * Meta => Attribute { `,"_meta":{Meta}` })
 Progress -> Attribute
     = Progress -> (
         * None => Attribute { "" }
@@ -27,7 +30,9 @@ Update -> Payload
             {"sessionUpdate":"state_update","state":"idle","stopReason":Idle.StopReason}
         }
         * Message => Payload {
-            {"sessionUpdate":Message.Speaker -> Role,"messageId":Message.MessageId,"content":Message.Content}
+            `{{"sessionUpdate":{Message.Speaker -> Role -> Encoded},"messageId":{
+                Message.MessageId -> Encoded
+            },"content":{Message.Content -> Encoded}{Message.Meta -> Attribute}}}`
         }
         * ReplayComplete => Payload { {"sessionUpdate":"replay_complete"} }
         * RequiresAction => Payload { {"sessionUpdate":"state_update","state":"requires_action"} }

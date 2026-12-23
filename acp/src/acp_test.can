@@ -113,14 +113,14 @@ Unit => IdleReadsBackAsWritten {
         -> TestResult
 }
 
-NewSessionReadsBackAsWritten = TestResult
+MetaReadsBackAsWritten = TestResult
 
 Unit => InitializeReadsBackAsWritten {
     Echoed("{\"jsonrpc\":\"2.0\",\"id\":0,\"method\":\"initialize\",\"params\":{\"capabilities\":{\"elicitation\":{\"form\":{}}},\"info\":{\"name\":\"app\",\"version\":\"1\"},\"protocolVersion\":2}}")
         -> TestResult
 }
 
-PermissionReadsBackAsWritten = TestResult
+NewSessionReadsBackAsWritten = TestResult
 
 Payload => Kindred {
     Payload -> Update -> (
@@ -136,7 +136,7 @@ Payload => Kindred {
     )
 }
 
-PromptReadsBackAsWritten = TestResult
+PermissionReadsBackAsWritten = TestResult
 
 Unit => LineHoldsNoNewline {
     Rpc("{\n\"a\":\n1}")
@@ -145,7 +145,7 @@ Unit => LineHoldsNoNewline {
         -> TestResult
 }
 
-QuestionReadsBackAsWritten = TestResult
+PromptReadsBackAsWritten = TestResult
 
 Unit => LinksKeepTheResourcesOfAMessage {
     List(Text("Look: ") -> Block * Name("before") -> ResourceLink(Uri("i/1/before")) -> Block)
@@ -161,10 +161,20 @@ Unit => LinksKeepTheResourcesOfAMessage {
         -> TestResult
 }
 
-ReceivedRejectsABatch = TestResult
+QuestionReadsBackAsWritten = TestResult
 
 Unit => ListSessionsReadsBackAsWritten {
     Echoed("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"session/list\",\"params\":{\"cursor\":\"next\"}}")
+        -> TestResult
+}
+
+ReceivedRejectsABatch = TestResult
+
+Unit => MetaReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"method\":\"session/update\",\"params\":{\"sessionId\":\"s1\",\"update\":{\"sessionUpdate\":\"agent_message\",\"messageId\":\"a1\",\"content\":[],\"_meta\":{\"example.com/at\":\"noon\"}}}}")
+        -> and(
+            Echoed("{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"session/prompt\",\"params\":{\"sessionId\":\"s1\",\"prompt\":[],\"idempotencyKey\":null,\"_meta\":{\"example.com/on\":\"a1\"}}}")
+        )
         -> TestResult
 }
 
