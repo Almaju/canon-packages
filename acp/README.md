@@ -117,7 +117,7 @@ The same package on the other side: open the conversation, send a
 prompt, and turn what comes back into something to show.
 
 ```canon,run
-Block * Call * CancelRequest * Capabilities * Chunk * Content * Failed * FromAgent * FromClient * Id * IdempotencyKey * Idle * Incoming * Info * Initialize * Introduction * Line * Message * Name * Notification * Permission * Prompt * ProtocolVersion * Question * Raw * Rejected * ReplayComplete * RequiresAction * Resolved * Rpc * Running * Said * SessionId * Text * Titled * ToolCall * Unknown * Update * Updated * Version <- acp
+Block * Call * CancelRequest * Capabilities * Chunk * Content * Failed * FromAgent * FromClient * Id * IdempotencyKey * Idle * Incoming * Info * Initialize * Introduction * Line * Message * Meta * Name * Notification * Permission * Prompt * ProtocolVersion * Question * Raw * Rejected * ReplayComplete * RequiresAction * Resolved * Rpc * Running * Said * SessionId * Text * Titled * ToolCall * Unknown * Update * Updated * Version <- acp
 
 Asked = Line
 
