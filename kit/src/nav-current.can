@@ -2,9 +2,13 @@ NavCurrent = Html
 
 Address * String => NavCurrent
 
+Msg * String => NavCurrent
+
 String => NavCurrent
 
 Address -> NavCurrent(String)
     = Html(`<a class="kit-nav-item kit-nav-current" href="{Address -> Escaped}" aria-current="page">{String}</a>`)
+Msg -> NavCurrent(String)
+    = Html(`<button class="kit-nav-item kit-nav-current" data-msg="{Msg -> Escaped}" aria-current="page">{String}</button>`)
 String -> NavCurrent
     = Html(`<button class="kit-nav-item kit-nav-current" disabled>{String}</button>`)
