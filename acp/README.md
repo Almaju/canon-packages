@@ -103,6 +103,10 @@ is a `Chunk` or a whole `Message` (of the `Agent`, the `User`, or a
 `Thought`), a `ToolCall`, the session's title (`Titled`), its state
 (`Running`, `RequiresAction`, `Idle`), or `ReplayComplete`.
 
+A `Block` is made from `Text`, or from a `ResourceLink` (`Name * Uri`)
+to show a file by its address: a picture, a video. `Content -> Said`
+reads the text of a message, `Content -> Links` its resources.
+
 ## The app
 
 The same package on the other side: open the conversation, send a
