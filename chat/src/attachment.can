@@ -1,5 +1,6 @@
 Attachment = Html
 
-Detail * Name => Attachment {
-    Html(`<span class="chat-attachment"><b>{Name -> Escaped}</b><small>{Detail -> Escaped}</small></span>`)
-}
+Detail * Name => Attachment
+
+Detail -> Attachment(Name)
+    = Html(`<span class="chat-attachment"><b>{Name -> Escaped}</b><small>{Detail -> Escaped}</small></span>`)

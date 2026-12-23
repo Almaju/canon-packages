@@ -1,5 +1,5 @@
 Td = Html
 
-String => Td {
-    Html(`<td>{String}</td>`)
-}
+String => Td
+
+String -> Td = Html(`<td>{String}</td>`)

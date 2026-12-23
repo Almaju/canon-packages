@@ -1,25 +1,26 @@
 Skin = Html
 
-String => Skin {
-    String -> (
-        * "amber" {
+String => Skin
+
+String -> Skin
+    = String -> (
+        * "amber" => Skin {
             Html("<style>:root{--kit-accent:light-dark(#b45309,#fbbf24);--kit-on-accent:light-dark(#fff,#2a1a00);--kit-tint:light-dark(rgba(180,83,9,.1),rgba(251,191,36,.14))}</style>")
         }
-        * "forest" {
+        * "forest" => Skin {
             Html("<style>:root{--kit-accent:light-dark(#15803d,#4ade80);--kit-on-accent:light-dark(#fff,#052e16);--kit-tint:light-dark(rgba(21,128,61,.1),rgba(74,222,128,.14));--kit-sunken:light-dark(#f0efed,#0c0b0a);--kit-canvas:light-dark(#fafaf9,#151312);--kit-soft:light-dark(#f5f5f4,#2a2725);--kit-line:light-dark(#e7e5e4,#35312e);--kit-muted:light-dark(#78716c,#8f8985);--kit-fg:light-dark(#1c1917,#d6d3d1);--kit-bg:light-dark(#fff,#1f1d1b)}</style>")
         }
-        * "ocean" {
+        * "ocean" => Skin {
             Html("<style>:root{--kit-accent:light-dark(#2563eb,#60a5fa);--kit-on-accent:light-dark(#fff,#0b1220);--kit-tint:light-dark(rgba(37,99,235,.1),rgba(96,165,250,.16));--kit-sunken:light-dark(#eef2f6,#0a0e17);--kit-canvas:light-dark(#f8fafc,#111623);--kit-soft:light-dark(#f1f5f9,#232b3d);--kit-line:light-dark(#e2e8f0,#2c3549);--kit-muted:light-dark(#64748b,#7f8ea5);--kit-fg:light-dark(#0f172a,#cbd5e1);--kit-bg:light-dark(#fff,#1a2030)}</style>")
         }
-        * "rose" {
+        * "rose" => Skin {
             Html("<style>:root{--kit-accent:light-dark(#e11d48,#fb7185);--kit-on-accent:light-dark(#fff,#2a0a12);--kit-tint:light-dark(rgba(225,29,72,.09),rgba(251,113,133,.15))}</style>")
         }
-        * "violet" {
+        * "violet" => Skin {
             Html("<style>:root{--kit-accent:light-dark(#7c3aed,#a78bfa);--kit-on-accent:light-dark(#fff,#1e1033);--kit-tint:light-dark(rgba(124,58,237,.09),rgba(167,139,250,.16))}</style>")
         }
-        * "zinc" {
+        * "zinc" => Skin {
             Html("<style>:root{--kit-accent:light-dark(#18181b,#fafafa);--kit-on-accent:light-dark(#fff,#18181b);--kit-tint:light-dark(rgba(24,24,27,.06),rgba(255,255,255,.09));--kit-bg:light-dark(#fff,#1c1c20);--kit-sunken:light-dark(#f1f1f3,#0b0b0d);--kit-canvas:light-dark(#fafafa,#131316);--kit-soft:light-dark(#f4f4f5,#27272c);--kit-line:light-dark(#e4e4e7,#303036);--kit-muted:light-dark(#71717a,#8c8c95);--kit-fg:light-dark(#18181b,#d4d4d8);--kit-hover:light-dark(rgba(24,24,27,.05),rgba(255,255,255,.06))}</style>")
         }
-        * String { "" }
+        * String => Skin { "" }
     )
-}

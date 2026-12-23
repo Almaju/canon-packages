@@ -1,5 +1,5 @@
 DataTable = Html
 
-String => DataTable {
-    Html(`<div class="kit-table"><table>{String}</table></div>`)
-}
+String => DataTable
+
+String -> DataTable = Html(`<div class="kit-table"><table>{String}</table></div>`)

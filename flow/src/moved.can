@@ -4,10 +4,24 @@ Placed = Graph
 
 Shifted = Nodes
 
-Moved * Graph => Placed {
-    Separator(" ") -> Tail(Moved) -> Coords -> Spot -> (
-        * Err<MalformedInt> { Graph }
-        * Ok<Spot> {
+Moved * Graph => Placed
+
+Id * Nodes * X * Y => Shifted
+
+Id -> Shifted(Nodes * X * Y)
+    = Nodes
+        -> List(
+            (Node) => Node {
+                Node.Id -> Eq(Id) -> (
+                    * False { Node }
+                    * True { Node.Label -> Node(Node.Id * X -> Spot(Y)) }
+                )
+            }
+        )
+Moved -> Placed(Graph)
+    = Separator(" ") -> Tail(Moved) -> Coords -> Spot -> (
+        * Err<MalformedInt> => Placed { Graph }
+        * Ok<Spot> => Placed {
             Graph.Edges
                 -> Graph(
                     Separator(" ")
@@ -21,16 +35,3 @@ Moved * Graph => Placed {
                 )
         }
     )
-}
-
-Id * Nodes * X * Y => Shifted {
-    Nodes
-        -> List(
-            (Node) => Node {
-                Node.Id -> Eq(Id) -> (
-                    * False { Node }
-                    * True { Node.Label -> Node(Node.Id * X -> Spot(Y)) }
-                )
-            }
-        )
-}

@@ -1,5 +1,5 @@
 DayName = Html
 
-String => DayName {
-    Html(`<span class="kit-weekday">{String}</span>`)
-}
+String => DayName
+
+String -> DayName = Html(`<span class="kit-weekday">{String}</span>`)

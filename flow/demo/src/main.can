@@ -3,26 +3,25 @@ Theme <- kit
 
 Init = Graph
 
-Graph * Msg => Graph {
-    Graph -> Edit(Msg)
-}
+Graph * Msg => Graph
 
-Graph => Html {
-    <main class="demo">{Theme()}<style>{
+Graph => Html
+
+Unit => Init
+
+Graph -> Html
+    = <main class="demo">{Theme()}<style>{
         Html(".demo{display:grid;grid-template-rows:auto 1fr auto;gap:.75rem;height:100vh;box-sizing:border-box;margin:0;padding:1rem;background:var(--kit-sunken);color:var(--kit-fg);font:.875rem/1.25rem system-ui,sans-serif}.demo pre{max-height:9rem;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:0;padding:.75rem;border-radius:.5rem;background:var(--kit-bg);box-shadow:var(--kit-shadow);font-size:.75rem}body{margin:0}.demo input{box-sizing:border-box;width:16rem;height:2rem;padding:0 .75rem;border:1px solid var(--kit-line);border-radius:.5rem;background:var(--kit-bg);color:var(--kit-fg);font:inherit}")
     }</style><form data-msg-form="Add:"><input placeholder="New node, then Enter"></form>{
         Graph -> Editor
     }<pre>{Graph -> Encoded}</pre></main>
-}
-
-Unit => Init {
-    List(
-        Label("Issue opened") -> Node(Id("issue") * X(40) -> Spot(Y(120)))
-        * Label("Summarize") -> Node(Id("summarize") * X(300) -> Spot(Y(60)))
-        * Label("Post to chat") -> Node(Id("chat") * X(560) -> Spot(Y(140)))
-    )
-        -> Nodes
-        -> Graph
-        -> Connect(Source("issue") * Target("summarize"))
-        -> Connect(Source("summarize") * Target("chat"))
-}
+Graph -> Msg(Msg) = Graph -> Edit(Msg)
+Init() = List(
+    Label("Issue opened") -> Node(Id("issue") * X(40) -> Spot(Y(120)))
+    * Label("Summarize") -> Node(Id("summarize") * X(300) -> Spot(Y(60)))
+    * Label("Post to chat") -> Node(Id("chat") * X(560) -> Spot(Y(140)))
+)
+    -> Nodes
+    -> Graph
+    -> Connect(Source("issue") * Target("summarize"))
+    -> Connect(Source("summarize") * Target("chat"))

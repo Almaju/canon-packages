@@ -1,7 +1,5 @@
 TraceId = String
 
-Random => TraceId {
-    Random
-        -> Hex(16)
-        -> TraceId
-}
+Random => TraceId
+
+Random -> TraceId = Random -> Hex(16) -> TraceId

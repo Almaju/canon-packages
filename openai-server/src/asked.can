@@ -1,7 +1,9 @@
 Asked = String
 
-Chat => Asked {
-    Chat.Messages
+Chat => Asked
+
+Chat -> Asked
+    = Chat.Messages
         -> Folded(
             Asked("")
             * (Asked * Message) => Asked {
@@ -11,4 +13,3 @@ Chat => Asked {
                 )
             }
         )
-}

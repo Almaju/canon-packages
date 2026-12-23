@@ -1,19 +1,20 @@
 Postbox = Html
 
-Dictation * Hint * Link * Name => Postbox {
-    Html(`<form class="chat-composer" method="post" action="{Link -> Escaped}" enctype="text/plain" data-fetch="{
+Dictation * Hint * Link * Name => Postbox
+
+Hint * Link * Name => Postbox
+
+Dictation -> Postbox(Hint * Link * Name)
+    = Html(`<form class="chat-composer" method="post" action="{Link -> Escaped}" enctype="text/plain" data-fetch="{
         Link -> Escaped
     }"><textarea id="chat-input" name="{Name -> Escaped}" rows="1" autocomplete="off" placeholder="{
         Hint -> Escaped
     }"></textarea><button class="chat-tool-button chat-dictate" type="button" title="Dictate" aria-label="Dictate" data-lang="{
         Dictation -> Escaped
     }" onclick="const R=window.SpeechRecognition||window.webkitSpeechRecognition,b=this,t=b.form.querySelector('textarea');if(b.r)return b.r.stop();if(!R)return;const r=new R(),s=t.value.trim();r.lang=b.dataset.lang;r.interimResults=true;r.continuous=true;r.onresult=e=>{{t.value=(s?s+' ':'')+[...e.results].map(x=>x[0].transcript).join('');t.dispatchEvent(new Event('input'))}};r.onend=()=>{{b.r=null;b.classList.remove('chat-recording');t.focus()}};b.r=r;b.classList.add('chat-recording');r.start()"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm-7-3a7 7 0 0 0 14 0M12 19v3"/></svg></button><button class="chat-send">&#8593;</button></form>`)
-}
-
-Hint * Link * Name => Postbox {
-    Html(`<form class="chat-composer" method="post" action="{Link -> Escaped}" enctype="text/plain" data-fetch="{
+Hint -> Postbox(Link * Name)
+    = Html(`<form class="chat-composer" method="post" action="{Link -> Escaped}" enctype="text/plain" data-fetch="{
         Link -> Escaped
     }"><textarea id="chat-input" name="{Name -> Escaped}" rows="1" autocomplete="off" placeholder="{
         Hint -> Escaped
     }"></textarea><button class="chat-send">&#8593;</button></form>`)
-}

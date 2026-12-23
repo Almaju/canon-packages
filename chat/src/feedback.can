@@ -1,7 +1,8 @@
 Feedback = Html
 
-Hint * Msg => Feedback {
-    Html(`<form class="chat-feedback" data-msg-form="{Msg -> Escaped}"><input id="chat-feedback" autocomplete="off" placeholder="{
+Hint * Msg => Feedback
+
+Hint -> Feedback(Msg)
+    = Html(`<form class="chat-feedback" data-msg-form="{Msg -> Escaped}"><input id="chat-feedback" autocomplete="off" placeholder="{
         Hint -> Escaped
     }"><button class="chat-action chat-save">&#8593;</button></form>`)
-}

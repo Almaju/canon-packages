@@ -19,13 +19,14 @@ Opening = Unit
 
 Punctuation = Unit
 
-Kind => Label {
-    Kind -> (
-        * Closing { "closing" }
-        * Comment { "comment" }
-        * Identifier { "identifier" }
-        * Literal { "literal" }
-        * Opening { "opening" }
-        * Punctuation { "punctuation" }
+Kind => Label
+
+Kind -> Label
+    = Kind -> (
+        * Closing => Label { "closing" }
+        * Comment => Label { "comment" }
+        * Identifier => Label { "identifier" }
+        * Literal => Label { "literal" }
+        * Opening => Label { "opening" }
+        * Punctuation => Label { "punctuation" }
     )
-}

@@ -1,7 +1,9 @@
 Issues = List<Issue>
 
-Client * Environment * Repository => Result<Issues, String> {
-    Body("")
+Client * Environment * Repository => Result<Issues, String>
+
+Client -> Issues(Environment * Repository)
+    = Body("")
         -> Answer(
             Client
             * Environment
@@ -9,4 +11,3 @@ Client * Environment * Repository => Result<Issues, String> {
             * Method("GET")
         )?
         -> Issues
-}

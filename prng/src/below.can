@@ -1,8 +1,5 @@
 Below = Int
 
-Seed * Bound => Below {
-    Seed
-        -> Quotient(65536)
-        -> Remainder(Bound)
-        -> Below
-}
+Seed * Bound => Below
+
+Seed -> Below(Bound) = Seed -> Quotient(65536) -> Remainder(Bound) -> Below

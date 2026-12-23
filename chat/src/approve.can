@@ -1,5 +1,6 @@
 Approve = Html
 
-Msg * String => Approve {
-    Html(`<button class="chat-approve" data-msg="{Msg -> Escaped}">{String}</button>`)
-}
+Msg * String => Approve
+
+Msg -> Approve(String)
+    = Html(`<button class="chat-approve" data-msg="{Msg -> Escaped}">{String}</button>`)

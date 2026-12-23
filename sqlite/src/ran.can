@@ -4,9 +4,10 @@ Rows <- spin.sqlite.sqlite.query-result
 
 Ran = Rows
 
-Database * Parameters * Statement => Result<Ran, String> {
-    Database -> Execute(Parameters * Statement) -> (
-        * Err<Error> { Error -> Reason -> Err }
-        * Ok<Execute> { Execute.QueryResult.Rows -> Ran -> Ok }
+Database * Parameters * Statement => Result<Ran, String>
+
+Database -> Ran(Parameters * Statement)
+    = Database -> Execute(Parameters * Statement) -> (
+        * Err<Error> => Result<Ran, String> { Error -> Reason -> Err }
+        * Ok<Execute> => Result<Ran, String> { Execute.QueryResult.Rows -> Ran -> Ok }
     )
-}

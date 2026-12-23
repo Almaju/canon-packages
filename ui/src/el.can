@@ -1,5 +1,5 @@
 El = Html
 
-String * Tag => El {
-    Html(`<{Tag}>{String}</{Tag}>`)
-}
+String * Tag => El
+
+String -> El(Tag) = Html(`<{Tag}>{String}</{Tag}>`)

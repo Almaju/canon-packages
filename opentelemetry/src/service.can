@@ -1,8 +1,9 @@
 Service = String
 
-Environment => Service {
-    Environment -> EnvironmentVariable("OTEL_SERVICE_NAME") -> (
-        * None { Service("unknown_service") }
-        * Some<String> { String -> Service }
+Environment => Service
+
+Environment -> Service
+    = Environment -> EnvironmentVariable("OTEL_SERVICE_NAME") -> (
+        * None => Service { Service("unknown_service") }
+        * Some<String> => Service { String -> Service }
     )
-}

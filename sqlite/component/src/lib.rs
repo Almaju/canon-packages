@@ -1,21 +1,30 @@
 //! `spin:sqlite@3.1.0` over a real SQLite, for any WASI host: a database
 //! named `name` is the file `name.db` in the host's preopened directory.
+//!
+//! A Canon program never drops a handle, so every `open` of a name hands
+//! out the one SQLite connection this instance holds for it: a server
+//! answering many requests on one connection would otherwise run out of
+//! file descriptors ("unable to open database file").
 use std::cell::RefCell;
+use std::collections::HashMap;
+use std::rc::Rc;
 
-use exports::spin::sqlite::sqlite::{
-    Error, Guest, GuestConnection, QueryResult, RowResult, Value,
-};
+use exports::spin::sqlite::sqlite::{Error, Guest, GuestConnection, QueryResult, RowResult, Value};
 use rusqlite::types::{ToSqlOutput, ValueRef};
 
 wit_bindgen::generate!({
     world: "canon:sqlite/sqlite",
-    path: ["../../packages/canon/sqlite/wit", "wit"],
+    path: ["../wit", "wit"],
     generate_all,
 });
 
 struct Component;
 
-struct Connection(RefCell<rusqlite::Connection>);
+struct Connection(Rc<rusqlite::Connection>);
+
+thread_local! {
+    static OPEN: RefCell<HashMap<String, Rc<rusqlite::Connection>>> = RefCell::new(HashMap::new());
+}
 
 impl Guest for Component {
     type Connection = Connection;
@@ -56,14 +65,21 @@ impl GuestConnection for Connection {
         {
             return Err(Error::NoSuchDatabase);
         }
-        let conn = rusqlite::Connection::open(format!("{database}.db")).map_err(io)?;
+        let conn = OPEN.with(|open| {
+            if let Some(conn) = open.borrow().get(&database) {
+                return Ok(conn.clone());
+            }
+            let conn = Rc::new(rusqlite::Connection::open(format!("{database}.db")).map_err(io)?);
+            open.borrow_mut().insert(database, conn.clone());
+            Ok(conn)
+        })?;
         Ok(exports::spin::sqlite::sqlite::Connection::new(Connection(
-            RefCell::new(conn),
+            conn,
         )))
     }
 
     fn execute(&self, statement: String, parameters: Vec<Value>) -> Result<QueryResult, Error> {
-        let conn = self.0.borrow();
+        let conn = &self.0;
         let mut stmt = conn.prepare(&statement).map_err(io)?;
         let columns: Vec<String> = stmt.column_names().iter().map(|c| c.to_string()).collect();
         let n = columns.len();
@@ -81,11 +97,11 @@ impl GuestConnection for Connection {
     }
 
     fn last_insert_rowid(&self) -> i64 {
-        self.0.borrow().last_insert_rowid()
+        self.0.last_insert_rowid()
     }
 
     fn changes(&self) -> u64 {
-        self.0.borrow().changes()
+        self.0.changes()
     }
 }
 

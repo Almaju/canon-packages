@@ -1,5 +1,5 @@
 StepDone = Html
 
-String => StepDone {
-    Html(`<li class="kit-step kit-step-done">{String}</li>`)
-}
+String => StepDone
+
+String -> StepDone = Html(`<li class="kit-step kit-step-done">{String}</li>`)

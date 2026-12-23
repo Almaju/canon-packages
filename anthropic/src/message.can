@@ -1,7 +1,9 @@
 Message = Content * StopReason
 
-ApiKey * Claude * Client * Prompt => Result<Message, String> {
-    Claude
+ApiKey * Claude * Client * Prompt => Result<Message, String>
+
+ApiKey -> Message(Claude * Client * Prompt)
+    = Claude
         -> MessageBody(Prompt)
         -> Body
         -> Fetched(
@@ -12,4 +14,3 @@ ApiKey * Claude * Client * Prompt => Result<Message, String> {
         )?
         -> Json?
         -> Message
-}

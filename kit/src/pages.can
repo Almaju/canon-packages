@@ -1,5 +1,5 @@
 Pages = Html
 
-String => Pages {
-    Html(`<nav class="kit-pages">{String}</nav>`)
-}
+String => Pages
+
+String -> Pages = Html(`<nav class="kit-pages">{String}</nav>`)

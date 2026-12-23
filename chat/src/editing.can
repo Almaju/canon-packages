@@ -1,7 +1,8 @@
 Editing = Html
 
-Draft * Msg * String => Editing {
-    Html(`<form class="chat-editing" data-msg-form="{Msg -> Escaped}"><input id="chat-edit" autocomplete="off" value="{
+Draft * Msg * String => Editing
+
+Draft -> Editing(Msg * String)
+    = Html(`<form class="chat-editing" data-msg-form="{Msg -> Escaped}"><input id="chat-edit" autocomplete="off" value="{
         Draft -> Escaped
     }"><div class="chat-actions">{String}<button class="chat-action chat-save">&#8593;</button></div></form>`)
-}

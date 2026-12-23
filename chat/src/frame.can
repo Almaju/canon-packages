@@ -1,5 +1,6 @@
 Frame = Html
 
-Link * Title => Frame {
-    Html(`<iframe class="chat-frame" src="{Link -> Escaped}" title="{Title -> Escaped}" sandbox="allow-scripts"></iframe>`)
-}
+Link * Title => Frame
+
+Link -> Frame(Title)
+    = Html(`<iframe class="chat-frame" src="{Link -> Escaped}" title="{Title -> Escaped}" sandbox="allow-scripts"></iframe>`)

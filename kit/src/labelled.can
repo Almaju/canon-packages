@@ -1,7 +1,8 @@
 Labelled = Html
 
-Caption * String * Summary => Labelled {
-    Html(`<label class="kit-field"><span>{Caption -> Escaped}</span>{String}<small>{
+Caption * String * Summary => Labelled
+
+Caption -> Labelled(String * Summary)
+    = Html(`<label class="kit-field"><span>{Caption -> Escaped}</span>{String}<small>{
         Summary -> Escaped
     }</small></label>`)
-}

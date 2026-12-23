@@ -1,7 +1,9 @@
 Queued = Unit
 
-Database => Result<Queued, String> {
-    Database
+Database => Result<Queued, String>
+
+Database -> Queued
+    = Database
         -> Migrated(
             Name("sqlite.job")
                 -> Schema(
@@ -11,6 +13,7 @@ Database => Result<Queued, String> {
                     )
                         -> Steps
                 )
-        )?
-    Ok()
-}
+        ) -> (
+        * Err<String> => Result<Queued, String> { String -> Err }
+        * Ok<Migrated> => Result<Queued, String> { Ok() }
+    )

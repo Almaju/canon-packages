@@ -1,5 +1,6 @@
 ModelChosen = Html
 
-Label * Slug => ModelChosen {
-    Html(`<option value="{Slug -> Escaped}" selected>{Label -> Escaped}</option>`)
-}
+Label * Slug => ModelChosen
+
+Label -> ModelChosen(Slug)
+    = Html(`<option value="{Slug -> Escaped}" selected>{Label -> Escaped}</option>`)

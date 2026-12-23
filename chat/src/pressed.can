@@ -1,5 +1,5 @@
 Pressed = Html
 
-String => Pressed {
-    Html(`<span class="chat-action chat-pressed">{String}</span>`)
-}
+String => Pressed
+
+String -> Pressed = Html(`<span class="chat-action chat-pressed">{String}</span>`)
