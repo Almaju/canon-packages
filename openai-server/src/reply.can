@@ -3,7 +3,7 @@ Reply = Response
 Answer * Chat => Reply
 
 Answer -> Reply(Chat)
-    = Chat -> Streams -> (
+    = Chat -> streams -> (
         * False => Reply { Answer -> Completion(Chat.Model) }
         * True => Reply { Answer -> Streamed(Chat.Model) }
     )

@@ -1,6 +1,3 @@
-Streams = Bool
+streams = Chat => Bool
 
-Chat => Streams
-
-Chat -> Streams
-    = Chat.Streaming -> ( * None => Streams { False() } * Some<Bool> => Streams { Bool })
+Chat -> streams = Chat.Streaming -> ( * None => Bool { False() } * Some<Bool> => Bool { Bool })

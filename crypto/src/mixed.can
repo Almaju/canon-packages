@@ -1,10 +1,8 @@
-Mixed = Int
+mixed = Rounds => Int
 
-Rounds => Mixed
-
-Rounds -> Mixed
+Rounds -> mixed
     = Rounds.1
         -> Word
-        -> BigSigma0
-        -> sum(Rounds.1 -> Majority(Rounds.2 * Rounds.3))
+        -> bigSigma0
+        -> sum(Rounds.1 -> majority(Rounds.2 * Rounds.3))
         -> bitAnd(4294967295)

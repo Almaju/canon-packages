@@ -16,67 +16,65 @@ RawStringsEndAtTheirHashes = TestResult
 
 Sample = String
 
-Shown = String
-
 TokensCountLinesInsideStrings = TestResult
 
 Unit => BlockCommentsNest {
     Sample("/* a /* b */ c */ x")
-        -> Shown
+        -> shown
         -> eq("[comment /* a /* b */ c */ 1][identifier x 1]")
         -> TestResult
 }
 
 Unit => CharactersAreNotLifetimes {
     Sample("&'a str 'x' '\\'' '\\n' 'é'")
-        -> Shown
+        -> shown
         -> eq("[punctuation & 1][lifetime 'a 1][identifier str 1][literal 'x' 1][literal '\\'' 1][literal '\\n' 1][literal 'é' 1]")
         -> TestResult
 }
 
 Unit => DocumentationCommentsAreTheirOwnKind {
     Sample("/// a\n//// b\n//! c\n/** d */ /**/ /*! e */")
-        -> Shown
+        -> shown
         -> eq("[documentation /// a 1][comment //// b 2][documentation //! c 3][documentation /** d */ 4][comment /**/ 4][documentation /*! e */ 4]")
         -> TestResult
 }
 
 Unit => NumbersKeepFractionsAndExponents {
     Sample("1.5e-3 0x1F_u8 1..2 x.0")
-        -> Shown
+        -> shown
         -> eq("[literal 1.5e-3 1][literal 0x1F_u8 1][literal 1 1][punctuation .. 1][literal 2 1][identifier x 1][punctuation . 1][literal 0 1]")
         -> TestResult
 }
 
 Unit => OperatorsAreOneToken {
     Sample("a::b->c..=d!=e<f>>g")
-        -> Shown
+        -> shown
         -> eq("[identifier a 1][punctuation :: 1][identifier b 1][punctuation -> 1][identifier c 1][punctuation ..= 1][identifier d 1][punctuation != 1][identifier e 1][punctuation < 1][identifier f 1][punctuation > 1][punctuation > 1][identifier g 1]")
         -> TestResult
 }
 
 Unit => PrefixedStringsAreOneLiteral {
     Sample("b\"x\" br#\"y\"# b'z' c\"w\" bar")
-        -> Shown
+        -> shown
         -> eq("[literal b\"x\" 1][literal br#\"y\"# 1][literal b'z' 1][literal c\"w\" 1][identifier bar 1]")
         -> TestResult
 }
 
 Unit => RawIdentifiersAreIdentifiers {
     Sample("r#type rust")
-        -> Shown
+        -> shown
         -> eq("[identifier r#type 1][identifier rust 1]")
         -> TestResult
 }
 
 Unit => RawStringsEndAtTheirHashes {
     Sample("r#\"a \"b\" c\"#; r\"\\\"")
-        -> Shown
+        -> shown
         -> eq("[literal r#\"a \"b\" c\"# 1][punctuation ; 1][literal r\"\\\" 1]")
         -> TestResult
 }
 
-Sample => Shown {
+shown = Sample => String {
     Sample.String
         -> Tokens
         -> folded(
@@ -85,12 +83,11 @@ Sample => Shown {
                 `{String}[{Token.Kind -> Label} {Token.Lexeme} {Token.Line}]`
             }
         )
-        -> Shown
 }
 
 Unit => TokensCountLinesInsideStrings {
     Sample("\"a\nb\" (x)\n}")
-        -> Shown
+        -> shown
         -> eq("[literal \"a\nb\" 1][opening ( 2][identifier x 2][closing ) 2][closing } 3]")
         -> TestResult
 }

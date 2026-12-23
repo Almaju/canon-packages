@@ -74,7 +74,7 @@ Graph -> Edit(Edit)
                     * Separator(":")
                         -> Tail(Edit)
                         -> Id
-                        -> Reeled(Graph.Nodes * X(160) * Y(22))
+                        -> reeled(Graph.Nodes * X(160) * Y(22))
                         -> Pending
                 )
         }

@@ -2,4 +2,4 @@ Frame = String
 
 Payload * Tag => Frame
 
-Payload -> Frame(Tag) = `{Tag -> Byte -> String}{Payload -> length -> sum(4) -> Encoded32}{Payload}`
+Payload -> Frame(Tag) = `{Tag -> Byte -> String}{Payload -> length -> sum(4) -> encoded32}{Payload}`

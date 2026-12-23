@@ -1,5 +1,3 @@
-Encoded16 = String
+encoded16 = Int => String
 
-Int => Encoded16
-
-Int -> Encoded16 = Int -> WireNumber -> WireBlock(WireWidth(2)) -> Encoded16
+Int -> encoded16 = Int -> WireNumber -> WireBlock(WireWidth(2)) -> String

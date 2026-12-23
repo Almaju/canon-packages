@@ -13,7 +13,7 @@ Opened -> Redeemed(Secret * Unix * Verifier)
             -> Held
             -> Condition(Refusal("this is not an authorization code"))
         * Opened
-            -> Fresh(Unix)
+            -> fresh(Unix)
             -> Held
             -> Condition(Refusal("the code has expired"))
         * Opened
@@ -47,7 +47,7 @@ Secret -> Token(TokenRequest * Unix)
                     * TokenRequest
                         -> Form
                         -> Parameter(Named("code_verifier"))
-                        -> Unescaped
+                        -> unescaped
                         -> String
                         -> Verifier
                 )?

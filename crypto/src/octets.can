@@ -14,7 +14,7 @@ GetRandomU64 => Octets
 
 Position * Text => TextOctets
 
-Base64 -> Octets = Base64 -> String -> Unwrapped -> String -> Text -> Octets
+Base64 -> Octets = Base64 -> String -> unwrapped -> String -> Text -> Octets
 Count -> Octets
     = List(56 * 48 * 40 * 32 * 24 * 16 * 8 * 0)
         -> folded(

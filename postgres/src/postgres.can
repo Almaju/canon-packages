@@ -25,7 +25,7 @@ Database -> Postgres(Host * Password * Port * Random * User)
             Socket
                 -> Postgres
                 -> Frames(
-                    Startup(`{Encoded32(196608)}user{NulByte()}{User}{NulByte()}database{NulByte()}{Database}{
+                    Startup(`{encoded32(196608)}user{NulByte()}{User}{NulByte()}database{NulByte()}{Database}{
                         NulByte()
                     }{NulByte()}`)
                         -> Frames

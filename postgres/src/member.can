@@ -5,13 +5,13 @@ Member = Column * Payload
 Cursor * Member => Cursor
 
 Cursor -> Member(Member)
-    = Cursor.Offset -> Decoded32(Member.Payload) -> (
+    = Cursor.Offset -> decoded32(Member.Payload) -> (
         * 4294967295 => Cursor {
-            Object(`{Cursor.Object -> Separated}{Member.Column.ColumnName -> Encoded}:null`)
+            Object(`{Cursor.Object -> separated}{Member.Column.ColumnName -> Encoded}:null`)
                 -> Cursor(Cursor.Offset -> sum(4) -> Offset)
         }
         * Int => Cursor {
-            Object(`{Cursor.Object -> Separated}{Member.Column.ColumnName -> Encoded}:{
+            Object(`{Cursor.Object -> separated}{Member.Column.ColumnName -> Encoded}:{
                 Member.Column.Oid
                     -> Rendered(
                         Member.Payload

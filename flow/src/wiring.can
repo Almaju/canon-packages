@@ -16,7 +16,7 @@ Wiring -> Strung(Graph)
                     * Separator(" ")
                         -> Head(Wiring)
                         -> Id
-                        -> Reeled(Graph.Nodes * Spot.X -> sum(7) -> X * Spot.Y -> sum(7) -> Y)
+                        -> reeled(Graph.Nodes * Spot.X -> sum(7) -> X * Spot.Y -> sum(7) -> Y)
                         -> Pending
                 )
         }

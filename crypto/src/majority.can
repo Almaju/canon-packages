@@ -1,6 +1,4 @@
-Majority = Int
+majority = Int^3 => Int
 
-Int^3 => Majority
-
-Int.1 -> Majority(Int.2 * Int.3)
+Int.1 -> majority(Int.2 * Int.3)
     = Int.1 -> bitAnd(Int.2) -> bitXor(Int.1 -> bitAnd(Int.3)) -> bitXor(Int.2 -> bitAnd(Int.3))

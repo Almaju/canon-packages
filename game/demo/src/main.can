@@ -2,8 +2,6 @@ Frame * Height * Pressed * Stage * Width <- game
 
 Basket = Int
 
-Caught = Bool
-
 Column = Int
 
 Drop = Column * Fall
@@ -12,17 +10,11 @@ Fall = Int
 
 Init = Model
 
-Landed = Model
-
 Lives = Int
 
 Model = Basket * Drop * Lives * Score
 
-Moved = Basket
-
-Basket * Column => Caught
-
-Next = Column
+caught = Basket * Column => Bool
 
 Model => Html
 
@@ -32,15 +24,15 @@ Pull = Int
 
 Unit => Init
 
-Basket * Column * Fall * Lives * Score => Landed
+landed = Basket * Column * Fall * Lives * Score => Model
 
 Model * Frame => Model
 
 Scene = Html
 
-Frame * Basket => Moved
+moved = Frame * Basket => Basket
 
-Lives * Score => Next
+next = Lives * Score => Column
 
 Lives => Over
 
@@ -50,21 +42,20 @@ Score = Int
 
 Model => Scene
 
-Basket -> Caught(Column)
+Basket -> caught(Column)
     = Column
         -> product(1000)
         -> sum(25000)
         -> ge(Basket -> sum(20000))
         -> and(Column -> product(1000) -> le(Basket -> sum(45000)))
-        -> Caught
-Basket -> Landed(Column * Fall * Lives * Score)
+Basket -> landed(Column * Fall * Lives * Score)
     = Fall -> lt(160000) -> (
-        * False => Landed {
-            Basket -> Caught(Column) -> (
+        * False => Model {
+            Basket -> caught(Column) -> (
                 * False {
                     Basket
                         -> Model(
-                            Fall(0) -> Drop(Lives -> Next(Score))
+                            Fall(0) -> Drop(Lives -> next(Score))
                             * Lives
                                 -> difference(1)
                                 -> Lives
@@ -74,7 +65,7 @@ Basket -> Landed(Column * Fall * Lives * Score)
                 * True {
                     Basket
                         -> Model(
-                            Fall(0) -> Drop(Lives -> Next(Score))
+                            Fall(0) -> Drop(Lives -> next(Score))
                             * Lives
                             * Score
                                 -> sum(1)
@@ -83,9 +74,9 @@ Basket -> Landed(Column * Fall * Lives * Score)
                 }
             )
         }
-        * True => Landed { Basket -> Model(Column -> Drop(Fall) * Lives * Score) }
+        * True => Model { Basket -> Model(Column -> Drop(Fall) * Lives * Score) }
     )
-Frame -> Moved(Basket)
+Frame -> moved(Basket)
     = Frame
         -> Pressed("ArrowRight")
         -> Pull
@@ -94,10 +85,7 @@ Frame -> Moved(Basket)
         -> sum(Basket)
         -> maximum(0)
         -> minimum(280000)
-        -> Moved
 Init() = Basket(140000) -> Model(Column(160) -> Drop(Fall(0)) * Lives(3) * Score(0))
-Lives -> Next(Score)
-    = Score -> product(97) -> sum(Lives -> product(53)) -> remainder(300) -> sum(10) -> Next
 Lives -> Over
     = Lives -> gt(0) -> (
         * False => Over {
@@ -105,6 +93,8 @@ Lives -> Over
         }
         * True => Over { <g></g> }
     )
+Lives -> next(Score)
+    = Score -> product(97) -> sum(Lives -> product(53)) -> remainder(300) -> sum(10)
 Model -> Frame(Frame)
     = Model.Lives -> gt(0) -> (
         * False => Model {
@@ -117,9 +107,9 @@ Model -> Frame(Frame)
             Model.Drop.Fall
                 -> sum(Frame.Elapsed -> product(Model.Score -> product(6) -> sum(70)))
                 -> Fall
-                -> Landed(
+                -> landed(
                     Model.Drop.Column -> Column
-                    * Frame -> Moved(Model.Basket)
+                    * Frame -> moved(Model.Basket)
                     * Model.Lives
                     * Model.Score
                 )

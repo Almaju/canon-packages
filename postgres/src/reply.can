@@ -6,13 +6,13 @@ Postgres -> Reply
     = Postgres.Pending -> length -> ge(5) -> (
         * False => Result<Reply, PostgresError> { Postgres -> Refilled }
         * True => Result<Reply, PostgresError> {
-            Offset(2) -> Decoded32(Postgres.Pending) -> sum(1) -> gt(Postgres.Pending -> length) -> (
+            Offset(2) -> decoded32(Postgres.Pending) -> sum(1) -> gt(Postgres.Pending -> length) -> (
                 * False {
                     Postgres.Pending
                         -> substring(
                             From(6)
                             * Offset(2)
-                                -> Decoded32(Postgres.Pending)
+                                -> decoded32(Postgres.Pending)
                                 -> sum(1)
                                 -> To
                         )
@@ -21,7 +21,7 @@ Postgres -> Reply
                             Postgres.Pending
                                 -> substring(
                                     Offset(2)
-                                        -> Decoded32(Postgres.Pending)
+                                        -> decoded32(Postgres.Pending)
                                         -> sum(2)
                                         -> From
                                     * Postgres.Pending

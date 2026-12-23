@@ -76,7 +76,7 @@ is not marked as used; it is worth nothing without the verifier whose
 `S256` challenge it carries, which is checked.
 
 ```canon
-Accepted * Answer * Authorization * Authorized * Bearer * ClaudeCallbacks * Denied * Description * Endpoint * Granted * InputSchema * Instructions * Invocation * Issuer * Name * Notified * Output * Registered * Registration * Replied * Reply * ResourceMetadata * Returned * Rpc * Secret * Server * ServerMetadata * Token * TokenRequest * Tool * Unauthorized * Version <- mcp
+Accepted * Answer * Authorization * Bearer * ClaudeCallbacks * Denied * Description * Endpoint * Granted * InputSchema * Instructions * Invocation * Issuer * Name * Notified * Output * Registered * Registration * Replied * Reply * ResourceMetadata * Returned * Rpc * Secret * Server * ServerMetadata * Token * TokenRequest * Tool * Unauthorized * Version * authorized <- mcp
 
 Consented = Response
 
@@ -182,7 +182,7 @@ Request * Secret * SystemClock => Served {
     Request.header("authorization") -> (
         * None { Site() -> Unauthorized }
         * Some<String> {
-            String -> Bearer -> Authorized(Secret * SystemClock -> Unix) -> (
+            String -> Bearer -> authorized(Secret * SystemClock -> Unix) -> (
                 * False { Site() -> Unauthorized }
                 * True {
                     Request.body() -> String -> Rpc -> Reply(Greeter().Server) -> (
@@ -229,6 +229,6 @@ The six routes are the whole flow:
   person has signed in, as `SignedIn` stands for here.
 - `secret -> Token(TokenRequest(body) * SystemClock -> Unix)` exchanges the code for
   a token when the `code_verifier` hashes to the challenge.
-- `Bearer(header) -> Authorized(secret * SystemClock -> Unix)` says whether an
+- `Bearer(header) -> authorized(secret * SystemClock -> Unix)` says whether an
   `Authorization` header carries a token this secret signed and that has
   not expired.
