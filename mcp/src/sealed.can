@@ -1,5 +1,5 @@
 Sealed = String
 
-Payload * Secret => Sealed {
-    `{Payload}.{Payload -> Signature(Secret)}`
-}
+Payload * Secret => Sealed
+
+Payload -> Sealed(Secret) = `{Payload}.{Payload -> Signature(Secret)}`

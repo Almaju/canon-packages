@@ -1,7 +1,9 @@
 Array = String
 
-Objects => Array {
-    `[{
+Objects => Array
+
+Objects -> Array
+    = `[{
         Objects
             -> Folded(
                 Array("")
@@ -13,4 +15,3 @@ Objects => Array {
                 }
             )
     }]`
-}

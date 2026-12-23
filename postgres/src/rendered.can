@@ -2,22 +2,23 @@ Text <- crypto
 
 Rendered = String
 
-Oid * Text => Rendered {
-    Oid -> (
-        * 16 {
+Oid * Text => Rendered
+
+Oid -> Rendered(Text)
+    = Oid -> (
+        * 16 => Rendered {
             Text -> Eq("t") -> (
                 * False { "false" }
                 * True { "true" }
             )
         }
-        * 20 { Text }
-        * 21 { Text }
-        * 23 { Text }
-        * 114 { Text }
-        * 700 { Text }
-        * 701 { Text }
-        * 1700 { Text }
-        * 3802 { Text }
-        * Int { Text -> Encoded -> String }
+        * 20 => Rendered { Text }
+        * 21 => Rendered { Text }
+        * 23 => Rendered { Text }
+        * 114 => Rendered { Text }
+        * 700 => Rendered { Text }
+        * 701 => Rendered { Text }
+        * 1700 => Rendered { Text }
+        * 3802 => Rendered { Text }
+        * Int => Rendered { Text -> Encoded -> String }
     )
-}

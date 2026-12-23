@@ -1,9 +1,11 @@
 Reply = Backend
 
-Postgres => Result<Reply, PostgresError> {
-    Postgres.Pending -> Length -> Ge(5) -> (
-        * False { Postgres -> Refilled }
-        * True {
+Postgres => Result<Reply, PostgresError>
+
+Postgres -> Reply
+    = Postgres.Pending -> Length -> Ge(5) -> (
+        * False => Result<Reply, PostgresError> { Postgres -> Refilled }
+        * True => Result<Reply, PostgresError> {
             Offset(2) -> Decoded32(Postgres.Pending) -> Sum(1) -> Gt(Postgres.Pending -> Length) -> (
                 * False {
                     Postgres.Pending
@@ -38,4 +40,3 @@ Postgres => Result<Reply, PostgresError> {
             )
         }
     )
-}

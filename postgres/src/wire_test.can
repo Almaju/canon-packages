@@ -1,0 +1,14 @@
+Encoded16(0) = "\u0000\u0000"
+Encoded16(258) = "\u0001\u0002"
+Encoded32(1) = "\u0000\u0000\u0000\u0001"
+Failure("") = "unknown error"
+Failure("SERROR\u0000\u0000") = "unknown error"
+Offset(1) -> Decoded32(Encoded32(4294967295)) = 4294967295
+Offset(2) -> Decoded32(`x{Encoded32(196608)}`) = 196608
+Payload(`\u0000\u0002id\u0000{Encoded32(9)}{Encoded16(1)}{Encoded32(23)}{Encoded16(4)}{
+    Encoded32(4294967295)
+}{Encoded16(0)}né\u0000{Encoded32(9)}{Encoded16(2)}{Encoded32(25)}{Encoded16(65535)}{
+    Encoded32(4294967295)
+}{Encoded16(0)}`)
+    -> Columns
+    -> List((Column) => String { `{Column.ColumnName}:{Column.Oid}` }) = List("id:23" * "né:25")

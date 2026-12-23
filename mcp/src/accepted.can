@@ -1,5 +1,5 @@
 Accepted = Response
 
-Unit => Accepted {
-    Body("") -> Response(Headers() * Status(202))
-}
+Unit => Accepted
+
+Accepted() = Body("") -> Response(Headers() * Status(202))

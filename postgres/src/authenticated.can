@@ -1,9 +1,11 @@
 Authenticated = Postgres
 
-Backend * Password * Random => Result<Authenticated, PostgresError> {
-    Backend.Tag -> (
-        * 69 { Backend.Payload -> Failure -> Err }
-        * 82 {
+Backend * Password * Random => Result<Authenticated, PostgresError>
+
+Backend -> Authenticated(Password * Random)
+    = Backend.Tag -> (
+        * 69 => Result<Authenticated, PostgresError> { Backend.Payload -> String -> Failure -> Err }
+        * 82 => Result<Authenticated, PostgresError> {
             Offset(1) -> Decoded32(Backend.Payload) -> (
                 * 0 { Backend.Postgres -> Reply? -> Ready }
                 * 3 {
@@ -21,6 +23,7 @@ Backend * Password * Random => Result<Authenticated, PostgresError> {
                 * Int { PostgresError(`unsupported authentication method {Int}`) -> Err }
             )
         }
-        * Int { PostgresError(`unexpected message {Backend.Tag} during authentication`) -> Err }
+        * Int => Result<Authenticated, PostgresError> {
+            PostgresError(`unexpected message {Backend.Tag} during authentication`) -> Err
+        }
     )
-}

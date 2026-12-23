@@ -2,8 +2,10 @@ Base64 * Octets <- crypto
 
 Nonce = String
 
-Random => Nonce {
-    Random
+Random => Nonce
+
+Random -> Nonce
+    = Random
         -> GetRandomU64
         -> Octets
         -> Joined(Random -> GetRandomU64 -> Octets)
@@ -11,4 +13,3 @@ Random => Nonce {
         -> Octets
         -> Base64
         -> Nonce
-}

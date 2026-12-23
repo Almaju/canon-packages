@@ -16,8 +16,7 @@ Unit => CheckoutReadsAPaidSessionWithoutLink {
 PercentEscapesAllButUnreservedBytes = TestResult
 
 Unit => PercentEscapesAllButUnreservedBytes {
-    Unescaped("T-shirt à 20€ & co")
-        -> Percent
+    Percent("T-shirt à 20€ & co")
         -> Eq("T-shirt%20%C3%A0%2020%E2%82%AC%20%26%20co")
         -> TestResult
 }

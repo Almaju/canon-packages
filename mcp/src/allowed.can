@@ -2,9 +2,10 @@ Allowed = Bool
 
 Callback = String
 
-Callback * Redirects => Allowed {
-    Redirects -> Filter((String) => Bool { String -> Eq(Callback) }) -> Length -> Gt(0) -> (
-        * False { False() }
-        * True { True() }
+Callback * Redirects => Allowed
+
+Callback -> Allowed(Redirects)
+    = Redirects -> Filter((String) => Bool { String -> Eq(Callback) }) -> Length -> Gt(0) -> (
+        * False => Allowed { False() }
+        * True => Allowed { True() }
     )
-}

@@ -1,8 +1,19 @@
 Query = String
 
-String => Query {
-    String -> SplitAt(Separator("?")) -> (
-        * 0 { "" }
-        * Int { String -> Substring(Int -> Sum(1) -> From * String -> Length -> To) }
-    )
-}
+RouteByte = Byte
+
+RouteText = String
+
+String => Query
+
+Int => Option<RouteByte>
+
+String => Option<RouteText>
+
+Query(`{RouteText}?{String}`) = `{String}`
+RouteByte -> Eq(63) = False()
+RouteByte -> Ge(0) = True()
+RouteByte -> Le(255) = True()
+RouteText("") = Some("")
+RouteText(`{RouteByte}{RouteText}`) = Some(`{RouteByte}{RouteText}`)
+String -> Query = ""

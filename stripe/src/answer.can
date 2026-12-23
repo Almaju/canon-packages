@@ -1,7 +1,9 @@
 Answer = Json
 
-Body * Client * Endpoint * Environment * Method => Result<Answer, String> {
-    Body
+Body * Client * Endpoint * Environment * Method => Result<Answer, String>
+
+Body -> Answer(Client * Endpoint * Environment * Method)
+    = Body
         -> Fetched(
             Client
             * Environment
@@ -15,4 +17,3 @@ Body * Client * Endpoint * Environment * Method => Result<Answer, String> {
         )?
         -> Answer
         -> Ok
-}

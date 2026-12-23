@@ -1,7 +1,11 @@
 Accumulated * Base64 * Digest * Hmac * HmacKey * HmacMessage * Octets * SaltedPassword * Sha256 * Text * Xored <- crypto
 
-AuthMessage * SaltedPassword => ClientProof {
-    SaltedPassword
+AuthMessage * SaltedPassword => ClientProof
+
+ClientProof = Base64
+
+AuthMessage -> ClientProof(SaltedPassword)
+    = SaltedPassword
         -> ClientKey
         -> Accumulated
         -> Xored(
@@ -15,6 +19,3 @@ AuthMessage * SaltedPassword => ClientProof {
         -> Octets
         -> Base64
         -> ClientProof
-}
-
-ClientProof = Base64

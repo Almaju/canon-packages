@@ -1,7 +1,11 @@
 Object = String
 
-Columns * Payload => Object {
-    `{{{
+Columns * Payload => Object
+
+Cursor => Object
+
+Columns -> Object(Payload)
+    = `{{{
         Columns
             -> Folded(
                 Payload -> Cursor
@@ -9,8 +13,4 @@ Columns * Payload => Object {
             )
             -> Object
     }}}`
-}
-
-Cursor => Object {
-    Cursor.Object
-}
+Cursor -> Object = Cursor.Object

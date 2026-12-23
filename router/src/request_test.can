@@ -1,0 +1,8 @@
+Query("") = ""
+Query("/a?b?c") = "b?c"
+Query("?a=1&b=2") -> Param(Key("b")) = Some("2")
+Query("?b=") -> Param(Key("b")) = Some("")
+Query("?b=2") -> Param(Key("b")) = Some("2")
+Query("?x=?y") = "x=?y"
+RoutePath("/a?b?c") = "/a"
+RoutePath("/é") = "/é"

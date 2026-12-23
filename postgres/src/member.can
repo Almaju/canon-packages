@@ -2,13 +2,15 @@ Text <- crypto
 
 Member = Column * Payload
 
-Cursor * Member => Cursor {
-    Cursor.Offset -> Decoded32(Member.Payload) -> (
-        * 4294967295 {
+Cursor * Member => Cursor
+
+Cursor -> Member(Member)
+    = Cursor.Offset -> Decoded32(Member.Payload) -> (
+        * 4294967295 => Cursor {
             Object(`{Cursor.Object -> Separated}{Member.Column.ColumnName -> Encoded}:null`)
                 -> Cursor(Cursor.Offset -> Sum(4) -> Offset)
         }
-        * Int {
+        * Int => Cursor {
             Object(`{Cursor.Object -> Separated}{Member.Column.ColumnName -> Encoded}:{
                 Member.Column.Oid
                     -> Rendered(
@@ -28,4 +30,3 @@ Cursor * Member => Cursor {
                 -> Cursor(Cursor.Offset -> Sum(4) -> Sum(Int) -> Offset)
         }
     )
-}

@@ -1,5 +1,5 @@
 Describe = Frame
 
-Unit => Describe {
-    Payload(`P{NulByte()}`) -> Frame(Tag(68))
-}
+Unit => Describe
+
+Describe() = Payload(`P{NulByte()}`) -> Frame(Tag(68))

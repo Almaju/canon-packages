@@ -16,53 +16,25 @@ Reply = Answer
 
 Wanted = String
 
-Tools * Wanted => Declared {
-    Tools -> Filter((Tool) => Bool { Tool.Name -> Eq(Wanted) }) -> Length -> Gt(0) -> (
-        * False { False() }
-        * True { True() }
-    )
-}
+Tools * Wanted => Declared
 
-Json * Server => Initialized {
-    {"protocolVersion":Json -> Protocol,"capabilities":{"tools":{}},"serverInfo":{"name":Server.Name,"version":Server.Version},"instructions":Server.Instructions}
-}
+Json * Server => Initialized
 
-Tools => Listed {
-    {"tools":Tools -> List((Tool) => Json { Tool -> Encoded }) -> Json -> Raw}
-}
+Tools => Listed
 
-Json => Procedure {
-    Json -> Field("method") -> (
-        * Err<MalformedJson> { "" }
-        * Ok<Field> {
-            Field -> Decoded -> (
-                * Err<MalformedJson> { "" }
-                * Ok<Decoded> { Decoded -> String -> Procedure }
-            )
-        }
-    )
-}
+Json => Procedure
 
-Json => Protocol {
-    Json -> Field("params") -> (
-        * Err<MalformedJson> { "2025-06-18" }
-        * Ok<Field> {
-            Field -> Field("protocolVersion") -> (
-                * Err<MalformedJson> { "2025-06-18" }
-                * Ok<Field> {
-                    Field -> Decoded -> (
-                        * Err<MalformedJson> { "2025-06-18" }
-                        * Ok<Decoded> { Decoded -> String -> Protocol }
-                    )
-                }
-            )
-        }
-    )
-}
+Json => Protocol
 
-Envelope * Server => Reply {
-    Envelope.Json -> Procedure -> (
-        * "" {
+Envelope * Server => Reply
+
+Rpc * Server => Reply
+
+Json => Wanted
+
+Envelope -> Reply(Server)
+    = Envelope.Json -> Procedure -> (
+        * "" => Reply {
             0
                 -> Difference(32600)
                 -> FaultCode
@@ -70,13 +42,13 @@ Envelope * Server => Reply {
                 -> Rejected(Envelope.Id)
                 -> Answer
         }
-        * "initialize" {
+        * "initialize" => Reply {
             Envelope.Id
                 -> Success(Envelope.Json -> Initialized(Server) -> Outcome)
                 -> Answer
         }
-        * "ping" { Envelope.Id -> Success({} -> Outcome) -> Answer }
-        * "tools/call" {
+        * "ping" => Reply { Envelope.Id -> Success({} -> Outcome) -> Answer }
+        * "tools/call" => Reply {
             Server.Tools -> Declared(Envelope.Json -> Wanted) -> (
                 * False {
                     0
@@ -93,8 +65,12 @@ Envelope * Server => Reply {
                 }
             )
         }
-        * "tools/list" { Envelope.Id -> Success(Server.Tools -> Listed -> Outcome) -> Answer }
-        * Procedure {
+        * "tools/list" => Reply {
+            Envelope.Id
+                -> Success(Server.Tools -> Listed -> Outcome)
+                -> Answer
+        }
+        * Procedure => Reply {
             0
                 -> Difference(32601)
                 -> FaultCode
@@ -103,31 +79,37 @@ Envelope * Server => Reply {
                 -> Answer
         }
     )
-}
-
-Rpc * Server => Reply {
-    Rpc -> Json -> (
-        * Err<MalformedJson> {
-            0
-                -> Difference(32700)
-                -> FaultCode
-                -> Fault(Reason("Parse error"))
-                -> Rejected(Raw("null") -> Id)
-                -> Answer
-        }
-        * Ok<Json> {
-            Json -> Field("id") -> (
-                * Err<MalformedJson> { Notified() }
-                * Ok<Field> { Field.Json -> Raw -> Id -> Envelope(Json) -> Reply(Server) }
+Json -> Initialized(Server)
+    = {"protocolVersion":Json -> Protocol,"capabilities":{"tools":{}},"serverInfo":{"name":Server.Name,"version":Server.Version},"instructions":Server.Instructions}
+Json -> Procedure
+    = Json -> Field("method") -> (
+        * Err<MalformedJson> => Procedure { "" }
+        * Ok<Field> => Procedure {
+            Field -> Decoded -> (
+                * Err<MalformedJson> { "" }
+                * Ok<Decoded> { Decoded -> String -> Procedure }
             )
         }
     )
-}
-
-Json => Wanted {
-    Json -> Field("params") -> (
-        * Err<MalformedJson> { "" }
-        * Ok<Field> {
+Json -> Protocol
+    = Json -> Field("params") -> (
+        * Err<MalformedJson> => Protocol { "2025-06-18" }
+        * Ok<Field> => Protocol {
+            Field -> Field("protocolVersion") -> (
+                * Err<MalformedJson> { "2025-06-18" }
+                * Ok<Field> {
+                    Field -> Decoded -> (
+                        * Err<MalformedJson> { "2025-06-18" }
+                        * Ok<Decoded> { Decoded -> String -> Protocol }
+                    )
+                }
+            )
+        }
+    )
+Json -> Wanted
+    = Json -> Field("params") -> (
+        * Err<MalformedJson> => Wanted { "" }
+        * Ok<Field> => Wanted {
             Field -> Field("name") -> (
                 * Err<MalformedJson> { "" }
                 * Ok<Field> {
@@ -139,4 +121,26 @@ Json => Wanted {
             )
         }
     )
-}
+Rpc -> Reply(Server)
+    = Rpc -> Json -> (
+        * Err<MalformedJson> => Reply {
+            0
+                -> Difference(32700)
+                -> FaultCode
+                -> Fault(Reason("Parse error"))
+                -> Rejected(Raw("null") -> Id)
+                -> Answer
+        }
+        * Ok<Json> => Reply {
+            Json -> Field("id") -> (
+                * Err<MalformedJson> { Notified() }
+                * Ok<Field> { Field.Json -> Raw -> Id -> Envelope(Json) -> Reply(Server) }
+            )
+        }
+    )
+Tools -> Declared(Wanted)
+    = Tools -> Filter((Tool) => Bool { Tool.Name -> Eq(Wanted) }) -> Length -> Gt(0) -> (
+        * False => Declared { False() }
+        * True => Declared { True() }
+    )
+Tools -> Listed = {"tools":Tools -> List((Tool) => Json { Tool -> Encoded }) -> Json -> Raw}

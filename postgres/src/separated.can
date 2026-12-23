@@ -1,8 +1,6 @@
 Separated = String
 
-Object => Separated {
-    Object -> Length -> (
-        * 0 { "" }
-        * Int { `{Object},` }
-    )
-}
+Object => Separated
+
+Object -> Separated
+    = Object -> Length -> ( * 0 => Separated { "" } * Int => Separated { `{Object},` })

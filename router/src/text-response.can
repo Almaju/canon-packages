@@ -1,11 +1,11 @@
 TextResponse = Response
 
-String => TextResponse {
-    Status(200) -> TextResponse(String)
-}
+String => TextResponse
 
-Status * String => TextResponse {
-    String
+Status * String => TextResponse
+
+Status -> TextResponse(String)
+    = String
         -> Body
         -> Response(Headers().set("content-type" * "text/plain; charset=utf-8") * Status)
-}
+String -> TextResponse = Status(200) -> TextResponse(String)

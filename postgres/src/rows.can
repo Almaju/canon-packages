@@ -1,20 +1,17 @@
 Rows = Json
 
-Postgres * Query => Result<Rows, PostgresError> {
-    Postgres
-        -> Frames(Query -> Frames)?
-        -> Reply?
-        -> Rows(List() -> Columns * List() -> Objects)
-}
+Postgres * Query => Result<Rows, PostgresError>
 
-Backend * Columns * Objects => Result<Rows, PostgresError> {
-    Backend.Tag -> (
-        * 68 {
+Backend * Columns * Objects => Result<Rows, PostgresError>
+
+Backend -> Rows(Columns * Objects)
+    = Backend.Tag -> (
+        * 68 => Result<Rows, PostgresError> {
             Backend.Postgres
                 -> Reply?
                 -> Rows(Columns * Objects -> Append(Backend.Payload -> Object(Columns)) -> Objects)
         }
-        * 69 {
+        * 69 => Result<Rows, PostgresError> {
             Backend.Postgres
                 -> Reply?
                 -> Ready?
@@ -22,8 +19,17 @@ Backend * Columns * Objects => Result<Rows, PostgresError> {
                 -> Failure
                 -> Err
         }
-        * 84 { Backend.Postgres -> Reply? -> Rows(Backend.Payload -> Columns * Objects) }
-        * 90 { Objects -> Array -> Rows -> Ok }
-        * Int { Backend.Postgres -> Reply? -> Rows(Columns * Objects) }
+        * 84 => Result<Rows, PostgresError> {
+            Backend.Postgres
+                -> Reply?
+                -> Rows(Backend.Payload -> Columns * Objects)
+        }
+        * 90 => Result<Rows, PostgresError> { Objects -> Array -> Rows -> Ok }
+        * Int => Result<Rows, PostgresError> {
+            Backend.Postgres
+                -> Reply?
+                -> Rows(Columns * Objects)
+        }
     )
-}
+Postgres -> Rows(Query)
+    = Postgres -> Frames(Query -> Frames)? -> Reply? -> Rows(List() -> Columns * List() -> Objects)

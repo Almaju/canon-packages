@@ -1,0 +1,5 @@
+Percent("") = ""
+Percent("%") = "%25"
+Percent("/:@[`{") = "%2F%3A%40%5B%60%7B"
+Percent("\n") = "%0A"
+Percent("a-Z_0.9~") = "a-Z_0.9~"

@@ -1,45 +1,45 @@
-HexPair = String
+Hex * HexDecoded * MalformedHex <- encoding
 
-Nibble = Int
+FormByte = Byte
+
+FormCharacter = String
+
+FormText = String
 
 Unescaped = String
 
-Int => Nibble {
-    Int -> Ge(97) -> (
-        * False {
-            Int -> Ge(65) -> (
-                * False { Int -> Difference(48) }
-                * True { Int -> Difference(55) }
-            )
-        }
-        * True { Int -> Difference(87) }
+UnescapedCharacter = String
+
+UnescapedPair = String
+
+Int => Option<FormByte>
+
+String => Option<FormCharacter>
+
+String => Option<FormText>
+
+String => Unescaped
+
+FormCharacter => UnescapedCharacter
+
+Hex => UnescapedPair
+
+FormByte -> Eq(37) = False()
+FormByte -> Ge(0) = True()
+FormByte -> Le(255) = True()
+FormCharacter(`%{FormByte.1}{FormByte.2}`) = Some(`%{FormByte.1}{FormByte.2}`)
+FormCharacter(`{FormByte}`) = Some(`{FormByte}`)
+FormText("") = Some("")
+FormText(`{FormCharacter}{FormText}`) = Some(`{FormCharacter}{FormText}`)
+Hex -> UnescapedPair
+    = Hex -> HexDecoded -> (
+        * Err<MalformedHex> => UnescapedPair { `%{Hex}` }
+        * Ok<HexDecoded> => UnescapedPair { HexDecoded -> String }
     )
-}
-
-HexPair => Unescaped {
-    HexPair
-        -> ByteAt(1)?
-        -> Nibble
-        -> Product(16)
-        -> Sum(HexPair -> ByteAt(2)? -> Nibble)
-        -> Byte
-        -> String
-}
-
-None => Unescaped {
-    ""
-}
-
-String => Unescaped {
-    String -> SplitAt(Separator("%")) -> (
-        * 0 { String }
-        * Int {
-            `{String -> Substring(From(1) * Int -> Difference(1) -> To)}{
-                String
-                    -> Substring(Int -> Sum(1) -> From * Int -> Sum(2) -> To)
-                    -> HexPair
-                    -> Unescaped
-            }{String -> Substring(Int -> Sum(3) -> From * String -> Length -> To) -> Unescaped}`
-        }
-    )
-}
+String -> Unescaped = String
+Unescaped("") = ""
+Unescaped(`{FormCharacter}{FormText}`) = `{FormCharacter -> UnescapedCharacter}{FormText -> String -> Unescaped}`
+UnescapedCharacter(`%{FormByte.1}{FormByte.2}`) = Hex(`{FormByte.1 -> Byte -> String}{FormByte.2 -> Byte -> String}`) -> UnescapedPair
+UnescapedCharacter(`{FormByte}`) = FormByte
+    -> Byte
+    -> String
