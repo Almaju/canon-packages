@@ -1,0 +1,5 @@
+Pane = Html
+
+String => Pane
+
+String -> Pane = Html(`<section class="kit-main kit-pane">{String}</section>`)

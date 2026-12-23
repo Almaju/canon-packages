@@ -957,6 +957,14 @@ Unit => PagesLineUpThePageLinks {
         -> TestResult
 }
 
+PaneIsAPageBesideTheMainOne = TestResult
+
+Unit => PaneIsAPageBesideTheMainOne {
+    Pane("x")
+        -> eq("<section class=\"kit-main kit-pane\">x</section>")
+        -> TestResult
+}
+
 PickIsAnOption = TestResult
 
 Unit => PickIsAnOption {

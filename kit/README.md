@@ -39,6 +39,7 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Main`, `AppBar`, `Canvas`, `Footer` | content | the page beside the sidebar: a bar at the top, a column that scrolls, a line at the bottom (at the end of a `Tile`, its bar of buttons) |
 | `Aside`, `Beside` | content | a pane right of the canvas, under it on a phone: beside `Main` in the `Layout`, or beside the `Canvas` inside a `Beside` to keep the `AppBar` across both |
 | `Drawer` | content | an `Aside` of the `Layout` that a window narrower than 64rem hides behind a button at the top right; `NavGroup` and `NavItem` fit in it |
+| `Pane` | content | a second page right of `Main` in the `Layout`, such as a thread opened beside its conversation, with its own `AppBar`; a window narrower than 64rem shows it over the first |
 | `BottomBar`, `BottomItem`, `BottomCurrent` | content; `Msg` and a label; a label | the navigation at the bottom of a phone, hidden on a wider screen |
 | `Stack`, `Row`, `Grid`, `Spacer` | content; content; content; nothing | content piled, lined up, or in as many columns as fit (an image or video in a grid fills its column); a gap that pushes the rest of a row or bar to the end |
 | `Primary`, `Secondary`, `Ghost`, `Danger` | `Msg` and a label, or a label alone | a button, in four weights; with no `Msg` it is disabled (put a `Spinner` in its label while a request runs) |
