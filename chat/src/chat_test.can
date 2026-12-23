@@ -189,7 +189,7 @@ ComposerSendsTheTypedText = TestResult
 Unit => ComposerSendsTheTypedText {
     Hint("Ask \"anything\"")
         -> Composer(Msg("Send:"))
-        -> eq("<form class=\"chat-composer\" data-msg-form=\"Send:\"><input id=\"chat-input\" autocomplete=\"off\" placeholder=\"Ask &quot;anything&quot;\"><button class=\"chat-send\">&#8593;</button></form>")
+        -> eq("<form class=\"chat-composer\" data-msg-form=\"Send:\"><textarea id=\"chat-input\" rows=\"1\" autocomplete=\"off\" onkeydown=\"if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();this.form.requestSubmit()}\" placeholder=\"Ask &quot;anything&quot;\"></textarea><button class=\"chat-send\" aria-label=\"Send\">&#8593;</button></form>")
         -> TestResult
 }
 

@@ -40,6 +40,15 @@ Unit => MarkdownKeepsWrappedSpansWhole {
         -> TestResult
 }
 
+MarkdownLinksABareUrl = TestResult
+
+Unit => MarkdownLinksABareUrl {
+    Markdown("see https://example.com/a?b=1&c. Then [https://x.y](https://x.y)")
+        -> Html
+        -> eq("<p>see <a href=\"https://example.com/a?b=1&amp;c\">https://example.com/a?b=1&amp;c</a>. Then <a href=\"https://x.y\">https://x.y</a></p>")
+        -> TestResult
+}
+
 MarkdownRendersBlockquote = TestResult
 
 Unit => MarkdownRendersBlockquote {
