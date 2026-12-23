@@ -12,8 +12,6 @@ Past = Int
 
 Shut = Int
 
-Tail = Int
-
 Walked = String
 
 closed = FenceAt * InfoStop * Past * Shut * String => Lined
@@ -26,7 +24,7 @@ FenceAt * InfoStop * Past * String => Lined
 
 Int * String => Past
 
-FenceAt * String => Tail
+tail = FenceAt * String => Int
 
 Past * String => Walked
 
@@ -52,16 +50,6 @@ FenceAt -> Lined(InfoStop * Past * String)
                 -> closed(FenceAt * InfoStop * Past * String)
         }
     )
-FenceAt -> Tail(String)
-    = String -> byteAt(FenceAt -> difference(1)) -> (
-        * None => Tail { FenceAt -> difference(1) }
-        * Some<Byte> => Tail {
-            Byte -> eq(10) -> (
-                * False { FenceAt -> difference(1) }
-                * True { FenceAt -> difference(2) }
-            )
-        }
-    )
 FenceAt -> closed(InfoStop * Past * Shut * String)
     = Shut -> (
         * 0 => Lined {
@@ -72,7 +60,7 @@ FenceAt -> closed(InfoStop * Past * Shut * String)
                 -> closed(FenceAt * InfoStop * Past * String)
         }
         * Shut => Lined {
-            `{String -> substring(Past -> From * FenceAt -> Tail(String) -> To) -> Escaped}<pre data-info="{
+            `{String -> substring(Past -> From * FenceAt -> tail(String) -> To) -> Escaped}<pre data-info="{
                 String
                     -> substring(FenceAt -> sum(3) -> From * InfoStop -> difference(1) -> To)
                     -> Escaped
@@ -92,6 +80,16 @@ FenceAt -> closed(InfoStop * Past * Shut * String)
                             -> Syntax
                     )
             }</code></pre>{Shut -> sum(4) -> Past(String) -> Walked(String)}`
+        }
+    )
+FenceAt -> tail(String)
+    = String -> byteAt(FenceAt -> difference(1)) -> (
+        * None => Int { FenceAt -> difference(1) }
+        * Some<Byte> => Int {
+            Byte -> eq(10) -> (
+                * False { FenceAt -> difference(1) }
+                * True { FenceAt -> difference(2) }
+            )
         }
     )
 Int -> Past(String)

@@ -3,7 +3,7 @@ ExcerptLeavesADocumentWithoutOneWhole = TestResult
 Unit => ExcerptLeavesADocumentWithoutOneWhole {
     Markdown("Just prose.")
         -> Excerpt(Language("canon"))
-        -> Lifted
+        -> lifted
         -> eq("||Just prose.")
         -> TestResult
 }
@@ -13,14 +13,12 @@ ExcerptLiftsTheFirstBlockInALanguage = TestResult
 Unit => ExcerptLiftsTheFirstBlockInALanguage {
     Markdown("Intro.\n\n```text\nnot this\n```\n\n```canon,run\nUnit => Run {\n}\n```\n\nAfter.")
         -> Excerpt(Language("canon"))
-        -> Lifted
+        -> lifted
         -> eq("Unit => Run {\n}\n|canon,run|Intro.\n\n```text\nnot this\n```\n\n\nAfter.")
         -> TestResult
 }
 
-Lifted = String
-
-Excerpt => Lifted {
+lifted = Excerpt => String {
     `{Excerpt.Code}|{Excerpt.Info}|{Excerpt.Rest}`
 }
 

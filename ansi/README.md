@@ -7,21 +7,21 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon,run
-Styled <- ansi
+styled <- ansi
 
 Stdout => Run {
     "ok"
-        -> Styled(Green())
+        -> styled(Green())
         -> print(Stdout)
     "careful"
-        -> Styled(Yellow())
-        -> Styled(Bold())
+        -> styled(Yellow())
+        -> styled(Bold())
         -> print(Stdout)
     Ok()
 }
 ```
 
 `Style` is the union of the eight colors (`Black` … `White`) and the
-attributes `Bold`, `Dim`, `Italic`, `Underline`; `text -> Styled(style)`
+attributes `Bold`, `Dim`, `Italic`, `Underline`; `text -> styled(style)`
 wraps the text in the SGR escape sequence and its reset. Styles
 compose by nesting, as above.

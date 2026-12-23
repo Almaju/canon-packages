@@ -2,35 +2,21 @@ Back = Int
 
 Behind = Int
 
-BlockStop = Int
-
-CommentStop = Int
-
 Depth = Int
 
 Fence = Int
 
 Highlighted = Html
 
-HoleStop = Int
-
-LineStop = Int
-
 MarkupPainted = Painted
 
 NameAt = Int
-
-NumeralStop = Int
 
 Painted = String
 
 Peek = Int
 
-PlainStop = Int
-
 Quote = Int
-
-QuoteStop = Int
 
 Rendered = Html
 
@@ -48,13 +34,13 @@ atted = Int * Snippet * Syntax => Painted
 
 Int * Snippet => Back
 
-Int * Snippet => BlockStop
+blockStop = Int * Snippet => Int
 
 called = Peek * Solid => Shade
 
 capital = Int => Bool
 
-Int * Snippet => CommentStop
+commentStop = Int * Snippet => Int
 
 commented = Int * Peek * Snippet * Syntax => Painted
 
@@ -76,7 +62,7 @@ hashed = Int * Snippet * Syntax => Painted
 
 String * Syntax => Highlighted
 
-Depth * Int * Snippet => HoleStop
+holeStop = Depth * Int * Snippet => Int
 
 holed = Int * Snippet * Syntax => Painted
 
@@ -92,7 +78,7 @@ lettered = Int => Bool
 
 lexed = Int * Peek * Snippet * Syntax => Painted
 
-Int * Snippet => LineStop
+lineStop = Int * Snippet => Int
 
 markupLexed = Int * Peek * Snippet => MarkupPainted
 
@@ -102,7 +88,7 @@ markupSpanned = Int * Shade * Snippet * Stop => Painted
 
 numeral = Int => Bool
 
-Int * Snippet => NumeralStop
+numeralStop = Int * Snippet => Int
 
 Int * Snippet * Syntax => Painted
 
@@ -110,13 +96,13 @@ Int * Snippet => Peek
 
 pieced = Int * Snippet * Stop * Syntax => Painted
 
-Int * Snippet => PlainStop
+plainStop = Int * Snippet => Int
 
 primitive = Syntax * Word => Bool
 
 quoteShade = Solid * Syntax => Shade
 
-Int * Quote * Snippet => QuoteStop
+quoteStop = Int * Quote * Snippet => Int
 
 quoted = Int * Quote * Snippet * Syntax => Painted
 
@@ -144,39 +130,29 @@ tagSpanned = Int * Shade * Snippet * Stop => Painted
 
 tagged = Int * NameAt * Snippet => Painted
 
-TextStop = Int
+textStop = Int * Snippet => Int
 
-TickStop = Int
-
-Int * Snippet => TextStop
-
-Int * Snippet => TickStop
+tickStop = Int * Snippet => Int
 
 ticked = Int * Snippet * Syntax => Painted
 
 Token = String
 
-TripleStop = Int
-
-UntilStop = Int
-
 Word = String
-
-WordStop = Int
 
 Int * Shade * Snippet * Stop => Token
 
-Int * Quote * Snippet => TripleStop
+tripleStop = Int * Quote * Snippet => Int
 
 tripled = Syntax => Bool
 
 typed = Syntax => Bool
 
-Fence * Int * Snippet => UntilStop
+untilStop = Fence * Int * Snippet => Int
 
 wordShade = Peek * Solid * Syntax * Word => Shade
 
-Int * Snippet * Syntax => WordStop
+wordStop = Int * Snippet * Syntax => Int
 
 worded = Int * Snippet * Stop * Syntax => Painted
 
@@ -197,27 +173,17 @@ Back -> role(Peek * Snippet * Solid * Word)
         * True => Shade { "number" }
     )
 Bool -> keyed = Bool -> ( * False => String { "" } * True => String { "property" })
-Depth -> HoleStop(Int * Snippet)
+Depth -> holeStop(Int * Snippet)
     = Int -> Peek(Snippet) -> (
-        * 0 => HoleStop { Int }
-        * 123 => HoleStop { Int -> sum(1) -> HoleStop(Depth -> sum(1) -> Depth * Snippet) }
-        * 125 => HoleStop {
+        * 0 => Int { Int }
+        * 123 => Int { Int -> sum(1) -> holeStop(Depth -> sum(1) -> Depth * Snippet) }
+        * 125 => Int {
             Depth -> le(1) -> (
-                * False { Int -> sum(1) -> HoleStop(Depth -> difference(1) -> Depth * Snippet) }
+                * False { Int -> sum(1) -> holeStop(Depth -> difference(1) -> Depth * Snippet) }
                 * True { Int }
             )
         }
-        * Peek => HoleStop { Int -> sum(1) -> HoleStop(Depth * Snippet) }
-    )
-Fence -> UntilStop(Int * Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => UntilStop { Int }
-        * Peek => UntilStop {
-            Peek -> eq(Fence) -> (
-                * False { Int -> sum(1) -> UntilStop(Fence * Snippet) }
-                * True { Int -> sum(1) }
-            )
-        }
+        * Peek => Int { Int -> sum(1) -> holeStop(Depth * Snippet) }
     )
 Fence -> keyed(Syntax)
     = Syntax -> (
@@ -227,108 +193,30 @@ Fence -> keyed(Syntax)
         * "yaml" => String { Fence -> eq(58) -> keyed }
         * String => String { "" }
     )
+Fence -> untilStop(Int * Snippet)
+    = Int -> Peek(Snippet) -> (
+        * 0 => Int { Int }
+        * Peek => Int {
+            Peek -> eq(Fence) -> (
+                * False { Int -> sum(1) -> untilStop(Fence * Snippet) }
+                * True { Int -> sum(1) }
+            )
+        }
+    )
 Int -> Back(Snippet)
     = Int -> difference(1) -> Peek(Snippet) -> (
         * 10 => Back { Int -> difference(1) -> Back(Snippet) }
         * 32 => Back { Int -> difference(1) -> Back(Snippet) }
         * Peek => Back { Int -> difference(1) }
     )
-Int -> BlockStop(Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => BlockStop { Int }
-        * 42 => BlockStop {
-            Int -> sum(1) -> Peek(Snippet) -> eq(47) -> (
-                * False { Int -> sum(1) -> BlockStop(Snippet) }
-                * True { Int -> sum(2) }
-            )
-        }
-        * Peek => BlockStop { Int -> sum(1) -> BlockStop(Snippet) }
-    )
-Int -> CommentStop(Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => CommentStop { Int }
-        * 45 => CommentStop {
-            Int
-                -> sum(1)
-                -> Peek(Snippet)
-                -> eq(45)
-                -> and(Int -> sum(2) -> Peek(Snippet) -> eq(62)) -> (
-                * False { Int -> sum(1) -> CommentStop(Snippet) }
-                * True { Int -> sum(3) }
-            )
-        }
-        * Peek => CommentStop { Int -> sum(1) -> CommentStop(Snippet) }
-    )
-Int -> LineStop(Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => LineStop { Int }
-        * 10 => LineStop { Int }
-        * Peek => LineStop { Int -> sum(1) -> LineStop(Snippet) }
-    )
 Int -> MarkupPainted(Snippet) = Int -> Peek(Snippet) -> markupLexed(Int * Snippet)
-Int -> NumeralStop(Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 46 => NumeralStop {
-            Int -> sum(1) -> Peek(Snippet) -> numeral -> (
-                * False { Int }
-                * True { Int -> sum(1) -> NumeralStop(Snippet) }
-            )
-        }
-        * Peek => NumeralStop {
-            Peek -> numeral -> or(Peek -> lettered) -> (
-                * False { Int }
-                * True { Int -> sum(1) -> NumeralStop(Snippet) }
-            )
-        }
-    )
 Int -> Painted(Snippet * Syntax) = Int -> Peek(Snippet) -> lexed(Int * Snippet * Syntax)
 Int -> Peek(Snippet)
     = Snippet -> byteAt(Int) -> ( * None => Peek { 0 } * Some<Byte> => Peek { Byte })
-Int -> PlainStop(Snippet)
-    = Int -> sum(1) -> Peek(Snippet) -> dull -> (
-        * False => PlainStop { Int -> sum(1) }
-        * True => PlainStop { Int -> sum(1) -> PlainStop(Snippet) }
-    )
-Int -> QuoteStop(Quote * Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => QuoteStop { Int }
-        * 10 => QuoteStop {
-            Quote -> eq(39) -> (
-                * False { Int -> sum(1) -> QuoteStop(Quote * Snippet) }
-                * True { Int }
-            )
-        }
-        * 92 => QuoteStop { Int -> sum(2) -> QuoteStop(Quote * Snippet) }
-        * Peek => QuoteStop {
-            Peek -> eq(Quote) -> (
-                * False { Int -> sum(1) -> QuoteStop(Quote * Snippet) }
-                * True { Int -> sum(1) }
-            )
-        }
-    )
 Int -> Solid(Snippet)
     = Int -> Peek(Snippet) -> (
         * 32 => Solid { Int -> sum(1) -> Solid(Snippet) }
         * Peek => Solid { Peek }
-    )
-Int -> TextStop(Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => TextStop { Int }
-        * 60 => TextStop { Int }
-        * Peek => TextStop { Int -> sum(1) -> TextStop(Snippet) }
-    )
-Int -> TickStop(Snippet)
-    = Int -> sum(1) -> Peek(Snippet) -> (
-        * 0 => TickStop { Int -> sum(1) }
-        * 92 => TickStop { Int -> sum(2) -> TickStop(Snippet) }
-        * 96 => TickStop { Int -> sum(2) }
-        * 123 => TickStop {
-            Int -> sum(2) -> Peek(Snippet) -> eq(123) -> (
-                * False { Int -> sum(1) }
-                * True { Int -> sum(2) -> TickStop(Snippet) }
-            )
-        }
-        * Peek => TickStop { Int -> sum(1) -> TickStop(Snippet) }
     )
 Int -> Token(Shade * Snippet * Stop)
     = Stop -> gt(Int) -> (
@@ -343,35 +231,6 @@ Int -> Token(Shade * Snippet * Stop)
                             -> Escaped
                     }</span>`
                 }
-            )
-        }
-    )
-Int -> TripleStop(Quote * Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => TripleStop { Int }
-        * Peek => TripleStop {
-            Peek
-                -> eq(Quote)
-                -> and(Int -> sum(1) -> Peek(Snippet) -> eq(Quote))
-                -> and(Int -> sum(2) -> Peek(Snippet) -> eq(Quote)) -> (
-                * False { Int -> sum(1) -> TripleStop(Quote * Snippet) }
-                * True { Int -> sum(3) }
-            )
-        }
-    )
-Int -> WordStop(Snippet * Syntax)
-    = Int -> Peek(Snippet) -> (
-        * 36 => WordStop { Int -> sum(1) -> WordStop(Snippet * Syntax) }
-        * 45 => WordStop {
-            Syntax -> hyphened -> (
-                * False { Int }
-                * True { Int -> sum(1) -> WordStop(Snippet * Syntax) }
-            )
-        }
-        * Peek => WordStop {
-            Peek -> lettered -> or(Peek -> numeral) -> (
-                * False { Int }
-                * True { Int -> sum(1) -> WordStop(Snippet * Syntax) }
             )
         }
     )
@@ -393,7 +252,7 @@ Int -> apostrophe(Snippet * Syntax)
                 * True {
                     Int
                         -> sum(1)
-                        -> QuoteStop(Quote(39) * Snippet)
+                        -> quoteStop(Quote(39) * Snippet)
                         -> Stop
                         -> spanned(Int * Shade("string") * Snippet * Syntax)
                 }
@@ -405,7 +264,7 @@ Int -> arrowed(Peek * Snippet * Syntax)
     = Syntax -> eq("canon") -> and(Peek -> eq(Int -> sum(1) -> Peek(Snippet))) -> (
         * False => Painted {
             Int
-                -> PlainStop(Snippet)
+                -> plainStop(Snippet)
                 -> Stop
                 -> spanned(Int * Shade("") * Snippet * Syntax)
         }
@@ -421,36 +280,62 @@ Int -> atted(Snippet * Syntax)
         * "css" => Painted {
             Int
                 -> sum(1)
-                -> WordStop(Snippet * Syntax)
+                -> wordStop(Snippet * Syntax)
                 -> Stop
                 -> spanned(Int * Shade("keyword") * Snippet * Syntax)
         }
         * String => Painted {
             Int
-                -> PlainStop(Snippet)
+                -> plainStop(Snippet)
                 -> Stop
                 -> spanned(Int * Shade("") * Snippet * Syntax)
         }
     )
+Int -> blockStop(Snippet)
+    = Int -> Peek(Snippet) -> (
+        * 0 => Int { Int }
+        * 42 => Int {
+            Int -> sum(1) -> Peek(Snippet) -> eq(47) -> (
+                * False { Int -> sum(1) -> blockStop(Snippet) }
+                * True { Int -> sum(2) }
+            )
+        }
+        * Peek => Int { Int -> sum(1) -> blockStop(Snippet) }
+    )
 Int -> capital = Int -> ge(65) -> and(Int -> le(90))
+Int -> commentStop(Snippet)
+    = Int -> Peek(Snippet) -> (
+        * 0 => Int { Int }
+        * 45 => Int {
+            Int
+                -> sum(1)
+                -> Peek(Snippet)
+                -> eq(45)
+                -> and(Int -> sum(2) -> Peek(Snippet) -> eq(62)) -> (
+                * False { Int -> sum(1) -> commentStop(Snippet) }
+                * True { Int -> sum(3) }
+            )
+        }
+        * Peek => Int { Int -> sum(1) -> commentStop(Snippet) }
+    )
 Int -> commented(Peek * Snippet * Syntax)
     = Peek -> (
         * 42 => Painted {
             Int
                 -> sum(2)
-                -> BlockStop(Snippet)
+                -> blockStop(Snippet)
                 -> Stop
                 -> spanned(Int * Shade("comment") * Snippet * Syntax)
         }
         * 47 => Painted {
             Int
-                -> LineStop(Snippet)
+                -> lineStop(Snippet)
                 -> Stop
                 -> spanned(Int * Shade("comment") * Snippet * Syntax)
         }
         * Peek => Painted {
             Int
-                -> PlainStop(Snippet)
+                -> plainStop(Snippet)
                 -> Stop
                 -> spanned(Int * Shade("") * Snippet * Syntax)
         }
@@ -460,15 +345,15 @@ Int -> dashed(Snippet * Syntax)
         * False => Painted { Int -> arrowed(Peek(62) * Snippet * Syntax) }
         * True => Painted {
             Int
-                -> LineStop(Snippet)
+                -> lineStop(Snippet)
                 -> Stop
                 -> spanned(Int * Shade("comment") * Snippet * Syntax)
         }
     )
 Int -> diffLine(Shade * Snippet)
-    = `{Int -> Token(Shade * Snippet * Int -> LineStop(Snippet) -> Stop)}{
+    = `{Int -> Token(Shade * Snippet * Int -> lineStop(Snippet) -> Stop)}{
         Int
-            -> LineStop(Snippet)
+            -> lineStop(Snippet)
             -> diffPainted(Snippet)
     }`
 Int -> diffPainted(Snippet)
@@ -486,14 +371,14 @@ Int -> dollared(Snippet * Syntax)
             Int -> sum(1) -> Peek(Snippet) -> (
                 * 123 {
                     Int
-                        -> UntilStop(Fence(125) * Snippet)
+                        -> untilStop(Fence(125) * Snippet)
                         -> Stop
                         -> spanned(Int * Shade("variable") * Snippet * Syntax)
                 }
                 * Peek {
                     Int
                         -> sum(1)
-                        -> WordStop(Snippet * Syntax("c"))
+                        -> wordStop(Snippet * Syntax("c"))
                         -> Stop
                         -> spanned(Int * Shade("variable") * Snippet * Syntax)
                 }
@@ -502,7 +387,7 @@ Int -> dollared(Snippet * Syntax)
         * String => Painted {
             Int
                 -> sum(1)
-                -> WordStop(Snippet * Syntax)
+                -> wordStop(Snippet * Syntax)
                 -> Stop
                 -> worded(Int * Snippet * Syntax)
         }
@@ -535,13 +420,13 @@ Int -> hashed(Snippet * Syntax)
         * "css" => Painted {
             Int
                 -> sum(1)
-                -> WordStop(Snippet * Syntax("c"))
+                -> wordStop(Snippet * Syntax("c"))
                 -> Stop
                 -> spanned(Int * Shade("number") * Snippet * Syntax)
         }
         * "python" => Painted {
             Int
-                -> LineStop(Snippet)
+                -> lineStop(Snippet)
                 -> Stop
                 -> spanned(Int * Shade("comment") * Snippet * Syntax)
         }
@@ -549,13 +434,13 @@ Int -> hashed(Snippet * Syntax)
             Int -> difference(1) -> Peek(Snippet) -> gap -> (
                 * False {
                     Int
-                        -> PlainStop(Snippet)
+                        -> plainStop(Snippet)
                         -> Stop
                         -> spanned(Int * Shade("") * Snippet * Syntax)
                 }
                 * True {
                     Int
-                        -> LineStop(Snippet)
+                        -> lineStop(Snippet)
                         -> Stop
                         -> spanned(Int * Shade("comment") * Snippet * Syntax)
                 }
@@ -563,24 +448,24 @@ Int -> hashed(Snippet * Syntax)
         }
         * "toml" => Painted {
             Int
-                -> LineStop(Snippet)
+                -> lineStop(Snippet)
                 -> Stop
                 -> spanned(Int * Shade("comment") * Snippet * Syntax)
         }
         * "yaml" => Painted {
             Int
-                -> LineStop(Snippet)
+                -> lineStop(Snippet)
                 -> Stop
                 -> spanned(Int * Shade("comment") * Snippet * Syntax)
         }
         * String => Painted {
             Int
-                -> PlainStop(Snippet)
+                -> plainStop(Snippet)
                 -> Stop
                 -> spanned(Int * Shade("") * Snippet * Syntax)
         }
     )
-Int -> holed(Snippet * Syntax) = Int -> TickStop(Snippet) -> Stop -> pieced(Int * Snippet * Syntax)
+Int -> holed(Snippet * Syntax) = Int -> tickStop(Snippet) -> Stop -> pieced(Int * Snippet * Syntax)
 Int -> lettered
     = Int
         -> ge(97)
@@ -607,13 +492,13 @@ Int -> lexed(Peek * Snippet * Syntax)
                     Peek -> lettered -> (
                         * False {
                             Int
-                                -> PlainStop(Snippet)
+                                -> plainStop(Snippet)
                                 -> Stop
                                 -> spanned(Int * Shade("") * Snippet * Syntax)
                         }
                         * True {
                             Int
-                                -> WordStop(Snippet * Syntax)
+                                -> wordStop(Snippet * Syntax)
                                 -> Stop
                                 -> worded(Int * Snippet * Syntax)
                         }
@@ -621,12 +506,18 @@ Int -> lexed(Peek * Snippet * Syntax)
                 }
                 * True {
                     Int
-                        -> NumeralStop(Snippet)
+                        -> numeralStop(Snippet)
                         -> Stop
                         -> spanned(Int * Shade("number") * Snippet * Syntax)
                 }
             )
         }
+    )
+Int -> lineStop(Snippet)
+    = Int -> Peek(Snippet) -> (
+        * 0 => Int { Int }
+        * 10 => Int { Int }
+        * Peek => Int { Int -> sum(1) -> lineStop(Snippet) }
     )
 Int -> markupLexed(Peek * Snippet)
     = Peek -> (
@@ -635,7 +526,7 @@ Int -> markupLexed(Peek * Snippet)
         * Peek => MarkupPainted {
             Int
                 -> sum(1)
-                -> TextStop(Snippet)
+                -> textStop(Snippet)
                 -> Stop
                 -> markupSpanned(Int * Shade("") * Snippet)
         }
@@ -643,6 +534,21 @@ Int -> markupLexed(Peek * Snippet)
 Int -> markupSpanned(Shade * Snippet * Stop)
     = `{Int -> Token(Shade * Snippet * Stop)}{Stop -> MarkupPainted(Snippet)}`
 Int -> numeral = Int -> ge(48) -> and(Int -> le(57))
+Int -> numeralStop(Snippet)
+    = Int -> Peek(Snippet) -> (
+        * 46 => Int {
+            Int -> sum(1) -> Peek(Snippet) -> numeral -> (
+                * False { Int }
+                * True { Int -> sum(1) -> numeralStop(Snippet) }
+            )
+        }
+        * Peek => Int {
+            Peek -> numeral -> or(Peek -> lettered) -> (
+                * False { Int }
+                * True { Int -> sum(1) -> numeralStop(Snippet) }
+            )
+        }
+    )
 Int -> pieced(Snippet * Stop * Syntax)
     = `{Int -> Token(Shade("string") * Snippet * Stop)}{
         Stop -> Peek(Snippet) -> (
@@ -654,17 +560,39 @@ Int -> pieced(Snippet * Stop * Syntax)
                                 -> sum(1)
                                 -> From
                             * Stop
-                                -> HoleStop(Depth(0) * Snippet)
+                                -> holeStop(Depth(0) * Snippet)
                                 -> difference(1)
                                 -> To
                         )
                         -> Snippet
                         -> Rendered(Syntax)
-                }{Stop -> HoleStop(Depth(0) * Snippet) -> holed(Snippet * Syntax)}`
+                }{Stop -> holeStop(Depth(0) * Snippet) -> holed(Snippet * Syntax)}`
             }
             * Peek => Painted { Stop -> Painted(Snippet * Syntax) }
         )
     }`
+Int -> plainStop(Snippet)
+    = Int -> sum(1) -> Peek(Snippet) -> dull -> (
+        * False => Int { Int -> sum(1) }
+        * True => Int { Int -> sum(1) -> plainStop(Snippet) }
+    )
+Int -> quoteStop(Quote * Snippet)
+    = Int -> Peek(Snippet) -> (
+        * 0 => Int { Int }
+        * 10 => Int {
+            Quote -> eq(39) -> (
+                * False { Int -> sum(1) -> quoteStop(Quote * Snippet) }
+                * True { Int }
+            )
+        }
+        * 92 => Int { Int -> sum(2) -> quoteStop(Quote * Snippet) }
+        * Peek => Int {
+            Peek -> eq(Quote) -> (
+                * False { Int -> sum(1) -> quoteStop(Quote * Snippet) }
+                * True { Int -> sum(1) }
+            )
+        }
+    )
 Int -> quoted(Quote * Snippet * Syntax)
     = Syntax
         -> tripled
@@ -673,13 +601,13 @@ Int -> quoted(Quote * Snippet * Syntax)
         * False => Painted {
             Int
                 -> sum(1)
-                -> QuoteStop(Quote * Snippet)
+                -> quoteStop(Quote * Snippet)
                 -> Stop
                 -> spanned(
                     Int
                     * Int
                         -> sum(1)
-                        -> QuoteStop(Quote * Snippet)
+                        -> quoteStop(Quote * Snippet)
                         -> Solid(Snippet)
                         -> quoteShade(Syntax)
                         -> Shade
@@ -690,7 +618,7 @@ Int -> quoted(Quote * Snippet * Syntax)
         * True => Painted {
             Int
                 -> sum(3)
-                -> TripleStop(Quote * Snippet)
+                -> tripleStop(Quote * Snippet)
                 -> Stop
                 -> spanned(Int * Shade("string") * Snippet * Syntax)
         }
@@ -702,7 +630,7 @@ Int -> slashed(Snippet * Syntax)
             Int -> sum(1) -> Peek(Snippet) -> eq(42) -> (
                 * False {
                     Int
-                        -> PlainStop(Snippet)
+                        -> plainStop(Snippet)
                         -> Stop
                         -> spanned(Int * Shade("") * Snippet * Syntax)
                 }
@@ -722,7 +650,7 @@ Int -> slashed(Snippet * Syntax)
         * "wit" => Painted { Int -> sum(1) -> Peek(Snippet) -> commented(Int * Snippet * Syntax) }
         * String => Painted {
             Int
-                -> PlainStop(Snippet)
+                -> plainStop(Snippet)
                 -> Stop
                 -> spanned(Int * Shade("") * Snippet * Syntax)
         }
@@ -736,7 +664,7 @@ Int -> tagOpened(Peek * Snippet)
                 * False { Int -> sum(2) -> NameAt -> tagged(Int * Snippet) }
                 * True {
                     Int
-                        -> CommentStop(Snippet)
+                        -> commentStop(Snippet)
                         -> Stop
                         -> markupSpanned(Int * Shade("comment") * Snippet)
                 }
@@ -756,14 +684,14 @@ Int -> tagPainted(Snippet)
         * 34 => Painted {
             Int
                 -> sum(1)
-                -> QuoteStop(Quote(34) * Snippet)
+                -> quoteStop(Quote(34) * Snippet)
                 -> Stop
                 -> tagSpanned(Int * Shade("string") * Snippet)
         }
         * 39 => Painted {
             Int
                 -> sum(1)
-                -> QuoteStop(Quote(39) * Snippet)
+                -> quoteStop(Quote(39) * Snippet)
                 -> Stop
                 -> tagSpanned(Int * Shade("string") * Snippet)
         }
@@ -773,7 +701,7 @@ Int -> tagPainted(Snippet)
                 * False { Int -> sum(1) -> Stop -> tagSpanned(Int * Shade("") * Snippet) }
                 * True {
                     Int
-                        -> WordStop(Snippet * Syntax("html"))
+                        -> wordStop(Snippet * Syntax("html"))
                         -> Stop
                         -> tagSpanned(Int * Shade("property") * Snippet)
                 }
@@ -785,10 +713,29 @@ Int -> tagSpanned(Shade * Snippet * Stop)
 Int -> tagged(NameAt * Snippet)
     = `{Int -> Token(Shade("") * Snippet * NameAt -> Stop)}{
         NameAt
-            -> WordStop(Snippet * Syntax("html"))
+            -> wordStop(Snippet * Syntax("html"))
             -> Stop
             -> tagSpanned(NameAt -> sum(0) * Shade("keyword") * Snippet)
     }`
+Int -> textStop(Snippet)
+    = Int -> Peek(Snippet) -> (
+        * 0 => Int { Int }
+        * 60 => Int { Int }
+        * Peek => Int { Int -> sum(1) -> textStop(Snippet) }
+    )
+Int -> tickStop(Snippet)
+    = Int -> sum(1) -> Peek(Snippet) -> (
+        * 0 => Int { Int -> sum(1) }
+        * 92 => Int { Int -> sum(2) -> tickStop(Snippet) }
+        * 96 => Int { Int -> sum(2) }
+        * 123 => Int {
+            Int -> sum(2) -> Peek(Snippet) -> eq(123) -> (
+                * False { Int -> sum(1) }
+                * True { Int -> sum(2) -> tickStop(Snippet) }
+            )
+        }
+        * Peek => Int { Int -> sum(1) -> tickStop(Snippet) }
+    )
 Int -> ticked(Snippet * Syntax)
     = Syntax -> (
         * "canon" => Painted { Int -> holed(Snippet * Syntax) }
@@ -798,9 +745,38 @@ Int -> ticked(Snippet * Syntax)
         * "sql" => Painted { Int -> quoted(Quote(96) * Snippet * Syntax) }
         * String => Painted {
             Int
-                -> PlainStop(Snippet)
+                -> plainStop(Snippet)
                 -> Stop
                 -> spanned(Int * Shade("") * Snippet * Syntax)
+        }
+    )
+Int -> tripleStop(Quote * Snippet)
+    = Int -> Peek(Snippet) -> (
+        * 0 => Int { Int }
+        * Peek => Int {
+            Peek
+                -> eq(Quote)
+                -> and(Int -> sum(1) -> Peek(Snippet) -> eq(Quote))
+                -> and(Int -> sum(2) -> Peek(Snippet) -> eq(Quote)) -> (
+                * False { Int -> sum(1) -> tripleStop(Quote * Snippet) }
+                * True { Int -> sum(3) }
+            )
+        }
+    )
+Int -> wordStop(Snippet * Syntax)
+    = Int -> Peek(Snippet) -> (
+        * 36 => Int { Int -> sum(1) -> wordStop(Snippet * Syntax) }
+        * 45 => Int {
+            Syntax -> hyphened -> (
+                * False { Int }
+                * True { Int -> sum(1) -> wordStop(Snippet * Syntax) }
+            )
+        }
+        * Peek => Int {
+            Peek -> lettered -> or(Peek -> numeral) -> (
+                * False { Int }
+                * True { Int -> sum(1) -> wordStop(Snippet * Syntax) }
+            )
         }
     )
 Int -> worded(Snippet * Stop * Syntax)

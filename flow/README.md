@@ -7,7 +7,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Connect * Edit * Editor * Graph * Id * Label * Node * Nodes * Source * Spot * Target * X * Y <- flow
+Edit * Editor * Graph * Id * Label * Node * Nodes * Source * Spot * Target * X * Y * connect <- flow
 
 Init = Graph
 
@@ -26,7 +26,7 @@ Unit => Init {
     )
         -> Nodes
         -> Graph
-        -> Connect(Source("fetch") * Target("post"))
+        -> connect(Source("fetch") * Target("post"))
 }
 ```
 
@@ -47,7 +47,7 @@ comes back to `update` as a `Msg`, which `Edit` applies:
 - `Add:` followed by a label adds a node at the top left of the view,
   so a form with `data-msg-form="Add:"` creates nodes.
 
-`Connect` and `Add` do the same from code. A node's `Id` names it in
+`connect` and `add` do the same from code. A node's `Id` names it in
 the messages, so it holds no space. Since `update` sees each `Msg`
 first, an app can keep other state beside the graph and send it only
 the editor's messages. The graph writes itself as JSON

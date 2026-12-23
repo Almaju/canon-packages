@@ -1,6 +1,4 @@
-RemovedAt<T> = List<T>
+removedAt<T> = Position * List<T> => List<T>
 
-<T>(Position * List<T>) => RemovedAt<T>
-
-List -> RemovedAt(Position)
+List -> removedAt(Position)
     = List -> take(Position -> difference(1)) -> joined(List -> skip(Position))

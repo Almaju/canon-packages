@@ -6,7 +6,7 @@ Unit => AddPlacesANode {
     List(Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80))))
         -> Nodes
         -> Graph
-        -> Add(Label("Post") * Id("post") * X(300) -> Spot(Y(80)))
+        -> add(Label("Post") * Id("post") * X(300) -> Spot(Y(80)))
         -> Editor
         -> contains("data-msg=\"In:post\"")
         -> TestResult
@@ -19,7 +19,7 @@ Unit => ClickingAWireCutsIt {
     )
         -> Nodes
         -> Graph
-        -> Connect(Source("fetch") * Target("post"))
+        -> connect(Source("fetch") * Target("post"))
         -> Edit("Cut:fetch post")
         -> Editor
         -> contains("Cut:")
@@ -64,7 +64,7 @@ Unit => ConnectDrawsAWire {
     )
         -> Nodes
         -> Graph
-        -> Connect(Source("fetch") * Target("post"))
+        -> connect(Source("fetch") * Target("post"))
         -> Editor
         -> contains("d=\"M200 102C280 102 220 102 300 102\"")
         -> TestResult

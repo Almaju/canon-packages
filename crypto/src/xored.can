@@ -1,8 +1,6 @@
-Xored = Octets
+xored = Accumulated * Hmac => Octets
 
-Accumulated * Hmac => Xored
-
-Accumulated -> Xored(Hmac)
+Accumulated -> xored(Hmac)
     = Accumulated
         -> Chunk
         -> Word(Index(1))
@@ -38,4 +36,4 @@ Accumulated -> Xored(Hmac)
                 -> bitXor(Hmac -> Chunk -> Word(Index(8)))
         )
         -> Sha256
-        -> Xored
+        -> Octets

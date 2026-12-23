@@ -1,1 +1,12 @@
-Add = Id * Label * Spot
+add = Graph * Id * Label * Spot => Graph
+
+Graph -> add(Id * Label * Spot)
+    = Graph.Edges
+        -> Graph(
+            Graph.Nodes
+                -> append(Label -> Node(Id * Spot))
+                -> Nodes
+            * Graph.Pan
+            * Graph.Pending
+            * Graph.Zoom
+        )

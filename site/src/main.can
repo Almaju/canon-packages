@@ -12,8 +12,6 @@ Card = Html
 
 Chunks = List<String>
 
-Colored = String
-
 Content = Html
 
 Current = String
@@ -62,8 +60,6 @@ Page = Html
 
 Pages = List<String>
 
-Plain = Swapped
-
 Pull = Html
 
 Put = String
@@ -78,9 +74,9 @@ Package => Card
 
 Folder * Listed * Tags => Card
 
-Opening * String => Colored
+colored = Opening * String => String
 
-Chunks * Opening => Colored
+colored = Chunks * Opening => String
 
 Package => Demo
 
@@ -150,7 +146,7 @@ Package => Page
 
 Package => Pages
 
-String => Plain
+plain = String => String
 
 Package => Pull
 
@@ -196,8 +192,6 @@ Source = Html
 
 Style = String
 
-Swapped = String
-
 Tab = Html
 
 String => Snippet
@@ -206,9 +200,9 @@ Package => Source
 
 Unit => Style
 
-Find * Put * String => Swapped
+swapped = Find * Put * String => String
 
-Chunks * Put => Swapped
+swapped = Chunks * Put => String
 
 Package => Tab
 
@@ -269,10 +263,15 @@ Chunks -> Body(Package)
         * None => Body { Body("") }
         * Some<String> => Body { String -> Markdown -> Html -> Body }
     ) -> joined(Chunks -> at(2) -> ( * None => Body { Body("") } * Some<String> => Body { Html(`{String -> Snippet}{Package -> Rendered}{String -> Following}`) -> Body })) -> joined(Chunks -> skip(2) -> List((String) => Segment { String -> Segment }) -> folded(Body("") * (Body * Segment) => Body { Body -> joined(Segment) }))
-Chunks -> Colored(Opening)
+Chunks -> Terminal
     = Chunks -> first -> (
-        * None => Colored { Colored("") }
-        * Some<String> => Colored {
+        * None => Terminal { Terminal("") }
+        * Some<String> => Terminal { String -> Escaped -> Terminal }
+    ) -> joined(Chunks -> skip(1) -> List((String) => Escape { String -> Escape }) -> folded(Terminal("") * (Escape * Terminal) => Terminal { Terminal -> joined(Escape) }))
+Chunks -> colored(Opening)
+    = Chunks -> first -> (
+        * None => String { "" }
+        * Some<String> => String {
             Chunks
                 -> skip(1)
                 -> folded(
@@ -301,24 +300,17 @@ Chunks -> Colored(Opening)
                         }`
                     }
                 )
-                -> Colored
         }
     )
-Chunks -> Swapped(Put)
+Chunks -> swapped(Put)
     = Chunks -> first -> (
-        * None => Swapped { Swapped("") }
-        * Some<String> => Swapped {
+        * None => String { "" }
+        * Some<String> => String {
             Chunks
                 -> skip(1)
                 -> folded(String -> Kept * (Kept * String) => Kept { `{Kept}{Put}{String}` })
-                -> Swapped
         }
     )
-Chunks -> Terminal
-    = Chunks -> first -> (
-        * None => Terminal { Terminal("") }
-        * Some<String> => Terminal { String -> Escaped -> Terminal }
-    ) -> joined(Chunks -> skip(1) -> List((String) => Escape { String -> Escape }) -> folded(Terminal("") * (Escape * Terminal) => Terminal { Terminal -> joined(Escape) }))
 Chunks -> unlinked
     = Chunks -> first -> (
         * None => String { "" }
@@ -342,10 +334,9 @@ Chunks -> unlinked
                         }`
                     }
                 )
-                -> unlinked
         }
     )
-Find -> Swapped(Put * String) = String -> Split(Find -> Separator) -> Chunks -> Swapped(Put)
+Find -> swapped(Put * String) = String -> Split(Find -> Separator) -> Chunks -> swapped(Put)
 Folder -> Card(Listed * Tags)
     = File(`{Folder}/README.md`) -> Read -> (
         * Err<IoError> => Card { "" }
@@ -410,8 +401,8 @@ Leaf -> Wrapped(Package)
                         Read
                             -> String
                             -> inside
-                            -> Colored(Opening("<code class=\"sig\">"))
-                            -> Colored(Opening("<pre class=\"def\"><code>"))
+                            -> colored(Opening("<code class=\"sig\">"))
+                            -> colored(Opening("<pre class=\"def\"><code>"))
                     }</div>`)
                         -> Content
                     * Package -> Bar(Leaf -> Root)
@@ -467,7 +458,7 @@ Name -> Version(Tags)
             String -> substring(Name -> length -> sum(3) -> From * String -> length -> To)
         }
     )
-Opening -> Colored(String) = String -> Split(Opening -> Separator) -> Chunks -> Colored(Opening)
+Opening -> colored(String) = String -> Split(Opening -> Separator) -> Chunks -> colored(Opening)
 Output -> Terminal = Output -> Split(Separator("\u001B[")) -> Chunks -> Terminal
 Package -> Bar(Root)
     = Html(`{
@@ -683,17 +674,6 @@ String -> Following
         )
         -> Markdown
         -> Html
-String -> Plain
-    = String
-        -> Split(Separator("<a href=\""))
-        -> Chunks
-        -> unlinked
-        -> Swapped(Find("</a>") * Put(""))
-        -> Swapped(Find("&lt;") * Put("<"))
-        -> Swapped(Find("&gt;") * Put(">"))
-        -> Swapped(Find("&quot;") * Put("\""))
-        -> Swapped(Find("&#39;") * Put("'"))
-        -> Swapped(Find("&amp;") * Put("&"))
 String -> Segment = Html(`{String -> Snippet}{String -> Following}`)
 String -> Sgr
     = String -> (
@@ -739,18 +719,29 @@ String -> named
                 -> difference(1)
                 -> To
         )
+String -> plain
+    = String
+        -> Split(Separator("<a href=\""))
+        -> Chunks
+        -> unlinked
+        -> swapped(Find("</a>") * Put(""))
+        -> swapped(Find("&lt;") * Put("<"))
+        -> swapped(Find("&gt;") * Put(">"))
+        -> swapped(Find("&quot;") * Put("\""))
+        -> swapped(Find("&#39;") * Put("'"))
+        -> swapped(Find("&amp;") * Put("&"))
 String -> recolored
     = String
         -> Split(Separator("<a href=\""))
         -> skip(1)
         -> folded(
             String
-                -> Plain
+                -> plain
                 -> Highlighted(Syntax("canon"))
                 -> Linked
             * (Linked * String) => Linked {
                 Linked
-                    -> Swapped(
+                    -> swapped(
                         Find(`>{String -> named}</span>`)
                         * Put(`><a href="{
                             String

@@ -1,5 +1,3 @@
-Styled = String
+styled = String * Style => String
 
-String * Style => Styled
-
-String -> Styled(Style) = `\u001B[{Style -> Sgr -> String}m{String}\u001B[0m`
+String -> styled(Style) = `\u001B[{Style -> Sgr -> String}m{String}\u001B[0m`

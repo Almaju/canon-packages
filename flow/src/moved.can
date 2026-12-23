@@ -1,14 +1,10 @@
 Moved = String
 
-Placed = Graph
+placed = Moved * Graph => Graph
 
-Shifted = Nodes
+shifted = Id * Nodes * X * Y => Nodes
 
-Moved * Graph => Placed
-
-Id * Nodes * X * Y => Shifted
-
-Id -> Shifted(Nodes * X * Y)
+Id -> shifted(Nodes * X * Y)
     = Nodes
         -> List(
             (Node) => Node {
@@ -18,16 +14,16 @@ Id -> Shifted(Nodes * X * Y)
                 )
             }
         )
-Moved -> Placed(Graph)
-    = Separator(" ") -> Tail(Moved) -> Coords -> Spot -> (
-        * Err<MalformedInt> => Placed { Graph }
-        * Ok<Spot> => Placed {
+Moved -> placed(Graph)
+    = Separator(" ") -> tail(Moved) -> Coords -> Spot -> (
+        * Err<MalformedInt> => Graph { Graph }
+        * Ok<Spot> => Graph {
             Graph.Edges
                 -> Graph(
                     Separator(" ")
-                        -> Head(Moved)
+                        -> head(Moved)
                         -> Id
-                        -> Shifted(Graph.Nodes * Spot.X * Spot.Y)
+                        -> shifted(Graph.Nodes * Spot.X * Spot.Y)
                         -> Nodes
                     * Graph.Pan
                     * Graph.Pending
