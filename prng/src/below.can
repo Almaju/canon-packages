@@ -1,5 +1,3 @@
-Below = Int
+below = Seed * Bound => Int
 
-Seed * Bound => Below
-
-Seed -> Below(Bound) = Seed -> quotient(65536) -> remainder(Bound) -> Below
+Seed -> below(Bound) = Seed -> quotient(65536) -> remainder(Bound)

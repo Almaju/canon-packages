@@ -1,4 +1,4 @@
-Connect * Edit * Editor * Graph * Id * Label * Node * Nodes * Source * Spot * Target * X * Y <- flow
+Edit * Editor * Graph * Id * Label * Node * Nodes * Source * Spot * Target * X * Y * connect <- flow
 Theme <- kit
 
 Init = Graph
@@ -23,5 +23,5 @@ Init() = List(
 )
     -> Nodes
     -> Graph
-    -> Connect(Source("issue") * Target("summarize"))
-    -> Connect(Source("summarize") * Target("chat"))
+    -> connect(Source("issue") * Target("summarize"))
+    -> connect(Source("summarize") * Target("chat"))

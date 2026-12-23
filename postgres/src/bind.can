@@ -3,11 +3,11 @@ Parameters => Bind
 Bind = Frame
 
 Parameters -> Bind
-    = Payload(`{NulByte()}{NulByte()}{Encoded16(0)}{Parameters -> length -> Encoded16}{
+    = Payload(`{NulByte()}{NulByte()}{encoded16(0)}{Parameters -> length -> encoded16}{
         Parameters
             -> folded(
                 Payload("")
-                * (Payload * String) => Payload { `{Payload}{String -> length -> Encoded32}{String}` }
+                * (Payload * String) => Payload { `{Payload}{String -> length -> encoded32}{String}` }
             )
-    }{Encoded16(0)}`)
+    }{encoded16(0)}`)
         -> Frame(Tag(66))

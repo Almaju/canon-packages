@@ -1,5 +1,3 @@
-Closed = Lined
-
 FenceAt = Int
 
 Fenced = Html
@@ -14,11 +12,9 @@ Past = Int
 
 Shut = Int
 
-Tail = Int
-
 Walked = String
 
-FenceAt * InfoStop * Past * Shut * String => Closed
+closed = FenceAt * InfoStop * Past * Shut * String => Lined
 
 String => Fenced
 
@@ -28,21 +24,43 @@ FenceAt * InfoStop * Past * String => Lined
 
 Int * String => Past
 
-FenceAt * String => Tail
+tail = FenceAt * String => Int
 
 Past * String => Walked
 
-FenceAt -> Closed(InfoStop * Past * Shut * String)
+FenceAt -> Found(Past * String)
+    = FenceAt -> (
+        * 0 => Found { String -> substring(Past -> From * String -> length -> To) -> Escaped }
+        * FenceAt => Found {
+            FenceAt
+                -> Position
+                -> Cut(Separator("\n") * String)
+                -> InfoStop
+                -> Lined(FenceAt * Past * String)
+        }
+    )
+FenceAt -> Lined(InfoStop * Past * String)
+    = InfoStop -> (
+        * 0 => Lined { String -> substring(Past -> From * String -> length -> To) -> Escaped }
+        * InfoStop => Lined {
+            InfoStop
+                -> Position
+                -> Cut(Separator("\n```") * String)
+                -> Shut
+                -> closed(FenceAt * InfoStop * Past * String)
+        }
+    )
+FenceAt -> closed(InfoStop * Past * Shut * String)
     = Shut -> (
-        * 0 => Closed {
+        * 0 => Lined {
             String
                 -> length
                 -> sum(1)
                 -> Shut
-                -> Closed(FenceAt * InfoStop * Past * String)
+                -> closed(FenceAt * InfoStop * Past * String)
         }
-        * Shut => Closed {
-            `{String -> substring(Past -> From * FenceAt -> Tail(String) -> To) -> Escaped}<pre data-info="{
+        * Shut => Lined {
+            `{String -> substring(Past -> From * FenceAt -> tail(String) -> To) -> Escaped}<pre data-info="{
                 String
                     -> substring(FenceAt -> sum(3) -> From * InfoStop -> difference(1) -> To)
                     -> Escaped
@@ -64,32 +82,10 @@ FenceAt -> Closed(InfoStop * Past * Shut * String)
             }</code></pre>{Shut -> sum(4) -> Past(String) -> Walked(String)}`
         }
     )
-FenceAt -> Found(Past * String)
-    = FenceAt -> (
-        * 0 => Found { String -> substring(Past -> From * String -> length -> To) -> Escaped }
-        * FenceAt => Found {
-            FenceAt
-                -> Position
-                -> Cut(Separator("\n") * String)
-                -> InfoStop
-                -> Lined(FenceAt * Past * String)
-        }
-    )
-FenceAt -> Lined(InfoStop * Past * String)
-    = InfoStop -> (
-        * 0 => Lined { String -> substring(Past -> From * String -> length -> To) -> Escaped }
-        * InfoStop => Lined {
-            InfoStop
-                -> Position
-                -> Cut(Separator("\n```") * String)
-                -> Shut
-                -> Closed(FenceAt * InfoStop * Past * String)
-        }
-    )
-FenceAt -> Tail(String)
+FenceAt -> tail(String)
     = String -> byteAt(FenceAt -> difference(1)) -> (
-        * None => Tail { FenceAt -> difference(1) }
-        * Some<Byte> => Tail {
+        * None => Int { FenceAt -> difference(1) }
+        * Some<Byte> => Int {
             Byte -> eq(10) -> (
                 * False { FenceAt -> difference(1) }
                 * True { FenceAt -> difference(2) }

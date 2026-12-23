@@ -1,11 +1,9 @@
-Fresh = Bool
+fresh = Opened * Unix => Bool
 
-Opened * Unix => Fresh
-
-Opened -> Fresh(Unix)
+Opened -> fresh(Unix)
     = Opened -> Split(Separator(".")) -> at(2) -> (
-        * None => Fresh { False() }
-        * Some<String> => Fresh {
+        * None => Bool { False() }
+        * Some<String> => Bool {
             String -> Int -> (
                 * Err<MalformedInt> { False() }
                 * Ok<Int> { Int -> gt(Unix) }

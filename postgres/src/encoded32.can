@@ -1,5 +1,3 @@
-Encoded32 = String
+encoded32 = Int => String
 
-Int => Encoded32
-
-Int -> Encoded32 = Int -> WireNumber -> WireBlock(WireWidth(4)) -> Encoded32
+Int -> encoded32 = Int -> WireNumber -> WireBlock(WireWidth(4)) -> String

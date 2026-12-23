@@ -14,12 +14,23 @@ MonotonicClock * Stdout => Run {
     Ok()
 }
 
+Config = String
+
+Path => Result<Config, IoError> {
+    Path
+        -> File
+        -> Read?
+        -> String
+        -> Config
+        -> Ok
+}
+
 Shown = Unit
 
 MonotonicClock * Path * Stdout => Result<Shown, IoError> {
     Attempts(3)
         -> Schedule(Milliseconds(200) -> Backoff)
-        -> Retried((Unit) => Result<String, IoError> { Path -> File -> Read } * MonotonicClock)?
+        -> Retried((Unit) => Result<Config, IoError> { Path -> Config } * MonotonicClock)?
         -> String
         -> print(Stdout)
     Ok()

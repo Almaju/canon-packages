@@ -4,21 +4,21 @@ AuthorizedRefusesATamperedToken = TestResult
 
 Unit => AuthorizedRefusesACodeUsedAsAToken {
     Bearer(`Bearer {Challenge("x") -> Code(Secret("s3cret") * Unix(1000))}`)
-        -> Authorized(Secret("s3cret") * Unix(1100))
+        -> authorized(Secret("s3cret") * Unix(1100))
         -> not
         -> TestResult
 }
 
 Unit => AuthorizedRefusesATamperedToken {
     Bearer(`Bearer token.99999999999.{Payload("token.31537000") -> Signature(Secret("s3cret"))}`)
-        -> Authorized(Secret("s3cret") * Unix(1100))
+        -> authorized(Secret("s3cret") * Unix(1100))
         -> not
         -> TestResult
 }
 
 Unit => AuthorizedRefusesATokenAfterAYear {
     Bearer(`Bearer {Secret("s3cret") -> AccessToken(Unix(1000))}`)
-        -> Authorized(Secret("s3cret") * Unix(31537001))
+        -> authorized(Secret("s3cret") * Unix(31537001))
         -> not
         -> TestResult
 }
@@ -251,7 +251,7 @@ Unit => TokenIsIssuedForTheRightVerifier {
         * Err<String> { String -> Err }
         * Ok<Token> {
             Bearer(`Bearer {Token -> Field("access_token")? -> Decoded?}`)
-                -> Authorized(Secret("s3cret") * Unix(2000))
+                -> authorized(Secret("s3cret") * Unix(2000))
                 -> TestResult
         }
     )
@@ -312,7 +312,7 @@ Unit => TokenIsRefusedOnceTheCodeHasExpired {
 TokenIsRefusedOnceTheCodeHasExpired = TestResult
 
 Unit => UnescapedDecodesPercentEscapes {
-    Unescaped("https%3A%2F%2Fclaude.ai%2Fcb")
+    unescaped("https%3A%2F%2Fclaude.ai%2Fcb")
         -> eq("https://claude.ai/cb")
         -> TestResult
 }

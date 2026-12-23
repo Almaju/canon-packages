@@ -1,15 +1,12 @@
-Reeled = Pending
+reeled = Id * Nodes * X * Y => Pending
 
-Id * Nodes * X * Y => Reeled
-
-Id -> Reeled(Nodes * X * Y)
+Id -> reeled(Nodes * X * Y)
     = Nodes -> filter((Node) => Bool { Node.Id -> eq(Id) }) -> first -> (
-        * None => Reeled { None() -> Reeled }
-        * Some<Node> => Reeled {
+        * None => Pending { None() }
+        * Some<Node> => Pending {
             Id
                 -> Source
                 -> Lead(Node.Spot.X -> sum(X) -> X -> Spot(Node.Spot.Y -> sum(Y) -> Y))
                 -> Some
-                -> Reeled
         }
     )

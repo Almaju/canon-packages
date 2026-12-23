@@ -1,8 +1,6 @@
-Tail = String
+tail = Separator * String => String
 
-Separator * String => Tail
-
-Separator -> Tail(String)
+Separator -> tail(String)
     = String
         -> substring(
             Separator

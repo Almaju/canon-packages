@@ -8,14 +8,14 @@ SeedOfEmptyTextIsZero = TestResult
 
 Unit => BelowUsesTheHighBits {
     Seed(1103527590)
-        -> Below(Bound(6))
+        -> below(Bound(6))
         -> eq(2)
         -> TestResult
 }
 
 Unit => NextIsDeterministic {
     Seed(1)
-        -> Next
+        -> next
         -> eq(1103527590)
         -> TestResult
 }

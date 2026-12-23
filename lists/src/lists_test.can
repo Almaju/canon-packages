@@ -4,7 +4,7 @@ RemovedAtDropsTheElementAtThatPosition = TestResult
 
 Unit => RemovedAtDropsTheElementAtThatPosition {
     List("a" * "b" * "c")
-        -> RemovedAt(Position(2))
+        -> removedAt(Position(2))
         -> folded(
             Letters("")
             * (Letters * String) => Letters { Letters -> joined(String) -> Letters }
@@ -17,8 +17,8 @@ RemovedAtOutsideTheListKeepsItWhole = TestResult
 
 Unit => RemovedAtOutsideTheListKeepsItWhole {
     List("a" * "b" * "c")
-        -> RemovedAt(Position(9))
-        -> RemovedAt(Position(0))
+        -> removedAt(Position(9))
+        -> removedAt(Position(0))
         -> folded(
             Letters("")
             * (Letters * String) => Letters { Letters -> joined(String) -> Letters }
@@ -31,7 +31,7 @@ ReplacedAtChangesOnlyTheElementAtThatPosition = TestResult
 
 Unit => ReplacedAtChangesOnlyTheElementAtThatPosition {
     List("a" * "b" * "c")
-        -> ReplacedAt(Position(2) * "B")
+        -> replacedAt(Position(2) * "B")
         -> folded(
             Letters("")
             * (Letters * String) => Letters { Letters -> joined(String) -> Letters }
@@ -44,8 +44,8 @@ ReplacedAtOutsideTheListKeepsItWhole = TestResult
 
 Unit => ReplacedAtOutsideTheListKeepsItWhole {
     List("a" * "b" * "c")
-        -> ReplacedAt(Position(4) * "d")
-        -> ReplacedAt(Position(0) * "z")
+        -> replacedAt(Position(4) * "d")
+        -> replacedAt(Position(0) * "z")
         -> folded(
             Letters("")
             * (Letters * String) => Letters { Letters -> joined(String) -> Letters }

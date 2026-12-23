@@ -28,10 +28,10 @@ Authorization -> Granted(Redirects * Secret * Unix)
         * Authorization
             -> Form
             -> Parameter(Named("redirect_uri"))
-            -> Unescaped
+            -> unescaped
             -> String
             -> Callback
-            -> Allowed(Redirects)
+            -> allowed(Redirects)
             -> Held
             -> Condition(Refusal("redirect_uri is not allowed"))
     )
@@ -50,6 +50,6 @@ Authorization -> Granted(Redirects * Secret * Unix)
         }
     )
 Code -> Granted(Form)
-    = `{Form -> Parameter(Named("redirect_uri")) -> Unescaped}?code={Code}&state={
+    = `{Form -> Parameter(Named("redirect_uri")) -> unescaped}?code={Code}&state={
         Form -> Parameter(Named("state"))
     }`

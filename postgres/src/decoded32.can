@@ -1,9 +1,7 @@
-Decoded32 = Int
+decoded32 = Offset * String => Int
 
-Offset * String => Decoded32
-
-Offset -> Decoded32(String)
+Offset -> decoded32(String)
     = String -> substring(Offset -> From * Offset -> sum(3) -> To) -> WireDigits -> (
-        * None => Decoded32 { 0 }
-        * Some<WireDigits> => Decoded32 { WireDigits -> WireNumber -> Decoded32 }
+        * None => Int { 0 }
+        * Some<WireDigits> => Int { WireDigits -> WireNumber }
     )

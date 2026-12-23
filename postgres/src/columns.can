@@ -53,7 +53,7 @@ HeadName(`{HeadByte}{HeadName}`) = Some(`{HeadByte}{HeadName}`)
 HeadShort(`{HeadAny.1}{HeadAny.2}`) = Some(`{HeadAny.1}{HeadAny.2}`)
 HeadedColumn(`{HeadName}\u0000{HeadLong.1}{HeadShort.1}{HeadLong.2}{HeadShort.2}{HeadLong.3}{HeadShort.3}`) = HeadName
     -> ColumnName
-    -> Column(Offset(1) -> Decoded32(HeadLong.2 -> String) -> Oid)
+    -> Column(Offset(1) -> decoded32(HeadLong.2 -> String) -> Oid)
 Payload -> Columns
     = Payload -> substring(From(3) * Payload -> length -> To) -> ColumnHeads -> (
         * None => Columns { List() }

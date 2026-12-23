@@ -1,11 +1,9 @@
 Base64 * Base64Decoded * MalformedBase64 <- encoding
 
-Unwrapped = String
+unwrapped = String => String
 
-String => Unwrapped
-
-String -> Unwrapped
+String -> unwrapped
     = Base64(`{String}`) -> Base64Decoded -> (
-        * Err<MalformedBase64> => Unwrapped { "" }
-        * Ok<Base64Decoded> => Unwrapped { Base64Decoded -> String }
+        * Err<MalformedBase64> => String { "" }
+        * Ok<Base64Decoded> => String { Base64Decoded -> String }
     )

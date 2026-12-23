@@ -31,7 +31,7 @@ Unit => AskedJoinsTheTextPartsOfAMessage {
 Unit => ChatWithoutStreamDoesNotStream {
     {"model":"echo","messages":[]} -> Chat -> (
         * Err<MalformedJson> { MalformedJson -> Err }
-        * Ok<Chat> { Chat -> Streams -> not -> TestResult }
+        * Ok<Chat> { Chat -> streams -> not -> TestResult }
     )
 }
 

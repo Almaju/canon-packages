@@ -4,15 +4,15 @@ StyledWrapsTextInEscapes = TestResult
 
 Unit => StyledNestsAttributeAroundColor {
     "hi"
-        -> Styled(Red())
-        -> Styled(Bold())
+        -> styled(Red())
+        -> styled(Bold())
         -> eq("\u001B[1m\u001B[31mhi\u001B[0m\u001B[0m")
         -> TestResult
 }
 
 Unit => StyledWrapsTextInEscapes {
     "ok"
-        -> Styled(Green())
+        -> styled(Green())
         -> eq("\u001B[32mok\u001B[0m")
         -> TestResult
 }

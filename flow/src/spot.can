@@ -4,8 +4,8 @@ Coords => Result<Spot, MalformedInt>
 
 Coords -> Spot
     = Separator(",")
-        -> Head(Coords)
+        -> head(Coords)
         -> Int?
         -> X
-        -> Spot(Separator(",") -> Tail(Coords) -> Int? -> Y)
+        -> Spot(Separator(",") -> tail(Coords) -> Int? -> Y)
         -> Ok

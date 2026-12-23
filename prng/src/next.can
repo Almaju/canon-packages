@@ -1,5 +1,3 @@
-Next = Seed
+next = Seed => Seed
 
-Seed => Next
-
-Seed -> Next = Seed -> product(1103515245) -> sum(12345) -> remainder(2147483648)
+Seed -> next = Seed -> product(1103515245) -> sum(12345) -> remainder(2147483648)

@@ -1,5 +1,3 @@
-Declared = Bool
-
 Envelope = Id * Json
 
 Initialized = Outcome
@@ -16,7 +14,7 @@ Reply = Answer
 
 Wanted = String
 
-Tools * Wanted => Declared
+declared = Tools * Wanted => Bool
 
 Json * Server => Initialized
 
@@ -49,7 +47,7 @@ Envelope -> Reply(Server)
         }
         * "ping" => Reply { Envelope.Id -> Success({} -> Outcome) -> Answer }
         * "tools/call" => Reply {
-            Server.Tools -> Declared(Envelope.Json -> Wanted) -> (
+            Server.Tools -> declared(Envelope.Json -> Wanted) -> (
                 * False {
                     0
                         -> difference(32602)
@@ -138,9 +136,9 @@ Rpc -> Reply(Server)
             )
         }
     )
-Tools -> Declared(Wanted)
-    = Tools -> filter((Tool) => Bool { Tool.Name -> eq(Wanted) }) -> length -> gt(0) -> (
-        * False => Declared { False() }
-        * True => Declared { True() }
-    )
 Tools -> Listed = {"tools":Tools -> List((Tool) => Json { Tool -> Encoded }) -> Json -> Raw}
+Tools -> declared(Wanted)
+    = Tools -> filter((Tool) => Bool { Tool.Name -> eq(Wanted) }) -> length -> gt(0) -> (
+        * False => Bool { False() }
+        * True => Bool { True() }
+    )

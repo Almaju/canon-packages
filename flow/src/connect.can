@@ -1,1 +1,7 @@
-Connect = Source * Target
+connect = Graph * Source * Target => Graph
+
+Graph -> connect(Source * Target)
+    = Graph.Edges
+        -> append(Source -> Edge(Target))
+        -> Edges
+        -> Graph(Graph.Nodes * Graph.Pan * Graph.Pending * Graph.Zoom)

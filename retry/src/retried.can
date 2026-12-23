@@ -1,8 +1,10 @@
 Retried<T> = T
 
-<T, E>(Attempt<T, E> * MonotonicClock * Schedule) => Result<Retried<T>, E> {
-    Unit -> Attempt -> (
-        * Err<E> {
+<T, E>(Attempt<T, E> * MonotonicClock * Schedule) => Result<Retried<T>, E>
+
+Attempt -> Retried(MonotonicClock * Schedule)
+    = Unit -> Attempt -> (
+        * Err<E> => Result<Retried<T>, E> {
             Schedule.Attempts -> gt(1) -> (
                 * False { E -> Err }
                 * True {
@@ -15,6 +17,5 @@ Retried<T> = T
                 }
             )
         }
-        * Ok<T> { T -> Retried -> Ok }
+        * Ok<T> => Result<Retried<T>, E> { T -> Retried -> Ok }
     )
-}
