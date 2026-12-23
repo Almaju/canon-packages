@@ -1,0 +1,19 @@
+Answered = Answer
+
+Frame * Redis => Result<Answered, RedisError>
+
+Redis -> Answered(Frame)
+    = Frame -> Answer -> (
+        * Err<Unread> => Result<Answered, RedisError> {
+            Unread -> (
+                * Broken { RedisError("malformed reply") -> Err }
+                * Unfinished {
+                    Redis -> Received -> (
+                        * Err<SocketError> { SocketError -> RedisError -> Err }
+                        * Ok<Received> { Redis -> Answered(Frame -> Joined(Received) -> Frame) }
+                    )
+                }
+            )
+        }
+        * Ok<Answer> => Result<Answered, RedisError> { Answer -> Answered -> Ok }
+    )

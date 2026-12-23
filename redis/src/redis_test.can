@@ -1,3 +1,31 @@
+AnswersCutShortAreUnfinished = TestResult
+
+Unit => AnswersCutShortAreUnfinished {
+    Frame("*2\r\n:-7\r\n$5\r\nab") -> Answer -> (
+        * Err<Unread> {
+            Unread -> (
+                * Broken { Err("broken") }
+                * Unfinished { Ok() }
+            )
+        }
+        * Ok<Answer> { Err("read") }
+    )
+}
+
+AnswersOfAnyDepthAreRead = TestResult
+
+Unit => AnswersOfAnyDepthAreRead {
+    Frame("*2\r\n:-7\r\n*2\r\n$-1\r\n$2\r\nà\r\n") -> Answer -> (
+        * Err<Unread> { Err("not read") }
+        * Ok<Answer> {
+            Answer
+                -> Frame
+                -> Eq("*2\r\n:-7\r\n*2\r\n$-1\r\n$2\r\nà\r\n")
+                -> TestResult
+        }
+    )
+}
+
 FrameCountsBytesNotCharacters = TestResult
 
 Unit => FrameCountsBytesNotCharacters {

@@ -4,13 +4,23 @@ Reply = Array
   + Nil
   + Simple
 
-Redis * Command => Result<Reply, RedisError> {
-    Redis.Socket -> Bytes(Command -> Frame) -> (
-        * Err<SocketError> { SocketError -> RedisError -> Err }
-        * Ok<Socket> { Redis -> Parsed? -> Reply -> Ok }
-    )
-}
+Command * Redis => Result<Reply, RedisError>
 
-Parsed => Reply {
-    Parsed.Reply
-}
+Answer => Result<Reply, RedisError>
+
+Answers -> Reply = Answers -> Array? -> Reply -> Ok
+Blob -> Reply = Blob -> Bulk -> Reply -> Ok
+Failed -> Reply = Failed -> RedisError -> Err
+NoAnswers() -> Reply = Nil()
+    -> Reply
+    -> Ok
+NoBlob() -> Reply = Nil()
+    -> Reply
+    -> Ok
+Numeral -> Reply = Numeral -> Integer -> Reply -> Ok
+Redis -> Reply(Command)
+    = Redis -> Bytes(Command -> Frame) -> (
+        * Err<SocketError> => Result<Reply, RedisError> { SocketError -> RedisError -> Err }
+        * Ok<Socket> => Result<Reply, RedisError> { Redis -> Answered(Frame(""))? -> Reply }
+    )
+Status -> Reply = Status -> Simple -> Reply -> Ok
