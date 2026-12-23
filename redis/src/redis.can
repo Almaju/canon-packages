@@ -1,42 +1,29 @@
-Redis = Pending * Socket
+Redis = Socket
 
-Host * Port => Result<Redis, RedisError> {
-    Host -> Socket(Port) -> (
-        * Err<SocketError> { SocketError -> RedisError -> Err }
-        * Ok<Socket> { Socket -> Redis -> Ok }
+Host * Port => Result<Redis, RedisError>
+
+Command * Redis => Result<Redis, RedisError>
+
+Password * Redis => Result<Redis, RedisError>
+
+Assignment * Redis => Result<Redis, RedisError>
+
+Deletion * Redis => Result<Redis, RedisError>
+
+Expiration * Redis => Result<Redis, RedisError>
+
+Host -> Redis(Port)
+    = Host -> Socket(Port) -> (
+        * Err<SocketError> => Result<Redis, RedisError> { SocketError -> RedisError -> Err }
+        * Ok<Socket> => Result<Redis, RedisError> { Socket -> Redis -> Ok }
     )
-}
-
-Socket => Redis {
-    Pending("") -> Redis(Socket)
-}
-
-Redis * Consumed => Redis {
-    Redis.Pending
-        -> Consumed(Consumed)
-        -> Redis(Redis.Socket)
-}
-
-Password * Redis => Result<Redis, RedisError> {
-    Redis
-        -> Reply(List("AUTH" * Password) -> Command)?
-        -> Acknowledged?
-    Redis -> Ok
-}
-
-Assignment * Redis => Result<Redis, RedisError> {
-    Redis
-        -> Reply(List("SET" * Assignment.Key * Assignment.Text) -> Command)?
-        -> Acknowledged?
-    Redis -> Ok
-}
-
-Deletion * Redis => Result<Redis, RedisError> {
-    Redis -> Reply(List("DEL" * Deletion) -> Command)?
-    Redis -> Ok
-}
-
-Expiration * Redis => Result<Redis, RedisError> {
-    Redis -> Reply(List("EXPIRE" * Expiration.Key * Expiration.TimeToLive -> String) -> Command)?
-    Redis -> Ok
-}
+Redis -> Assignment(Assignment)
+    = Redis -> Command(List("SET" * Assignment.Key * Assignment.Text) -> Command)
+Redis -> Command(Command)
+    = Redis -> Reply(Command)? -> Acknowledged? -> (
+        * Unit => Result<Redis, RedisError> { Redis -> Ok }
+    )
+Redis -> Deletion(Deletion) = Redis -> Command(List("DEL" * Deletion) -> Command)
+Redis -> Expiration(Expiration)
+    = Redis -> Command(List("EXPIRE" * Expiration.Key * Expiration.TimeToLive -> String) -> Command)
+Redis -> Password(Password) = Redis -> Command(List("AUTH" * Password) -> Command)

@@ -1,1 +1,20 @@
 Array = List<Reply>
+
+Answers => Result<Array, RedisError>
+
+Answer * Array => Result<Array, RedisError>
+
+Answers -> Array
+    = Answers
+        -> Folded(
+            List()
+                -> Array
+                -> Ok
+            * (Answer * Result<Array, RedisError>) => Result<Array, RedisError> {
+                Result -> (
+                    * Err<RedisError> { RedisError -> Err }
+                    * Ok<Array> { Array -> Answer(Answer) }
+                )
+            }
+        )
+Array -> Answer(Answer) = Array -> Append(Answer -> Reply?) -> Array -> Ok

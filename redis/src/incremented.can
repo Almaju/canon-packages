@@ -1,11 +1,12 @@
-Redis * Key => Result<Incremented, RedisError> {
-    Redis -> Reply(List("INCR" * Key) -> Command)? -> (
-        * Array { RedisError("unexpected reply") -> Err }
-        * Bulk { RedisError("unexpected reply") -> Err }
-        * Integer { Integer -> Incremented -> Ok }
-        * Nil { RedisError("unexpected reply") -> Err }
-        * Simple { RedisError("unexpected reply") -> Err }
-    )
-}
+Redis * Key => Result<Incremented, RedisError>
 
 Incremented = Int
+
+Redis -> Incremented(Key)
+    = Redis -> Reply(List("INCR" * Key) -> Command)? -> (
+        * Array => Result<Incremented, RedisError> { RedisError("unexpected reply") -> Err }
+        * Bulk => Result<Incremented, RedisError> { RedisError("unexpected reply") -> Err }
+        * Integer => Result<Incremented, RedisError> { Integer -> Incremented -> Ok }
+        * Nil => Result<Incremented, RedisError> { RedisError("unexpected reply") -> Err }
+        * Simple => Result<Incremented, RedisError> { RedisError("unexpected reply") -> Err }
+    )

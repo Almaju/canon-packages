@@ -1,11 +1,12 @@
 Lookup = Found + Missing
 
-Redis * Key => Result<Lookup, RedisError> {
-    Redis -> Reply(List("GET" * Key) -> Command)? -> (
-        * Array { RedisError("unexpected reply") -> Err }
-        * Bulk { Bulk -> Found -> Lookup -> Ok }
-        * Integer { RedisError("unexpected reply") -> Err }
-        * Nil { Missing() -> Lookup -> Ok }
-        * Simple { RedisError("unexpected reply") -> Err }
+Redis * Key => Result<Lookup, RedisError>
+
+Redis -> Lookup(Key)
+    = Redis -> Reply(List("GET" * Key) -> Command)? -> (
+        * Array => Result<Lookup, RedisError> { RedisError("unexpected reply") -> Err }
+        * Bulk => Result<Lookup, RedisError> { Bulk -> Found -> Lookup -> Ok }
+        * Integer => Result<Lookup, RedisError> { RedisError("unexpected reply") -> Err }
+        * Nil => Result<Lookup, RedisError> { Missing() -> Lookup -> Ok }
+        * Simple => Result<Lookup, RedisError> { RedisError("unexpected reply") -> Err }
     )
-}
