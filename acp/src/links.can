@@ -1,0 +1,15 @@
+Links = List<ResourceLink>
+
+Content => Links
+
+Content -> Links
+    = Content
+        -> folded(
+            List() -> Links
+            * (Block * Links) => Links {
+                Block -> ResourceLink -> (
+                    * Err<MalformedJson> { Links }
+                    * Ok<ResourceLink> { Links -> append(ResourceLink) -> Links }
+                )
+            }
+        )

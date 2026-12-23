@@ -1,0 +1,11 @@
+ResourceLink = Name * Uri
+
+Block => Result<ResourceLink, MalformedJson>
+
+Block -> ResourceLink
+    = Block
+        -> Field("name")?
+        -> Decoded?
+        -> Name
+        -> ResourceLink(Block -> Field("uri")? -> Decoded? -> Uri)
+        -> Ok

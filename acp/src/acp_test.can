@@ -77,7 +77,7 @@ Unit => FailureReadsBackAsWritten {
         -> TestResult
 }
 
-ListSessionsReadsBackAsWritten = TestResult
+LinksKeepTheResourcesOfAMessage = TestResult
 
 String => Greeting {
     String -> Rpc -> Incoming -> (
@@ -106,21 +106,21 @@ String => Greeting {
     )
 }
 
-NewSessionReadsBackAsWritten = TestResult
+ListSessionsReadsBackAsWritten = TestResult
 
 Unit => IdleReadsBackAsWritten {
     Echoed("{\"jsonrpc\":\"2.0\",\"method\":\"session/update\",\"params\":{\"sessionId\":\"s1\",\"update\":{\"sessionUpdate\":\"state_update\",\"state\":\"idle\",\"stopReason\":\"end_turn\"}}}")
         -> TestResult
 }
 
-PermissionReadsBackAsWritten = TestResult
+NewSessionReadsBackAsWritten = TestResult
 
 Unit => InitializeReadsBackAsWritten {
     Echoed("{\"jsonrpc\":\"2.0\",\"id\":0,\"method\":\"initialize\",\"params\":{\"capabilities\":{\"elicitation\":{\"form\":{}}},\"info\":{\"name\":\"app\",\"version\":\"1\"},\"protocolVersion\":2}}")
         -> TestResult
 }
 
-PromptReadsBackAsWritten = TestResult
+PermissionReadsBackAsWritten = TestResult
 
 Payload => Kindred {
     Payload -> Update -> (
@@ -136,12 +136,28 @@ Payload => Kindred {
     )
 }
 
-QuestionReadsBackAsWritten = TestResult
+PromptReadsBackAsWritten = TestResult
 
 Unit => LineHoldsNoNewline {
     Rpc("{\n\"a\":\n1}")
         -> Line
         -> eq("{\"a\":1}\n")
+        -> TestResult
+}
+
+QuestionReadsBackAsWritten = TestResult
+
+Unit => LinksKeepTheResourcesOfAMessage {
+    List(Text("Look: ") -> Block * Name("before") -> ResourceLink(Uri("i/1/before")) -> Block)
+        -> Content
+        -> Links
+        -> folded(
+            ""
+            * (ResourceLink * String) => String {
+                `{String}{ResourceLink.Name} at {ResourceLink.Uri}`
+            }
+        )
+        -> eq("before at i/1/before")
         -> TestResult
 }
 
