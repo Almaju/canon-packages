@@ -2,9 +2,11 @@ Actions * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Besi
 
 Showcase = Html
 
-Shown => Showcase {
-    Shown -> (
-        * "dashboard" {
+Shown => Showcase
+
+Shown -> Showcase
+    = Shown -> (
+        * "dashboard" => Showcase {
             Html(`<div class="demo-app">{
                 Layout(`{
                     Sidebar(`{Brand(`{Avatar("O")}Orbit`)}{NavCurrent("Overview")}{
@@ -107,7 +109,7 @@ Shown => Showcase {
                 }`)
             }</div>`)
         }
-        * "finance" {
+        * "finance" => Showcase {
             Html(`<div class="demo-app">{
                 Layout(`{
                     Sidebar(`{Brand(`{Avatar("L")}Ledger`)}{NavCurrent("Overview")}{
@@ -195,7 +197,7 @@ Shown => Showcase {
                 }`)
             }</div>`)
         }
-        * "mail" {
+        * "mail" => Showcase {
             Html(`<div class="demo-app">{
                 Layout(`{
                     Sidebar(`{Brand(`{Avatar("P")}Post`)}{
@@ -257,7 +259,7 @@ Shown => Showcase {
                 }`)
             }</div>`)
         }
-        * "shop" {
+        * "shop" => Showcase {
             Html(`<div class="demo-app">{
                 Layout(`{
                     Sidebar(`{Brand(`{Avatar("M")}Maison`)}{Caption("Catalogue") -> NavGroup}{
@@ -346,6 +348,5 @@ Shown => Showcase {
                 }`)
             }</div>`)
         }
-        * String { Html("") }
+        * String => Showcase { Html("") }
     )
-}
