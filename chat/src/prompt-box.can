@@ -3,6 +3,6 @@ PromptBox = Html
 Hint * Msg * Toolbar * Tray => PromptBox
 
 Hint -> PromptBox(Msg * Toolbar * Tray)
-    = Html(`<form class="chat-prompt" data-msg-form="{Msg -> Escaped}">{Tray}<input id="chat-input" autocomplete="off" placeholder="{
+    = Html(`<form class="chat-prompt" data-msg-form="{Msg -> Escaped}">{Tray}<textarea id="chat-input" rows="1" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){{event.preventDefault();this.form.requestSubmit()}}" placeholder="{
         Hint -> Escaped
-    }"><div class="chat-prompt-bar">{Toolbar}<button class="chat-send">&#8593;</button></div></form>`)
+    }"></textarea><div class="chat-prompt-bar">{Toolbar}<button class="chat-send" aria-label="Send">&#8593;</button></div></form>`)

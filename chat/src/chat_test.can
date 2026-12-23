@@ -227,6 +227,15 @@ Unit => DenySendsItsMsg {
         -> TestResult
 }
 
+DictateHearsInTheLanguageItIsGiven = TestResult
+
+Unit => DictateHearsInTheLanguageItIsGiven {
+    Dictation("fr-FR")
+        -> Dictate(Label("Dicter"))
+        -> startsWith("<button class=\"chat-tool-button chat-dictate\" type=\"button\" title=\"Dicter\" aria-label=\"Dicter\" data-lang=\"fr-FR\"")
+        -> TestResult
+}
+
 DictateStartsRecording = TestResult
 
 Unit => DictateStartsRecording {
@@ -449,7 +458,7 @@ PromptBoxHoldsATrayAndAToolbar = TestResult
 Unit => PromptBoxHoldsATrayAndAToolbar {
     Hint("Ask anything")
         -> PromptBox(Msg("Send:") * Toolbar("") * Tray(""))
-        -> eq("<form class=\"chat-prompt\" data-msg-form=\"Send:\"><div class=\"chat-tray\"></div><input id=\"chat-input\" autocomplete=\"off\" placeholder=\"Ask anything\"><div class=\"chat-prompt-bar\"><div class=\"chat-toolbar\"></div><button class=\"chat-send\">&#8593;</button></div></form>")
+        -> eq("<form class=\"chat-prompt\" data-msg-form=\"Send:\"><div class=\"chat-tray\"></div><textarea id=\"chat-input\" rows=\"1\" autocomplete=\"off\" onkeydown=\"if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();this.form.requestSubmit()}\" placeholder=\"Ask anything\"></textarea><div class=\"chat-prompt-bar\"><div class=\"chat-toolbar\"></div><button class=\"chat-send\" aria-label=\"Send\">&#8593;</button></div></form>")
         -> TestResult
 }
 
