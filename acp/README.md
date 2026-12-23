@@ -125,7 +125,12 @@ Shown = String
 
 Text => Asked {
     Id("3")
-        -> Prompt(List(Text -> Block) -> Content * None() -> IdempotencyKey * Meta("") * SessionId("s1"))
+        -> Prompt(
+            List(Text -> Block) -> Content
+            * None() -> IdempotencyKey
+            * Meta("")
+            * SessionId("s1")
+        )
         -> Rpc
         -> Line
 }
