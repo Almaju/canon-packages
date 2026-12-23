@@ -34,10 +34,11 @@ Every component, live: [the demo](https://almaju.github.io/canon-packages/kit/de
 | `Theme` | nothing | the `<style>` every element needs, once per page: colours as `--kit-*` custom properties on `:root`, light and dark |
 | `Skin` | a name | a ready-made set of colours to put after `Theme()`: `zinc` (black and white), `ocean`, `forest`, `violet`, `rose`, `amber`; any other name leaves the theme as it is (clay) |
 | `Layout` | content | the root of an app: a `Sidebar`, a `Main` and an `Aside`, side by side (stacked on a phone) |
-| `Sidebar`, `Brand`, `NavGroup`, `NavItem`, `NavCurrent` | content; content; `Caption`; `Msg` and a label; a label | the navigation column, with its name, headings and entries (an `Icon` first in a label sits muted before it); on a phone a drawer behind a menu button at the top left |
+| `Sidebar`, `Brand`, `NavGroup`, `NavItem`, `NavCurrent` | content; content; `Caption`; `Msg` and a label; a label, with a `Msg` to stay clickable | the navigation column, with its name, headings and entries (an `Icon` first in a label sits muted before it; a `<span>` in a label is cut to fit, a `<small>` in it is a second line); on a phone a drawer behind a menu button at the top left |
 | `NavFold` | `Caption` and content | a navigation heading that hides its entries until clicked |
 | `Main`, `AppBar`, `Canvas`, `Footer` | content | the page beside the sidebar: a bar at the top, a column that scrolls, a line at the bottom (at the end of a `Tile`, its bar of buttons) |
 | `Aside`, `Beside` | content | a pane right of the canvas, under it on a phone: beside `Main` in the `Layout`, or beside the `Canvas` inside a `Beside` to keep the `AppBar` across both |
+| `Drawer` | content | an `Aside` of the `Layout` that a window narrower than 64rem hides behind a button at the top right; `NavGroup` and `NavItem` fit in it |
 | `BottomBar`, `BottomItem`, `BottomCurrent` | content; `Msg` and a label; a label | the navigation at the bottom of a phone, hidden on a wider screen |
 | `Stack`, `Row`, `Grid`, `Spacer` | content; content; content; nothing | content piled, lined up, or in as many columns as fit (an image or video in a grid fills its column); a gap that pushes the rest of a row or bar to the end |
 | `Primary`, `Secondary`, `Ghost`, `Danger` | `Msg` and a label, or a label alone | a button, in four weights; with no `Msg` it is disabled (put a `Spinner` in its label while a request runs) |

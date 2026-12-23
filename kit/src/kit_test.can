@@ -447,6 +447,14 @@ Unit => DonutIsARingFilledToAPercent {
         -> TestResult
 }
 
+DrawerIsAnAsideThatSlidesInOnAPhone = TestResult
+
+Unit => DrawerIsAnAsideThatSlidesInOnAPhone {
+    Drawer("x")
+        -> endsWith("<aside class=\"kit-aside kit-aside-drawer\">x</aside>")
+        -> TestResult
+}
+
 EveryControlShowsItsFocus = TestResult
 
 Unit => EveryControlShowsItsFocus {
@@ -817,6 +825,15 @@ MotionStopsWhenTheReaderAsks = TestResult
 Unit => MotionStopsWhenTheReaderAsks {
     Theme()
         -> contains("@media (prefers-reduced-motion:reduce){")
+        -> TestResult
+}
+
+NavCurrentGivenAMessageCanBeClicked = TestResult
+
+Unit => NavCurrentGivenAMessageCanBeClicked {
+    Msg("Home")
+        -> NavCurrent("Home")
+        -> eq("<button class=\"kit-nav-item kit-nav-current\" data-msg=\"Home\" aria-current=\"page\">Home</button>")
         -> TestResult
 }
 
