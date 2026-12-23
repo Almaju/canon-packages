@@ -107,13 +107,17 @@ A `Block` is made from `Text`, or from a `ResourceLink` (`Name * Uri`)
 to show a file by its address: a picture, a video. `Content -> Said`
 reads the text of a message, `Content -> Links` its resources.
 
+A `Message` and a `Prompt` carry a `Meta`, the `_meta` object where ACP
+lets two sides add what it does not define, under a name with a domain
+(`example.com/sent`): `""` when there is none, `Meta -> Field(…)` to read it.
+
 ## The app
 
 The same package on the other side: open the conversation, send a
 prompt, and turn what comes back into something to show.
 
 ```canon,run
-Block * Call * CancelRequest * Capabilities * Chunk * Content * Failed * FromAgent * FromClient * Id * IdempotencyKey * Idle * Incoming * Info * Initialize * Introduction * Line * Message * Name * Notification * Permission * Prompt * ProtocolVersion * Question * Raw * Rejected * ReplayComplete * RequiresAction * Resolved * Rpc * Running * Said * SessionId * Text * Titled * ToolCall * Unknown * Update * Updated * Version <- acp
+Block * Call * CancelRequest * Capabilities * Chunk * Content * Failed * FromAgent * FromClient * Id * IdempotencyKey * Idle * Incoming * Info * Initialize * Introduction * Line * Message * Meta * Name * Notification * Permission * Prompt * ProtocolVersion * Question * Raw * Rejected * ReplayComplete * RequiresAction * Resolved * Rpc * Running * Said * SessionId * Text * Titled * ToolCall * Unknown * Update * Updated * Version <- acp
 
 Asked = Line
 
@@ -121,7 +125,12 @@ Shown = String
 
 Text => Asked {
     Id("3")
-        -> Prompt(List(Text -> Block) -> Content * None() -> IdempotencyKey * SessionId("s1"))
+        -> Prompt(
+            List(Text -> Block) -> Content
+            * None() -> IdempotencyKey
+            * Meta("")
+            * SessionId("s1")
+        )
         -> Rpc
         -> Line
 }

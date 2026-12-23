@@ -74,8 +74,9 @@ FromClient -> Rpc
         * Prompt => Rpc {
             Prompt.Id
                 -> Requesting(
-                    {"sessionId":Prompt.SessionId,"prompt":Prompt.Content,"idempotencyKey":Prompt.IdempotencyKey}
-                        -> Params
+                    Params(`{{"sessionId":{Prompt.SessionId -> Encoded},"prompt":{
+                        Prompt.Content -> Encoded
+                    },"idempotencyKey":{Prompt.IdempotencyKey -> Encoded}{Prompt.Meta -> Attribute}}}`)
                     * Procedure("session/prompt")
                 )
         }

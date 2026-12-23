@@ -37,7 +37,14 @@ Payload -> asMessage(Speaker)
     = Payload
         -> Field("content")?
         -> Content?
-        -> Message(Payload -> Field("messageId")? -> Decoded? -> MessageId * Speaker)
+        -> Message(
+            Payload
+                -> Field("messageId")?
+                -> Decoded?
+                -> MessageId
+            * Payload -> asMeta
+            * Speaker
+        )
         -> Ok
 Payload -> asSeen
     = Payload -> Field("sessionUpdate")? -> Decoded? -> String -> (

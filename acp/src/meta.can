@@ -1,0 +1,6 @@
+Meta = Json
+
+asMeta = Json => Meta
+
+Json -> asMeta
+    = Json -> Field("_meta") -> ( * Err<MalformedJson> => Meta { "" } * Ok<Field> => Meta { Field })
