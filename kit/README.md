@@ -12,7 +12,7 @@ Caption * Primary * Tile <- kit
 Stdout => Run {
     Caption("Plan")
         -> Tile(Msg("Buy") -> Primary("Buy now"))
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```

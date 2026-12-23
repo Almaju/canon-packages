@@ -6,36 +6,36 @@ Digest = Int^8
 
 Digest -> Rounds(Rounds)
     = Digest.1
-        -> Sum(Rounds.1)
-        -> BitAnd(4294967295)
+        -> sum(Rounds.1)
+        -> bitAnd(4294967295)
         -> Digest(
             Digest.2
-                -> Sum(Rounds.2)
-                -> BitAnd(4294967295)
+                -> sum(Rounds.2)
+                -> bitAnd(4294967295)
             * Digest.3
-                -> Sum(Rounds.3)
-                -> BitAnd(4294967295)
+                -> sum(Rounds.3)
+                -> bitAnd(4294967295)
             * Digest.4
-                -> Sum(Rounds.4)
-                -> BitAnd(4294967295)
+                -> sum(Rounds.4)
+                -> bitAnd(4294967295)
             * Digest.5
-                -> Sum(Rounds.5)
-                -> BitAnd(4294967295)
+                -> sum(Rounds.5)
+                -> bitAnd(4294967295)
             * Digest.6
-                -> Sum(Rounds.6)
-                -> BitAnd(4294967295)
+                -> sum(Rounds.6)
+                -> bitAnd(4294967295)
             * Digest.7
-                -> Sum(Rounds.7)
-                -> BitAnd(4294967295)
+                -> sum(Rounds.7)
+                -> bitAnd(4294967295)
             * Digest.8
-                -> Sum(Rounds.8)
-                -> BitAnd(4294967295)
+                -> sum(Rounds.8)
+                -> bitAnd(4294967295)
         )
 Octets -> Digest
     = Octets
         -> Padded
         -> Blocks
-        -> Folded(
+        -> folded(
             1779033703
                 -> Digest(
                     3144134277
@@ -50,7 +50,7 @@ Octets -> Digest
                 Digest
                     -> Rounds(
                         Constants()
-                            -> Folded(
+                            -> folded(
                                 Chunk -> Rounds(Digest)
                                 * (Constant * Rounds) => Rounds { Rounds -> Constant(Constant) }
                             )

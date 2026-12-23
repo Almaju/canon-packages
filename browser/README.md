@@ -14,11 +14,11 @@ Stdout => Run {
     Key("theme")
         -> Saved
         -> Load(Msg("theme"))
-        -> Print(Stdout)
+        -> print(Stdout)
     Key("theme")
         -> Save(Value("dark"))
         -> Load
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```

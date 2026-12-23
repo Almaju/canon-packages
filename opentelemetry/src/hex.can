@@ -6,12 +6,12 @@ Int * Random => Hex
 
 GetRandomBytes -> Hex
     = GetRandomBytes
-        -> Folded(
+        -> folded(
             Hex("")
             * (Hex * Int) => Hex {
                 Hex
-                    -> Joined(Int -> Quotient(16) -> HexDigit)
-                    -> Joined(Int -> Remainder(16) -> HexDigit)
+                    -> joined(Int -> quotient(16) -> HexDigit)
+                    -> joined(Int -> remainder(16) -> HexDigit)
                     -> Hex
             }
         )

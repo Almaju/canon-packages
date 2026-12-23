@@ -3,4 +3,4 @@ Head = String
 Separator * String => Head
 
 Separator -> Head(String)
-    = String -> Substring(From(1) * Separator -> SplitAt(String) -> Difference(1) -> To)
+    = String -> substring(From(1) * Separator -> SplitAt(String) -> difference(1) -> To)

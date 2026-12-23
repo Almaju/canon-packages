@@ -6,7 +6,7 @@ Rounds -> Expanded
     = Rounds.23
         -> Word
         -> SmallSigma1
-        -> Sum(Rounds.18)
-        -> Sum(Rounds.10 -> Word -> SmallSigma0)
-        -> Sum(Rounds.9)
-        -> BitAnd(4294967295)
+        -> sum(Rounds.18)
+        -> sum(Rounds.10 -> Word -> SmallSigma0)
+        -> sum(Rounds.9)
+        -> bitAnd(4294967295)

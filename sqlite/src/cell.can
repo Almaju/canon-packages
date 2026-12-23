@@ -6,7 +6,7 @@ Cell = String
 Column * RowResult => Cell
 
 Column -> Cell(RowResult)
-    = RowResult -> At(Column) -> (
+    = RowResult -> at(Column) -> (
         * None => Cell { "" }
         * Some<Value> => Cell {
             Value -> (

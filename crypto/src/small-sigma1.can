@@ -5,5 +5,5 @@ Word => SmallSigma1
 Word -> SmallSigma1
     = Word
         -> Rotated(Shift(17))
-        -> BitXor(Word -> Rotated(Shift(19)))
-        -> BitXor(Word -> ShiftedRight(10))
+        -> bitXor(Word -> Rotated(Shift(19)))
+        -> bitXor(Word -> shiftedRight(10))

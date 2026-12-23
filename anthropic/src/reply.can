@@ -12,15 +12,15 @@ Claude -> Reply(Client * Environment * Prompt)
         -> Message(Claude * Client * Prompt)?
         -> Reply
 Message -> Reply
-    = Message.StopReason -> Eq("refusal") -> (
+    = Message.StopReason -> eq("refusal") -> (
         * False => Result<Reply, String> {
             Message.Content
-                -> Folded(
+                -> folded(
                     Reply("")
                     * (Block * Reply) => Reply {
                         Block.Text -> (
                             * None { Reply }
-                            * Some<String> { Reply -> Joined(String) }
+                            * Some<String> { Reply -> joined(String) }
                         )
                     }
                 )

@@ -6,7 +6,7 @@ Unit => IssueReadsItsStateAsAUnion {
         * Err<MalformedJson> { MalformedJson -> Err }
         * Ok<Issue> {
             Issue.State -> (
-                * Closed { Issue.Title -> Eq("Bug") -> TestResult }
+                * Closed { Issue.Title -> eq("Bug") -> TestResult }
                 * Open { Err("an issue marked closed read as open") }
             )
         }

@@ -52,13 +52,13 @@ Model => Scene
 
 Basket -> Caught(Column)
     = Column
-        -> Product(1000)
-        -> Sum(25000)
-        -> Ge(Basket -> Sum(20000))
-        -> And(Column -> Product(1000) -> Le(Basket -> Sum(45000)))
+        -> product(1000)
+        -> sum(25000)
+        -> ge(Basket -> sum(20000))
+        -> and(Column -> product(1000) -> le(Basket -> sum(45000)))
         -> Caught
 Basket -> Landed(Column * Fall * Lives * Score)
-    = Fall -> Lt(160000) -> (
+    = Fall -> lt(160000) -> (
         * False => Landed {
             Basket -> Caught(Column) -> (
                 * False {
@@ -66,7 +66,7 @@ Basket -> Landed(Column * Fall * Lives * Score)
                         -> Model(
                             Fall(0) -> Drop(Lives -> Next(Score))
                             * Lives
-                                -> Difference(1)
+                                -> difference(1)
                                 -> Lives
                             * Score
                         )
@@ -77,7 +77,7 @@ Basket -> Landed(Column * Fall * Lives * Score)
                             Fall(0) -> Drop(Lives -> Next(Score))
                             * Lives
                             * Score
-                                -> Sum(1)
+                                -> sum(1)
                                 -> Score
                         )
                 }
@@ -89,24 +89,24 @@ Frame -> Moved(Basket)
     = Frame
         -> Pressed("ArrowRight")
         -> Pull
-        -> Difference(Frame -> Pressed("ArrowLeft") -> Pull)
-        -> Product(Frame.Elapsed)
-        -> Sum(Basket)
-        -> Maximum(0)
-        -> Minimum(280000)
+        -> difference(Frame -> Pressed("ArrowLeft") -> Pull)
+        -> product(Frame.Elapsed)
+        -> sum(Basket)
+        -> maximum(0)
+        -> minimum(280000)
         -> Moved
 Init() = Basket(140000) -> Model(Column(160) -> Drop(Fall(0)) * Lives(3) * Score(0))
 Lives -> Next(Score)
-    = Score -> Product(97) -> Sum(Lives -> Product(53)) -> Remainder(300) -> Sum(10) -> Next
+    = Score -> product(97) -> sum(Lives -> product(53)) -> remainder(300) -> sum(10) -> Next
 Lives -> Over
-    = Lives -> Gt(0) -> (
+    = Lives -> gt(0) -> (
         * False => Over {
             <g><rect width="320" height="180" fill="#10131acc"/><text x="160" y="94" fill="#e8e6df" font-size="14" font-family="system-ui" text-anchor="middle">Game over · space to play again</text></g>
         }
         * True => Over { <g></g> }
     )
 Model -> Frame(Frame)
-    = Model.Lives -> Gt(0) -> (
+    = Model.Lives -> gt(0) -> (
         * False => Model {
             Frame -> Pressed("Space") -> (
                 * False { Model }
@@ -115,7 +115,7 @@ Model -> Frame(Frame)
         }
         * True => Model {
             Model.Drop.Fall
-                -> Sum(Frame.Elapsed -> Product(Model.Score -> Product(6) -> Sum(70)))
+                -> sum(Frame.Elapsed -> product(Model.Score -> product(6) -> sum(70)))
                 -> Fall
                 -> Landed(
                     Model.Drop.Column -> Column
@@ -131,8 +131,8 @@ Model -> Html
     }</main>
 Model -> Scene
     = <g><rect width="320" height="180" fill="#10131a"/><circle cx="{Model.Drop.Column}" cy="{
-        Model.Drop.Fall -> Quotient(1000)
-    }" r="5" fill="#5aa9e6"/><rect x="{Model.Basket -> Quotient(1000)}" y="162" width="40" height="8" rx="3" fill="#e8a33d"/><text x="8" y="16" fill="#e8e6df" font-size="12" font-family="system-ui">{
+        Model.Drop.Fall -> quotient(1000)
+    }" r="5" fill="#5aa9e6"/><rect x="{Model.Basket -> quotient(1000)}" y="162" width="40" height="8" rx="3" fill="#e8a33d"/><text x="8" y="16" fill="#e8e6df" font-size="12" font-family="system-ui">{
         `{Model.Score} · {Model.Lives} ♥`
     }</text>{Model.Lives -> Over}</g>
 Pressed -> Pull = Pressed -> ( * False => Pull { 0 } * True => Pull { 240 })

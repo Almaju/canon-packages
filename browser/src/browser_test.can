@@ -8,7 +8,7 @@ Unit => SaveWritesValue {
     Key("theme")
         -> Save(Value("dark & light"))
         -> Load
-        -> Eq("<div data-save=\"theme\" data-value=\"dark &amp; light\"></div>")
+        -> eq("<div data-save=\"theme\" data-value=\"dark &amp; light\"></div>")
         -> TestResult
 }
 
@@ -16,6 +16,6 @@ Unit => SavedReadsKey {
     Key("theme")
         -> Saved
         -> Load(Msg("theme"))
-        -> Eq("<div data-fetch-msg=\"theme\" data-saved=\"theme\"></div>")
+        -> eq("<div data-fetch-msg=\"theme\" data-saved=\"theme\"></div>")
         -> TestResult
 }

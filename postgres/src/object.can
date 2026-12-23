@@ -7,7 +7,7 @@ Cursor => Object
 Columns -> Object(Payload)
     = `{{{
         Columns
-            -> Folded(
+            -> folded(
                 Payload -> Cursor
                 * (Column * Cursor) => Cursor { Cursor -> Member(Column * Payload) }
             )

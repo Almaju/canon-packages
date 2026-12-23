@@ -36,7 +36,7 @@ Envelope -> Reply(Server)
     = Envelope.Json -> Procedure -> (
         * "" => Reply {
             0
-                -> Difference(32600)
+                -> difference(32600)
                 -> FaultCode
                 -> Fault(Reason("Invalid Request"))
                 -> Rejected(Envelope.Id)
@@ -52,7 +52,7 @@ Envelope -> Reply(Server)
             Server.Tools -> Declared(Envelope.Json -> Wanted) -> (
                 * False {
                     0
-                        -> Difference(32602)
+                        -> difference(32602)
                         -> FaultCode
                         -> Fault(Reason(`Unknown tool: {Envelope.Json -> Wanted}`))
                         -> Rejected(Envelope.Id)
@@ -72,7 +72,7 @@ Envelope -> Reply(Server)
         }
         * Procedure => Reply {
             0
-                -> Difference(32601)
+                -> difference(32601)
                 -> FaultCode
                 -> Fault(Reason(`Method not found: {Procedure}`))
                 -> Rejected(Envelope.Id)
@@ -125,7 +125,7 @@ Rpc -> Reply(Server)
     = Rpc -> Json -> (
         * Err<MalformedJson> => Reply {
             0
-                -> Difference(32700)
+                -> difference(32700)
                 -> FaultCode
                 -> Fault(Reason("Parse error"))
                 -> Rejected(Raw("null") -> Id)
@@ -139,7 +139,7 @@ Rpc -> Reply(Server)
         }
     )
 Tools -> Declared(Wanted)
-    = Tools -> Filter((Tool) => Bool { Tool.Name -> Eq(Wanted) }) -> Length -> Gt(0) -> (
+    = Tools -> filter((Tool) => Bool { Tool.Name -> eq(Wanted) }) -> length -> gt(0) -> (
         * False => Declared { False() }
         * True => Declared { True() }
     )

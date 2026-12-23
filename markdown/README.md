@@ -20,7 +20,7 @@ Markdown <- markdown
 Stdout => Run {
     Markdown("# Canon Docs\nRendered by Canon itself.\n\n## Why\nThe docs compile through the same pipeline as programs.")
         -> Html
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```
@@ -44,7 +44,7 @@ Stdout => Run {
         -> String
         -> Markdown
         -> Html
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```
@@ -121,7 +121,7 @@ Stdout => Run {
     Markdown("A step.\n\n```canon\nUnit => Run {\n}\n```\n")
         -> Excerpt(Language("canon"))
         -> Shown
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 

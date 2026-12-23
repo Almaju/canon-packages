@@ -7,14 +7,14 @@ EndX * EndY * Nodes * Source => Trailed
 Nodes * Pending => Trailing
 
 EndX -> Trailed(EndY * Nodes * Source)
-    = Nodes -> Filter((Node) => Bool { Node.Id -> Eq(Source) }) -> First -> (
+    = Nodes -> filter((Node) => Bool { Node.Id -> eq(Source) }) -> first -> (
         * None => Trailed { Html("") }
         * Some<Node> => Trailed {
             Html(`<path class="flow-loose" d="{
                 Node.Spot.X
-                    -> Sum(160)
+                    -> sum(160)
                     -> StartX
-                    -> Curve(Node.Spot.Y -> Sum(22) -> StartY * EndX * EndY)
+                    -> Curve(Node.Spot.Y -> sum(22) -> StartY * EndX * EndY)
             }"/>`)
         }
     )

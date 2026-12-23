@@ -11,16 +11,16 @@ Label * Token * Tokens <- javascript
 
 Stdout => Run {
     Tokens("const a = b / 2; // half\nconst r = /\\/\\//g;")
-        -> Folded(
+        -> folded(
             0
             * (Int * Token) => Int {
-                Token.Kind -> Label -> Eq("comment") -> (
+                Token.Kind -> Label -> eq("comment") -> (
                     * False { Int }
-                    * True { Int -> Sum(1) }
+                    * True { Int -> sum(1) }
                 )
             }
         )
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```

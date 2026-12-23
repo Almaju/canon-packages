@@ -18,7 +18,7 @@ Step = Int
 Model => Html {
     Height(180)
         -> Stage(
-            <rect x="{Model -> Quotient(10)}" y="80" width="20" height="20" fill="tomato"/>
+            <rect x="{Model -> quotient(10)}" y="80" width="20" height="20" fill="tomato"/>
             * Width(320)
         )
 }
@@ -31,8 +31,8 @@ Model * Frame => Model {
     Frame
         -> Pressed("ArrowRight")
         -> Step
-        -> Product(Frame.Elapsed)
-        -> Sum(Model)
+        -> product(Frame.Elapsed)
+        -> sum(Model)
         -> Model
 }
 

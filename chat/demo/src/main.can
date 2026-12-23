@@ -79,7 +79,7 @@ Model => View
 
 Init() = Earlier("") -> Model(Latest("") * Page("live") * Picked("smart") * Shown(0) * Variant(1))
 Label -> Entry(Page * Target)
-    = Page -> StartsWith(Target) -> (
+    = Page -> startsWith(Target) -> (
         * False => Entry { Msg(`Open:{Target}`) -> ThreadItem(Label) }
         * True => Entry { Label -> CurrentThread }
     )
@@ -89,7 +89,7 @@ Model -> Arriving
         * Int => Arriving {
             Model.Variant
                 -> Answer
-                -> Substring(From(1) * Int -> To)
+                -> substring(From(1) * Int -> To)
                 -> Markdown
                 -> Html
                 -> Streaming
@@ -102,7 +102,7 @@ Model -> Html
         Model.Page -> Sidebar
     }{Model -> View}`)
 Model -> Msg(Msg)
-    = Msg -> Substring(From(1) * To(4)) -> Prefix -> (
+    = Msg -> substring(From(1) * To(4)) -> Prefix -> (
         * "Agai" => Model {
             Model.Variant -> (
                 * 1 {
@@ -120,7 +120,7 @@ Model -> Msg(Msg)
             )
         }
         * "Bran" => Model {
-            Msg -> Substring(From(8) * Msg -> Length -> To) -> Int -> (
+            Msg -> substring(From(8) * Msg -> length -> To) -> Int -> (
                 * Err<MalformedInt> { Model }
                 * Ok<Int> {
                     Int
@@ -143,7 +143,7 @@ Model -> Msg(Msg)
                     * Model.Shown
                     * Model.Variant
                     * Msg
-                        -> Substring(From(7) * Msg -> Length -> To)
+                        -> substring(From(7) * Msg -> length -> To)
                         -> Picked
                 )
         }
@@ -155,7 +155,7 @@ Model -> Msg(Msg)
                     * Model.Shown
                     * Model.Variant
                     * Msg
-                        -> Substring(From(6) * Msg -> Length -> To)
+                        -> substring(From(6) * Msg -> length -> To)
                         -> Page
                 )
         }
@@ -163,7 +163,7 @@ Model -> Msg(Msg)
             Earlier("") -> Model(Latest("") * Model.Picked * Page("live") * Shown(0) * Variant(1))
         }
         * "Send" => Model {
-            Msg -> Substring(From(6) * Msg -> Length -> To) -> (
+            Msg -> substring(From(6) * Msg -> length -> To) -> (
                 * "" { Model }
                 * String {
                     Model
@@ -190,7 +190,7 @@ Model -> Msg(Msg)
                     * Model.Page
                     * Model.Picked
                     * Model.Shown
-                        -> Sum(9)
+                        -> sum(9)
                         -> Shown
                     * Model.Variant
                 )
@@ -556,7 +556,7 @@ Model -> View
                             }`
                         )
                 }{
-                    Code("Stdout => Run {\n    \"hello\" -> Print(Stdout)\n    Ok()\n}")
+                    Code("Stdout => Run {\n    \"hello\" -> print(Stdout)\n    Ok()\n}")
                         -> CodeBlock(Language("canon"))
                 }{
                     Gallery(`{Alt("Dawn") -> Picture(Link("dawn.svg"))}{
@@ -627,7 +627,7 @@ Model -> View
                     }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
                 }
                 * String {
-                    Model.Shown -> Ge(Model.Variant -> Answer -> Length) -> (
+                    Model.Shown -> ge(Model.Variant -> Answer -> length) -> (
                         * False {
                             Thread(`{
                                 Messages(`{Model.Earlier}{Model.Latest -> Escaped -> UserMessage}{
@@ -643,8 +643,8 @@ Model -> View
                                             -> Branch
                                             -> BranchPicker(
                                                 Branches(3)
-                                                * Next(`Branch:{Model.Variant -> Sum(1)}`)
-                                                * Previous(`Branch:{Model.Variant -> Difference(1)}`)
+                                                * Next(`Branch:{Model.Variant -> sum(1)}`)
+                                                * Previous(`Branch:{Model.Variant -> difference(1)}`)
                                             )
                                     }{Msg("Again") -> Action("Again")}`)
                                 }`)

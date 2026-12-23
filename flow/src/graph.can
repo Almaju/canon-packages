@@ -12,7 +12,7 @@ Graph -> Add(Add)
     = Graph.Edges
         -> Graph(
             Graph.Nodes
-                -> Append(Add.Label -> Node(Add.Id * Add.Spot))
+                -> append(Add.Label -> Node(Add.Id * Add.Spot))
                 -> Nodes
             * Graph.Pan
             * Graph.Pending
@@ -20,7 +20,7 @@ Graph -> Add(Add)
         )
 Graph -> Connect(Connect)
     = Graph.Edges
-        -> Append(Connect.Source -> Edge(Connect.Target))
+        -> append(Connect.Source -> Edge(Connect.Target))
         -> Edges
         -> Graph(Graph.Nodes * Graph.Pan * Graph.Pending * Graph.Zoom)
 Graph -> Edit(Edit)
@@ -31,20 +31,20 @@ Graph -> Edit(Edit)
                     Separator(":")
                         -> Tail(Edit)
                         -> Label
-                    * Id(`node-{Graph.Nodes -> Length -> Sum(1)}`)
+                    * Id(`node-{Graph.Nodes -> length -> sum(1)}`)
                     * 40
-                        -> Difference(Graph.Pan.X)
+                        -> difference(Graph.Pan.X)
                         -> X
-                        -> Spot(40 -> Difference(Graph.Pan.Y) -> Y)
+                        -> Spot(40 -> difference(Graph.Pan.Y) -> Y)
                 )
         }
         * "Cut" => Graph {
             Graph.Edges
-                -> Filter(
+                -> filter(
                     (Edge) => Bool {
                         `{Edge.Source} {Edge.Target}`
-                            -> Eq(Separator(":") -> Tail(Edit))
-                            -> Not
+                            -> eq(Separator(":") -> Tail(Edit))
+                            -> not
                     }
                 )
                 -> Edges
@@ -58,7 +58,7 @@ Graph -> Edit(Edit)
                 * None { Graph }
                 * Some<Lead> {
                     Graph.Edges
-                        -> Append(Lead.Source -> Edge(Separator(":") -> Tail(Edit) -> Target))
+                        -> append(Lead.Source -> Edge(Separator(":") -> Tail(Edit) -> Target))
                         -> Edges
                         -> Graph(Graph.Nodes * Graph.Pan * Graph.Zoom * None() -> Pending)
                 }
@@ -89,7 +89,7 @@ Graph -> Edit(Edit)
         }
         * "Wiring" => Graph { Separator(":") -> Tail(Edit) -> Wiring -> Strung(Graph) }
         * "Zoom" => Graph {
-            Separator(":") -> Tail(Edit) -> Eq("in") -> (
+            Separator(":") -> Tail(Edit) -> eq("in") -> (
                 * False {
                     Graph.Edges
                         -> Graph(
@@ -97,8 +97,8 @@ Graph -> Edit(Edit)
                             * Graph.Pan
                             * Graph.Pending
                             * Graph.Zoom
-                                -> Difference(10)
-                                -> Maximum(30)
+                                -> difference(10)
+                                -> maximum(30)
                                 -> Zoom
                         )
                 }
@@ -109,8 +109,8 @@ Graph -> Edit(Edit)
                             * Graph.Pan
                             * Graph.Pending
                             * Graph.Zoom
-                                -> Sum(10)
-                                -> Minimum(200)
+                                -> sum(10)
+                                -> minimum(200)
                                 -> Zoom
                         )
                 }

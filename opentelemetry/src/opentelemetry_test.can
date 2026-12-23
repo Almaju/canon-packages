@@ -24,7 +24,7 @@ Unit => AFailedSpanCarriesAnErrorStatus {
     Checkout()
         -> Failed("card declined")
         -> Payload(End(0) * Service("shop"))
-        -> Contains("\"status\":{\"code\":2,\"message\":\"card declined\"}")
+        -> contains("\"status\":{\"code\":2,\"message\":\"card declined\"}")
         -> TestResult
 }
 
@@ -32,7 +32,7 @@ Unit => AnAttributeIsAStringKeyValue {
     Checkout()
         -> Attribute("cart.items" * "3")
         -> Payload(End(0) * Service("shop"))
-        -> Contains("\"attributes\":[{\"key\":\"cart.items\",\"value\":{\"stringValue\":\"3\"}}]")
+        -> contains("\"attributes\":[{\"key\":\"cart.items\",\"value\":{\"stringValue\":\"3\"}}]")
         -> TestResult
 }
 
@@ -59,8 +59,8 @@ Span => ChildAndParent {
 
 Span^2 => ChildOfItsParent {
     Span.1.Parent
-        -> Eq(Span.2.SpanId)
-        -> And(Span.1.TraceId -> Eq(Span.2.TraceId))
+        -> eq(Span.2.SpanId)
+        -> and(Span.1.TraceId -> eq(Span.2.TraceId))
         -> ChildOfItsParent
 }
 
@@ -68,13 +68,13 @@ Unit => HexWritesTwoDigitsPerByte {
     List(0 * 255 * 16)
         -> GetRandomBytes
         -> Hex
-        -> Eq("00ff10")
+        -> eq("00ff10")
         -> TestResult
 }
 
 Unit => PayloadNamesTheService {
     Checkout()
         -> Payload(End(0) * Service("shop"))
-        -> Contains("{\"key\":\"service.name\",\"value\":{\"stringValue\":\"shop\"}}")
+        -> contains("{\"key\":\"service.name\",\"value\":{\"stringValue\":\"shop\"}}")
         -> TestResult
 }

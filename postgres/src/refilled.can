@@ -11,7 +11,7 @@ Postgres -> Refilled
         }
         * Ok<Received> => Result<Refilled, PostgresError> {
             Postgres.Pending
-                -> Joined(Received)
+                -> joined(Received)
                 -> Pending
                 -> Postgres(Postgres.Socket)
                 -> Reply

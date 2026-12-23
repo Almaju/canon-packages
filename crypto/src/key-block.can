@@ -4,14 +4,14 @@ HmacKey * Pad => KeyBlock
 
 HmacKey -> KeyBlock(Pad)
     = HmacKey
-        -> Folded(
+        -> folded(
             List() -> Octets
-            * (Int * Octets) => Octets { Octets -> Append(Int -> BitXor(Pad)) }
+            * (Int * Octets) => Octets { Octets -> append(Int -> bitXor(Pad)) }
         )
-        -> Joined(
+        -> joined(
             64
-                -> Difference(HmacKey -> Length)
+                -> difference(HmacKey -> length)
                 -> Zeros
                 -> Octets
-                -> Folded(List() -> Octets * (Int * Octets) => Octets { Octets -> Append(Pad) })
+                -> folded(List() -> Octets * (Int * Octets) => Octets { Octets -> append(Pad) })
         )

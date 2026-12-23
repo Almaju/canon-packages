@@ -15,7 +15,7 @@ Random * Stdout => Run {
         -> Rows(Sql("select id, title from notes where id > $1") -> Query(List("10") -> Parameters))?
         -> Notes?
         -> Encoded
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 

@@ -4,6 +4,6 @@ Chunk * Index => Word
 
 Chunk -> Word(Index)
     = Chunk
-        -> Skip(Index -> Difference(1) -> Product(4))
-        -> Take(4)
-        -> Folded(Word(0) * (Int * Word) => Word { Word -> ShiftedLeft(8) -> BitOr(Int) })
+        -> skip(Index -> difference(1) -> product(4))
+        -> take(4)
+        -> folded(Word(0) * (Int * Word) => Word { Word -> shiftedLeft(8) -> bitOr(Int) })

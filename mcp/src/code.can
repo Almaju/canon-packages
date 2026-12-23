@@ -3,4 +3,4 @@ Code = String
 Challenge * Secret * Unix => Code
 
 Challenge -> Code(Secret * Unix)
-    = Payload(`code.{Unix -> Sum(600)}.{Challenge}`) -> Sealed(Secret) -> String -> Code
+    = Payload(`code.{Unix -> sum(600)}.{Challenge}`) -> Sealed(Secret) -> String -> Code

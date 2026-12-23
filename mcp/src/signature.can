@@ -15,7 +15,7 @@ Payload -> Signature(Secret)
         -> String
         -> Signature
 Secret -> HmacKey
-    = Secret -> Length -> Gt(64) -> (
+    = Secret -> length -> gt(64) -> (
         * False => HmacKey { Secret -> Text -> Octets }
         * True => HmacKey { Secret -> Text -> Octets -> Digest -> Sha256 -> Octets }
     )

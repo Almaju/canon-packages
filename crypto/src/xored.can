@@ -6,36 +6,36 @@ Accumulated -> Xored(Hmac)
     = Accumulated
         -> Chunk
         -> Word(Index(1))
-        -> BitXor(Hmac -> Chunk -> Word(Index(1)))
+        -> bitXor(Hmac -> Chunk -> Word(Index(1)))
         -> Digest(
             Accumulated
                 -> Chunk
                 -> Word(Index(2))
-                -> BitXor(Hmac -> Chunk -> Word(Index(2)))
+                -> bitXor(Hmac -> Chunk -> Word(Index(2)))
             * Accumulated
                 -> Chunk
                 -> Word(Index(3))
-                -> BitXor(Hmac -> Chunk -> Word(Index(3)))
+                -> bitXor(Hmac -> Chunk -> Word(Index(3)))
             * Accumulated
                 -> Chunk
                 -> Word(Index(4))
-                -> BitXor(Hmac -> Chunk -> Word(Index(4)))
+                -> bitXor(Hmac -> Chunk -> Word(Index(4)))
             * Accumulated
                 -> Chunk
                 -> Word(Index(5))
-                -> BitXor(Hmac -> Chunk -> Word(Index(5)))
+                -> bitXor(Hmac -> Chunk -> Word(Index(5)))
             * Accumulated
                 -> Chunk
                 -> Word(Index(6))
-                -> BitXor(Hmac -> Chunk -> Word(Index(6)))
+                -> bitXor(Hmac -> Chunk -> Word(Index(6)))
             * Accumulated
                 -> Chunk
                 -> Word(Index(7))
-                -> BitXor(Hmac -> Chunk -> Word(Index(7)))
+                -> bitXor(Hmac -> Chunk -> Word(Index(7)))
             * Accumulated
                 -> Chunk
                 -> Word(Index(8))
-                -> BitXor(Hmac -> Chunk -> Word(Index(8)))
+                -> bitXor(Hmac -> Chunk -> Word(Index(8)))
         )
         -> Sha256
         -> Xored

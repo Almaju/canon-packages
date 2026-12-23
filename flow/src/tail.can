@@ -4,12 +4,12 @@ Separator * String => Tail
 
 Separator -> Tail(String)
     = String
-        -> Substring(
+        -> substring(
             Separator
                 -> SplitAt(String)
-                -> Sum(Separator -> Length)
+                -> sum(Separator -> length)
                 -> From
             * String
-                -> Length
+                -> length
                 -> To
         )

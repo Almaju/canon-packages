@@ -3,7 +3,7 @@ Base64DecodesPaddedPair = TestResult
 Unit => Base64DecodesPaddedPair {
     Base64("Zm8=") -> Base64Decoded -> (
         * Err<MalformedBase64> { MalformedBase64 -> String -> Err }
-        * Ok<Base64Decoded> { Base64Decoded -> Eq("fo") -> TestResult }
+        * Ok<Base64Decoded> { Base64Decoded -> eq("fo") -> TestResult }
     )
 }
 
@@ -12,7 +12,7 @@ Base64DecodesPaddedSingle = TestResult
 Unit => Base64DecodesPaddedSingle {
     Base64("Zg==") -> Base64Decoded -> (
         * Err<MalformedBase64> { MalformedBase64 -> String -> Err }
-        * Ok<Base64Decoded> { Base64Decoded -> Eq("f") -> TestResult }
+        * Ok<Base64Decoded> { Base64Decoded -> eq("f") -> TestResult }
     )
 }
 
@@ -20,7 +20,7 @@ Base64EncodesEmpty = TestResult
 
 Unit => Base64EncodesEmpty {
     Base64Encoded("")
-        -> Eq("")
+        -> eq("")
         -> TestResult
 }
 
@@ -28,7 +28,7 @@ Base64EncodesFullBlocks = TestResult
 
 Unit => Base64EncodesFullBlocks {
     Base64Encoded("foobar")
-        -> Eq("Zm9vYmFy")
+        -> eq("Zm9vYmFy")
         -> TestResult
 }
 
@@ -36,7 +36,7 @@ Base64EncodesWithDoublePadding = TestResult
 
 Unit => Base64EncodesWithDoublePadding {
     Base64Encoded("foob")
-        -> Eq("Zm9vYg==")
+        -> eq("Zm9vYg==")
         -> TestResult
 }
 
@@ -44,7 +44,7 @@ Base64EncodesWithSinglePadding = TestResult
 
 Unit => Base64EncodesWithSinglePadding {
     Base64Encoded("fooba")
-        -> Eq("Zm9vYmE=")
+        -> eq("Zm9vYmE=")
         -> TestResult
 }
 
@@ -82,7 +82,7 @@ Unit => Base64RoundTripsAllSextets {
         * Err<MalformedBase64> { MalformedBase64 -> String -> Err }
         * Ok<Base64Decoded> {
             Base64Decoded
-                -> Eq("Canon emits WebAssembly components?!")
+                -> eq("Canon emits WebAssembly components?!")
                 -> TestResult
         }
     )

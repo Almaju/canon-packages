@@ -30,13 +30,13 @@ Unit => Greeter {
 Stdout => Run {
     Rpc("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"greet\",\"arguments\":{\"who\":\"Ada\"}}}")
         -> Reply(Greeter().Server) -> (
-        * Answer => Unit { Answer -> Print(Stdout) }
+        * Answer => Unit { Answer -> print(Stdout) }
         * Invocation => Unit {
             Invocation
                 -> Returned(Output(`hello {Invocation.Arguments -> Field("who")? -> Decoded?}`))
-                -> Print(Stdout)
+                -> print(Stdout)
         }
-        * Notified => Unit { "notified" -> Print(Stdout) }
+        * Notified => Unit { "notified" -> print(Stdout) }
     )
     Ok()
 }
@@ -155,7 +155,7 @@ Request => Route {
             String -> SplitAt(Separator("?")) -> (
                 * 0 { `{Request.method()} {String}` }
                 * Int {
-                    `{Request.method()} {String -> Substring(From(1) * Int -> Difference(1) -> To)}`
+                    `{Request.method()} {String -> substring(From(1) * Int -> difference(1) -> To)}`
                 }
             )
         }

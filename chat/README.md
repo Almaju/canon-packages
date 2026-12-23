@@ -15,7 +15,7 @@ Stdout => Run {
     Thread(`{Messages(`{Escaped("Hi <there>") -> UserMessage}{AssistantMessage("<p>Hello!</p>")}`)}{
         Hint("Ask anything") -> Composer(Msg("Send:"))
     }`)
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```

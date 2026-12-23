@@ -5,7 +5,7 @@ Catalog => Listed
 Catalog -> Listed
     = `{{"object":"list","data":[{
         Catalog
-            -> Folded(
+            -> folded(
                 Entries("")
                 * (Entries * Model) => Entries { Entries -> Entry(Model) -> Entries }
             )

@@ -3,7 +3,7 @@ LaunchBodyCarriesTheBrief = TestResult
 Unit => LaunchBodyCarriesTheBrief {
     Brief("Fix the \"export\" button") -> LaunchBody -> Field("text") -> (
         * Err<MalformedJson> { MalformedJson -> Err }
-        * Ok<Field> { Field -> Eq("\"Fix the \\\"export\\\" button\"") -> TestResult }
+        * Ok<Field> { Field -> eq("\"Fix the \\\"export\\\" button\"") -> TestResult }
     )
 }
 
@@ -15,7 +15,7 @@ Unit => SessionReadsTheRoutineAnswer {
         * Err<String> { String -> Err }
         * Ok<Session> {
             Session.ClaudeCodeSessionUrl
-                -> Eq("https://claude.ai/code/session_01")
+                -> eq("https://claude.ai/code/session_01")
                 -> TestResult
         }
     )

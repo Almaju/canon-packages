@@ -5,7 +5,7 @@ HmacKey * HmacMessage => Hmac
 HmacKey -> Hmac(HmacMessage)
     = HmacKey
         -> KeyBlock(Pad(92))
-        -> Joined(HmacKey -> KeyBlock(Pad(54)) -> Joined(HmacMessage) -> Octets -> Digest -> Sha256)
+        -> joined(HmacKey -> KeyBlock(Pad(54)) -> joined(HmacMessage) -> Octets -> Digest -> Sha256)
         -> Octets
         -> Digest
         -> Sha256

@@ -9,20 +9,20 @@ Authorization -> Granted(Redirects * Secret * Unix)
         Authorization
             -> Form
             -> Parameter(Named("response_type"))
-            -> Eq("code")
+            -> eq("code")
             -> Held
             -> Condition(Refusal("response_type must be code"))
         * Authorization
             -> Form
             -> Parameter(Named("code_challenge_method"))
-            -> Eq("S256")
+            -> eq("S256")
             -> Held
             -> Condition(Refusal("code_challenge_method must be S256"))
         * Authorization
             -> Form
             -> Parameter(Named("code_challenge"))
-            -> Length
-            -> Gt(0)
+            -> length
+            -> gt(0)
             -> Held
             -> Condition(Refusal("code_challenge is missing"))
         * Authorization

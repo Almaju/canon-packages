@@ -3,7 +3,7 @@ RoutePath = String
 String => RoutePath
 
 String -> RoutePath
-    = String -> Split(Separator("?")) -> First -> (
+    = String -> Split(Separator("?")) -> first -> (
         * None => RoutePath { "" }
         * Some<String> => RoutePath { String }
     )

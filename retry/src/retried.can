@@ -3,14 +3,14 @@ Retried<T> = T
 <T, E>(Attempt<T, E> * MonotonicClock * Schedule) => Result<Retried<T>, E> {
     Unit -> Attempt -> (
         * Err<E> {
-            Schedule.Attempts -> Gt(1) -> (
+            Schedule.Attempts -> gt(1) -> (
                 * False { E -> Err }
                 * True {
-                    MonotonicClock -> Slept(Schedule.Backoff -> Product(1000000))
+                    MonotonicClock -> Slept(Schedule.Backoff -> product(1000000))
                     Schedule.Attempts
-                        -> Difference(1)
+                        -> difference(1)
                         -> Attempts
-                        -> Schedule(Schedule.Backoff -> Product(2) -> Backoff)
+                        -> Schedule(Schedule.Backoff -> product(2) -> Backoff)
                         -> Retried(Attempt * MonotonicClock)
                 }
             )

@@ -12,7 +12,7 @@ Unit => ClientProofAnswersTheChallenge {
                 -> Octets
                 -> SaltedPassword
         )
-        -> Eq("qvT2SWdEH5Q06albL+hjSYuUhCG7VndFyzIb7CK4n9k=")
+        -> eq("qvT2SWdEH5Q06albL+hjSYuUhCG7VndFyzIb7CK4n9k=")
         -> TestResult
 }
 
@@ -21,7 +21,7 @@ FailureReadsTheMessageField = TestResult
 Unit => FailureReadsTheMessageField {
     Payload(`SERROR{NulByte()}C42601{NulByte()}Mboom{NulByte()}{NulByte()}`)
         -> Failure
-        -> Eq("boom")
+        -> eq("boom")
         -> TestResult
 }
 
@@ -30,7 +30,7 @@ RenderedQuotesText = TestResult
 Unit => RenderedQuotesText {
     Oid(25)
         -> Rendered(Text("a\"b"))
-        -> Eq("\"a\\\"b\"")
+        -> eq("\"a\\\"b\"")
         -> TestResult
 }
 
@@ -39,7 +39,7 @@ RenderedSpellsABoolean = TestResult
 Unit => RenderedSpellsABoolean {
     Oid(16)
         -> Rendered(Text("t"))
-        -> Eq("true")
+        -> eq("true")
         -> TestResult
 }
 
@@ -55,6 +55,6 @@ Unit => ServerSignatureProvesTheServer {
                 -> Octets
                 -> SaltedPassword
         )
-        -> Eq("3HO6Qt1M4MKJrmlKaoOqLAI0/0TV0HZe7J9H3MBtSOg=")
+        -> eq("3HO6Qt1M4MKJrmlKaoOqLAI0/0TV0HZe7J9H3MBtSOg=")
         -> TestResult
 }

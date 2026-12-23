@@ -12,7 +12,7 @@ Id -> Shifted(Nodes * X * Y)
     = Nodes
         -> List(
             (Node) => Node {
-                Node.Id -> Eq(Id) -> (
+                Node.Id -> eq(Id) -> (
                     * False { Node }
                     * True { Node.Label -> Node(Node.Id * X -> Spot(Y)) }
                 )

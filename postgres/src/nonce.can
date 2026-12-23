@@ -8,8 +8,8 @@ Random -> Nonce
     = Random
         -> GetRandomU64
         -> Octets
-        -> Joined(Random -> GetRandomU64 -> Octets)
-        -> Joined(Random -> GetRandomU64 -> Octets)
+        -> joined(Random -> GetRandomU64 -> Octets)
+        -> joined(Random -> GetRandomU64 -> Octets)
         -> Octets
         -> Base64
         -> Nonce

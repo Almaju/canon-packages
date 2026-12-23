@@ -3,7 +3,7 @@ ActionSendsItsMsg = TestResult
 Unit => ActionSendsItsMsg {
     Msg("Retry")
         -> Action("Retry")
-        -> Eq("<button class=\"chat-action\" data-msg=\"Retry\">Retry</button>")
+        -> eq("<button class=\"chat-action\" data-msg=\"Retry\">Retry</button>")
         -> TestResult
 }
 
@@ -13,7 +13,7 @@ Unit => ActionsLineUpUnderAMessage {
     Msg("Copy")
         -> Action("Copy")
         -> Actions
-        -> StartsWith("<div class=\"chat-actions\"><button")
+        -> startsWith("<div class=\"chat-actions\"><button")
         -> TestResult
 }
 
@@ -21,7 +21,7 @@ AnsweredKeepsTheChosenLetter = TestResult
 
 Unit => AnsweredKeepsTheChosenLetter {
     Answered("Ship it")
-        -> Eq("<div class=\"chat-choice chat-answered\"><span>Ship it</span></div>")
+        -> eq("<div class=\"chat-choice chat-answered\"><span>Ship it</span></div>")
         -> TestResult
 }
 
@@ -30,7 +30,7 @@ ApprovalAsksBeforeATool = TestResult
 Unit => ApprovalAsksBeforeATool {
     Title("Run this command?")
         -> Approval(Detail("rm -rf build") * "")
-        -> Eq("<div class=\"chat-approval\"><b>Run this command?</b><pre>rm -rf build</pre><div class=\"chat-approval-row\"></div></div>")
+        -> eq("<div class=\"chat-approval\"><b>Run this command?</b><pre>rm -rf build</pre><div class=\"chat-approval-row\"></div></div>")
         -> TestResult
 }
 
@@ -39,7 +39,7 @@ ApproveSendsItsMsg = TestResult
 Unit => ApproveSendsItsMsg {
     Msg("Yes")
         -> Approve("Allow")
-        -> Eq("<button class=\"chat-approve\" data-msg=\"Yes\">Allow</button>")
+        -> eq("<button class=\"chat-approve\" data-msg=\"Yes\">Allow</button>")
         -> TestResult
 }
 
@@ -47,7 +47,7 @@ ApprovedKeepsTheAnswer = TestResult
 
 Unit => ApprovedKeepsTheAnswer {
     Approved("Allowed")
-        -> Eq("<div class=\"chat-settled chat-approved\">Allowed</div>")
+        -> eq("<div class=\"chat-settled chat-approved\">Allowed</div>")
         -> TestResult
 }
 
@@ -56,7 +56,7 @@ ArtifactOpensItsPanel = TestResult
 Unit => ArtifactOpensItsPanel {
     Title("Landing page")
         -> Artifact(Detail("HTML") * Msg("Open:1"))
-        -> Eq("<button class=\"chat-artifact\" data-msg=\"Open:1\"><b>Landing page</b><small>HTML</small></button>")
+        -> eq("<button class=\"chat-artifact\" data-msg=\"Open:1\"><b>Landing page</b><small>HTML</small></button>")
         -> TestResult
 }
 
@@ -64,7 +64,7 @@ AssistantMessageKeepsRenderedHtml = TestResult
 
 Unit => AssistantMessageKeepsRenderedHtml {
     AssistantMessage("<p>Hello</p>")
-        -> Eq("<div class=\"chat-assistant\"><p>Hello</p></div>")
+        -> eq("<div class=\"chat-assistant\"><p>Hello</p></div>")
         -> TestResult
 }
 
@@ -73,7 +73,7 @@ AttachOpensTheFilePicker = TestResult
 Unit => AttachOpensTheFilePicker {
     Msg("Attach")
         -> Attach
-        -> StartsWith("<button class=\"chat-tool-button\" type=\"button\" data-msg=\"Attach\"><svg")
+        -> startsWith("<button class=\"chat-tool-button\" type=\"button\" data-msg=\"Attach\"><svg")
         -> TestResult
 }
 
@@ -82,7 +82,7 @@ AttachedCanBeRemovedBeforeSending = TestResult
 Unit => AttachedCanBeRemovedBeforeSending {
     Name("notes.pdf")
         -> Attached(Detail("240 kB") * Msg("Remove:1"))
-        -> EndsWith("<button class=\"chat-remove\" type=\"button\" data-msg=\"Remove:1\">&#215;</button></span>")
+        -> endsWith("<button class=\"chat-remove\" type=\"button\" data-msg=\"Remove:1\">&#215;</button></span>")
         -> TestResult
 }
 
@@ -91,7 +91,7 @@ AttachmentNamesTheFileAndItsDetail = TestResult
 Unit => AttachmentNamesTheFileAndItsDetail {
     Name("a<b.pdf")
         -> Attachment(Detail("240 kB"))
-        -> Eq("<span class=\"chat-attachment\"><b>a&lt;b.pdf</b><small>240 kB</small></span>")
+        -> eq("<span class=\"chat-attachment\"><b>a&lt;b.pdf</b><small>240 kB</small></span>")
         -> TestResult
 }
 
@@ -99,7 +99,7 @@ AttachmentsSitAboveTheirMessage = TestResult
 
 Unit => AttachmentsSitAboveTheirMessage {
     Attachments("")
-        -> Eq("<div class=\"chat-attachments\"></div>")
+        -> eq("<div class=\"chat-attachments\"></div>")
         -> TestResult
 }
 
@@ -108,7 +108,7 @@ AuthorNamesWhoWroteAMessage = TestResult
 Unit => AuthorNamesWhoWroteAMessage {
     Name("Reviewer")
         -> Author(Detail("12:04"))
-        -> Eq("<div class=\"chat-author\"><b>Reviewer</b><small>12:04</small></div>")
+        -> eq("<div class=\"chat-author\"><b>Reviewer</b><small>12:04</small></div>")
         -> TestResult
 }
 
@@ -117,7 +117,7 @@ BranchPickerSendsTheNeighbourBranches = TestResult
 Unit => BranchPickerSendsTheNeighbourBranches {
     Branch(2)
         -> BranchPicker(Branches(3) * Next("Branch:3") * Previous("Branch:1"))
-        -> Eq("<span class=\"chat-branches\"><button class=\"chat-action\" data-msg=\"Branch:1\">&#8249;</button>2 / 3<button class=\"chat-action\" data-msg=\"Branch:3\">&#8250;</button></span>")
+        -> eq("<span class=\"chat-branches\"><button class=\"chat-action\" data-msg=\"Branch:1\">&#8249;</button>2 / 3<button class=\"chat-action\" data-msg=\"Branch:3\">&#8250;</button></span>")
         -> TestResult
 }
 
@@ -126,7 +126,7 @@ BranchPickerStopsAtTheLastBranch = TestResult
 Unit => BranchPickerStopsAtTheLastBranch {
     Branch(3)
         -> BranchPicker(Branches(3) * Next("Branch:4") * Previous("Branch:2"))
-        -> EndsWith("3 / 3<button class=\"chat-action\" disabled>&#8250;</button></span>")
+        -> endsWith("3 / 3<button class=\"chat-action\" disabled>&#8250;</button></span>")
         -> TestResult
 }
 
@@ -135,7 +135,7 @@ CheckpointRestoresFromItsLine = TestResult
 Unit => CheckpointRestoresFromItsLine {
     Msg("Restore:3")
         -> Checkpoint("Restore")
-        -> Eq("<div class=\"chat-checkpoint\"><button class=\"chat-action\" data-msg=\"Restore:3\">Restore</button></div>")
+        -> eq("<div class=\"chat-checkpoint\"><button class=\"chat-action\" data-msg=\"Restore:3\">Restore</button></div>")
         -> TestResult
 }
 
@@ -144,7 +144,7 @@ ChoiceGivenANameAnswersInAForm = TestResult
 Unit => ChoiceGivenANameAnswersInAForm {
     Label("blue")
         -> Choice(Name("answer") * "Blue")
-        -> Eq("<button class=\"chat-choice\" name=\"answer\" value=\"blue\"><span>Blue</span></button>")
+        -> eq("<button class=\"chat-choice\" name=\"answer\" value=\"blue\"><span>Blue</span></button>")
         -> TestResult
 }
 
@@ -153,7 +153,7 @@ ChoiceSendsItsMsg = TestResult
 Unit => ChoiceSendsItsMsg {
     Msg("Answer:a")
         -> Choice("Ship it")
-        -> Eq("<button class=\"chat-choice\" data-msg=\"Answer:a\"><span>Ship it</span></button>")
+        -> eq("<button class=\"chat-choice\" data-msg=\"Answer:a\"><span>Ship it</span></button>")
         -> TestResult
 }
 
@@ -162,7 +162,7 @@ CitationLinksItsSourceByNumber = TestResult
 Unit => CitationLinksItsSourceByNumber {
     Index(2)
         -> Citation(Link("https://example.com/?a=1&b=2"))
-        -> Eq("<a class=\"chat-cite\" href=\"https://example.com/?a=1&amp;b=2\" target=\"_blank\" rel=\"noreferrer\">2</a>")
+        -> eq("<a class=\"chat-cite\" href=\"https://example.com/?a=1&amp;b=2\" target=\"_blank\" rel=\"noreferrer\">2</a>")
         -> TestResult
 }
 
@@ -171,7 +171,7 @@ CodeBlockEscapesItsCode = TestResult
 Unit => CodeBlockEscapesItsCode {
     Code("a < b")
         -> CodeBlock(Language("canon"))
-        -> EndsWith("<pre><code>a &lt; b</code></pre></div>")
+        -> endsWith("<pre><code>a &lt; b</code></pre></div>")
         -> TestResult
 }
 
@@ -180,7 +180,7 @@ CodeBlockNamesItsLanguage = TestResult
 Unit => CodeBlockNamesItsLanguage {
     Code("x")
         -> CodeBlock(Language("canon"))
-        -> StartsWith("<div class=\"chat-code\"><div class=\"chat-code-head\"><span>canon</span>")
+        -> startsWith("<div class=\"chat-code\"><div class=\"chat-code-head\"><span>canon</span>")
         -> TestResult
 }
 
@@ -189,7 +189,7 @@ ComposerSendsTheTypedText = TestResult
 Unit => ComposerSendsTheTypedText {
     Hint("Ask \"anything\"")
         -> Composer(Msg("Send:"))
-        -> Eq("<form class=\"chat-composer\" data-msg-form=\"Send:\"><input id=\"chat-input\" autocomplete=\"off\" placeholder=\"Ask &quot;anything&quot;\"><button class=\"chat-send\">&#8593;</button></form>")
+        -> eq("<form class=\"chat-composer\" data-msg-form=\"Send:\"><input id=\"chat-input\" autocomplete=\"off\" placeholder=\"Ask &quot;anything&quot;\"><button class=\"chat-send\">&#8593;</button></form>")
         -> TestResult
 }
 
@@ -198,7 +198,7 @@ CopyCopiesTheMessageAboveIt = TestResult
 Unit => CopyCopiesTheMessageAboveIt {
     Label("Copy")
         -> Copy
-        -> Contains("previousElementSibling.innerText")
+        -> contains("previousElementSibling.innerText")
         -> TestResult
 }
 
@@ -206,7 +206,7 @@ CurrentThreadIsNotAButtonToPress = TestResult
 
 Unit => CurrentThreadIsNotAButtonToPress {
     CurrentThread("Trip to Lisbon")
-        -> Eq("<button class=\"chat-item chat-item-current\" disabled>Trip to Lisbon</button>")
+        -> eq("<button class=\"chat-item chat-item-current\" disabled>Trip to Lisbon</button>")
         -> TestResult
 }
 
@@ -214,7 +214,7 @@ DeniedKeepsTheAnswer = TestResult
 
 Unit => DeniedKeepsTheAnswer {
     Denied("Refused")
-        -> Eq("<div class=\"chat-settled chat-denied\">Refused</div>")
+        -> eq("<div class=\"chat-settled chat-denied\">Refused</div>")
         -> TestResult
 }
 
@@ -223,7 +223,7 @@ DenySendsItsMsg = TestResult
 Unit => DenySendsItsMsg {
     Msg("No")
         -> Deny("Refuse")
-        -> Eq("<button class=\"chat-deny\" data-msg=\"No\">Refuse</button>")
+        -> eq("<button class=\"chat-deny\" data-msg=\"No\">Refuse</button>")
         -> TestResult
 }
 
@@ -232,7 +232,7 @@ DictateStartsRecording = TestResult
 Unit => DictateStartsRecording {
     Msg("Mic")
         -> Dictate
-        -> StartsWith("<button class=\"chat-tool-button\" type=\"button\" data-msg=\"Mic\">")
+        -> startsWith("<button class=\"chat-tool-button\" type=\"button\" data-msg=\"Mic\">")
         -> TestResult
 }
 
@@ -241,7 +241,7 @@ DictatingShowsTheMicIsLive = TestResult
 Unit => DictatingShowsTheMicIsLive {
     Msg("Mic")
         -> Dictating
-        -> StartsWith("<button class=\"chat-tool-button chat-recording\"")
+        -> startsWith("<button class=\"chat-tool-button chat-recording\"")
         -> TestResult
 }
 
@@ -250,7 +250,7 @@ DividerLabelsADay = TestResult
 Unit => DividerLabelsADay {
     Label("Today")
         -> Divider
-        -> Eq("<div class=\"chat-divider\"><span>Today</span></div>")
+        -> eq("<div class=\"chat-divider\"><span>Today</span></div>")
         -> TestResult
 }
 
@@ -259,7 +259,7 @@ EditingSendsTheRewrittenMessage = TestResult
 Unit => EditingSendsTheRewrittenMessage {
     Draft("Say \"hi\"")
         -> Editing(Msg("Save:") * "")
-        -> StartsWith("<form class=\"chat-editing\" data-msg-form=\"Save:\"><input id=\"chat-edit\" autocomplete=\"off\" value=\"Say &quot;hi&quot;\">")
+        -> startsWith("<form class=\"chat-editing\" data-msg-form=\"Save:\"><input id=\"chat-edit\" autocomplete=\"off\" value=\"Say &quot;hi&quot;\">")
         -> TestResult
 }
 
@@ -267,7 +267,7 @@ FailedShowsWhatWentWrong = TestResult
 
 Unit => FailedShowsWhatWentWrong {
     Failed("The model did not answer.")
-        -> Eq("<div class=\"chat-failed\">The model did not answer.</div>")
+        -> eq("<div class=\"chat-failed\">The model did not answer.</div>")
         -> TestResult
 }
 
@@ -276,7 +276,7 @@ FeedbackSendsWhatWasWrong = TestResult
 Unit => FeedbackSendsWhatWasWrong {
     Hint("What went wrong?")
         -> Feedback(Msg("Feedback:"))
-        -> StartsWith("<form class=\"chat-feedback\" data-msg-form=\"Feedback:\"><input id=\"chat-feedback\" autocomplete=\"off\" placeholder=\"What went wrong?\">")
+        -> startsWith("<form class=\"chat-feedback\" data-msg-form=\"Feedback:\"><input id=\"chat-feedback\" autocomplete=\"off\" placeholder=\"What went wrong?\">")
         -> TestResult
 }
 
@@ -285,7 +285,7 @@ FrameShowsAPageInASandbox = TestResult
 Unit => FrameShowsAPageInASandbox {
     Link("/preview.html")
         -> Frame(Title("Preview"))
-        -> Eq("<iframe class=\"chat-frame\" src=\"/preview.html\" title=\"Preview\" sandbox=\"allow-scripts\"></iframe>")
+        -> eq("<iframe class=\"chat-frame\" src=\"/preview.html\" title=\"Preview\" sandbox=\"allow-scripts\"></iframe>")
         -> TestResult
 }
 
@@ -293,7 +293,7 @@ GalleryLaysPicturesInAGrid = TestResult
 
 Unit => GalleryLaysPicturesInAGrid {
     Gallery("")
-        -> Eq("<div class=\"chat-gallery\"></div>")
+        -> eq("<div class=\"chat-gallery\"></div>")
         -> TestResult
 }
 
@@ -301,7 +301,7 @@ HeaderTopsTheThread = TestResult
 
 Unit => HeaderTopsTheThread {
     Header("Trip to Lisbon")
-        -> Eq("<header class=\"chat-header\">Trip to Lisbon</header>")
+        -> eq("<header class=\"chat-header\">Trip to Lisbon</header>")
         -> TestResult
 }
 
@@ -309,7 +309,7 @@ InsetPutsAChatElementInsideAnotherPage = TestResult
 
 Unit => InsetPutsAChatElementInsideAnotherPage {
     Inset("x")
-        -> Eq("<div class=\"chat-shell chat-inset\">x</div>")
+        -> eq("<div class=\"chat-shell chat-inset\">x</div>")
         -> TestResult
 }
 
@@ -318,7 +318,7 @@ LauncherFloatsOverAnyPage = TestResult
 Unit => LauncherFloatsOverAnyPage {
     Label("Chat")
         -> Launcher(Msg("Open"))
-        -> StartsWith("<button class=\"chat-shell chat-launcher\" title=\"Chat\" data-msg=\"Open\"><svg")
+        -> startsWith("<button class=\"chat-shell chat-launcher\" title=\"Chat\" data-msg=\"Open\"><svg")
         -> TestResult
 }
 
@@ -326,7 +326,7 @@ MentionIsAChipInTheText = TestResult
 
 Unit => MentionIsAChipInTheText {
     Mention("@ada")
-        -> Eq("<span class=\"chat-mention\">@ada</span>")
+        -> eq("<span class=\"chat-mention\">@ada</span>")
         -> TestResult
 }
 
@@ -335,7 +335,7 @@ MessagesStayPinnedToTheLatest = TestResult
 Unit => MessagesStayPinnedToTheLatest {
     UserMessage("Hi")
         -> Messages
-        -> Eq("<div class=\"chat-messages\"><div class=\"chat-column\"><div class=\"chat-user\">Hi</div></div></div>")
+        -> eq("<div class=\"chat-messages\"><div class=\"chat-column\"><div class=\"chat-user\">Hi</div></div></div>")
         -> TestResult
 }
 
@@ -344,7 +344,7 @@ ModelChoiceIsAnOption = TestResult
 Unit => ModelChoiceIsAnOption {
     Label("Fast")
         -> ModelChoice(Slug("fast"))
-        -> Eq("<option value=\"fast\">Fast</option>")
+        -> eq("<option value=\"fast\">Fast</option>")
         -> TestResult
 }
 
@@ -353,7 +353,7 @@ ModelChosenIsTheSelectedOption = TestResult
 Unit => ModelChosenIsTheSelectedOption {
     Label("Smart")
         -> ModelChosen(Slug("smart"))
-        -> Eq("<option value=\"smart\" selected>Smart</option>")
+        -> eq("<option value=\"smart\" selected>Smart</option>")
         -> TestResult
 }
 
@@ -362,7 +362,7 @@ ModelPickerSendsThePickedSlug = TestResult
 Unit => ModelPickerSendsThePickedSlug {
     Msg("Model:")
         -> ModelPicker("")
-        -> Eq("<select class=\"chat-model\" data-msg-input=\"Model:\"></select>")
+        -> eq("<select class=\"chat-model\" data-msg-input=\"Model:\"></select>")
         -> TestResult
 }
 
@@ -371,7 +371,7 @@ NewThreadSendsItsMsg = TestResult
 Unit => NewThreadSendsItsMsg {
     Msg("New")
         -> NewThread("New chat")
-        -> Eq("<button class=\"chat-new\" data-msg=\"New\">New chat</button>")
+        -> eq("<button class=\"chat-new\" data-msg=\"New\">New chat</button>")
         -> TestResult
 }
 
@@ -379,7 +379,7 @@ NoteSitsUnderAMessage = TestResult
 
 Unit => NoteSitsUnderAMessage {
     Note("Smart, 3 s")
-        -> Eq("<div class=\"chat-note\">Smart, 3 s</div>")
+        -> eq("<div class=\"chat-note\">Smart, 3 s</div>")
         -> TestResult
 }
 
@@ -388,7 +388,7 @@ PanelClosesWithItsMsg = TestResult
 Unit => PanelClosesWithItsMsg {
     Title("Landing page")
         -> Panel(Msg("Close") * "")
-        -> Eq("<aside class=\"chat-panel\"><div class=\"chat-panel-head\"><b>Landing page</b><button class=\"chat-action\" data-msg=\"Close\">&#215;</button></div><div class=\"chat-panel-body\"></div></aside>")
+        -> eq("<aside class=\"chat-panel\"><div class=\"chat-panel-head\"><b>Landing page</b><button class=\"chat-action\" data-msg=\"Close\">&#215;</button></div><div class=\"chat-panel-body\"></div></aside>")
         -> TestResult
 }
 
@@ -397,7 +397,7 @@ PictureEscapesItsAlt = TestResult
 Unit => PictureEscapesItsAlt {
     Alt("a \"cat\"")
         -> Picture(Link("/cat.png"))
-        -> Eq("<img class=\"chat-picture\" src=\"/cat.png\" alt=\"a &quot;cat&quot;\" loading=\"lazy\">")
+        -> eq("<img class=\"chat-picture\" src=\"/cat.png\" alt=\"a &quot;cat&quot;\" loading=\"lazy\">")
         -> TestResult
 }
 
@@ -405,7 +405,7 @@ PlainKeepsTheLineBreaksOfAReply = TestResult
 
 Unit => PlainKeepsTheLineBreaksOfAReply {
     Plain("one")
-        -> Eq("<div class=\"chat-assistant chat-plain\">one</div>")
+        -> eq("<div class=\"chat-assistant chat-plain\">one</div>")
         -> TestResult
 }
 
@@ -414,7 +414,7 @@ PopupHoldsAThreadOverThePage = TestResult
 Unit => PopupHoldsAThreadOverThePage {
     Title("Help")
         -> Popup(Msg("Close") * "")
-        -> Eq("<div class=\"chat-shell chat-popup\"><div class=\"chat-panel-head\"><b>Help</b><button class=\"chat-action\" data-msg=\"Close\">&#215;</button></div></div>")
+        -> eq("<div class=\"chat-shell chat-popup\"><div class=\"chat-panel-head\"><b>Help</b><button class=\"chat-action\" data-msg=\"Close\">&#215;</button></div></div>")
         -> TestResult
 }
 
@@ -423,7 +423,7 @@ PostboxPostsItsTextToAnAddress = TestResult
 Unit => PostboxPostsItsTextToAnAddress {
     Hint("Reply")
         -> Postbox(Link("/message/3") * Name("t"))
-        -> Eq("<form class=\"chat-composer\" method=\"post\" action=\"/message/3\" enctype=\"text/plain\" data-fetch=\"/message/3\"><textarea id=\"chat-input\" name=\"t\" rows=\"1\" autocomplete=\"off\" placeholder=\"Reply\"></textarea><button class=\"chat-send\">&#8593;</button></form>")
+        -> eq("<form class=\"chat-composer\" method=\"post\" action=\"/message/3\" enctype=\"text/plain\" data-fetch=\"/message/3\"><textarea id=\"chat-input\" name=\"t\" rows=\"1\" autocomplete=\"off\" placeholder=\"Reply\"></textarea><button class=\"chat-send\">&#8593;</button></form>")
         -> TestResult
 }
 
@@ -432,7 +432,7 @@ PostboxWithADictationHasAMicrophone = TestResult
 Unit => PostboxWithADictationHasAMicrophone {
     Dictation("fr-FR")
         -> Postbox(Hint("Reply") * Link("/message/3") * Name("t"))
-        -> Contains("data-lang=\"fr-FR\" onclick=")
+        -> contains("data-lang=\"fr-FR\" onclick=")
         -> TestResult
 }
 
@@ -440,7 +440,7 @@ PressedMarksAnActionAlreadyTaken = TestResult
 
 Unit => PressedMarksAnActionAlreadyTaken {
     Pressed("Liked")
-        -> Eq("<span class=\"chat-action chat-pressed\">Liked</span>")
+        -> eq("<span class=\"chat-action chat-pressed\">Liked</span>")
         -> TestResult
 }
 
@@ -449,7 +449,7 @@ PromptBoxHoldsATrayAndAToolbar = TestResult
 Unit => PromptBoxHoldsATrayAndAToolbar {
     Hint("Ask anything")
         -> PromptBox(Msg("Send:") * Toolbar("") * Tray(""))
-        -> Eq("<form class=\"chat-prompt\" data-msg-form=\"Send:\"><div class=\"chat-tray\"></div><input id=\"chat-input\" autocomplete=\"off\" placeholder=\"Ask anything\"><div class=\"chat-prompt-bar\"><div class=\"chat-toolbar\"></div><button class=\"chat-send\">&#8593;</button></div></form>")
+        -> eq("<form class=\"chat-prompt\" data-msg-form=\"Send:\"><div class=\"chat-tray\"></div><input id=\"chat-input\" autocomplete=\"off\" placeholder=\"Ask anything\"><div class=\"chat-prompt-bar\"><div class=\"chat-toolbar\"></div><button class=\"chat-send\">&#8593;</button></div></form>")
         -> TestResult
 }
 
@@ -458,7 +458,7 @@ QuestionAsksWithLetteredChoices = TestResult
 Unit => QuestionAsksWithLetteredChoices {
     Title("Ship today?")
         -> Question("")
-        -> Eq("<div class=\"chat-question\"><b>Ship today?</b><div class=\"chat-choices\"></div></div>")
+        -> eq("<div class=\"chat-question\"><b>Ship today?</b><div class=\"chat-choices\"></div></div>")
         -> TestResult
 }
 
@@ -466,7 +466,7 @@ QueueHoldsMessagesNotSentYet = TestResult
 
 Unit => QueueHoldsMessagesNotSentYet {
     Queue("")
-        -> Eq("<div class=\"chat-queue\"></div>")
+        -> eq("<div class=\"chat-queue\"></div>")
         -> TestResult
 }
 
@@ -475,7 +475,7 @@ QueuedCanBeRemoved = TestResult
 Unit => QueuedCanBeRemoved {
     Msg("Drop:1")
         -> Queued("And then deploy")
-        -> StartsWith("<div class=\"chat-queued\"><span>And then deploy</span><button class=\"chat-remove\" type=\"button\" data-msg=\"Drop:1\">")
+        -> startsWith("<div class=\"chat-queued\"><span>And then deploy</span><button class=\"chat-remove\" type=\"button\" data-msg=\"Drop:1\">")
         -> TestResult
 }
 
@@ -483,7 +483,7 @@ QuoteCitesInAMessage = TestResult
 
 Unit => QuoteCitesInAMessage {
     Quote("as said")
-        -> Eq("<blockquote class=\"chat-quote\">as said</blockquote>")
+        -> eq("<blockquote class=\"chat-quote\">as said</blockquote>")
         -> TestResult
 }
 
@@ -492,7 +492,7 @@ QuotedWaitsInTheTray = TestResult
 Unit => QuotedWaitsInTheTray {
     Msg("Unquote")
         -> Quoted("as said")
-        -> StartsWith("<div class=\"chat-quoted\"><span>as said</span><button class=\"chat-remove\" type=\"button\" data-msg=\"Unquote\">")
+        -> startsWith("<div class=\"chat-quoted\"><span>as said</span><button class=\"chat-remove\" type=\"button\" data-msg=\"Unquote\">")
         -> TestResult
 }
 
@@ -500,7 +500,7 @@ ReactionsCountUnderAMessage = TestResult
 
 Unit => ReactionsCountUnderAMessage {
     Reactions(`{Msg("Up") -> Reacted("+1 2")}{Msg("Down") -> Reaction("-1")}`)
-        -> Eq("<div class=\"chat-reactions\"><button class=\"chat-reaction chat-reacted\" data-msg=\"Up\">+1 2</button><button class=\"chat-reaction\" data-msg=\"Down\">-1</button></div>")
+        -> eq("<div class=\"chat-reactions\"><button class=\"chat-reaction chat-reacted\" data-msg=\"Up\">+1 2</button><button class=\"chat-reaction\" data-msg=\"Down\">-1</button></div>")
         -> TestResult
 }
 
@@ -513,7 +513,7 @@ Unit => ReactionsGivenALinkPostTheOnePressed {
                 Label("down") -> Reaction(Name("t") * "👎")
             }`
         )
-        -> Eq("<form class=\"chat-reactions\" method=\"post\" action=\"/react/3\" enctype=\"text/plain\" data-fetch=\"/react/3\"><button class=\"chat-reaction chat-reacted\" name=\"t\" value=\"up\">👍</button><button class=\"chat-reaction\" name=\"t\" value=\"down\">👎</button></form>")
+        -> eq("<form class=\"chat-reactions\" method=\"post\" action=\"/react/3\" enctype=\"text/plain\" data-fetch=\"/react/3\"><button class=\"chat-reaction chat-reacted\" name=\"t\" value=\"up\">👍</button><button class=\"chat-reaction\" name=\"t\" value=\"down\">👎</button></form>")
         -> TestResult
 }
 
@@ -522,7 +522,7 @@ ReasoningFoldsUnderItsLabel = TestResult
 Unit => ReasoningFoldsUnderItsLabel {
     Label("Thought for 4 s")
         -> Reasoning("The user wants a date.")
-        -> Eq("<details class=\"chat-fold\"><summary>Thought for 4 s</summary><div class=\"chat-fold-body\">The user wants a date.</div></details>")
+        -> eq("<details class=\"chat-fold\"><summary>Thought for 4 s</summary><div class=\"chat-fold-body\">The user wants a date.</div></details>")
         -> TestResult
 }
 
@@ -531,7 +531,7 @@ RecommendedIsTheChoiceToTake = TestResult
 Unit => RecommendedIsTheChoiceToTake {
     Msg("Answer:a")
         -> Recommended("Ship it")
-        -> Eq("<button class=\"chat-choice chat-recommended\" data-msg=\"Answer:a\"><span>Ship it</span></button>")
+        -> eq("<button class=\"chat-choice chat-recommended\" data-msg=\"Answer:a\"><span>Ship it</span></button>")
         -> TestResult
 }
 
@@ -540,7 +540,7 @@ RenamingSendsTheNewTitle = TestResult
 Unit => RenamingSendsTheNewTitle {
     Draft("Trip")
         -> Renaming(Msg("Rename:"))
-        -> Eq("<form class=\"chat-renaming\" data-msg-form=\"Rename:\"><input id=\"chat-rename\" autocomplete=\"off\" value=\"Trip\"></form>")
+        -> eq("<form class=\"chat-renaming\" data-msg-form=\"Rename:\"><input id=\"chat-rename\" autocomplete=\"off\" value=\"Trip\"></form>")
         -> TestResult
 }
 
@@ -548,9 +548,9 @@ ShellHoldsTheListAndTheThread = TestResult
 
 Unit => ShellHoldsTheListAndTheThread {
     ThreadList("")
-        -> Joined(Thread(""))
+        -> joined(Thread(""))
         -> Shell
-        -> StartsWith("<div class=\"chat-shell\"><div class=\"chat-drawer\" id=\"chat-drawer\" role=\"button\" tabindex=\"0\"><svg")
+        -> startsWith("<div class=\"chat-shell\"><div class=\"chat-drawer\" id=\"chat-drawer\" role=\"button\" tabindex=\"0\"><svg")
         -> TestResult
 }
 
@@ -558,7 +558,7 @@ ShimmerSaysWorkIsUnderWay = TestResult
 
 Unit => ShimmerSaysWorkIsUnderWay {
     Shimmer("Searching")
-        -> Eq("<span class=\"chat-shimmer\">Searching</span>")
+        -> eq("<span class=\"chat-shimmer\">Searching</span>")
         -> TestResult
 }
 
@@ -567,7 +567,7 @@ SidePanelClosesWithItsMsg = TestResult
 Unit => SidePanelClosesWithItsMsg {
     Title("Details")
         -> SidePanel(Msg("Close") * "")
-        -> Eq("<aside class=\"chat-side\"><div class=\"chat-panel-head\"><b>Details</b><button class=\"chat-action\" data-msg=\"Close\">&#215;</button></div><div class=\"chat-side-body\"></div></aside>")
+        -> eq("<aside class=\"chat-side\"><div class=\"chat-panel-head\"><b>Details</b><button class=\"chat-action\" data-msg=\"Close\">&#215;</button></div><div class=\"chat-side-body\"></div></aside>")
         -> TestResult
 }
 
@@ -576,7 +576,7 @@ SourceLinksATitledPage = TestResult
 Unit => SourceLinksATitledPage {
     Title("Canon")
         -> Source(Detail("example.com") * Link("https://example.com"))
-        -> Eq("<a class=\"chat-source\" href=\"https://example.com\" target=\"_blank\" rel=\"noreferrer\"><b>Canon</b><small>example.com</small></a>")
+        -> eq("<a class=\"chat-source\" href=\"https://example.com\" target=\"_blank\" rel=\"noreferrer\"><b>Canon</b><small>example.com</small></a>")
         -> TestResult
 }
 
@@ -585,7 +585,7 @@ SourcesFoldUnderTheirLabel = TestResult
 Unit => SourcesFoldUnderTheirLabel {
     Label("2 sources")
         -> Sources("")
-        -> Eq("<details class=\"chat-fold chat-sources\"><summary>2 sources</summary><div class=\"chat-source-list\"></div></details>")
+        -> eq("<details class=\"chat-fold chat-sources\"><summary>2 sources</summary><div class=\"chat-source-list\"></div></details>")
         -> TestResult
 }
 
@@ -594,7 +594,7 @@ SpeakReadsTheMessageAloud = TestResult
 Unit => SpeakReadsTheMessageAloud {
     Label("Read aloud")
         -> Speak
-        -> StartsWith("<button class=\"chat-action\" title=\"Read aloud\" onclick=\"speechSynthesis.cancel()")
+        -> startsWith("<button class=\"chat-action\" title=\"Read aloud\" onclick=\"speechSynthesis.cancel()")
         -> TestResult
 }
 
@@ -604,7 +604,7 @@ Unit => StatsSayWhatAReplyCost {
     Name("tokens")
         -> Stat(Detail("1 204"))
         -> Stats
-        -> Eq("<div class=\"chat-stats\"><span class=\"chat-stat\"><b>1 204</b> tokens</span></div>")
+        -> eq("<div class=\"chat-stats\"><span class=\"chat-stat\"><b>1 204</b> tokens</span></div>")
         -> TestResult
 }
 
@@ -612,7 +612,7 @@ StreamingEndsWithACaret = TestResult
 
 Unit => StreamingEndsWithACaret {
     Streaming("<p>Hel</p>")
-        -> Eq("<div class=\"chat-assistant chat-streaming\"><p>Hel</p><span class=\"chat-caret\"></span></div>")
+        -> eq("<div class=\"chat-assistant chat-streaming\"><p>Hel</p><span class=\"chat-caret\"></span></div>")
         -> TestResult
 }
 
@@ -620,7 +620,7 @@ StylesheetIsOneStyleElement = TestResult
 
 Unit => StylesheetIsOneStyleElement {
     Stylesheet()
-        -> StartsWith("<style>.chat-shell{")
+        -> startsWith("<style>.chat-shell{")
         -> TestResult
 }
 
@@ -629,7 +629,7 @@ SubagentFoldsItsWork = TestResult
 Unit => SubagentFoldsItsWork {
     Name("Reviewer")
         -> Subagent(Detail("running") * "")
-        -> Eq("<details class=\"chat-fold chat-subagent\"><summary><b>Reviewer</b><small>running</small></summary><div class=\"chat-fold-body\"></div></details>")
+        -> eq("<details class=\"chat-fold chat-subagent\"><summary><b>Reviewer</b><small>running</small></summary><div class=\"chat-fold-body\"></div></details>")
         -> TestResult
 }
 
@@ -639,7 +639,7 @@ Unit => SuggestionSendsItsMsg {
     Msg("Send:What is Canon?")
         -> Suggestion("What is Canon?")
         -> Suggestions
-        -> Eq("<div class=\"chat-suggestions\"><button class=\"chat-suggestion\" data-msg=\"Send:What is Canon?\">What is Canon?</button></div>")
+        -> eq("<div class=\"chat-suggestions\"><button class=\"chat-suggestion\" data-msg=\"Send:What is Canon?\">What is Canon?</button></div>")
         -> TestResult
 }
 
@@ -648,7 +648,7 @@ ThreadEntryShowsItsToolsOnHover = TestResult
 Unit => ThreadEntryShowsItsToolsOnHover {
     Title("Trip")
         -> ThreadEntry(Msg("Open:1") * "")
-        -> Eq("<div class=\"chat-entry\"><button class=\"chat-item\" data-msg=\"Open:1\">Trip</button><span class=\"chat-entry-tools\"></span></div>")
+        -> eq("<div class=\"chat-entry\"><button class=\"chat-item\" data-msg=\"Open:1\">Trip</button><span class=\"chat-entry-tools\"></span></div>")
         -> TestResult
 }
 
@@ -657,7 +657,7 @@ ThreadGroupNamesAPeriod = TestResult
 Unit => ThreadGroupNamesAPeriod {
     Label("Today")
         -> ThreadGroup
-        -> Eq("<div class=\"chat-group\">Today</div>")
+        -> eq("<div class=\"chat-group\">Today</div>")
         -> TestResult
 }
 
@@ -666,7 +666,7 @@ ThreadItemOpensAnotherThread = TestResult
 Unit => ThreadItemOpensAnotherThread {
     Msg("Open:2")
         -> ThreadItem("Bread recipe")
-        -> Eq("<button class=\"chat-item\" data-msg=\"Open:2\">Bread recipe</button>")
+        -> eq("<button class=\"chat-item\" data-msg=\"Open:2\">Bread recipe</button>")
         -> TestResult
 }
 
@@ -675,7 +675,7 @@ ThreadLinkPointsToAThreadAndPreviewsIt = TestResult
 Unit => ThreadLinkPointsToAThreadAndPreviewsIt {
     Link("/r/7")
         -> ThreadLink(Detail("Waiting for your answer") * Title("Fix the export") * "<i>open</i>")
-        -> Eq("<span class=\"chat-thread-link\"><a href=\"/r/7\"><svg viewBox=\"0 0 24 24\"><path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z\"/></svg>Fix the export</a><a class=\"chat-thread-card\" href=\"/r/7\"><span><i>open</i><b>Fix the export</b></span><small>Waiting for your answer</small></a></span>")
+        -> eq("<span class=\"chat-thread-link\"><a href=\"/r/7\"><svg viewBox=\"0 0 24 24\"><path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z\"/></svg>Fix the export</a><a class=\"chat-thread-card\" href=\"/r/7\"><span><i>open</i><b>Fix the export</b></span><small>Waiting for your answer</small></a></span>")
         -> TestResult
 }
 
@@ -683,7 +683,7 @@ ThreadListOpensAsADrawerOnAPhone = TestResult
 
 Unit => ThreadListOpensAsADrawerOnAPhone {
     ThreadList("")
-        -> StartsWith("<div class=\"chat-drawer\" id=\"chat-drawer\" role=\"button\" tabindex=\"0\">")
+        -> startsWith("<div class=\"chat-drawer\" id=\"chat-drawer\" role=\"button\" tabindex=\"0\">")
         -> TestResult
 }
 
@@ -692,7 +692,7 @@ ThreadSearchSendsWhatIsTyped = TestResult
 Unit => ThreadSearchSendsWhatIsTyped {
     Hint("Search")
         -> ThreadSearch(Msg("Find:"))
-        -> Eq("<input class=\"chat-search\" id=\"chat-search\" type=\"search\" autocomplete=\"off\" data-msg-input=\"Find:\" placeholder=\"Search\">")
+        -> eq("<input class=\"chat-search\" id=\"chat-search\" type=\"search\" autocomplete=\"off\" data-msg-input=\"Find:\" placeholder=\"Search\">")
         -> TestResult
 }
 
@@ -701,7 +701,7 @@ ToBottomScrollsToTheLatestMessage = TestResult
 Unit => ToBottomScrollsToTheLatestMessage {
     Label("Latest")
         -> ToBottom
-        -> StartsWith("<button class=\"chat-to-bottom\" title=\"Latest\" aria-label=\"Latest\" onclick=")
+        -> startsWith("<button class=\"chat-to-bottom\" title=\"Latest\" aria-label=\"Latest\" onclick=")
         -> TestResult
 }
 
@@ -710,7 +710,7 @@ ToolCallEscapesWhatTheToolSaid = TestResult
 Unit => ToolCallEscapesWhatTheToolSaid {
     Tool("search")
         -> ToolCall(Arguments("{\"q\":\"a<b\"}") * Outcome("3 results"))
-        -> Eq("<details class=\"chat-fold chat-tool\"><summary>search</summary><pre>{&quot;q&quot;:&quot;a&lt;b&quot;}</pre><pre>3 results</pre></details>")
+        -> eq("<details class=\"chat-fold chat-tool\"><summary>search</summary><pre>{&quot;q&quot;:&quot;a&lt;b&quot;}</pre><pre>3 results</pre></details>")
         -> TestResult
 }
 
@@ -719,7 +719,7 @@ ToolRunningHasNoOutcomeYet = TestResult
 Unit => ToolRunningHasNoOutcomeYet {
     Tool("search")
         -> ToolRunning(Arguments("{}"))
-        -> Eq("<details class=\"chat-fold chat-tool chat-running\"><summary>search</summary><pre>{}</pre></details>")
+        -> eq("<details class=\"chat-fold chat-tool chat-running\"><summary>search</summary><pre>{}</pre></details>")
         -> TestResult
 }
 
@@ -727,7 +727,7 @@ TypingIsThreeDots = TestResult
 
 Unit => TypingIsThreeDots {
     Typing()
-        -> Eq("<div class=\"chat-typing\"><i></i><i></i><i></i></div>")
+        -> eq("<div class=\"chat-typing\"><i></i><i></i><i></i></div>")
         -> TestResult
 }
 
@@ -735,7 +735,7 @@ UserMessageIsABubble = TestResult
 
 Unit => UserMessageIsABubble {
     UserMessage("Hi")
-        -> Eq("<div class=\"chat-user\">Hi</div>")
+        -> eq("<div class=\"chat-user\">Hi</div>")
         -> TestResult
 }
 
@@ -744,7 +744,7 @@ VideoPlaysWithControls = TestResult
 Unit => VideoPlaysWithControls {
     Link("/clip.mp4")
         -> Video
-        -> Eq("<video class=\"chat-video\" src=\"/clip.mp4\" controls preload=\"metadata\"></video>")
+        -> eq("<video class=\"chat-video\" src=\"/clip.mp4\" controls preload=\"metadata\"></video>")
         -> TestResult
 }
 
@@ -753,7 +753,7 @@ VoiceCoversTheThreadWhileListening = TestResult
 Unit => VoiceCoversTheThreadWhileListening {
     Label("Listening")
         -> Voice(Msg("Stop"))
-        -> Eq("<div class=\"chat-voice\"><div class=\"chat-orb\"></div><p>Listening</p><button class=\"chat-voice-stop\" data-msg=\"Stop\">&#215;</button></div>")
+        -> eq("<div class=\"chat-voice\"><div class=\"chat-orb\"></div><p>Listening</p><button class=\"chat-voice-stop\" data-msg=\"Stop\">&#215;</button></div>")
         -> TestResult
 }
 
@@ -762,7 +762,7 @@ WaitingOffersToStop = TestResult
 Unit => WaitingOffersToStop {
     Hint("Ask anything")
         -> Waiting(Msg("Stop"))
-        -> EndsWith("<button class=\"chat-send chat-stop\" type=\"button\" data-msg=\"Stop\"></button></form>")
+        -> endsWith("<button class=\"chat-send chat-stop\" type=\"button\" data-msg=\"Stop\"></button></form>")
         -> TestResult
 }
 
@@ -770,6 +770,6 @@ WelcomeGreetsAnEmptyThread = TestResult
 
 Unit => WelcomeGreetsAnEmptyThread {
     Welcome("<h1>How can I help?</h1>")
-        -> Eq("<div class=\"chat-welcome\"><h1>How can I help?</h1></div>")
+        -> eq("<div class=\"chat-welcome\"><h1>How can I help?</h1></div>")
         -> TestResult
 }

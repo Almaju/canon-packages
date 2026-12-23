@@ -10,8 +10,8 @@ String => Option<Kept>
 
 Int => Option<Small>
 
-Capital -> Ge(65) = True()
-Capital -> Le(90) = True()
+Capital -> ge(65) = True()
+Capital -> le(90) = True()
 Kept("-") = Some("-")
 Kept(".") = Some(".")
 Kept("_") = Some("_")
@@ -19,5 +19,5 @@ Kept("~") = Some("~")
 Kept(`{Capital}`) = Some(`{Capital}`)
 Kept(`{IntDigit}`) = Some(`{IntDigit}`)
 Kept(`{Small}`) = Some(`{Small}`)
-Small -> Ge(97) = True()
-Small -> Le(122) = True()
+Small -> ge(97) = True()
+Small -> le(122) = True()

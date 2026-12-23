@@ -5,7 +5,7 @@ Answer * Model => Streamed
 Chunks => Streamed
 
 Answer -> Streamed(Model)
-    = List(Answer -> Delta(Model) -> Joined(Model -> Finished)) -> Stream -> Chunks -> Streamed
+    = List(Answer -> Delta(Model) -> joined(Model -> Finished)) -> Stream -> Chunks -> Streamed
 Chunks -> Streamed
     = Chunks
         -> Response(

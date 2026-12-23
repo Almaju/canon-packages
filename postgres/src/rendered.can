@@ -7,7 +7,7 @@ Oid * Text => Rendered
 Oid -> Rendered(Text)
     = Oid -> (
         * 16 => Rendered {
-            Text -> Eq("t") -> (
+            Text -> eq("t") -> (
                 * False { "false" }
                 * True { "true" }
             )

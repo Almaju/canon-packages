@@ -26,9 +26,9 @@ Stdout => Run {
         -> Database?
         -> Enqueued(Payload("hello") * Queue("notes"))?
     Name("notes") -> Database? -> Claimed(Lease(60) * Queue("notes"))? -> (
-        * None => Unit { "nothing to do" -> Print(Stdout) }
+        * None => Unit { "nothing to do" -> print(Stdout) }
         * Some<Job> => Unit {
-            Job.Payload -> Print(Stdout)
+            Job.Payload -> print(Stdout)
             Name("notes")
                 -> Database?
                 -> Finished(Job.JobId)?
@@ -38,7 +38,7 @@ Stdout => Run {
         -> Database?
         -> Ran(Parameters() * Statement("SELECT count(*) FROM job WHERE state = 'finished'"))?
         -> Whole
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```

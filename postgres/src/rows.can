@@ -9,7 +9,7 @@ Backend -> Rows(Columns * Objects)
         * 68 => Result<Rows, PostgresError> {
             Backend.Postgres
                 -> Reply?
-                -> Rows(Columns * Objects -> Append(Backend.Payload -> Object(Columns)) -> Objects)
+                -> Rows(Columns * Objects -> append(Backend.Payload -> Object(Columns)) -> Objects)
         }
         * 69 => Result<Rows, PostgresError> {
             Backend.Postgres

@@ -5,5 +5,5 @@ Word => BigSigma1
 Word -> BigSigma1
     = Word
         -> Rotated(Shift(6))
-        -> BitXor(Word -> Rotated(Shift(11)))
-        -> BitXor(Word -> Rotated(Shift(25)))
+        -> bitXor(Word -> Rotated(Shift(11)))
+        -> bitXor(Word -> Rotated(Shift(25)))

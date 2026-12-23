@@ -14,7 +14,7 @@ Unit => AClaimPastItsLeaseIsClaimedAgain {
                 -> Database?
                 -> Finished(Job.JobId)?
             Job.Attempt
-                -> Eq(2)
+                -> eq(2)
                 -> TestResult
         }
     )
@@ -40,7 +40,7 @@ Unit => AFailedStepUndoesTheWholeCall {
                     * Statement("SELECT count(*) FROM sqlite_master WHERE name = 'gone'")
                 )?
                 -> Whole
-                -> Eq(0)
+                -> eq(0)
                 -> TestResult
         }
         * Ok<Migrated> { Err("the second step should have failed") }
@@ -62,7 +62,7 @@ Unit => AJobIsClaimedByOneWorkerOnly {
                         -> Database?
                         -> Finished(Job.JobId)?
                     Job.Payload
-                        -> Eq("hello")
+                        -> eq("hello")
                         -> TestResult
                 }
                 * Some<Job> { Err("claimed twice") }
@@ -130,7 +130,7 @@ Unit => EachSchemaCountsItsOwnSteps {
             * Statement("SELECT count(*) FROM sqlite_master WHERE name IN ('a', 'b')")
         )?
         -> Whole
-        -> Eq(2)
+        -> eq(2)
         -> TestResult
 }
 
@@ -163,6 +163,6 @@ Unit => MigratedAppliesEachStepOnce {
         -> Database?
         -> Ran(Parameters() * Statement("SELECT sum(n) * 10 + count(*) FROM t"))?
         -> Whole
-        -> Eq(32)
+        -> eq(32)
         -> TestResult
 }

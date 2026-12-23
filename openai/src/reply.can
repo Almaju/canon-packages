@@ -7,10 +7,10 @@ Client * Environment * Gpt * Prompt => Result<Reply, String>
 Parts => Reply
 
 Answer -> Reply
-    = Answer.Status -> Eq("completed") -> (
+    = Answer.Status -> eq("completed") -> (
         * False => Result<Reply, String> { Err(`the response is {Answer.Status}`) }
         * True => Result<Reply, String> {
-            Answer -> Parts -> Refused -> Eq("") -> (
+            Answer -> Parts -> Refused -> eq("") -> (
                 * False { Answer -> Parts -> Refused -> Err }
                 * True { Answer -> Parts -> Reply -> Ok }
             )
@@ -25,12 +25,12 @@ Client -> Reply(Environment * Gpt * Prompt)
         -> Reply
 Parts -> Reply
     = Parts
-        -> Folded(
+        -> folded(
             Reply("")
             * (Part * Reply) => Reply {
                 Part.Text -> (
                     * None { Reply }
-                    * Some<String> { Reply -> Joined(String) }
+                    * Some<String> { Reply -> joined(String) }
                 )
             }
         )

@@ -27,7 +27,7 @@ Picked => Sample
 Current * Label * Picked => Tab
 
 Current -> Tab(Label * Picked)
-    = Picked -> Eq(Current) -> (
+    = Picked -> eq(Current) -> (
         * False => Tab { Html(`<button data-msg="Lang:{Picked}">{Label}</button>`) }
         * True => Tab { Html(`<button disabled>{Label}</button>`) }
     )
@@ -58,20 +58,20 @@ Model -> Html
         Fenced("An agent reports in plain text, and its code arrives colored:\n```python\ndef double(n):\n    return n * 2  # twice\n```\nThe text around the block stays as it was written.")
     }</div></main>`)
 Model -> Msg(Msg)
-    = Msg -> Substring(From(1) * To(5)) -> (
+    = Msg -> substring(From(1) * To(5)) -> (
         * "Code:" => Model {
             Msg
-                -> Substring(From(6) * Msg -> Length -> To)
+                -> substring(From(6) * Msg -> length -> To)
                 -> Draft
                 -> Model(Model.Picked)
         }
         * "Lang:" => Model {
             Msg
-                -> Substring(From(6) * Msg -> Length -> To)
+                -> substring(From(6) * Msg -> length -> To)
                 -> Picked
                 -> Sample
                 -> Draft
-                -> Model(Msg -> Substring(From(6) * Msg -> Length -> To) -> Picked)
+                -> Model(Msg -> substring(From(6) * Msg -> length -> To) -> Picked)
         }
         * String => Model { Model }
     )
@@ -81,7 +81,7 @@ Picked -> Sample
             "#include <stdio.h>\n\n/* entry */\nint main(int argc, char **argv) {\n    const char *s = \"hi\"; char c = 'x';\n    for (int i = 0; i < 10; i++) printf(\"%d\\n\", i); // loop\n    return 0;\n}"
         }
         * "canon" => Sample {
-            "Greeting <- greet\n\nBool = False + True\n\nGreeting => Loud {\n    Greeting -> Joined(\"!\")\n}\n\nStdout => Run {\n    `count is {3 -> Sum(4)}` -> Print(Stdout)\n    List(1 * 2 * 3) -> List((Int) => Int { Int -> Product(2) })\n    Ok()\n}"
+            "Greeting <- greet\n\nBool = False + True\n\nGreeting => Loud {\n    Greeting -> joined(\"!\")\n}\n\nStdout => Run {\n    `count is {3 -> sum(4)}` -> print(Stdout)\n    List(1 * 2 * 3) -> List((Int) => Int { Int -> product(2) })\n    Ok()\n}"
         }
         * "css" => Sample {
             "/* card */\n@media (min-width: 48rem) {\n  .card > a:hover, #main {\n    color: #0a3069;\n    margin: 0 auto 1.5rem;\n    font-family: \"Inter\", sans-serif;\n    background: url(https://x.test/a.png) no-repeat;\n  }\n}"

@@ -5,5 +5,5 @@ ApiKey * Request => Keyed
 ApiKey -> Keyed(Request)
     = Request.header("authorization") -> (
         * None => Keyed { False() }
-        * Some<String> => Keyed { String -> Eq(`Bearer {ApiKey}`) }
+        * Some<String> => Keyed { String -> eq(`Bearer {ApiKey}`) }
     )

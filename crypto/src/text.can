@@ -3,4 +3,4 @@ Text = String
 Octets => Text
 
 Octets -> Text
-    = Octets -> Folded(Text("") * (Int * Text) => Text { Text -> Joined(Int -> Byte -> String) })
+    = Octets -> folded(Text("") * (Int * Text) => Text { Text -> joined(Int -> Byte -> String) })

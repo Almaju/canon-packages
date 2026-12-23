@@ -12,7 +12,7 @@ Claude * Prompt * Reply <- anthropic
 Client * Environment * Stdout => Run {
     Claude("claude-opus-5-5")
         -> Reply(Client * Environment * Prompt("Write a haiku about WebAssembly"))?
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```

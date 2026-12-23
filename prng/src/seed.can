@@ -5,6 +5,6 @@ String => Seed
 Seed("") = 0
 Seed(`{String}{Byte}`) = String
     -> Seed
-    -> Product(31)
-    -> Sum(Byte)
-    -> Remainder(2147483648)
+    -> product(31)
+    -> sum(Byte)
+    -> remainder(2147483648)

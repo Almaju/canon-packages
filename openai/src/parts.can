@@ -6,5 +6,5 @@ Item => Parts
 
 Answer -> Parts
     = Answer.Output
-        -> Folded(List() -> Parts * (Item * Parts) => Parts { Parts -> Joined(Item -> Parts) })
+        -> folded(List() -> Parts * (Item * Parts) => Parts { Parts -> joined(Item -> Parts) })
 Item -> Parts = Item.Content -> ( * None => Parts { List() } * Some<Parts> => Parts { Parts })

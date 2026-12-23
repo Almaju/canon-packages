@@ -16,11 +16,11 @@ String => Option<FieldText>
 
 Failure(`M{FieldText}\u0000{String}`) = `{FieldText}`
 Failure(`{FieldCode}{FieldText}\u0000{String}`) = String -> Failure
-FieldByte -> Ge(1) = True()
-FieldByte -> Le(255) = True()
-FieldCode -> Eq(77) = False()
-FieldCode -> Ge(1) = True()
-FieldCode -> Le(255) = True()
+FieldByte -> ge(1) = True()
+FieldByte -> le(255) = True()
+FieldCode -> eq(77) = False()
+FieldCode -> ge(1) = True()
+FieldCode -> le(255) = True()
 FieldText("") = Some("")
 FieldText(`{FieldByte}{FieldText}`) = Some(`{FieldByte}{FieldText}`)
 String -> Failure = "unknown error"

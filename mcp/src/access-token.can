@@ -3,4 +3,4 @@ AccessToken = String
 Secret * Unix => AccessToken
 
 Secret -> AccessToken(Unix)
-    = Payload(`token.{Unix -> Sum(31536000)}`) -> Sealed(Secret) -> String -> AccessToken
+    = Payload(`token.{Unix -> sum(31536000)}`) -> Sealed(Secret) -> String -> AccessToken

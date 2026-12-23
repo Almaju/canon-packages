@@ -5,7 +5,7 @@ Unit => ReplyJoinsTheOutputText {
         -> Answer?
         -> Reply -> (
         * Err<String> { String -> Err }
-        * Ok<Reply> { Reply -> Eq("Hello, world") -> TestResult }
+        * Ok<Reply> { Reply -> eq("Hello, world") -> TestResult }
     )
 }
 
@@ -15,7 +15,7 @@ Unit => ReplyReportsARefusal {
     {"output":[{"content":[{"refusal":"I can't help with that.","type":"refusal"}],"type":"message"}],"status":"completed"}
         -> Answer?
         -> Reply -> (
-        * Err<String> { String -> Eq("I can't help with that.") -> TestResult }
+        * Err<String> { String -> eq("I can't help with that.") -> TestResult }
         * Ok<Reply> { Err("a refusal is not a reply") }
     )
 }
@@ -34,6 +34,6 @@ RequestBodyCarriesModelAndInput = TestResult
 Unit => RequestBodyCarriesModelAndInput {
     Gpt("gpt-6.3-astra") -> RequestBody(Prompt("Hi")) -> Field("input") -> (
         * Err<MalformedJson> { MalformedJson -> Err }
-        * Ok<Field> { Field -> Eq("\"Hi\"") -> TestResult }
+        * Ok<Field> { Field -> eq("\"Hi\"") -> TestResult }
     )
 }

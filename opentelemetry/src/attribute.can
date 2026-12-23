@@ -7,6 +7,6 @@ Attribute * Span => Span
 Attribute -> Encoded = {"key":Attribute.1,"value":{"stringValue":Attribute.2}}
 Span -> Attribute(Attribute)
     = Span.Attributes
-        -> Append(Attribute)
+        -> append(Attribute)
         -> Attributes
         -> Span(Span.Failure * Span.Name * Span.Parent * Span.SpanId * Span.Start * Span.TraceId)

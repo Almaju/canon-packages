@@ -41,28 +41,28 @@ UlWrapsList = TestResult
 Unit => ALinksHref {
     Href("/x?a=1&b=2")
         -> A("go")
-        -> Eq("<a href=\"/x?a=1&amp;b=2\">go</a>")
+        -> eq("<a href=\"/x?a=1&amp;b=2\">go</a>")
         -> TestResult
 }
 
 Unit => ButtonFetchesEndpoint {
     Endpoint("/todos?a=1&b=2")
         -> Button(Msg("Load:") * "load")
-        -> Eq("<button data-fetch=\"/todos?a=1&amp;b=2\" data-fetch-msg=\"Load:\">load</button>")
+        -> eq("<button data-fetch=\"/todos?a=1&amp;b=2\" data-fetch-msg=\"Load:\">load</button>")
         -> TestResult
 }
 
 Unit => ButtonWiresMsg {
     Msg("inc")
         -> Button("click")
-        -> Eq("<button data-msg=\"inc\">click</button>")
+        -> eq("<button data-msg=\"inc\">click</button>")
         -> TestResult
 }
 
 Unit => ClassInsertsIntoOpeningTag {
     Div("hi")
         -> Class("card")
-        -> Eq("<div class=\"card\">hi</div>")
+        -> eq("<div class=\"card\">hi</div>")
         -> TestResult
 }
 
@@ -70,74 +70,74 @@ Unit => ClassKeepsExistingAttributes {
     Msg("go")
         -> Button("x")
         -> Class("cta")
-        -> Eq("<button class=\"cta\" data-msg=\"go\">x</button>")
+        -> eq("<button class=\"cta\" data-msg=\"go\">x</button>")
         -> TestResult
 }
 
 Unit => DivWrapsContent {
     Div("hi")
-        -> Eq("<div>hi</div>")
+        -> eq("<div>hi</div>")
         -> TestResult
 }
 
 Unit => ElAttrAddsAttribute {
     Attr("class=\"x\"")
         -> ElAttr("hi" * Tag("p"))
-        -> Eq("<p class=\"x\">hi</p>")
+        -> eq("<p class=\"x\">hi</p>")
         -> TestResult
 }
 
 Unit => ElWrapsInTag {
     "hi"
         -> El(Tag("p"))
-        -> Eq("<p>hi</p>")
+        -> eq("<p>hi</p>")
         -> TestResult
 }
 
 Unit => FormPostsToEndpoint {
     Endpoint("/todos")
         -> Form(Msg("Saved:") * "f")
-        -> Eq("<form data-fetch=\"/todos\" data-fetch-msg=\"Saved:\">f</form>")
+        -> eq("<form data-fetch=\"/todos\" data-fetch-msg=\"Saved:\">f</form>")
         -> TestResult
 }
 
 Unit => FormWiresMsg {
     Msg("Add:")
         -> Form("f")
-        -> Eq("<form data-msg-form=\"Add:\">f</form>")
+        -> eq("<form data-msg-form=\"Add:\">f</form>")
         -> TestResult
 }
 
 Unit => H1WrapsHeading {
     H1("Title")
-        -> Eq("<h1>Title</h1>")
+        -> eq("<h1>Title</h1>")
         -> TestResult
 }
 
 Unit => ImgEscapesAlt {
     Alt("a<b")
         -> Img(Src("/p.png"))
-        -> Eq("<img src=\"/p.png\" alt=\"a&lt;b\">")
+        -> eq("<img src=\"/p.png\" alt=\"a&lt;b\">")
         -> TestResult
 }
 
 Unit => InputWiresMsg {
     Msg("Name:")
         -> Input(Placeholder("who?"))
-        -> Eq("<input data-msg-input=\"Name:\" placeholder=\"who?\">")
+        -> eq("<input data-msg-input=\"Name:\" placeholder=\"who?\">")
         -> TestResult
 }
 
 Unit => LiWrapsItem {
     Li("item")
-        -> Eq("<li>item</li>")
+        -> eq("<li>item</li>")
         -> TestResult
 }
 
 Unit => LoadFetchesOnRender {
     Endpoint("/inbox")
         -> Load(Msg("Inbox:"))
-        -> Eq("<div data-fetch-msg=\"Inbox:\" data-load=\"/inbox\"></div>")
+        -> eq("<div data-fetch-msg=\"Inbox:\" data-load=\"/inbox\"></div>")
         -> TestResult
 }
 
@@ -145,20 +145,20 @@ Unit => LoadRefetchesEveryPeriod {
     Endpoint("/inbox")
         -> Load(Msg("Inbox:"))
         -> Every(5000)
-        -> Eq("<div data-every=\"5000\" data-fetch-msg=\"Inbox:\" data-load=\"/inbox\"></div>")
+        -> eq("<div data-every=\"5000\" data-fetch-msg=\"Inbox:\" data-load=\"/inbox\"></div>")
         -> TestResult
 }
 
 Unit => NavLinksWithoutReload {
     Href("/done?a=1&b=2")
         -> NavLink(Msg("Path:") * "done")
-        -> Eq("<a data-nav=\"Path:\" href=\"/done?a=1&amp;b=2\">done</a>")
+        -> eq("<a data-nav=\"Path:\" href=\"/done?a=1&amp;b=2\">done</a>")
         -> TestResult
 }
 
 Unit => SpanWrapsContent {
     Span("hi")
-        -> Eq("<span>hi</span>")
+        -> eq("<span>hi</span>")
         -> TestResult
 }
 
@@ -166,12 +166,12 @@ Unit => TableNestsRows {
     Td("1")
         -> Tr
         -> Table
-        -> Eq("<table><tr><td>1</td></tr></table>")
+        -> eq("<table><tr><td>1</td></tr></table>")
         -> TestResult
 }
 
 Unit => UlWrapsList {
     Ul("items")
-        -> Eq("<ul>items</ul>")
+        -> eq("<ul>items</ul>")
         -> TestResult
 }

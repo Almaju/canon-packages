@@ -32,9 +32,9 @@ Database -> Applied(Schema)
                         -> Stepped(
                             Schema.Name
                             * Schema.Steps
-                                -> Length
-                                -> Difference(Pending -> Length)
-                                -> Sum(1)
+                                -> length
+                                -> difference(Pending -> length)
+                                -> sum(1)
                                 -> Step
                             * Pending -> Steps
                         ) -> (
@@ -59,7 +59,7 @@ Database -> Migrated(Schema)
         ) -> (
         * Err<String> => Result<Migrated, String> { String -> Err }
         * Ok<Ran> => Result<Migrated, String> {
-            Database -> Pending(Schema)? -> Length -> (
+            Database -> Pending(Schema)? -> length -> (
                 * 0 { Ok() }
                 * Int {
                     Database -> Applied(Schema)?
@@ -70,7 +70,7 @@ Database -> Migrated(Schema)
     )
 Database -> Pending(Schema)
     = Schema.Steps
-        -> Skip(
+        -> skip(
             Database
                 -> Ran(
                     List(Schema.Name -> Text -> Value) -> Parameters
@@ -81,7 +81,7 @@ Database -> Pending(Schema)
         -> Pending
         -> Ok
 Database -> Stepped(Name * Step * Steps)
-    = Steps -> First -> (
+    = Steps -> first -> (
         * None => Result<Stepped, String> { Ok() }
         * Some<Statement> => Result<Stepped, String> {
             Database -> Ran(Parameters() * Statement) -> (
@@ -92,7 +92,7 @@ Database -> Stepped(Name * Step * Steps)
                             List(Name -> Text -> Value * Step -> Integer -> Value) -> Parameters
                             * Statement("INSERT INTO migration (schema, step) VALUES (?, ?)")
                         )?
-                    Database -> Stepped(Name * Step -> Sum(1) * Steps -> Skip(1))
+                    Database -> Stepped(Name * Step -> sum(1) * Steps -> skip(1))
                 }
             )
         }

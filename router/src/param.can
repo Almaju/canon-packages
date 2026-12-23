@@ -5,12 +5,12 @@ Query * Key<String> => Option<Param>
 Query -> Param(Key)
     = Query
         -> Split(Separator("&"))
-        -> Filter((String) => Bool { String -> StartsWith(`{Key}=`) })
-        -> First -> (
+        -> filter((String) => Bool { String -> startsWith(`{Key}=`) })
+        -> first -> (
         * None => Option<Param> { None() }
         * Some<String> => Option<Param> {
             String
-                -> Substring(Key -> Length -> Sum(2) -> From * String -> Length -> To)
+                -> substring(Key -> length -> sum(2) -> From * String -> length -> To)
                 -> Param
                 -> Some
         }

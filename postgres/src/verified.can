@@ -7,8 +7,8 @@ Backend -> Verified(ServerSignature)
         * 69 => Result<Verified, PostgresError> { Backend.Payload -> String -> Failure -> Err }
         * Int => Result<Verified, PostgresError> {
             Backend.Payload
-                -> Substring(From(5) * Backend.Payload -> Length -> To)
-                -> Eq(`v={ServerSignature}`) -> (
+                -> substring(From(5) * Backend.Payload -> length -> To)
+                -> eq(`v={ServerSignature}`) -> (
                 * False { PostgresError("SCRAM server signature does not match") -> Err }
                 * True { Backend.Postgres -> Reply? -> Ready? -> Verified -> Ok }
             )

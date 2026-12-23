@@ -3,12 +3,12 @@ ReplacedAt<T> = List<T>
 <T>(Position * T * List<T>) => ReplacedAt<T>
 
 List -> ReplacedAt(Position * T)
-    = Position -> Lt(1) -> Or(Position -> Gt(List -> Length)) -> (
+    = Position -> lt(1) -> or(Position -> gt(List -> length)) -> (
         * False => ReplacedAt<T> {
             List
-                -> Take(Position -> Difference(1))
-                -> Append(T)
-                -> Joined(List -> Skip(Position))
+                -> take(Position -> difference(1))
+                -> append(T)
+                -> joined(List -> skip(Position))
         }
         * True => ReplacedAt<T> { List }
     )
