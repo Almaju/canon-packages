@@ -48,11 +48,15 @@ isSubItem = Int * String => Bool
 
 isTable = Int * String => Bool
 
+isUrl = Int * String => Bool
+
 itemEnd = Int * String => Int
 
 itemText = Int * String => String
 
 lineEnd = Int * String => Int
+
+linkText = String => Frag
 
 listEnd = Int * String => Int
 
@@ -109,6 +113,12 @@ subItems = Int * String => Frag
 tableEnd = Int * String => Int
 
 tickClose = Int * String => Int
+
+urlEnd = Int * String => Int
+
+urlStop = Int * String => Int
+
+urlText = Int * String => String
 
 Int -> bodyCells(String)
     = String -> byteAt(Int) -> (
@@ -270,10 +280,21 @@ Int -> inline(String)
                         * False {
                             Byte -> eq(91) -> (
                                 * False {
-                                    String
-                                        -> substring(Int -> From * Int -> To)
-                                        -> Escaped
-                                        -> joined(Int -> sum(1) -> inline(String))
+                                    Int -> isUrl(String) -> (
+                                        * False {
+                                            String
+                                                -> substring(Int -> From * Int -> To)
+                                                -> Escaped
+                                                -> joined(Int -> sum(1) -> inline(String))
+                                        }
+                                        * True {
+                                            `<a href="{Int -> urlText(String) -> Escaped}">{
+                                                Int
+                                                    -> urlText(String)
+                                                    -> Escaped
+                                            }</a>{Int -> urlEnd(String) -> inline(String)}`
+                                        }
+                                    )
                                 }
                                 * True {
                                     Int
@@ -307,20 +328,18 @@ Int -> inline(String)
                                                             )
                                                             -> Escaped
                                                     }">{
-                                                        1
-                                                            -> inline(
-                                                                String
-                                                                    -> substring(
-                                                                        Int
-                                                                            -> sum(1)
-                                                                            -> From
-                                                                        * Int
-                                                                            -> sum(1)
-                                                                            -> bracketClose(String)
-                                                                            -> difference(1)
-                                                                            -> To
-                                                                    )
+                                                        String
+                                                            -> substring(
+                                                                Int
+                                                                    -> sum(1)
+                                                                    -> From
+                                                                * Int
+                                                                    -> sum(1)
+                                                                    -> bracketClose(String)
+                                                                    -> difference(1)
+                                                                    -> To
                                                             )
+                                                            -> linkText
                                                     }</a>{
                                                         Int
                                                             -> sum(1)
@@ -501,6 +520,8 @@ Int -> isTable(String)
                 -> and(Int -> lineEnd(String) -> sum(1) -> isSepLine(String))
         }
     )
+Int -> isUrl(String)
+    = Int -> opens(Pattern("https://") * String) -> or(Int -> opens(Pattern("http://") * String))
 Int -> itemEnd(String)
     = Int -> lineEnd(String) -> sum(1) -> isPara(String) -> (
         * False => Int { Int -> lineEnd(String) -> sum(1) }
@@ -850,4 +871,44 @@ Int -> tickClose(String)
             )
         }
     )
+Int -> urlEnd(String)
+    = String -> byteAt(Int -> urlStop(String) -> difference(1)) -> (
+        * None => Int { Int -> urlStop(String) }
+        * Some<Byte> => Int {
+            ".,;:!?"
+                -> contains(
+                    String
+                        -> substring(
+                            Int
+                                -> urlStop(String)
+                                -> difference(1)
+                                -> From
+                            * Int
+                                -> urlStop(String)
+                                -> difference(1)
+                                -> To
+                        )
+                ) -> (
+                * False { Int -> urlStop(String) }
+                * True { Int -> urlStop(String) -> difference(1) }
+            )
+        }
+    )
+Int -> urlStop(String)
+    = String -> byteAt(Int) -> (
+        * None => Int { Int }
+        * Some<Byte> => Int {
+            " \n\t<>()[]*`|\"" -> contains(String -> substring(Int -> From * Int -> To)) -> (
+                * False { Int -> sum(1) -> urlStop(String) }
+                * True { Int }
+            )
+        }
+    )
+Int -> urlText(String)
+    = String -> substring(Int -> From * Int -> urlEnd(String) -> difference(1) -> To)
 Markdown -> Html = 1 -> renderedBlocks(Markdown) -> Html
+String -> linkText
+    = 1 -> isUrl(String) -> (
+        * False => Frag { 1 -> inline(String) }
+        * True => Frag { String -> Escaped -> Frag }
+    )

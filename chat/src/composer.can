@@ -3,6 +3,6 @@ Composer = Html
 Hint * Msg => Composer
 
 Hint -> Composer(Msg)
-    = Html(`<form class="chat-composer" data-msg-form="{Msg -> Escaped}"><input id="chat-input" autocomplete="off" placeholder="{
+    = Html(`<form class="chat-composer" data-msg-form="{Msg -> Escaped}"><textarea id="chat-input" rows="1" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){{event.preventDefault();this.form.requestSubmit()}}" placeholder="{
         Hint -> Escaped
-    }"><button class="chat-send">&#8593;</button></form>`)
+    }"></textarea><button class="chat-send" aria-label="Send">&#8593;</button></form>`)
