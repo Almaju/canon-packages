@@ -46,7 +46,7 @@ two are made to be used together: put `kit`'s `Theme()` beside
 | `Composer` | `Hint * Msg` | the field: Enter or the button sends the prefix and the text |
 | `Waiting` | `Hint * Msg` | the composer during a run: its button sends the `Msg` that stops it |
 | `PromptBox`, `Tray`, `Toolbar` | `Hint * Msg * Toolbar * Tray`; content; content | the composer with files above the field and tools under it |
-| `Attach`, `Dictate`, `Dictating` | `Msg` | the paperclip; the microphone, idle and recording |
+| `Attach`, `Dictate`, `Dictating` | `Msg` | the paperclip; the microphone, idle and recording; a `Dictate` built from a `Dictation` (a language, `"fr-FR"`) and its `Label` writes what the browser hears into the field |
 | `Attached`, `Attachment`, `Attachments` | `Detail * Msg * Name`; `Detail * Name`; content | a file in the tray, with its cross; a file on a sent message; their row |
 | `ModelPicker`, `ModelChoice`, `ModelChosen` | `Msg` and content; `Label * Slug` | a select that sends the prefix and the picked slug |
 | `Actions`, `Action`, `Pressed`, `Copy` | content; `Msg` and a label; content; `Label` | the row under a message: a button, one already pressed, one that copies the message above |
@@ -94,5 +94,5 @@ bottom where the browser has scroll-driven animations (elsewhere it
 stays shown).
 `CodeBlock` colors its code with the `highlight` package: add it
 beside this one, and put its `Palette()` after `Stylesheet()`.
-`Dictate` only sends its `Msg`, recording is the page's. `demo/` is
+`Dictate` built from a `Msg` only sends it, recording is the page's. `demo/` is
 the demo's source, a web app of this package.

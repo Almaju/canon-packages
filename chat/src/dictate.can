@@ -1,6 +1,12 @@
 Dictate = Html
 
+Dictation * Label => Dictate
+
 Msg => Dictate
 
+Dictation -> Dictate(Label)
+    = Html(`<button class="chat-tool-button chat-dictate" type="button" title="{Label -> Escaped}" aria-label="{
+        Label -> Escaped
+    }" data-lang="{Dictation -> Escaped}" onclick="const R=window.SpeechRecognition||window.webkitSpeechRecognition,b=this,t=b.form.querySelector('textarea');if(b.r)return b.r.stop();if(!R)return;const r=new R(),s=t.value.trim();r.lang=b.dataset.lang;r.interimResults=true;r.continuous=true;r.onresult=e=>{{t.value=(s?s+' ':'')+[...e.results].map(x=>x[0].transcript).join('');t.dispatchEvent(new Event('input'))}};r.onend=()=>{{b.r=null;b.classList.remove('chat-recording');t.focus()}};b.r=r;b.classList.add('chat-recording');r.start()"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm-7-3a7 7 0 0 0 14 0M12 19v3"/></svg></button>`)
 Msg -> Dictate
     = Html(`<button class="chat-tool-button" type="button" data-msg="{Msg -> Escaped}"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm-7-3a7 7 0 0 0 14 0M12 19v3"/></svg></button>`)
