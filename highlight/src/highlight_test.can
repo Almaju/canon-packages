@@ -6,9 +6,15 @@ HighlightedEscapesAnUnknownLanguage = TestResult
 
 HighlightedMarksDiffLines = TestResult
 
+HighlightedPaintsCanonBoundsAndDeclarations = TestResult
+
 HighlightedPaintsCanonCallsApartFromTypes = TestResult
 
+HighlightedPaintsCanonConstructionsAsTypes = TestResult
+
 HighlightedPaintsCanonFieldReads = TestResult
+
+HighlightedPaintsCanonImportedFunctions = TestResult
 
 HighlightedPaintsCanonTypesAndArrows = TestResult
 
@@ -23,12 +29,6 @@ HighlightedPaintsKeywordsStringsAndComments = TestResult
 HighlightedPaintsSqlKeywordsInAnyCase = TestResult
 
 HighlightedPaintsWitKeywordsTypesAndNames = TestResult
-
-PaletteIsAStylesheet = TestResult
-
-PaletteLetsThePageChooseLightOrDark = TestResult
-
-SyntaxKnowsALanguageByItsShortNames = TestResult
 
 Unit => FencedKeepsPlainTextAndPaintsItsFences {
     Fenced("a < b\n```js\nlet x\n```\ndone")
@@ -56,6 +56,13 @@ Unit => HighlightedMarksDiffLines {
         -> TestResult
 }
 
+Unit => HighlightedPaintsCanonBoundsAndDeclarations {
+    "last<T: ord> = List"
+        -> Highlighted(Syntax("canon"))
+        -> eq("<span class=\"hl-function\">last</span>&lt;<span class=\"hl-type\">T</span>: <span class=\"hl-function\">ord</span>&gt; = <span class=\"hl-type\">List</span>")
+        -> TestResult
+}
+
 Unit => HighlightedPaintsCanonCallsApartFromTypes {
     "Int -> sum(1)"
         -> Highlighted(Syntax("canon"))
@@ -63,10 +70,24 @@ Unit => HighlightedPaintsCanonCallsApartFromTypes {
         -> TestResult
 }
 
+Unit => HighlightedPaintsCanonConstructionsAsTypes {
+    "List(1) -> mirrored -> Json"
+        -> Highlighted(Syntax("canon"))
+        -> eq("<span class=\"hl-type\">List</span>(<span class=\"hl-number\">1</span>) <span class=\"hl-keyword\">-&gt;</span> <span class=\"hl-function\">mirrored</span> <span class=\"hl-keyword\">-&gt;</span> <span class=\"hl-type\">Json</span>")
+        -> TestResult
+}
+
 Unit => HighlightedPaintsCanonFieldReads {
     "User.Name"
         -> Highlighted(Syntax("canon"))
         -> eq("<span class=\"hl-variable\">User</span>.<span class=\"hl-property\">Name</span>")
+        -> TestResult
+}
+
+Unit => HighlightedPaintsCanonImportedFunctions {
+    "Color * styled <- ansi"
+        -> Highlighted(Syntax("canon"))
+        -> eq("<span class=\"hl-type\">Color</span> * <span class=\"hl-function\">styled</span> <span class=\"hl-keyword\">&lt;-</span> ansi")
         -> TestResult
 }
 
@@ -119,17 +140,23 @@ Unit => HighlightedPaintsWitKeywordsTypesAndNames {
         -> TestResult
 }
 
+PaletteIsAStylesheet = TestResult
+
 Unit => PaletteIsAStylesheet {
     Palette()
         -> startsWith("<style>")
         -> TestResult
 }
 
+PaletteLetsThePageChooseLightOrDark = TestResult
+
 Unit => PaletteLetsThePageChooseLightOrDark {
     Palette()
         -> contains("--hl-keyword:light-dark(#cf222e,#ff7b72)")
         -> TestResult
 }
+
+SyntaxKnowsALanguageByItsShortNames = TestResult
 
 Unit => SyntaxKnowsALanguageByItsShortNames {
     Syntax("TS")

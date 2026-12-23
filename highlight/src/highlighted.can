@@ -1,7 +1,5 @@
 Back = Int
 
-Behind = Int
-
 Depth = Int
 
 Fence = Int
@@ -28,6 +26,8 @@ Snippet = String
 
 apostrophe = Int * Snippet * Syntax => Painted
 
+applying = Back * Snippet => Bool
+
 arrowed = Int * Peek * Snippet * Syntax => Painted
 
 atted = Int * Snippet * Syntax => Painted
@@ -36,7 +36,7 @@ Int * Snippet => Back
 
 blockStop = Int * Snippet => Int
 
-called = Peek * Solid => Shade
+called = Int * Snippet * Solid => Bool
 
 capital = Int => Bool
 
@@ -80,6 +80,8 @@ lexed = Int * Peek * Snippet * Syntax => Painted
 
 lineStop = Int * Snippet => Int
 
+margin = Int => Bool
+
 markupLexed = Int * Peek * Snippet => MarkupPainted
 
 Int * Snippet => MarkupPainted
@@ -96,6 +98,8 @@ Int * Snippet => Peek
 
 pieced = Int * Snippet * Stop * Syntax => Painted
 
+placed = Back * Peek * Snippet * Solid => Shade
+
 plainStop = Int * Snippet => Int
 
 primitive = Syntax * Word => Bool
@@ -110,7 +114,7 @@ Snippet * Syntax => Rendered
 
 Syntax => Reserved
 
-role = Back * Peek * Snippet * Solid * Word => Shade
+role = Int * Peek * Snippet * Solid * Word => Shade
 
 Solid = Int
 
@@ -156,21 +160,27 @@ wordStop = Int * Snippet * Syntax => Int
 
 worded = Int * Snippet * Stop * Syntax => Painted
 
-Back -> role(Peek * Snippet * Solid * Word)
-    = Word -> constant -> (
+Back -> applying(Snippet)
+    = Back -> Peek(Snippet) -> (
+        * 42 => Bool { True() }
+        * 58 => Bool { Back -> difference(1) -> Peek(Snippet) -> capital }
+        * 62 => Bool { Back -> difference(1) -> Peek(Snippet) -> eq(45) }
+        * Peek => Bool { False() }
+    )
+Back -> placed(Peek * Snippet * Solid)
+    = Back -> Peek(Snippet) -> eq(46) -> (
         * False => Shade {
-            Back -> Peek(Snippet) -> Behind -> (
-                * 46 { "property" }
-                * 62 {
-                    Back -> difference(1) -> Peek(Snippet) -> eq(45) -> (
-                        * False { Peek -> called(Solid) }
-                        * True { "function" }
+            Solid -> eq(46) -> (
+                * False {
+                    Peek -> capital -> (
+                        * False { "" }
+                        * True { "type" }
                     )
                 }
-                * Behind { Peek -> called(Solid) }
+                * True { "variable" }
             )
         }
-        * True => Shade { "number" }
+        * True => Shade { "property" }
     )
 Bool -> keyed = Bool -> ( * False => String { "" } * True => String { "property" })
 Depth -> holeStop(Int * Snippet)
@@ -302,6 +312,13 @@ Int -> blockStop(Snippet)
         }
         * Peek => Int { Int -> sum(1) -> blockStop(Snippet) }
     )
+Int -> called(Snippet * Solid)
+    = Int
+        -> difference(1)
+        -> Peek(Snippet)
+        -> margin
+        -> or(Int -> Back(Snippet) -> applying(Snippet))
+        -> or(Solid -> eq(40))
 Int -> capital = Int -> ge(65) -> and(Int -> le(90))
 Int -> commentStop(Snippet)
     = Int -> Peek(Snippet) -> (
@@ -519,6 +536,7 @@ Int -> lineStop(Snippet)
         * 10 => Int { Int }
         * Peek => Int { Int -> sum(1) -> lineStop(Snippet) }
     )
+Int -> margin = Int -> eq(0) -> or(Int -> eq(10))
 Int -> markupLexed(Peek * Snippet)
     = Peek -> (
         * 0 => MarkupPainted { "" }
@@ -622,6 +640,16 @@ Int -> quoted(Quote * Snippet * Syntax)
                 -> Stop
                 -> spanned(Int * Shade("string") * Snippet * Syntax)
         }
+    )
+Int -> role(Peek * Snippet * Solid * Word)
+    = Word -> constant -> (
+        * False => Shade {
+            Peek -> capital -> not -> and(Int -> called(Snippet * Solid)) -> (
+                * False { Int -> Back(Snippet) -> placed(Peek * Snippet * Solid) }
+                * True { "function" }
+            )
+        }
+        * True => Shade { "number" }
     )
 Int -> slashed(Snippet * Syntax)
     = Syntax -> (
@@ -798,7 +826,6 @@ Int -> worded(Snippet * Stop * Syntax)
                 }
                 * True => Shade {
                     Int
-                        -> Back(Snippet)
                         -> role(
                             Int -> Peek(Snippet)
                             * Stop -> Solid(Snippet)
@@ -813,17 +840,6 @@ Int -> worded(Snippet * Stop * Syntax)
             * Snippet
             * Syntax
         )
-Peek -> called(Solid)
-    = Solid -> (
-        * 40 => Shade { "function" }
-        * 46 => Shade { "variable" }
-        * Solid => Shade {
-            Peek -> capital -> (
-                * False { "" }
-                * True { "type" }
-            )
-        }
-    )
 Peek -> wordShade(Solid * Syntax * Word)
     = Syntax -> keyword(Word) -> (
         * False => Shade {

@@ -26,11 +26,12 @@ is the `<style>` that colors those classes, light and dark; a page
 overrides a color by setting its variable (`--hl-keyword`,
 `--hl-string`, …).
 
-In Canon every name is a type, so a name is colored by its place: a
-constructor called or piped into (`sum(1)`, `-> print(Stdout)`) as a function,
-a field read (`User.Name`) as a property after its variable, any other
-name as a type; the code in a `{…}` hole of a backtick string is
-colored as code.
+In Canon the case of a name says what it is, and so does its color: a
+function is lowercase (`sum(1)`, `-> print(Stdout)`, `ord<T> = …`), a
+type is capitalised, also where it builds a value (`List(1 * 2)`,
+`-> Json`). A field read (`User.Name`) is a property after its
+variable; the code in a `{…}` hole of a backtick string is colored as
+code.
 
 ```canon
 Highlighted * Palette * Syntax <- highlight
