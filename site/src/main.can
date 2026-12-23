@@ -436,6 +436,7 @@ Listed -> Side
     }{Usage("services") -> Entries(Listed)}{Usage("source") -> Entries(Listed)}`)
 Name -> Usage
     = Name -> (
+        * "acp" + "mcp" + "openai-server" + "router" + "trace" => Usage { "backend" }
         * "ansi" + "go" + "javascript" + "python" + "rust" => Usage { "source" }
         * "anthropic" + "cloud-agents" + "github" + "openai" + "slack" + "stripe" => Usage {
             "services"
@@ -443,7 +444,6 @@ Name -> Usage
         * "canon" => Usage { "language" }
         * "chat" + "highlight" + "kit" + "markdown" + "morph" + "ui" => Usage { "frontend" }
         * "encoding" + "lists" + "postgres" + "prng" + "redis" + "sqlite" => Usage { "data" }
-        * "mcp" + "openai-server" + "router" + "trace" => Usage { "backend" }
         * String => Usage { "other" }
     )
 Name -> Version(Tags)

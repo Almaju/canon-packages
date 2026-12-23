@@ -1,0 +1,14 @@
+Role = String
+
+Speaker = Agent
+  + Thought
+  + User
+
+Speaker => Role
+
+Speaker -> Role
+    = Speaker -> (
+        * Agent => Role { "agent_message" }
+        * Thought => Role { "agent_thought" }
+        * User => Role { "user_message" }
+    )

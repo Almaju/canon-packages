@@ -1,0 +1,116 @@
+Request = Rpc
+
+Rpc = Json
+
+Told = Rpc
+
+Id * Params * Procedure => Request
+
+FromAgent => Rpc
+
+FromClient => Rpc
+
+Incoming => Rpc
+
+String => Rpc
+
+Params * Procedure => Told
+
+FromAgent -> Rpc
+    = FromAgent -> (
+        * Permission => Rpc {
+            Permission.Id
+                -> Request(
+                    {"sessionId":Permission.SessionId,"title":Permission.Subject,"options":Permission.Choices}
+                        -> Params
+                    * Procedure("session/request_permission")
+                )
+        }
+        * Question => Rpc {
+            Question.Id
+                -> Request(
+                    {"mode":"form","sessionId":Question.SessionId,"message":Question.Subject,"requestedSchema":Question.Schema}
+                        -> Params
+                    * Procedure("elicitation/create")
+                )
+        }
+        * Updated => Rpc {
+            {"sessionId":Updated.SessionId,"update":Updated.Update -> Payload}
+                -> Params
+                -> Told(Procedure("session/update"))
+        }
+    )
+FromClient -> Rpc
+    = FromClient -> (
+        * CancelSession => Rpc {
+            {"sessionId":CancelSession.SessionId}
+                -> Params
+                -> Told(Procedure("session/cancel"))
+        }
+        * CloseSession => Rpc {
+            CloseSession.Id
+                -> Request(
+                    {"sessionId":CloseSession.SessionId} -> Params
+                    * Procedure("session/close")
+                )
+        }
+        * Initialize => Rpc {
+            Initialize.Id
+                -> Request(Initialize.Introduction -> Encoded -> Params * Procedure("initialize"))
+        }
+        * ListSessions => Rpc {
+            ListSessions.Id
+                -> Request({"cursor":ListSessions.Cursor} -> Params * Procedure("session/list"))
+        }
+        * NewSession => Rpc {
+            NewSession.Id
+                -> Request({"cwd":NewSession.Directory} -> Params * Procedure("session/new"))
+        }
+        * Prompt => Rpc {
+            Prompt.Id
+                -> Request(
+                    {"sessionId":Prompt.SessionId,"prompt":Prompt.Content,"idempotencyKey":Prompt.IdempotencyKey}
+                        -> Params
+                    * Procedure("session/prompt")
+                )
+        }
+        * ResumeSession => Rpc {
+            ResumeSession.Replay -> (
+                * False {
+                    ResumeSession.Id
+                        -> Request(
+                            {"sessionId":ResumeSession.SessionId,"cwd":ResumeSession.Directory}
+                                -> Params
+                            * Procedure("session/resume")
+                        )
+                }
+                * True {
+                    ResumeSession.Id
+                        -> Request(
+                            {"sessionId":ResumeSession.SessionId,"cwd":ResumeSession.Directory,"replayFrom":{"type":"start"}}
+                                -> Params
+                            * Procedure("session/resume")
+                        )
+                }
+            )
+        }
+    )
+Id -> Request(Params * Procedure)
+    = {"jsonrpc":"2.0","id":Id,"method":Procedure,"params":Params} -> String
+Incoming -> Rpc
+    = Incoming -> (
+        * Call => Rpc { Call.Id -> Request(Call.Params * Call.Procedure) }
+        * CancelRequest => Rpc {
+            {"requestId":CancelRequest.Id}
+                -> Params
+                -> Told(Procedure("$/cancel_request"))
+        }
+        * Failed => Rpc { {"jsonrpc":"2.0","id":Failed.Id,"error":Failed.Fault} -> String }
+        * FromAgent => Rpc { FromAgent -> Rpc }
+        * FromClient => Rpc { FromClient -> Rpc }
+        * Notification => Rpc { Notification.Params -> Told(Notification.Procedure) }
+        * Rejected => Rpc { Rejected }
+        * Resolved => Rpc { {"jsonrpc":"2.0","id":Resolved.Id,"result":Resolved.Outcome} -> String }
+    )
+Params -> Told(Procedure) = {"jsonrpc":"2.0","method":Procedure,"params":Params} -> String
+String -> Rpc = String

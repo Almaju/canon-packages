@@ -1,0 +1,5 @@
+Capabilities = Option<Raw>
+
+Capabilities => JsonKey
+
+Capabilities -> JsonKey = "capabilities"

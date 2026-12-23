@@ -1,0 +1,15 @@
+Welcomed = Rpc
+
+Info * Initialize => Welcomed
+
+Info -> Welcomed(Initialize)
+    = Initialize.Introduction.ProtocolVersion -> ge(2) -> (
+        * False => Welcomed { Initialize -> Unsupported }
+        * True => Welcomed {
+            Initialize.Id
+                -> Resolved(
+                    {"protocolVersion":2,"info":Info,"capabilities":{"session":{}}} -> Outcome
+                )
+                -> Rpc
+        }
+    )

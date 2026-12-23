@@ -1,0 +1,5 @@
+Directory = String
+
+Directory => JsonKey
+
+Directory -> JsonKey = "cwd"

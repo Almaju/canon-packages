@@ -1,0 +1,5 @@
+Reason = String
+
+Reason => JsonKey
+
+Reason -> JsonKey = "message"

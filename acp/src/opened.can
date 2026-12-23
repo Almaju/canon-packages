@@ -1,0 +1,5 @@
+Opened = SessionId
+
+Outcome => Result<Opened, MalformedJson>
+
+Outcome -> Opened = Outcome -> Field("sessionId")? -> Decoded? -> SessionId -> Opened -> Ok

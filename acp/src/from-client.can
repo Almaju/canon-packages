@@ -1,0 +1,7 @@
+FromClient = CancelSession
+  + CloseSession
+  + Initialize
+  + ListSessions
+  + NewSession
+  + Prompt
+  + ResumeSession

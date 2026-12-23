@@ -1,0 +1,5 @@
+Details = Option<Raw>
+
+Details => JsonKey
+
+Details -> JsonKey = "data"

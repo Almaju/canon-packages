@@ -1,0 +1,5 @@
+OptionId = String
+
+OptionId => JsonKey
+
+OptionId -> JsonKey = "optionId"

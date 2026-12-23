@@ -1,0 +1,9 @@
+ParseError = Refusal
+
+MalformedJson => ParseError
+
+MalformedJson -> ParseError
+    = 0
+        -> difference(32700)
+        -> FaultCode
+        -> Refusal(None() -> Details * Id("null") * Reason(`Parse error: {MalformedJson}`))

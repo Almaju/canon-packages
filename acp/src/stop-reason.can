@@ -1,0 +1,5 @@
+StopReason = Option<String>
+
+StopReason => JsonKey
+
+StopReason -> JsonKey = "stopReason"

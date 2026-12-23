@@ -1,0 +1,5 @@
+Inserted = MessageId
+
+Outcome => Result<Inserted, MalformedJson>
+
+Outcome -> Inserted = Outcome -> Field("messageId")? -> Decoded? -> MessageId -> Inserted -> Ok

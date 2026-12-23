@@ -1,0 +1,16 @@
+UnknownSession = Refusal
+
+Id * SessionId => UnknownSession
+
+Id -> UnknownSession(SessionId)
+    = 0
+        -> difference(32002)
+        -> FaultCode
+        -> Refusal(
+            {"sessionId":SessionId}
+                -> Raw
+                -> Some
+                -> Details
+            * Id
+            * Reason(`Session not found: {SessionId}`)
+        )

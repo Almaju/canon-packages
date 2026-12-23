@@ -1,0 +1,343 @@
+AgentMessageReadsBackAsWritten = TestResult
+
+Unit => AgentMessageReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"method\":\"session/update\",\"params\":{\"sessionId\":\"s1\",\"update\":{\"sessionUpdate\":\"agent_message\",\"messageId\":\"m2\",\"content\":[{\"type\":\"text\",\"text\":\"done\"}]}}}")
+        -> TestResult
+}
+
+CancelRequestReadsBackAsWritten = TestResult
+
+Unit => CancelRequestReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"method\":\"$/cancel_request\",\"params\":{\"requestId\":\"p1\"}}")
+        -> TestResult
+}
+
+CancelSessionReadsBackAsWritten = TestResult
+
+Unit => CancelSessionReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"method\":\"session/cancel\",\"params\":{\"sessionId\":\"s1\"}}")
+        -> TestResult
+}
+
+CloseSessionReadsBackAsWritten = TestResult
+
+Unit => CloseSessionReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"session/close\",\"params\":{\"sessionId\":\"s1\"}}")
+        -> TestResult
+}
+
+CustomCallReadsBackAsWritten = TestResult
+
+Unit => CustomCallReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"id\":9,\"method\":\"_example.com/react\",\"params\":{\"emoji\":\"+1\"}}")
+        -> TestResult
+}
+
+CustomNotificationReadsBackAsWritten = TestResult
+
+Unit => CustomNotificationReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"method\":\"_example.com/seen\",\"params\":{}}") -> TestResult
+}
+
+CustomUpdateReadsBackAsWritten = TestResult
+
+Unit => CustomUpdateReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"method\":\"session/update\",\"params\":{\"sessionId\":\"s1\",\"update\":{\"sessionUpdate\":\"_example.com/reaction\",\"emoji\":\"+1\"}}}")
+        -> TestResult
+}
+
+Echoed = Bool
+
+Echoed = Bool
+
+FailureReadsBackAsWritten = TestResult
+
+Greeting = String
+
+IdleReadsBackAsWritten = TestResult
+
+String => Echoed {
+    String
+        -> Rpc
+        -> Incoming
+        -> Rpc
+        -> eq(String)
+}
+
+InitializeReadsBackAsWritten = TestResult
+
+Kindred = String
+
+Kinds = String
+
+LineHoldsNoNewline = TestResult
+
+Unit => FailureReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"id\":4,\"error\":{\"data\":{\"sessionId\":\"s1\"},\"code\":-32002,\"message\":\"Session not found: s1\"}}")
+        -> TestResult
+}
+
+ListSessionsReadsBackAsWritten = TestResult
+
+String => Greeting {
+    String -> Rpc -> Incoming -> (
+        * Call { "" }
+        * CancelRequest { "" }
+        * Failed { "" }
+        * FromAgent { "" }
+        * FromClient {
+            FromClient -> (
+                * CancelSession { "" }
+                * CloseSession { "" }
+                * Initialize {
+                    Initialize
+                        -> Welcomed(Name("agent") -> Info(Version("1")))
+                        -> String
+                }
+                * ListSessions { "" }
+                * NewSession { "" }
+                * Prompt { "" }
+                * ResumeSession { "" }
+            )
+        }
+        * Notification { "" }
+        * Rejected { "" }
+        * Resolved { "" }
+    )
+}
+
+NewSessionReadsBackAsWritten = TestResult
+
+Unit => IdleReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"method\":\"session/update\",\"params\":{\"sessionId\":\"s1\",\"update\":{\"sessionUpdate\":\"state_update\",\"state\":\"idle\",\"stopReason\":\"end_turn\"}}}")
+        -> TestResult
+}
+
+PermissionReadsBackAsWritten = TestResult
+
+Unit => InitializeReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"id\":0,\"method\":\"initialize\",\"params\":{\"capabilities\":{\"elicitation\":{\"form\":{}}},\"info\":{\"name\":\"app\",\"version\":\"1\"},\"protocolVersion\":2}}")
+        -> TestResult
+}
+
+PromptReadsBackAsWritten = TestResult
+
+Payload => Kindred {
+    Payload -> Update -> (
+        * Chunk { "chunk " }
+        * Idle { "idle " }
+        * Message { "message " }
+        * ReplayComplete { "replayed " }
+        * RequiresAction { "asking " }
+        * Running { "running " }
+        * Titled { "titled " }
+        * ToolCall { "tool " }
+        * Unknown { "unknown " }
+    )
+}
+
+QuestionReadsBackAsWritten = TestResult
+
+Unit => LineHoldsNoNewline {
+    Rpc("{\n\"a\":\n1}")
+        -> Line
+        -> eq("{\"a\":1}\n")
+        -> TestResult
+}
+
+ReceivedRejectsABatch = TestResult
+
+Unit => ListSessionsReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"session/list\",\"params\":{\"cursor\":\"next\"}}")
+        -> TestResult
+}
+
+ReceivedRejectsANullId = TestResult
+
+Unit => NewSessionReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"session/new\",\"params\":{\"cwd\":\"/\"}}")
+        -> TestResult
+}
+
+ReceivedRejectsAPromptWithoutASession = TestResult
+
+Unit => PermissionReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"id\":\"p1\",\"method\":\"session/request_permission\",\"params\":{\"sessionId\":\"s1\",\"title\":\"Merge?\",\"options\":[{\"kind\":\"allow_once\",\"name\":\"Yes\",\"optionId\":\"a\"}]}}")
+        -> TestResult
+}
+
+ReceivedRejectsAnUnknownReplayCursor = TestResult
+
+Unit => PromptReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"session/prompt\",\"params\":{\"sessionId\":\"s1\",\"prompt\":[{\"type\":\"text\",\"text\":\"say \\\"hi\\\"\"}],\"idempotencyKey\":\"k\"}}")
+        -> TestResult
+}
+
+ReplayCompleteReadsBackAsWritten = TestResult
+
+Unit => QuestionReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"id\":\"q1\",\"method\":\"elicitation/create\",\"params\":{\"mode\":\"form\",\"sessionId\":\"s1\",\"message\":\"Which one?\",\"requestedSchema\":{\"type\":\"object\",\"properties\":{\"pick\":{\"type\":\"string\",\"enum\":[\"A\",\"B\"]}}}}}")
+        -> TestResult
+}
+
+RequiresActionReadsBackAsWritten = TestResult
+
+Unit => ReceivedRejectsABatch {
+    Rpc("[{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"session/list\"}]")
+        -> Incoming
+        -> Rpc
+        -> eq("{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid request\",\"data\":null}}")
+        -> TestResult
+}
+
+ResolvedReadsBackAsWritten = TestResult
+
+Unit => ReceivedRejectsANullId {
+    Rpc("{\"jsonrpc\":\"2.0\",\"id\":null,\"method\":\"session/list\"}")
+        -> Incoming
+        -> Rpc
+        -> eq("{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid request\",\"data\":null}}")
+        -> TestResult
+}
+
+ResumeSessionReadsBackAsWritten = TestResult
+
+Unit => ReceivedRejectsAPromptWithoutASession {
+    Rpc("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"session/prompt\",\"params\":{\"prompt\":[]}}")
+        -> Incoming
+        -> Rpc
+        -> eq("{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params: field `sessionId` not found\",\"data\":null}}")
+        -> TestResult
+}
+
+SaidJoinsTheTextBlocks = TestResult
+
+Unit => ReceivedRejectsAnUnknownReplayCursor {
+    Rpc("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"session/resume\",\"params\":{\"sessionId\":\"s1\",\"cwd\":\"/\",\"replayFrom\":{\"type\":\"_mid\"}}}")
+        -> Incoming
+        -> Rpc
+        -> eq("{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid params: unknown replay cursor `_mid`\",\"data\":null}}")
+        -> TestResult
+}
+
+Shown = String
+
+Unit => ReplayCompleteReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"method\":\"session/update\",\"params\":{\"sessionId\":\"s1\",\"update\":{\"sessionUpdate\":\"replay_complete\"}}}")
+        -> TestResult
+}
+
+ThoughtChunkReadsBackAsWritten = TestResult
+
+Unit => RequiresActionReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"method\":\"session/update\",\"params\":{\"sessionId\":\"s1\",\"update\":{\"sessionUpdate\":\"state_update\",\"state\":\"requires_action\"}}}")
+        -> TestResult
+}
+
+TitledReadsBackAsWritten = TestResult
+
+Unit => ResolvedReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"messageId\":\"m1\"}}") -> TestResult
+}
+
+ToolCallKeepsAnOmittedTitle = TestResult
+
+Unit => ResumeSessionReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"session/resume\",\"params\":{\"sessionId\":\"s1\",\"cwd\":\"/\",\"replayFrom\":{\"type\":\"start\"}}}")
+        -> TestResult
+}
+
+Unit => SaidJoinsTheTextBlocks {
+    [{"type":"text","text":"look "},{"type":"image","data":"","mimeType":"image/png"},{"type":"text","text":"here"}]
+        -> Content?
+        -> Said
+        -> eq("look here")
+        -> TestResult
+}
+
+Update => Shown {
+    SessionId("s1")
+        -> Updated(Update)
+        -> Rpc
+        -> Shown
+}
+
+UpdatesAreWrittenFromTheirType = TestResult
+
+Unit => ThoughtChunkReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"method\":\"session/update\",\"params\":{\"sessionId\":\"s1\",\"update\":{\"sessionUpdate\":\"agent_thought_chunk\",\"messageId\":\"m2\",\"content\":{\"type\":\"text\",\"text\":\"hm\"}}}}")
+        -> TestResult
+}
+
+Unit => TitledReadsBackAsWritten {
+    Echoed("{\"jsonrpc\":\"2.0\",\"method\":\"session/update\",\"params\":{\"sessionId\":\"s1\",\"update\":{\"sessionUpdate\":\"session_info_update\",\"title\":null}}}")
+        -> TestResult
+}
+
+Unit => ToolCallKeepsAnOmittedTitle {
+    Echoed("{\"jsonrpc\":\"2.0\",\"method\":\"session/update\",\"params\":{\"sessionId\":\"s1\",\"update\":{\"sessionUpdate\":\"tool_call_update\",\"toolCallId\":\"t1\",\"status\":\"completed\"}}}")
+        -> TestResult
+}
+
+Unit => UpdatesAreWrittenFromTheirType {
+    `{Running() -> Shown}{Some("end_turn") -> StopReason -> Idle -> Shown}{
+        Agent()
+            -> Speaker
+            -> Chunk(MessageId("a1") * Text("hi") -> Block)
+            -> Shown
+    }`
+        -> eq("{\"jsonrpc\":\"2.0\",\"method\":\"session/update\",\"params\":{\"sessionId\":\"s1\",\"update\":{\"sessionUpdate\":\"state_update\",\"state\":\"running\"}}}{\"jsonrpc\":\"2.0\",\"method\":\"session/update\",\"params\":{\"sessionId\":\"s1\",\"update\":{\"sessionUpdate\":\"state_update\",\"state\":\"idle\",\"stopReason\":\"end_turn\"}}}{\"jsonrpc\":\"2.0\",\"method\":\"session/update\",\"params\":{\"sessionId\":\"s1\",\"update\":{\"sessionUpdate\":\"agent_message_chunk\",\"messageId\":\"a1\",\"content\":{\"type\":\"text\",\"text\":\"hi\"}}}}")
+        -> TestResult
+}
+
+UpdatesReadAsTheirType = TestResult
+
+Unit => UpdatesReadAsTheirType {
+    List(
+        {"sessionUpdate":"agent_message","messageId":"a","content":[{"type":"text","text":"hi"}]}
+        * {"sessionUpdate":"user_message_chunk","messageId":"a","content":{"type":"text","text":"hi"}}
+        * {"sessionUpdate":"state_update","state":"idle"}
+        * {"sessionUpdate":"state_update","state":"running"}
+        * {"sessionUpdate":"state_update","state":"_paused"}
+        * {"sessionUpdate":"session_info_update","title":"T"}
+        * {"sessionUpdate":"tool_call_update","toolCallId":"t"}
+        * {"sessionUpdate":"replay_complete"}
+        * {"sessionUpdate":"_reaction","emoji":"x"}
+    )
+        -> folded(
+            Kinds("")
+            * (Json * Kinds) => Kinds { Kinds -> joined(Json -> Payload -> Kindred) }
+        )
+        -> eq("message chunk idle running unknown titled tool replayed unknown ")
+        -> TestResult
+}
+
+VerdictOfAnUnknownOutcomeIsDismissed = TestResult
+
+Unit => VerdictOfAnUnknownOutcomeIsDismissed {
+    {"outcome":{"outcome":"later"}} -> Outcome -> Verdict -> (
+        * Err<MalformedJson> { MalformedJson -> Err }
+        * Ok<Verdict> {
+            Verdict
+                -> Outcome
+                -> eq("{\"outcome\":{\"outcome\":\"cancelled\"}}")
+                -> TestResult
+        }
+    )
+}
+
+WelcomedAnswersWithTheSessionCapability = TestResult
+
+Unit => WelcomedAnswersWithTheSessionCapability {
+    Greeting("{\"jsonrpc\":\"2.0\",\"id\":0,\"method\":\"initialize\",\"params\":{\"info\":{\"name\":\"app\",\"version\":\"1\"},\"protocolVersion\":3}}")
+        -> eq("{\"jsonrpc\":\"2.0\",\"id\":0,\"result\":{\"protocolVersion\":2,\"info\":{\"name\":\"agent\",\"version\":\"1\"},\"capabilities\":{\"session\":{}}}}")
+        -> TestResult
+}
+
+WelcomedRefusesAnOlderProtocol = TestResult
+
+Unit => WelcomedRefusesAnOlderProtocol {
+    Greeting("{\"jsonrpc\":\"2.0\",\"id\":0,\"method\":\"initialize\",\"params\":{\"info\":{\"name\":\"app\",\"version\":\"1\"},\"protocolVersion\":1}}")
+        -> eq("{\"jsonrpc\":\"2.0\",\"id\":0,\"error\":{\"code\":-32022,\"message\":\"Unsupported protocol version\",\"data\":{\"requested\":1,\"supported\":[2]}}}")
+        -> TestResult
+}

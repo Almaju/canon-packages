@@ -1,0 +1,9 @@
+UnknownMethod = Refusal
+
+Call => UnknownMethod
+
+Call -> UnknownMethod
+    = 0
+        -> difference(32601)
+        -> FaultCode
+        -> Refusal(None() -> Details * Call.Id * Reason(`Method not found: {Call.Procedure}`))

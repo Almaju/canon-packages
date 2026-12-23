@@ -1,0 +1,5 @@
+UpdatedAt = Option<String>
+
+UpdatedAt => JsonKey
+
+UpdatedAt -> JsonKey = "updatedAt"

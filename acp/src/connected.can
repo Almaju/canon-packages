@@ -1,0 +1,14 @@
+Connected = Response
+
+ConnectionId * Welcomed => Connected
+
+ConnectionId -> Connected(Welcomed)
+    = Welcomed
+        -> String
+        -> Body
+        -> Response(
+            Headers()
+                .set("acp-connection-id" * ConnectionId)
+                .set("content-type" * "application/json")
+            * Status(200)
+        )

@@ -1,0 +1,5 @@
+Block = Json
+
+Text => Block
+
+Text -> Block = {"type":"text","text":Text}

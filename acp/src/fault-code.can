@@ -1,0 +1,5 @@
+FaultCode = Int
+
+FaultCode => JsonKey
+
+FaultCode -> JsonKey = "code"

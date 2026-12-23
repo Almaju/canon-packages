@@ -1,0 +1,12 @@
+Events = Response
+
+Chunks => Events
+
+Chunks -> Events
+    = Chunks
+        -> Response(
+            Headers()
+                .set("cache-control" * "no-cache")
+                .set("content-type" * "text/event-stream")
+            * Status(200)
+        )
