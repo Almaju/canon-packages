@@ -1,7 +1,11 @@
 Rounds = Int^24
 
-Chunk * Digest => Rounds {
-    Digest.1
+Chunk * Digest => Rounds
+
+Constant * Rounds => Rounds
+
+Chunk -> Rounds(Digest)
+    = Digest.1
         -> Rounds(
             Digest.2
             * Digest.3
@@ -27,10 +31,8 @@ Chunk * Digest => Rounds {
             * Chunk -> Word(Index(15))
             * Chunk -> Word(Index(16))
         )
-}
-
-Constant * Rounds => Rounds {
-    Rounds
+Rounds -> Constant(Constant)
+    = Rounds
         -> Temporary(Constant)
         -> Sum(Rounds -> Mixed)
         -> BitAnd(4294967295)
@@ -61,4 +63,3 @@ Constant * Rounds => Rounds {
             * Rounds.24
             * Rounds -> Expanded
         )
-}
