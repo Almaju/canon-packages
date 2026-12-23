@@ -1,9 +1,11 @@
 Verified = Postgres
 
-Backend * ServerSignature => Result<Verified, PostgresError> {
-    Backend.Tag -> (
-        * 69 { Backend.Payload -> Failure -> Err }
-        * Int {
+Backend * ServerSignature => Result<Verified, PostgresError>
+
+Backend -> Verified(ServerSignature)
+    = Backend.Tag -> (
+        * 69 => Result<Verified, PostgresError> { Backend.Payload -> String -> Failure -> Err }
+        * Int => Result<Verified, PostgresError> {
             Backend.Payload
                 -> Substring(From(5) * Backend.Payload -> Length -> To)
                 -> Eq(`v={ServerSignature}`) -> (
@@ -12,4 +14,3 @@ Backend * ServerSignature => Result<Verified, PostgresError> {
             )
         }
     )
-}

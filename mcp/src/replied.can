@@ -1,7 +1,9 @@
 Replied = Response
 
-Json => Replied {
-    Json
+Json => Replied
+
+Json -> Replied
+    = Json
         -> String
         -> Body
         -> Response(
@@ -10,4 +12,3 @@ Json => Replied {
                 .set("cache-control" * "no-store")
             * Status(200)
         )
-}

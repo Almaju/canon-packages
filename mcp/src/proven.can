@@ -1,8 +1,17 @@
+Condition = Held * Refusal
+
+Conditions = List<Condition>
+
+Held = Bool
+
 Proven = Unit
 
-Bool * String => Result<Proven, String> {
-    Bool -> (
-        * False { String -> Err }
-        * True { Ok() }
+Refusal = String
+
+Conditions => Result<Proven, String>
+
+Conditions -> Proven
+    = Conditions -> Filter((Condition) => Bool { Condition.Held -> Not }) -> First -> (
+        * None => Result<Proven, String> { Ok() }
+        * Some<Condition> => Result<Proven, String> { Condition.Refusal -> Err }
     )
-}

@@ -1,42 +1,65 @@
-IterationsLeft <- crypto
+ColumnHead = String
 
-Payload => Columns {
-    Offset(3) -> Columns(Payload * Offset(1) -> Decoded16(Payload) -> IterationsLeft)
-}
-
-Offset * Payload * IterationsLeft => Columns {
-    IterationsLeft -> (
-        * 0 { List() }
-        * Int {
-            List(
-                Payload
-                    -> Substring(
-                        Offset -> From
-                        * Offset
-                            -> Terminated(Payload)
-                            -> Difference(1)
-                            -> To
-                    )
-                    -> ColumnName
-                    -> Column(
-                        Offset
-                            -> Terminated(Payload)
-                            -> Sum(7)
-                            -> Offset
-                            -> Decoded32(Payload)
-                            -> Oid
-                    )
-            )
-                -> Joined(
-                    Offset
-                        -> Terminated(Payload)
-                        -> Sum(19)
-                        -> Offset
-                        -> Columns(Payload * IterationsLeft -> Difference(1) -> IterationsLeft)
-                )
-                -> Columns
-        }
-    )
-}
+ColumnHeads = String
 
 Columns = List<Column>
+
+HeadAny = Byte
+
+HeadByte = Byte
+
+HeadList = List<ColumnHead>
+
+HeadLong = String
+
+HeadName = String
+
+String => Option<ColumnHead>
+
+String => Option<ColumnHeads>
+
+Payload => Columns
+
+Int => Option<HeadAny>
+
+Int => Option<HeadByte>
+
+ColumnHeads => HeadList
+
+String => Option<HeadLong>
+
+String => Option<HeadName>
+
+String => Option<HeadShort>
+
+HeadShort = String
+
+ColumnHead => HeadedColumn
+
+HeadedColumn = Column
+
+ColumnHead(`{HeadName}\u0000{HeadLong.1}{HeadShort.1}{HeadLong.2}{HeadShort.2}{HeadLong.3}{HeadShort.3}`) = Some(`{HeadName}\u0000{HeadLong.1}{HeadShort.1}{HeadLong.2}{HeadShort.2}{HeadLong.3}{HeadShort.3}`)
+ColumnHeads(`{ColumnHead}`) = Some(`{ColumnHead}`)
+ColumnHeads(`{ColumnHead}{ColumnHeads}`) = Some(`{ColumnHead}{ColumnHeads}`)
+HeadAny -> Ge(0) = True()
+HeadAny -> Le(255) = True()
+HeadByte -> Ge(1) = True()
+HeadByte -> Le(255) = True()
+HeadList(`{ColumnHead}`) = List(ColumnHead)
+HeadList(`{ColumnHead}{ColumnHeads}`) = List(ColumnHead) -> Joined(ColumnHeads -> HeadList)
+HeadLong(`{HeadAny.1}{HeadAny.2}{HeadAny.3}{HeadAny.4}`) = Some(`{HeadAny.1}{HeadAny.2}{HeadAny.3}{HeadAny.4}`)
+HeadName("") = Some("")
+HeadName(`{HeadByte}{HeadName}`) = Some(`{HeadByte}{HeadName}`)
+HeadShort(`{HeadAny.1}{HeadAny.2}`) = Some(`{HeadAny.1}{HeadAny.2}`)
+HeadedColumn(`{HeadName}\u0000{HeadLong.1}{HeadShort.1}{HeadLong.2}{HeadShort.2}{HeadLong.3}{HeadShort.3}`) = HeadName
+    -> ColumnName
+    -> Column(Offset(1) -> Decoded32(HeadLong.2 -> String) -> Oid)
+Payload -> Columns
+    = Payload -> Substring(From(3) * Payload -> Length -> To) -> ColumnHeads -> (
+        * None => Columns { List() }
+        * Some<ColumnHeads> => Columns {
+            ColumnHeads
+                -> HeadList
+                -> List((ColumnHead) => Column { ColumnHead -> HeadedColumn })
+        }
+    )

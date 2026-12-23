@@ -2,47 +2,56 @@ Redeemed = Json
 
 Token = Json
 
-Opened * Secret * Unix * Verifier => Result<Redeemed, String> {
-    Opened
-        -> StartsWith("code.")
-        -> Proven("this is not an authorization code")?
-    Opened
-        -> Fresh(Unix)
-        -> Proven("the code has expired")?
-    Opened
-        -> Split(Separator("."))
-        -> At(3)
-        -> Required("the code carries no challenge")?
-        -> Eq(Verifier -> Challenge)
-        -> Proven("code_verifier does not match the code_challenge")?
-    {"access_token":Secret -> AccessToken(Unix),"token_type":"Bearer","expires_in":31536000}
-        -> Redeemed
-        -> Ok
-}
+Opened * Secret * Unix * Verifier => Result<Redeemed, String>
 
-Secret * TokenRequest * Unix => Result<Token, String> {
-    TokenRequest
-        -> Form
-        -> Parameter(Named("grant_type"))
-        -> Eq("authorization_code")
-        -> Proven("grant_type must be authorization_code")?
-    TokenRequest
-        -> Form
-        -> Parameter(Named("code"))
-        -> Sealed
-        -> Opened(Secret)
-        -> Required("the code was not issued here")?
-        -> Opened
-        -> Redeemed(
-            Secret
-            * Unix
-            * TokenRequest
+Secret * TokenRequest * Unix => Result<Token, String>
+
+Opened -> Redeemed(Secret * Unix * Verifier)
+    = List(
+        Opened
+            -> StartsWith("code.")
+            -> Held
+            -> Condition(Refusal("this is not an authorization code"))
+        * Opened
+            -> Fresh(Unix)
+            -> Held
+            -> Condition(Refusal("the code has expired"))
+        * Opened
+            -> EndsWith(`.{Verifier -> Challenge}`)
+            -> Held
+            -> Condition(Refusal("code_verifier does not match the code_challenge"))
+    )
+        -> Conditions
+        -> Proven -> (
+        * Err<String> => Result<Redeemed, String> { String -> Err }
+        * Ok<Proven> => Result<Redeemed, String> {
+            {"access_token":Secret -> AccessToken(Unix),"token_type":"Bearer","expires_in":31536000}
+                -> Redeemed
+                -> Ok
+        }
+    )
+Secret -> Token(TokenRequest * Unix)
+    = TokenRequest -> Form -> Parameter(Named("grant_type")) -> Eq("authorization_code") -> (
+        * False => Result<Token, String> { Err("grant_type must be authorization_code") }
+        * True => Result<Token, String> {
+            TokenRequest
                 -> Form
-                -> Parameter(Named("code_verifier"))
-                -> Unescaped
-                -> String
-                -> Verifier
-        )?
-        -> Token
-        -> Ok
-}
+                -> Parameter(Named("code"))
+                -> Sealed
+                -> Opened(Secret)
+                -> Required("the code was not issued here")?
+                -> Opened
+                -> Redeemed(
+                    Secret
+                    * Unix
+                    * TokenRequest
+                        -> Form
+                        -> Parameter(Named("code_verifier"))
+                        -> Unescaped
+                        -> String
+                        -> Verifier
+                )?
+                -> Token
+                -> Ok
+        }
+    )

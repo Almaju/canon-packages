@@ -1,7 +1,5 @@
 Query = Parameters * Sql
 
-Sql => Query {
-    List()
-        -> Parameters
-        -> Query(Sql)
-}
+Sql => Query
+
+Sql -> Query = List() -> Parameters -> Query(Sql)

@@ -1,7 +1,9 @@
 KeyBlock = Octets
 
-HmacKey * Pad => KeyBlock {
-    HmacKey
+HmacKey * Pad => KeyBlock
+
+HmacKey -> KeyBlock(Pad)
+    = HmacKey
         -> Folded(
             List() -> Octets
             * (Int * Octets) => Octets { Octets -> Append(Int -> BitXor(Pad)) }
@@ -13,4 +15,3 @@ HmacKey * Pad => KeyBlock {
                 -> Octets
                 -> Folded(List() -> Octets * (Int * Octets) => Octets { Octets -> Append(Pad) })
         )
-}

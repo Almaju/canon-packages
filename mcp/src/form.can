@@ -1,8 +1,11 @@
 Form = String
 
-Authorization => Form {
-    Authorization -> SplitAt(Separator("?")) -> (
-        * 0 { "" }
-        * Int { Authorization -> Substring(Int -> Sum(1) -> From * Authorization -> Length -> To) }
+Authorization => Form
+
+Authorization -> Form
+    = Authorization -> SplitAt(Separator("?")) -> (
+        * 0 => Form { "" }
+        * Int => Form {
+            Authorization -> Substring(Int -> Sum(1) -> From * Authorization -> Length -> To)
+        }
     )
-}

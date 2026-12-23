@@ -1,7 +1,9 @@
 Attribute = String
 
-AttributeName * ServerFirst => Attribute {
-    ServerFirst
+AttributeName * ServerFirst => Attribute
+
+AttributeName -> Attribute(ServerFirst)
+    = ServerFirst
         -> Split(Separator(","))
         -> Folded(
             Attribute("")
@@ -12,4 +14,3 @@ AttributeName * ServerFirst => Attribute {
                 )
             }
         )
-}

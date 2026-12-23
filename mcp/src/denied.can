@@ -1,8 +1,9 @@
 Denied = Response
 
-String => Denied {
-    {"error":"invalid_grant","error_description":String}
+String => Denied
+
+String -> Denied
+    = {"error":"invalid_grant","error_description":String}
         -> String
         -> Body
         -> Response(Headers().set("content-type" * "application/json") * Status(400))
-}

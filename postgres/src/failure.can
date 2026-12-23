@@ -1,27 +1,26 @@
 Failure = PostgresError
 
-Payload => Failure {
-    Offset(2) -> Failure(Payload)
-}
+FieldByte = Byte
 
-Offset * Payload => Failure {
-    Payload -> ByteAt(Offset -> Difference(1)) -> (
-        * None { PostgresError("unknown error") }
-        * Some<Byte> {
-            Byte -> (
-                * 0 { PostgresError("unknown error") }
-                * 77 {
-                    Payload
-                        -> Substring(
-                            Offset -> From
-                            * Offset
-                                -> Terminated(Payload)
-                                -> Difference(1)
-                                -> To
-                        )
-                }
-                * Byte { Offset -> Terminated(Payload) -> Sum(2) -> Offset -> Failure(Payload) }
-            )
-        }
-    )
-}
+FieldCode = Byte
+
+FieldText = String
+
+String => Failure
+
+Int => Option<FieldByte>
+
+Int => Option<FieldCode>
+
+String => Option<FieldText>
+
+Failure(`M{FieldText}\u0000{String}`) = `{FieldText}`
+Failure(`{FieldCode}{FieldText}\u0000{String}`) = String -> Failure
+FieldByte -> Ge(1) = True()
+FieldByte -> Le(255) = True()
+FieldCode -> Eq(77) = False()
+FieldCode -> Ge(1) = True()
+FieldCode -> Le(255) = True()
+FieldText("") = Some("")
+FieldText(`{FieldByte}{FieldText}`) = Some(`{FieldByte}{FieldText}`)
+String -> Failure = "unknown error"

@@ -1,7 +1,9 @@
 Parameter = String
 
-Form * Named => Parameter {
-    Form
+Form * Named => Parameter
+
+Form -> Parameter(Named)
+    = Form
         -> Split(Separator("&"))
         -> Folded(
             Parameter("")
@@ -15,4 +17,3 @@ Form * Named => Parameter {
                 )
             }
         )
-}

@@ -1,5 +1,5 @@
 Raw = Json
 
-Raw => Encoded {
-    Raw.Json
-}
+Raw => Encoded
+
+Raw -> Encoded = Raw.Json

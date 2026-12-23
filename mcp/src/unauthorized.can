@@ -1,7 +1,9 @@
 Unauthorized = Response
 
-Issuer => Unauthorized {
-    Body("")
+Issuer => Unauthorized
+
+Issuer -> Unauthorized
+    = Body("")
         -> Response(
             Headers()
                 .set(
@@ -10,4 +12,3 @@ Issuer => Unauthorized {
                 )
             * Status(401)
         )
-}

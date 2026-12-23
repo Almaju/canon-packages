@@ -1,9 +1,15 @@
 Refilled = Reply
 
-Postgres => Result<Refilled, PostgresError> {
-    Postgres.Socket -> Received -> (
-        * Err<SocketError> { SocketError -> PostgresError -> Err }
-        * Ok<Received> {
+Postgres => Result<Refilled, PostgresError>
+
+Postgres -> Refilled
+    = Postgres.Socket -> Received -> (
+        * Err<SocketError> => Result<Refilled, PostgresError> {
+            SocketError
+                -> PostgresError
+                -> Err
+        }
+        * Ok<Received> => Result<Refilled, PostgresError> {
             Postgres.Pending
                 -> Joined(Received)
                 -> Pending
@@ -11,4 +17,3 @@ Postgres => Result<Refilled, PostgresError> {
                 -> Reply
         }
     )
-}

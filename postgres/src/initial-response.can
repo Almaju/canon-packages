@@ -1,5 +1,6 @@
 InitialResponse = String
 
-Nonce => InitialResponse {
-    `SCRAM-SHA-256{NulByte()}{`n,,n=,r={Nonce}` -> Length -> Encoded32}n,,n=,r={Nonce}`
-}
+Nonce => InitialResponse
+
+Nonce -> InitialResponse
+    = `SCRAM-SHA-256{NulByte()}{`n,,n=,r={Nonce}` -> Length -> Encoded32}n,,n=,r={Nonce}`

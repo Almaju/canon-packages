@@ -1,40 +1,26 @@
-Octets <- crypto
+Octets * Text <- crypto
+Base64Encoded <- encoding
 
 Base64Url = String
 
-Sextets = Int
+UrlByte = String
 
-UrlChar = String
+UrlText = String
 
-UrlQuartet = String
+Octets => Base64Url
 
-Octets => Base64Url {
-    Octets -> Length -> (
-        * 0 { "" }
-        * Int {
-            Octets
-                -> Joined(List(0 * 0))
-                -> Take(3)
-                -> Folded(
-                    Sextets(0)
-                    * (Int * Sextets) => Sextets { Sextets -> ShiftedLeft(8) -> BitOr(Int) }
-                )
-                -> UrlQuartet
-                -> Substring(From(1) * Octets -> Length -> Minimum(3) -> Sum(1) -> To)
-                -> Joined(Octets -> Skip(3) -> Octets -> Base64Url)
-        }
+Int => UrlByte
+
+String => UrlText
+
+Byte -> String -> UrlText = Byte -> UrlByte
+Int -> UrlByte
+    = Int -> (
+        * 43 => UrlByte { "-" }
+        * 47 => UrlByte { "_" }
+        * 61 => UrlByte { "" }
+        * Int => UrlByte { Int -> Byte -> String }
     )
-}
-
-Int => UrlChar {
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
-        -> Substring(Int -> BitAnd(63) -> Sum(1) -> From * Int -> BitAnd(63) -> Sum(1) -> To)
-}
-
-Sextets => UrlQuartet {
-    `{Sextets -> ShiftedRight(18) -> UrlChar}{Sextets -> ShiftedRight(12) -> UrlChar}{
-        Sextets
-            -> ShiftedRight(6)
-            -> UrlChar
-    }{Sextets -> UrlChar}`
-}
+Octets -> Base64Url = Octets -> Text -> String -> Base64Encoded -> String -> UrlText -> Base64Url
+String.1 -> Joined(String.2) -> UrlText = String.1 -> UrlText -> Joined(String.2 -> UrlText)
+UrlText("") = ""

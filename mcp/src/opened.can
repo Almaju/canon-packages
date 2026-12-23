@@ -1,25 +1,26 @@
 Checked = Option<Opened>
 
-Opened * Sealed * Secret => Checked {
-    Sealed
-        -> Payload
-        -> Signature(Secret)
-        -> Eq(Opened -> Payload -> Sealed(Secret) -> Payload -> Signature(Secret)) -> (
-        * False { None() }
-        * True { Opened -> Some }
-    )
-}
+Opened * Sealed * Secret => Checked
 
 Opened = String
 
-Sealed * Secret => Option<Opened> {
-    Sealed -> Length -> Gt(44) -> (
-        * False { None() }
-        * True {
+Sealed * Secret => Option<Opened>
+
+Opened -> Checked(Sealed * Secret)
+    = Sealed
+        -> Payload
+        -> Signature(Secret)
+        -> Eq(Opened -> Payload -> Sealed(Secret) -> Payload -> Signature(Secret)) -> (
+        * False => Checked { None() }
+        * True => Checked { Opened -> Some }
+    )
+Sealed -> Opened(Secret)
+    = Sealed -> Length -> Gt(44) -> (
+        * False => Option<Opened> { None() }
+        * True => Option<Opened> {
             Sealed
                 -> Substring(From(1) * Sealed -> Length -> Difference(44) -> To)
                 -> Opened
                 -> Checked(Sealed * Secret)
         }
     )
-}

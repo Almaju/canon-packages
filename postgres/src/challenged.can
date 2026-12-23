@@ -1,9 +1,11 @@
 Challenged = Postgres
 
-Backend * Scram => Result<Challenged, PostgresError> {
-    Backend.Tag -> (
-        * 69 { Backend.Payload -> Failure -> Err }
-        * Int {
+Backend * Scram => Result<Challenged, PostgresError>
+
+Backend -> Challenged(Scram)
+    = Backend.Tag -> (
+        * 69 => Result<Challenged, PostgresError> { Backend.Payload -> String -> Failure -> Err }
+        * Int => Result<Challenged, PostgresError> {
             Backend.Postgres
                 -> Challenge(
                     Scram.Nonce
@@ -16,4 +18,3 @@ Backend * Scram => Result<Challenged, PostgresError> {
                 -> Ok
         }
     )
-}

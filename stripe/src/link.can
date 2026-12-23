@@ -1,5 +1,5 @@
 Link = Option<String>
 
-Link => JsonKey {
-    "url"
-}
+Link => JsonKey
+
+Link -> JsonKey = "url"

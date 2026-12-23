@@ -4,18 +4,19 @@ Registered = Json
 
 Registration = String
 
-Registration => RedirectUris {
-    Registration -> Json -> (
-        * Err<MalformedJson> { [] }
-        * Ok<Json> {
+Registration => RedirectUris
+
+Registration => Registered
+
+Registration -> RedirectUris
+    = Registration -> Json -> (
+        * Err<MalformedJson> => RedirectUris { [] }
+        * Ok<Json> => RedirectUris {
             Json -> Field("redirect_uris") -> (
                 * Err<MalformedJson> { [] }
                 * Ok<Field> { Field }
             )
         }
     )
-}
-
-Registration => Registered {
-    {"client_id":"mcp","token_endpoint_auth_method":"none","grant_types":["authorization_code"],"response_types":["code"],"redirect_uris":Registration -> RedirectUris}
-}
+Registration -> Registered
+    = {"client_id":"mcp","token_endpoint_auth_method":"none","grant_types":["authorization_code"],"response_types":["code"],"redirect_uris":Registration -> RedirectUris}
