@@ -1,10 +1,10 @@
-Request = Rpc
+Requesting = Rpc
 
 Rpc = Json
 
 Told = Rpc
 
-Id * Params * Procedure => Request
+Id * Params * Procedure => Requesting
 
 FromAgent => Rpc
 
@@ -20,7 +20,7 @@ FromAgent -> Rpc
     = FromAgent -> (
         * Permission => Rpc {
             Permission.Id
-                -> Request(
+                -> Requesting(
                     {"sessionId":Permission.SessionId,"title":Permission.Subject,"options":Permission.Choices}
                         -> Params
                     * Procedure("session/request_permission")
@@ -28,7 +28,7 @@ FromAgent -> Rpc
         }
         * Question => Rpc {
             Question.Id
-                -> Request(
+                -> Requesting(
                     {"mode":"form","sessionId":Question.SessionId,"message":Question.Subject,"requestedSchema":Question.Schema}
                         -> Params
                     * Procedure("elicitation/create")
@@ -49,26 +49,31 @@ FromClient -> Rpc
         }
         * CloseSession => Rpc {
             CloseSession.Id
-                -> Request(
+                -> Requesting(
                     {"sessionId":CloseSession.SessionId} -> Params
                     * Procedure("session/close")
                 )
         }
         * Initialize => Rpc {
             Initialize.Id
-                -> Request(Initialize.Introduction -> Encoded -> Params * Procedure("initialize"))
+                -> Requesting(
+                    Initialize.Introduction
+                        -> Encoded
+                        -> Params
+                    * Procedure("initialize")
+                )
         }
         * ListSessions => Rpc {
             ListSessions.Id
-                -> Request({"cursor":ListSessions.Cursor} -> Params * Procedure("session/list"))
+                -> Requesting({"cursor":ListSessions.Cursor} -> Params * Procedure("session/list"))
         }
         * NewSession => Rpc {
             NewSession.Id
-                -> Request({"cwd":NewSession.Directory} -> Params * Procedure("session/new"))
+                -> Requesting({"cwd":NewSession.Directory} -> Params * Procedure("session/new"))
         }
         * Prompt => Rpc {
             Prompt.Id
-                -> Request(
+                -> Requesting(
                     {"sessionId":Prompt.SessionId,"prompt":Prompt.Content,"idempotencyKey":Prompt.IdempotencyKey}
                         -> Params
                     * Procedure("session/prompt")
@@ -78,7 +83,7 @@ FromClient -> Rpc
             ResumeSession.Replay -> (
                 * False {
                     ResumeSession.Id
-                        -> Request(
+                        -> Requesting(
                             {"sessionId":ResumeSession.SessionId,"cwd":ResumeSession.Directory}
                                 -> Params
                             * Procedure("session/resume")
@@ -86,7 +91,7 @@ FromClient -> Rpc
                 }
                 * True {
                     ResumeSession.Id
-                        -> Request(
+                        -> Requesting(
                             {"sessionId":ResumeSession.SessionId,"cwd":ResumeSession.Directory,"replayFrom":{"type":"start"}}
                                 -> Params
                             * Procedure("session/resume")
@@ -95,11 +100,11 @@ FromClient -> Rpc
             )
         }
     )
-Id -> Request(Params * Procedure)
+Id -> Requesting(Params * Procedure)
     = {"jsonrpc":"2.0","id":Id,"method":Procedure,"params":Params} -> String
 Incoming -> Rpc
     = Incoming -> (
-        * Call => Rpc { Call.Id -> Request(Call.Params * Call.Procedure) }
+        * Call => Rpc { Call.Id -> Requesting(Call.Params * Call.Procedure) }
         * CancelRequest => Rpc {
             {"requestId":CancelRequest.Id}
                 -> Params
