@@ -13,7 +13,7 @@ Request => Response {
     Request.path() -> (
         * None { NotFound() }
         * Some<String> {
-            String -> Segments -> First -> (
+            String -> Segments -> first -> (
                 * None { Location("/notes") -> Redirect }
                 * Some<String> {
                     String -> (
@@ -30,7 +30,7 @@ Request => Response {
 Pure Canon over the prelude's handler surface. Reading the request
 target: `-> Segments` is the path's segments as a `List<String>` (the
 query dropped, empty segments skipped), so a route is dispatch on
-`First` and its parameters are `At(2)`, `At(3)`, …; `-> Query` is the
+`first` and its parameters are `at(2)`, `at(3)`, …; `-> Query` is the
 text after `?`, and `query -> Param(Key("id"))` looks a parameter up
 (`Option<Param>`, no percent-decoding). Building the response:
 `HtmlResponse`, `JsonResponse`, and `TextResponse` are a 200 with the

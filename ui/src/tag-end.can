@@ -3,13 +3,13 @@ TagEnd = Int
 Html * Offset => TagEnd
 
 Html -> TagEnd(Offset)
-    = Html -> ByteAt(Offset) -> (
+    = Html -> byteAt(Offset) -> (
         * None => TagEnd { Offset -> TagEnd }
         * Some<Byte> => TagEnd {
             Byte -> (
                 * 32 { Offset -> TagEnd }
                 * 62 { Offset -> TagEnd }
-                * Int { Html -> TagEnd(Offset -> Sum(1) -> Offset) }
+                * Int { Html -> TagEnd(Offset -> sum(1) -> Offset) }
             )
         }
     )

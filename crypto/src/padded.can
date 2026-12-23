@@ -4,12 +4,12 @@ Octets => Padded
 
 Octets -> Padded
     = Octets
-        -> Joined(List(128))
-        -> Joined(
+        -> joined(List(128))
+        -> joined(
             119
-                -> Difference(Octets -> Length -> Remainder(64))
-                -> Remainder(64)
+                -> difference(Octets -> length -> remainder(64))
+                -> remainder(64)
                 -> Zeros
                 -> Octets
         )
-        -> Joined(Octets -> Length -> Product(8) -> Count -> Octets)
+        -> joined(Octets -> length -> product(8) -> Count -> Octets)

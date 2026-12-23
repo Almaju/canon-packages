@@ -3,7 +3,7 @@ BranchStep = Html
 Branch * Branches * Msg * String => BranchStep
 
 Branch -> BranchStep(Branches * Msg * String)
-    = Branch -> Ge(1) -> And(Branch -> Le(Branches)) -> (
+    = Branch -> ge(1) -> and(Branch -> le(Branches)) -> (
         * False => BranchStep { Html(`<button class="chat-action" disabled>{String}</button>`) }
         * True => BranchStep {
             Html(`<button class="chat-action" data-msg="{Msg -> Escaped}">{String}</button>`)

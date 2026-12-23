@@ -3,9 +3,9 @@ Trend = Html
 Portion => Trend
 
 Portion -> Trend
-    = Portion -> Ge(0) -> (
+    = Portion -> ge(0) -> (
         * False => Trend {
-            Html(`<span class="kit-trend kit-trend-down">&#9660; {0 -> Difference(Portion)}%</span>`)
+            Html(`<span class="kit-trend kit-trend-down">&#9660; {0 -> difference(Portion)}%</span>`)
         }
         * True => Trend { Html(`<span class="kit-trend kit-trend-up">&#9650; {Portion}%</span>`) }
     )

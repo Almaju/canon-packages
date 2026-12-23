@@ -3,7 +3,7 @@ MessageBodyCarriesModelAndPrompt = TestResult
 Unit => MessageBodyCarriesModelAndPrompt {
     Claude("claude-opus-5-5") -> MessageBody(Prompt("Hi")) -> Field("model") -> (
         * Err<MalformedJson> { MalformedJson -> Err }
-        * Ok<Field> { Field -> Eq("\"claude-opus-5-5\"") -> TestResult }
+        * Ok<Field> { Field -> eq("\"claude-opus-5-5\"") -> TestResult }
     )
 }
 
@@ -14,7 +14,7 @@ Unit => ReplyJoinsTheTextBlocks {
         -> Message?
         -> Reply -> (
         * Err<String> { String -> Err }
-        * Ok<Reply> { Reply -> Eq("Hello, world") -> TestResult }
+        * Ok<Reply> { Reply -> eq("Hello, world") -> TestResult }
     )
 }
 

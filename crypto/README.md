@@ -16,14 +16,14 @@ Stdout => Run {
         -> Sha256
         -> Octets
         -> Base64
-        -> Print(Stdout)
+        -> print(Stdout)
     Text("key")
         -> Octets
         -> HmacKey
         -> Hmac(Text("The quick brown fox jumps over the lazy dog") -> Octets -> HmacMessage)
         -> Octets
         -> Base64
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```

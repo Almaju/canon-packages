@@ -6,5 +6,5 @@ Rounds -> Mixed
     = Rounds.1
         -> Word
         -> BigSigma0
-        -> Sum(Rounds.1 -> Majority(Rounds.2 * Rounds.3))
-        -> BitAnd(4294967295)
+        -> sum(Rounds.1 -> Majority(Rounds.2 * Rounds.3))
+        -> bitAnd(4294967295)

@@ -2,4 +2,4 @@ Startup = String
 
 String => Startup
 
-String -> Startup = `{String -> Length -> Sum(4) -> Encoded32}{String}`
+String -> Startup = `{String -> length -> sum(4) -> Encoded32}{String}`

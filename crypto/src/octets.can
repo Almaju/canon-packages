@@ -17,24 +17,24 @@ Position * Text => TextOctets
 Base64 -> Octets = Base64 -> String -> Unwrapped -> String -> Text -> Octets
 Count -> Octets
     = List(56 * 48 * 40 * 32 * 24 * 16 * 8 * 0)
-        -> Folded(
+        -> folded(
             List() -> Octets
-            * (Int * Octets) => Octets { Octets -> Append(Count -> ShiftedRight(Int) -> BitAnd(255)) }
+            * (Int * Octets) => Octets { Octets -> append(Count -> shiftedRight(Int) -> bitAnd(255)) }
         )
 GetRandomU64 -> Octets
     = List(40 * 32 * 24 * 16 * 8 * 0)
-        -> Folded(
+        -> folded(
             List() -> Octets
             * (Octets * Shift) => Octets {
-                Octets -> Append(GetRandomU64 -> ShiftedRight(Shift) -> BitAnd(255))
+                Octets -> append(GetRandomU64 -> shiftedRight(Shift) -> bitAnd(255))
             }
         )
 Position -> TextOctets(Text)
-    = Text -> ByteAt(Position) -> (
+    = Text -> byteAt(Position) -> (
         * None => TextOctets { List() }
         * Some<Byte> => TextOctets {
             List(Byte)
-                -> Joined(Position -> Sum(1) -> Position -> TextOctets(Text))
+                -> joined(Position -> sum(1) -> Position -> TextOctets(Text))
                 -> TextOctets
         }
     )
@@ -42,5 +42,5 @@ Text -> Octets = Position(1) -> TextOctets(Text) -> Octets
 Zeros -> Octets
     = Zeros -> (
         * 0 => Octets { List() }
-        * Int => Octets { List(0) -> Joined(Zeros -> Difference(1) -> Zeros -> Octets) }
+        * Int => Octets { List(0) -> joined(Zeros -> difference(1) -> Zeros -> Octets) }
     )

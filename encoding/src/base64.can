@@ -40,8 +40,8 @@ Int => Option<Base64Small>
 
 Base64Digit => Base64Value
 
-Base64Capital -> Ge(65) = True()
-Base64Capital -> Le(90) = True()
+Base64Capital -> ge(65) = True()
+Base64Capital -> le(90) = True()
 Base64Digit("+") = Some("+")
 Base64Digit("/") = Some("/")
 Base64Digit(`{Base64Capital}`) = Some(`{Base64Capital}`)
@@ -52,35 +52,35 @@ Base64Digits(`{Base64Digit}`) = Some(`{Base64Digit}`)
 Base64Encoded("") = ""
 Base64Encoded(`{Byte.1}{Byte.2}`) = `{
     Byte.1
-        -> Product(1024)
-        -> Sum(Byte.2 -> Product(4))
+        -> product(1024)
+        -> sum(Byte.2 -> product(4))
         -> Base64Number
         -> Base64Block(Base64Width(3))
 }=`
 Base64Encoded(`{Byte.1}{Byte.2}{Byte.3}{String}`) = `{
     Byte.1
-        -> Product(65536)
-        -> Sum(Byte.2 -> Product(256))
-        -> Sum(Byte.3)
+        -> product(65536)
+        -> sum(Byte.2 -> product(256))
+        -> sum(Byte.3)
         -> Base64Number
         -> Base64Block(Base64Width(4))
 }{String -> Base64Encoded}`
-Base64Encoded(`{Byte}`) = `{Byte -> Product(16) -> Base64Number -> Base64Block(Base64Width(2))}==`
+Base64Encoded(`{Byte}`) = `{Byte -> product(16) -> Base64Number -> Base64Block(Base64Width(2))}==`
 Base64Number -> Base64Block(Base64Width) -> Base64Number = Base64Number
-Base64Number -> Base64Block(Base64Width) -> Length -> Ge(Base64Width) = True()
-Base64Number -> Ge(0) = True()
+Base64Number -> Base64Block(Base64Width) -> length -> ge(Base64Width) = True()
+Base64Number -> ge(0) = True()
 Base64Number(`{Base64Digits}{Base64Digit}`) = Base64Digits
     -> Base64Number
-    -> Product(64)
-    -> Sum(Base64Digit -> Base64Value)
+    -> product(64)
+    -> sum(Base64Digit -> Base64Value)
 Base64Number(`{Base64Digit}`) = Base64Digit
     -> Base64Value
     -> Base64Number
-Base64Small -> Ge(97) = True()
-Base64Small -> Le(122) = True()
+Base64Small -> ge(97) = True()
+Base64Small -> le(122) = True()
 Base64Value("+") = 62
 Base64Value("/") = 63
-Base64Value(`{Base64Capital}`) = Base64Capital -> Difference(65)
-Base64Value(`{Base64Small}`) = Base64Small -> Difference(71)
-Base64Value(`{IntDigit}`) = IntDigit -> Sum(4)
+Base64Value(`{Base64Capital}`) = Base64Capital -> difference(65)
+Base64Value(`{Base64Small}`) = Base64Small -> difference(71)
+Base64Value(`{IntDigit}`) = IntDigit -> sum(4)
 String -> Base64Encoded -> Base64Decoded = String -> Ok

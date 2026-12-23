@@ -8,7 +8,7 @@ Unit => AddPlacesANode {
         -> Graph
         -> Add(Label("Post") * Id("post") * X(300) -> Spot(Y(80)))
         -> Editor
-        -> Contains("data-msg=\"In:post\"")
+        -> contains("data-msg=\"In:post\"")
         -> TestResult
 }
 
@@ -22,8 +22,8 @@ Unit => ClickingAWireCutsIt {
         -> Connect(Source("fetch") * Target("post"))
         -> Edit("Cut:fetch post")
         -> Editor
-        -> Contains("Cut:")
-        -> Not
+        -> contains("Cut:")
+        -> not
         -> TestResult
 }
 
@@ -35,7 +35,7 @@ Unit => ClickingAnOutputArmsIt {
         -> Graph
         -> Edit("Out:fetch")
         -> Editor
-        -> Contains("flow-out flow-armed")
+        -> contains("flow-out flow-armed")
         -> TestResult
 }
 
@@ -51,7 +51,7 @@ Unit => ClickingAnOutputThenAnInputConnects {
         -> Edit("Out:fetch")
         -> Edit("In:post")
         -> Editor
-        -> Contains("data-msg=\"Cut:fetch post\"")
+        -> contains("data-msg=\"Cut:fetch post\"")
         -> TestResult
 }
 
@@ -66,7 +66,7 @@ Unit => ConnectDrawsAWire {
         -> Graph
         -> Connect(Source("fetch") * Target("post"))
         -> Editor
-        -> Contains("d=\"M200 102C280 102 220 102 300 102\"")
+        -> contains("d=\"M200 102C280 102 220 102 300 102\"")
         -> TestResult
 }
 
@@ -78,7 +78,7 @@ Unit => DraggingANodeMovesIt {
         -> Graph
         -> Edit("Moved:fetch 30,-5")
         -> Editor
-        -> Contains("left:30px;top:-5px")
+        -> contains("left:30px;top:-5px")
         -> TestResult
 }
 
@@ -93,7 +93,7 @@ Unit => DraggingFromAnOutputTrailsAWire {
         -> Graph
         -> Edit("Wiring:fetch 60,10")
         -> Editor
-        -> Contains("<path class=\"flow-loose\" d=\"M200 102C280 102 27 97 107 97\"/>")
+        -> contains("<path class=\"flow-loose\" d=\"M200 102C280 102 27 97 107 97\"/>")
         -> TestResult
 }
 
@@ -105,7 +105,7 @@ Unit => DraggingTheCanvasPansIt {
         -> Graph
         -> Edit("Panned:-20,15")
         -> Editor
-        -> Contains("left:-20px;top:15px")
+        -> contains("left:-20px;top:15px")
         -> TestResult
 }
 
@@ -121,8 +121,8 @@ Unit => DroppingElsewhereLetsTheWireGo {
         -> Edit("Wiring:fetch 60,10")
         -> Edit("Drop:")
         -> Editor
-        -> Contains("<path class=\"flow-loose\"")
-        -> Not
+        -> contains("<path class=\"flow-loose\"")
+        -> not
         -> TestResult
 }
 
@@ -138,7 +138,7 @@ Unit => DroppingOnAnInputWiresIt {
         -> Edit("Wiring:fetch 60,10")
         -> Edit("In:post")
         -> Editor
-        -> Contains("data-msg=\"Cut:fetch post\"")
+        -> contains("data-msg=\"Cut:fetch post\"")
         -> TestResult
 }
 
@@ -149,7 +149,7 @@ Unit => EditorDrawsANode {
         -> Nodes
         -> Graph
         -> Editor
-        -> Contains("<div class=\"flow-node\" data-msg-drag=\"Moved:fetch \" style=\"left:40px;top:80px\"><button class=\"flow-in\" data-msg=\"In:fetch\" data-msg-drop=\"In:fetch\"></button><span class=\"flow-label\" title=\"Fetch\">Fetch</span><button class=\"flow-out\" data-msg=\"Out:fetch\" data-msg-drag=\"Wiring:fetch \"></button></div>")
+        -> contains("<div class=\"flow-node\" data-msg-drag=\"Moved:fetch \" style=\"left:40px;top:80px\"><button class=\"flow-in\" data-msg=\"In:fetch\" data-msg-drop=\"In:fetch\"></button><span class=\"flow-label\" title=\"Fetch\">Fetch</span><button class=\"flow-out\" data-msg=\"Out:fetch\" data-msg-drag=\"Wiring:fetch \"></button></div>")
         -> TestResult
 }
 
@@ -157,7 +157,7 @@ GraphStartsUnmoved = TestResult
 
 Unit => GraphStartsUnmoved {
     List(Label("Fetch") -> Node(Id("fetch") * X(40) -> Spot(Y(80)))) -> Nodes -> Graph.Zoom
-        -> Eq(100)
+        -> eq(100)
         -> TestResult
 }
 
@@ -169,7 +169,7 @@ Unit => TypingACaptionAddsANode {
         -> Graph
         -> Edit("Add:Post")
         -> Editor
-        -> Contains("data-msg=\"Out:node-2\" data-msg-drag=\"Wiring:node-2 \"></button></div>")
+        -> contains("data-msg=\"Out:node-2\" data-msg-drag=\"Wiring:node-2 \"></button></div>")
         -> TestResult
 }
 
@@ -181,6 +181,6 @@ Unit => ZoomingInScalesTheCanvas {
         -> Graph
         -> Edit("Zoom:in")
         -> Editor
-        -> Contains("scale(110%)")
+        -> contains("scale(110%)")
         -> TestResult
 }

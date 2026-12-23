@@ -5,7 +5,7 @@ OperatorsAreOneToken = TestResult
 Unit => CommentsAreTheirOwnKind {
     Sample("a // b \"c\n/* d\n*/ e / f")
         -> Shown
-        -> Eq("[identifier a 1][comment // b \"c 1][comment /* d\n*/ 2][identifier e 3][punctuation / 3][identifier f 3]")
+        -> eq("[identifier a 1][comment // b \"c 1][comment /* d\n*/ 2][identifier e 3][punctuation / 3][identifier f 3]")
         -> TestResult
 }
 
@@ -14,7 +14,7 @@ RawStringsSpanLines = TestResult
 Unit => OperatorsAreOneToken {
     Sample("x := <-ch; y &^= z >> 2; f(a...)")
         -> Shown
-        -> Eq("[identifier x 1][punctuation := 1][punctuation <- 1][identifier ch 1][punctuation ; 1][identifier y 1][punctuation &^= 1][identifier z 1][punctuation >> 1][literal 2 1][punctuation ; 1][identifier f 1][opening ( 1][identifier a 1][punctuation ... 1][closing ) 1]")
+        -> eq("[identifier x 1][punctuation := 1][punctuation <- 1][identifier ch 1][punctuation ; 1][identifier y 1][punctuation &^= 1][identifier z 1][punctuation >> 1][literal 2 1][punctuation ; 1][identifier f 1][opening ( 1][identifier a 1][punctuation ... 1][closing ) 1]")
         -> TestResult
 }
 
@@ -23,7 +23,7 @@ Sample = String
 Unit => RawStringsSpanLines {
     Sample("`a\\` // b\n`x\ny` c")
         -> Shown
-        -> Eq("[literal `a\\` 1][comment // b 1][literal `x\ny` 2][identifier c 3]")
+        -> eq("[literal `a\\` 1][comment // b 1][literal `x\ny` 2][identifier c 3]")
         -> TestResult
 }
 
@@ -32,7 +32,7 @@ Shown = String
 Sample => Shown {
     Sample.String
         -> Tokens
-        -> Folded(
+        -> folded(
             ""
             * (String * Token) => String {
                 `{String}[{Token.Kind -> Label} {Token.Lexeme} {Token.Line}]`
@@ -46,6 +46,6 @@ StringsRunesAndNumbers = TestResult
 Unit => StringsRunesAndNumbers {
     Sample("\"a\\\"b\" '\\'' 'x' 0x1F 1_000 .5e-3 2i")
         -> Shown
-        -> Eq("[literal \"a\\\"b\" 1][literal '\\'' 1][literal 'x' 1][literal 0x1F 1][literal 1_000 1][literal .5e-3 1][literal 2i 1]")
+        -> eq("[literal \"a\\\"b\" 1][literal '\\'' 1][literal 'x' 1][literal 0x1F 1][literal 1_000 1][literal .5e-3 1][literal 2i 1]")
         -> TestResult
 }

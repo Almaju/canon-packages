@@ -10,9 +10,9 @@ Byte => PercentByte
 
 Byte -> PercentByte
     = Byte -> String -> Kept -> (
-        * None => PercentByte { `%{Byte -> String -> HexEncoded -> String -> Uppercased}` }
+        * None => PercentByte { `%{Byte -> String -> HexEncoded -> String -> uppercased}` }
         * Some<Kept> => PercentByte { Kept -> String }
     )
 Byte -> String -> Percent = Byte -> PercentByte
 Percent("") = ""
-String.1 -> Joined(String.2) -> Percent = String.1 -> Percent -> Joined(String.2 -> Percent)
+String.1 -> joined(String.2) -> Percent = String.1 -> Percent -> joined(String.2 -> Percent)

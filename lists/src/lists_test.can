@@ -5,11 +5,11 @@ RemovedAtDropsTheElementAtThatPosition = TestResult
 Unit => RemovedAtDropsTheElementAtThatPosition {
     List("a" * "b" * "c")
         -> RemovedAt(Position(2))
-        -> Folded(
+        -> folded(
             Letters("")
-            * (Letters * String) => Letters { Letters -> Joined(String) -> Letters }
+            * (Letters * String) => Letters { Letters -> joined(String) -> Letters }
         )
-        -> Eq("ac")
+        -> eq("ac")
         -> TestResult
 }
 
@@ -19,11 +19,11 @@ Unit => RemovedAtOutsideTheListKeepsItWhole {
     List("a" * "b" * "c")
         -> RemovedAt(Position(9))
         -> RemovedAt(Position(0))
-        -> Folded(
+        -> folded(
             Letters("")
-            * (Letters * String) => Letters { Letters -> Joined(String) -> Letters }
+            * (Letters * String) => Letters { Letters -> joined(String) -> Letters }
         )
-        -> Eq("abc")
+        -> eq("abc")
         -> TestResult
 }
 
@@ -32,11 +32,11 @@ ReplacedAtChangesOnlyTheElementAtThatPosition = TestResult
 Unit => ReplacedAtChangesOnlyTheElementAtThatPosition {
     List("a" * "b" * "c")
         -> ReplacedAt(Position(2) * "B")
-        -> Folded(
+        -> folded(
             Letters("")
-            * (Letters * String) => Letters { Letters -> Joined(String) -> Letters }
+            * (Letters * String) => Letters { Letters -> joined(String) -> Letters }
         )
-        -> Eq("aBc")
+        -> eq("aBc")
         -> TestResult
 }
 
@@ -46,10 +46,10 @@ Unit => ReplacedAtOutsideTheListKeepsItWhole {
     List("a" * "b" * "c")
         -> ReplacedAt(Position(4) * "d")
         -> ReplacedAt(Position(0) * "z")
-        -> Folded(
+        -> folded(
             Letters("")
-            * (Letters * String) => Letters { Letters -> Joined(String) -> Letters }
+            * (Letters * String) => Letters { Letters -> joined(String) -> Letters }
         )
-        -> Eq("abc")
+        -> eq("abc")
         -> TestResult
 }

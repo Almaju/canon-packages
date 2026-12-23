@@ -24,9 +24,9 @@ FormCharacter => UnescapedCharacter
 
 Hex => UnescapedPair
 
-FormByte -> Eq(37) = False()
-FormByte -> Ge(0) = True()
-FormByte -> Le(255) = True()
+FormByte -> eq(37) = False()
+FormByte -> ge(0) = True()
+FormByte -> le(255) = True()
 FormCharacter(`%{FormByte.1}{FormByte.2}`) = Some(`%{FormByte.1}{FormByte.2}`)
 FormCharacter(`{FormByte}`) = Some(`{FormByte}`)
 FormText("") = Some("")

@@ -12,11 +12,11 @@ Styled <- ansi
 Stdout => Run {
     "ok"
         -> Styled(Green())
-        -> Print(Stdout)
+        -> print(Stdout)
     "careful"
         -> Styled(Yellow())
         -> Styled(Bold())
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```

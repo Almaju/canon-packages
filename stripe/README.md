@@ -19,12 +19,12 @@ Client * Environment * Stdout => Run {
             * Success("https://shop.example/thanks")
         )?
     Id("cs_test_a1b2c3") -> Checkout(Client * Environment) -> (
-        * Err<String> => Unit { String -> Print(Stdout) }
+        * Err<String> => Unit { String -> print(Stdout) }
         * Ok<Checkout> => Unit {
             Checkout.PaymentStatus -> (
-                * NoPaymentRequired { "free" -> Print(Stdout) }
-                * Paid { "paid" -> Print(Stdout) }
-                * Unpaid { "not paid yet" -> Print(Stdout) }
+                * NoPaymentRequired { "free" -> print(Stdout) }
+                * Paid { "paid" -> print(Stdout) }
+                * Unpaid { "not paid yet" -> print(Stdout) }
             )
         }
     )

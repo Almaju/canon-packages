@@ -5,7 +5,7 @@ Callback = String
 Callback * Redirects => Allowed
 
 Callback -> Allowed(Redirects)
-    = Redirects -> Filter((String) => Bool { String -> Eq(Callback) }) -> Length -> Gt(0) -> (
+    = Redirects -> filter((String) => Bool { String -> eq(Callback) }) -> length -> gt(0) -> (
         * False => Allowed { False() }
         * True => Allowed { True() }
     )

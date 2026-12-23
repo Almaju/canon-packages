@@ -99,17 +99,17 @@ String => Following
 Address * Label => Hub
 
 Environment => Run {
-    Environment -> Args -> First -> (
+    Environment -> Args -> first -> (
         * None { Ok() }
         * Some<String> {
             String -> (
                 * "api" {
-                    Environment -> Args -> At(2) -> (
+                    Environment -> Args -> at(2) -> (
                         * None { Ok() }
                         * Some<String> {
                             String
                                 -> Folder
-                                -> Referenced(Environment -> Args -> Skip(2) -> Tags)
+                                -> Referenced(Environment -> Args -> skip(2) -> Tags)
                         }
                     )
                 }
@@ -275,37 +275,37 @@ Bar -> Page(Content * Current * Heading * Side * Up)
             -> Layout
     }<script>{Script()}</script></body></html>`)
 Chunks -> Body(Package)
-    = Chunks -> First -> (
+    = Chunks -> first -> (
         * None => Body { Body("") }
         * Some<String> => Body { String -> Markdown -> Html -> Body }
-    ) -> Joined(Chunks -> At(2) -> ( * None => Body { Body("") } * Some<String> => Body { Html(`{String -> Snippet}{Package -> Rendered}{String -> Following}`) -> Body })) -> Joined(Chunks -> Skip(2) -> List((String) => Segment { String -> Segment }) -> Folded(Body("") * (Body * Segment) => Body { Body -> Joined(Segment) }))
+    ) -> joined(Chunks -> at(2) -> ( * None => Body { Body("") } * Some<String> => Body { Html(`{String -> Snippet}{Package -> Rendered}{String -> Following}`) -> Body })) -> joined(Chunks -> skip(2) -> List((String) => Segment { String -> Segment }) -> folded(Body("") * (Body * Segment) => Body { Body -> joined(Segment) }))
 Chunks -> Colored(Opening)
-    = Chunks -> First -> (
+    = Chunks -> first -> (
         * None => Colored { Colored("") }
         * Some<String> => Colored {
             Chunks
-                -> Skip(1)
-                -> Folded(
+                -> skip(1)
+                -> folded(
                     String -> Kept
                     * (Kept * String) => Kept {
                         `{Kept}{Opening}{
                             String
-                                -> Substring(
+                                -> substring(
                                     From(1)
                                     * String
                                         -> SplitAt(Separator("</code>"))
-                                        -> Difference(1)
+                                        -> difference(1)
                                         -> To
                                 )
                                 -> Recolored
                         }{
                             String
-                                -> Substring(
+                                -> substring(
                                     String
                                         -> SplitAt(Separator("</code>"))
                                         -> From
                                     * String
-                                        -> Length
+                                        -> length
                                         -> To
                                 )
                         }`
@@ -315,38 +315,38 @@ Chunks -> Colored(Opening)
         }
     )
 Chunks -> Swapped(Put)
-    = Chunks -> First -> (
+    = Chunks -> first -> (
         * None => Swapped { Swapped("") }
         * Some<String> => Swapped {
             Chunks
-                -> Skip(1)
-                -> Folded(String -> Kept * (Kept * String) => Kept { `{Kept}{Put}{String}` })
+                -> skip(1)
+                -> folded(String -> Kept * (Kept * String) => Kept { `{Kept}{Put}{String}` })
                 -> Swapped
         }
     )
 Chunks -> Terminal
-    = Chunks -> First -> (
+    = Chunks -> first -> (
         * None => Terminal { Terminal("") }
         * Some<String> => Terminal { String -> Escaped -> Terminal }
-    ) -> Joined(Chunks -> Skip(1) -> List((String) => Escape { String -> Escape }) -> Folded(Terminal("") * (Escape * Terminal) => Terminal { Terminal -> Joined(Escape) }))
+    ) -> joined(Chunks -> skip(1) -> List((String) => Escape { String -> Escape }) -> folded(Terminal("") * (Escape * Terminal) => Terminal { Terminal -> joined(Escape) }))
 Chunks -> Unlinked
-    = Chunks -> First -> (
+    = Chunks -> first -> (
         * None => Unlinked { Unlinked("") }
         * Some<String> => Unlinked {
             Chunks
-                -> Skip(1)
-                -> Folded(
+                -> skip(1)
+                -> folded(
                     String -> Kept
                     * (Kept * String) => Kept {
                         `{Kept}{
                             String
-                                -> Substring(
+                                -> substring(
                                     String
                                         -> SplitAt(Separator("\">"))
-                                        -> Sum(2)
+                                        -> sum(2)
                                         -> From
                                     * String
-                                        -> Length
+                                        -> length
                                         -> To
                                 )
                         }`
@@ -363,7 +363,7 @@ Folder -> Card(Listed * Tags)
             Folder(`{Folder}/src`) -> Listed -> (
                 * Err<IoError> => Bool { False() }
                 * Ok<Listed> => Bool { True() }
-            ) -> Api -> Package(Folder -> Modules * Folder -> Substring(From(3) * Folder -> Length -> To) -> Name * Folder -> Output * Read -> String -> Readme * Tags * Folder -> Types * Folder -> Wit) -> Card
+            ) -> Api -> Package(Folder -> Modules * Folder -> substring(From(3) * Folder -> length -> To) -> Name * Folder -> Output * Read -> String -> Readme * Tags * Folder -> Types * Folder -> Wit) -> Card
         }
     )
 Folder -> Modules
@@ -373,7 +373,7 @@ Folder -> Modules
             Read
                 -> String
                 -> Lines
-                -> Filter((String) => Bool { String -> Eq("") -> Not })
+                -> filter((String) => Bool { String -> eq("") -> not })
                 -> Modules
         }
     )
@@ -389,7 +389,7 @@ Folder -> Referenced(Tags)
             Folder(`{Folder}/src`) -> Listed -> (
                 * Err<IoError> => Bool { False() }
                 * Ok<Listed> => Bool { True() }
-            ) -> Api -> Package(Folder -> Modules * Folder -> Substring(From(3) * Folder -> Length -> To) -> Name * Folder -> Output * Read -> String -> Readme * Tags * Folder -> Types * Folder -> Wit) -> Referenced
+            ) -> Api -> Package(Folder -> Modules * Folder -> substring(From(3) * Folder -> length -> To) -> Name * Folder -> Output * Read -> String -> Readme * Tags * Folder -> Types * Folder -> Wit) -> Referenced
         }
     )
 Folder -> Types
@@ -405,8 +405,8 @@ Folder -> Wit
 Leaf -> Root
     = Leaf
         -> Split(Separator("/"))
-        -> Skip(1)
-        -> Folded(Kept("") * (Kept * String) => Kept { `{Kept}../` }) -> (
+        -> skip(1)
+        -> folded(Kept("") * (Kept * String) => Kept { `{Kept}../` }) -> (
         * "" => Root { Root("./") }
         * String => Root { String -> Root }
     )
@@ -445,7 +445,7 @@ Links() = Html(`{Address("https://almaju.github.io/canon/doc/") -> Ghost("Docs")
 Listed -> Page(Tags)
     = Listed.Folders
         -> List((Folder) => Card { Folder -> Card(Listed * Tags) })
-        -> Folded(Rows("") * (Card * Rows) => Rows { Rows -> Joined(Card) })
+        -> folded(Rows("") * (Card * Rows) => Rows { Rows -> joined(Card) })
         -> Page(Listed -> Side)
 Listed -> Side
     = Html(`<input id="search" class="search" type="search" placeholder="Search packages, types…" aria-label="Search packages and types" autofocus>{
@@ -466,7 +466,7 @@ Name -> Usage
         * String => Usage { "other" }
     )
 Name -> Version(Tags)
-    = Tags -> Filter((String) => Bool { String -> StartsWith(`{Name}@v`) }) -> Reverse -> First -> (
+    = Tags -> filter((String) => Bool { String -> startsWith(`{Name}@v`) }) -> reverse -> first -> (
         * None => Version {
             Name -> (
                 * "canon" { "built in" }
@@ -474,7 +474,7 @@ Name -> Version(Tags)
             )
         }
         * Some<String> => Version {
-            String -> Substring(Name -> Length -> Sum(3) -> From * String -> Length -> To)
+            String -> substring(Name -> length -> sum(3) -> From * String -> length -> To)
         }
     )
 Opening -> Colored(String) = String -> Split(Opening -> Separator) -> Chunks -> Colored(Opening)
@@ -491,8 +491,8 @@ Package -> Bar(Root)
 Package -> Body
     = Package.Readme
         -> Lines
-        -> Skip(6)
-        -> Folded(Kept("") * (Kept * String) => Kept { `{Kept}{String}\n` })
+        -> skip(6)
+        -> folded(Kept("") * (Kept * String) => Kept { `{Kept}{String}\n` })
         -> Split(Separator("```canon"))
         -> Chunks
         -> Body(Package)
@@ -560,12 +560,12 @@ Package -> Pages
             Read
                 -> String
                 -> Lines
-                -> Filter((String) => Bool { String -> Eq("") -> Not })
+                -> filter((String) => Bool { String -> eq("") -> not })
                 -> Pages
         }
     )
 Package -> Pull
-    = Package.Wit -> Eq("") -> (
+    = Package.Wit -> eq("") -> (
         * False => Pull {
             <div class="install" data-pane="wasi" hidden><code>wkg oci pull ghcr.io/almaju/canon-packages/{Package.Name}:{
                 Package.Name -> Version(Package.Tags)
@@ -574,11 +574,11 @@ Package -> Pull
         * True => Pull { "" }
     )
 Package -> Referenced
-    = Package -> Pages -> List((Leaf) => Wrapped { Leaf -> Wrapped(Package) }) -> Length -> (
+    = Package -> Pages -> List((Leaf) => Wrapped { Leaf -> Wrapped(Package) }) -> length -> (
         * Int => Referenced { Ok() }
     )
 Package -> Rendered
-    = Package.Output -> Eq("") -> (
+    = Package.Output -> eq("") -> (
         * False => Rendered {
             Package.Name -> (
                 * "markdown" + "ui" {
@@ -601,7 +601,7 @@ Package -> Side(Root)
                 Address(`{Root}api/index.html`) -> NavItem("API reference")
             }{Caption("Modules") -> NavGroup}<div class="mods">{
                 Package.Modules
-                    -> Folded(
+                    -> folded(
                         Kept("")
                         * (Kept * String) => Kept {
                             `{Kept}{Address(`{Root}api/module/{String}.html`) -> NavItem(String)}`
@@ -622,14 +622,14 @@ Package -> Source
         }
     )
 Package -> Tab
-    = Package.Wit -> Eq("") -> (
+    = Package.Wit -> eq("") -> (
         * False => Tab {
             <div class="kit-tabs"><button class="kit-tab kit-tab-current" data-pane="canon">Canon</button><button class="kit-tab" data-pane="wasi">WASI</button></div>
         }
         * True => Tab { "" }
     )
 Package -> Wasi
-    = Package.Wit -> Eq("") -> (
+    = Package.Wit -> eq("") -> (
         * False => Wasi {
             <section><h2>Without Canon</h2>
             <p>Every release is also a WebAssembly component, for any language with a component host: <code>wkg oci pull ghcr.io/almaju/canon-packages/{Package.Name}:{
@@ -640,7 +640,7 @@ Package -> Wasi
         * True => Wasi { "" }
     )
 Readme -> Description
-    = Readme -> Lines -> At(3) -> (
+    = Readme -> Lines -> at(3) -> (
         * None => Description { "" }
         * Some<String> => Description { String }
     )
@@ -665,56 +665,56 @@ Script() = "document.querySelectorAll('button.kit-tab').forEach(function(t){t.ad
 String -> Escape
     = Html(`{
         String
-            -> Substring(From(1) * String -> SplitAt(Separator("m")) -> Difference(1) -> To)
+            -> substring(From(1) * String -> SplitAt(Separator("m")) -> difference(1) -> To)
             -> Sgr
     }{
         String
-            -> Substring(
+            -> substring(
                 String
                     -> SplitAt(Separator("m"))
-                    -> Sum(1)
+                    -> sum(1)
                     -> From
                 * String
-                    -> Length
+                    -> length
                     -> To
             )
             -> Escaped
     }`)
 String -> Following
     = String
-        -> Substring(
+        -> substring(
             String
                 -> SplitAt(Separator("\n```"))
-                -> Sum(4)
+                -> sum(4)
                 -> From
             * String
-                -> Length
+                -> length
                 -> To
         )
         -> Markdown
         -> Html
 String -> Inside
     = String
-        -> Substring(
+        -> substring(
             String
                 -> SplitAt(Separator("<main class=\"main\">"))
-                -> Sum(19)
+                -> sum(19)
                 -> From
             * String
                 -> SplitAt(Separator("</main>"))
-                -> Difference(1)
+                -> difference(1)
                 -> To
         )
 String -> Named
     = String
-        -> Substring(
+        -> substring(
             String
                 -> SplitAt(Separator("\">"))
-                -> Sum(2)
+                -> sum(2)
                 -> From
             * String
                 -> SplitAt(Separator("</a>"))
-                -> Difference(1)
+                -> difference(1)
                 -> To
         )
 String -> Plain
@@ -731,8 +731,8 @@ String -> Plain
 String -> Recolored
     = String
         -> Split(Separator("<a href=\""))
-        -> Skip(1)
-        -> Folded(
+        -> skip(1)
+        -> folded(
             String
                 -> Plain
                 -> Highlighted(Syntax("canon"))
@@ -743,11 +743,11 @@ String -> Recolored
                         Find(`>{String -> Named}</span>`)
                         * Put(`><a href="{
                             String
-                                -> Substring(
+                                -> substring(
                                     From(1)
                                     * String
                                         -> SplitAt(Separator("\""))
-                                        -> Difference(1)
+                                        -> difference(1)
                                         -> To
                                 )
                         }">{String -> Named}</a></span>`)
@@ -765,45 +765,45 @@ String -> Sgr
 String -> Snippet
     = Html(`<pre><code>{
         String
-            -> Substring(
+            -> substring(
                 String
                     -> SplitAt(Separator("\n"))
-                    -> Sum(1)
+                    -> sum(1)
                     -> From
                 * String
                     -> SplitAt(Separator("\n```"))
-                    -> Difference(1)
+                    -> difference(1)
                     -> To
             )
             -> Highlighted(Syntax("canon"))
     }</code></pre>`)
 String -> Titled
     = String
-        -> Substring(
+        -> substring(
             String
                 -> SplitAt(Separator("<title>"))
-                -> Sum(7)
+                -> sum(7)
                 -> From
             * String
                 -> SplitAt(Separator("</title>"))
-                -> Difference(1)
+                -> difference(1)
                 -> To
         )
 Style() = "html,body{height:100%;margin:0}html{color-scheme:light dark}body{font:15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}:root{--mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;--accent:#9a6a10;--t:#1f7a64;--s:#4d7a1f;--n:#9a3f84;--o:#9a6a10}@media (prefers-color-scheme:dark){:root{--accent:#e8a24b;--t:#8ad4c0;--s:#a9c181;--n:#d699b6;--o:#e8a24b}}code,pre{font-family:var(--mono)}a{color:inherit}.kit-brand a{color:var(--kit-fg);text-decoration:none;font-family:var(--mono);letter-spacing:.04em}.kit-brand b{color:var(--accent);margin-right:.3em}.kit-appbar .kit-button{padding:.3rem .6rem;color:var(--kit-muted)}.kit-appbar .kit-button:hover{color:var(--kit-fg)}.kit-crumb{font-family:var(--mono)}.sep{color:var(--kit-muted)}.kit-canvas-column{max-width:58rem}.search{box-sizing:border-box;width:100%;margin:0 0 .4rem;padding:.45rem .75rem;border:0;border-radius:.6rem;background:var(--kit-bg);box-shadow:var(--kit-shadow);color:var(--kit-fg);font:inherit;font-size:.875rem;outline:none}.search:focus{box-shadow:var(--kit-pop)}.results{list-style:none;margin:0 0 .4rem;padding:0}.results a,.mods .kit-nav-item{display:block;padding:.25rem .75rem;border-radius:.5rem;color:var(--kit-muted);font:.84rem/1.5 var(--mono);text-decoration:none}.results a:hover,.mods .kit-nav-item:hover{background:var(--kit-hover);color:var(--kit-fg)}.mods{display:contents}.find{display:flex;flex-direction:column;gap:.75rem}#count{opacity:.7;margin-left:2px}ul.pkgs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.75rem}li.pkg{display:flex;flex-direction:column;gap:.25rem;padding:.8rem 1rem;border-radius:.9rem;background:var(--kit-bg);box-shadow:var(--kit-shadow);cursor:pointer;transition:box-shadow .15s}li.pkg:hover{box-shadow:var(--kit-pop)}.head{display:flex;align-items:baseline;gap:.5rem}.head a{font:600 1rem var(--mono);text-decoration:none}.ver{color:var(--kit-muted);font:.8rem var(--mono)}.desc{margin:0;font-size:.875rem;color:var(--kit-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tag{margin-top:auto;padding-top:.25rem;font-size:.75rem;color:var(--kit-muted)}.hits{margin:0;font-size:.8rem}.hits code{margin-right:2px}.none{color:var(--kit-muted)}.title{display:flex;align-items:center;gap:.75rem}h1{margin:0;font:700 1.9rem/1.2 var(--mono);letter-spacing:-.02em}.lead{margin:0;color:var(--kit-muted);font-size:1.05rem}.get{display:flex;flex-direction:column;gap:.5rem;max-width:40rem}.get .kit-tabs{align-self:flex-start}.install{display:flex;align-items:center;gap:.5rem;padding:.35rem .35rem .35rem .75rem;border-radius:.6rem;background:var(--kit-bg);box-shadow:var(--kit-shadow)}.install code{flex:1;word-break:break-all;font-size:.8rem}.install .kit-button{padding:.2rem .6rem;font-size:.75rem}.links{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}pre,.def{margin:0;padding:1rem 1.25rem;border-radius:.9rem;background:var(--kit-bg);box-shadow:var(--kit-shadow);overflow-x:auto}pre code{font-size:.84rem;line-height:1.7;background:none!important;padding:0!important}.kit-prose pre{margin-top:1.2em}pre{position:relative}.md-copy{position:absolute;top:.5rem;right:.6rem;padding:.15rem .5rem;border:0;border-radius:.4rem;background:var(--kit-hover);color:var(--kit-muted);font:.7rem var(--mono);cursor:pointer;opacity:0}pre:hover .md-copy,.md-copy:focus{opacity:1}table{border-collapse:collapse;font-size:.875rem}td,th{border:1px solid var(--kit-line);padding:.35rem .75rem;text-align:left}.out{position:relative;margin:0;padding:.9rem 1.25rem;border-radius:0 0 .9rem .9rem;background:var(--kit-sunken);font:.82rem/1.6 var(--mono);white-space:pre-wrap}.kit-prose>.out{margin-top:0}pre:has(+.out){border-radius:.9rem .9rem 0 0}.out::before{content:'output';position:absolute;top:.4rem;right:.75rem;font:.65rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--kit-muted)}.render{font-family:inherit;white-space:normal}.render::before{content:'rendered'}.render h1,.render h2{margin:0 0 .3em;font-size:1.2rem;border:0}.render p{margin:0 0 .4em}.a1{font-weight:700}.a2{opacity:.6}.a3{font-style:italic}.a4{text-decoration:underline}.a30{color:var(--kit-muted)}.a31{color:#e5534b}.a32{color:var(--s)}.a33{color:var(--o)}.a34{color:#6cb6ff}.a35{color:var(--n)}.a36{color:var(--t)}.a37{color:var(--kit-fg)}[hidden]{display:none!important}.doc code a{color:inherit;text-decoration:none}.doc code a:hover{text-decoration:underline}.doc h1{font:700 1.6rem/1.3 inherit;letter-spacing:-.02em;margin:0 0 .4em}.doc .kind{color:var(--kit-muted);font-weight:400}.doc h2{margin:2.2em 0 .6em;color:var(--kit-muted);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}.doc h3.ex{margin:1.6em 0 0;font-size:.9rem;font-weight:600}.doc h3.ex+.def{margin-top:.5em}.doc .meta{color:var(--kit-muted);font-size:.8rem}.doc .meta a{color:inherit}.doc a{color:var(--kit-fg);text-decoration-color:var(--kit-line);text-underline-offset:.2em}.def{margin:1.2em 0}.def code,.sig{font-size:.84rem;white-space:pre-wrap}.decls,.index,.types{list-style:none;margin:0;padding:0}.decls li,.index li{display:flex;gap:1.5rem;justify-content:space-between;align-items:baseline;padding:.55rem .1rem;border-top:1px solid var(--kit-line)}.types>li{padding:.6rem .1rem;border-top:1px solid var(--kit-line)}.decls li:first-child,.index li:first-child,.types>li:first-child{border-top:0}.examples{list-style:none;margin:.25rem 0 0;padding:0 0 0 1.2rem;font-size:.84rem}.examples li::before{content:'\\2713  ';color:var(--kit-muted)}@media (max-width:47.99rem){.kit-appbar .kit-button{display:none}.decls li,.index li{flex-direction:column;gap:2px}h1{font-size:1.6rem}}"
 Usage -> Entries(Listed)
     = Html(`{Usage -> Label -> Caption -> NavGroup}{
         Listed.Folders
-            -> Filter(
+            -> filter(
                 (Folder) => Bool {
                     Folder
-                        -> Substring(From(3) * Folder -> Length -> To)
+                        -> substring(From(3) * Folder -> length -> To)
                         -> Name
                         -> Usage
-                        -> Eq(Usage)
+                        -> eq(Usage)
                 }
             )
-            -> List((Folder) => String { Folder -> Substring(From(3) * Folder -> Length -> To) })
-            -> Folded(
+            -> List((Folder) => String { Folder -> substring(From(3) * Folder -> length -> To) })
+            -> folded(
                 Kept("")
                 * (Kept * String) => Kept { `{Kept}{Address(`{String}/`) -> NavItem(String)}` }
             )

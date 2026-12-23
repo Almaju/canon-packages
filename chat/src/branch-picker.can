@@ -5,12 +5,12 @@ Branch * Branches * Next * Previous => BranchPicker
 Branch -> BranchPicker(Branches * Next * Previous)
     = Html(`<span class="chat-branches">{
         Branch
-            -> Difference(1)
+            -> difference(1)
             -> Branch
             -> BranchStep(Branches * Previous -> Msg * "&#8249;")
     }{Branch} / {Branches}{
         Branch
-            -> Sum(1)
+            -> sum(1)
             -> Branch
             -> BranchStep(Branches * Next -> Msg * "&#8250;")
     }</span>`)

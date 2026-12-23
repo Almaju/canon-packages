@@ -5,10 +5,10 @@ Objects => Array
 Objects -> Array
     = `[{
         Objects
-            -> Folded(
+            -> folded(
                 Array("")
                 * (Array * String) => Array {
-                    Array -> Length -> (
+                    Array -> length -> (
                         * 0 { String -> Array }
                         * Int { `{Array},{String}` }
                     )

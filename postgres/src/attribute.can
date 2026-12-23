@@ -5,12 +5,12 @@ AttributeName * ServerFirst => Attribute
 AttributeName -> Attribute(ServerFirst)
     = ServerFirst
         -> Split(Separator(","))
-        -> Folded(
+        -> folded(
             Attribute("")
             * (Attribute * String) => Attribute {
-                String -> Substring(From(1) * To(2)) -> Eq(AttributeName) -> (
+                String -> substring(From(1) * To(2)) -> eq(AttributeName) -> (
                     * False { Attribute }
-                    * True { String -> Substring(From(3) * String -> Length -> To) -> Attribute }
+                    * True { String -> substring(From(3) * String -> length -> To) -> Attribute }
                 )
             }
         )

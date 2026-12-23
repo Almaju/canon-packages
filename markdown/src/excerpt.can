@@ -19,7 +19,7 @@ ExcerptAt * Markdown => Excerpt
 Int * Language * Markdown => ExcerptAt
 
 ExcerptAt -> Excerpt(Markdown)
-    = ExcerptAt -> Eq(0) -> (
+    = ExcerptAt -> eq(0) -> (
         * False => Excerpt {
             ExcerptAt
                 -> FenceInfo(Markdown)
@@ -27,21 +27,21 @@ ExcerptAt -> Excerpt(Markdown)
                 -> Excerpt(
                     ExcerptAt
                         -> LineEnd(Markdown)
-                        -> Sum(1)
+                        -> sum(1)
                         -> FenceBody(Markdown)
                         -> Code
                     * Markdown
-                        -> Substring(From(1) * ExcerptAt -> Difference(1) -> To)
-                        -> Joined(
+                        -> substring(From(1) * ExcerptAt -> difference(1) -> To)
+                        -> joined(
                             Markdown
-                                -> Substring(
+                                -> substring(
                                     ExcerptAt
                                         -> LineEnd(Markdown)
-                                        -> Sum(1)
+                                        -> sum(1)
                                         -> FenceEnd(Markdown)
                                         -> From
                                     * Markdown
-                                        -> Length
+                                        -> length
                                         -> To
                                 )
                         )
@@ -51,16 +51,16 @@ ExcerptAt -> Excerpt(Markdown)
         * True => Excerpt { Code("") -> Excerpt(Info("") * Markdown -> Rest) }
     )
 Int -> ExcerptAt(Language * Markdown)
-    = Int -> Gt(Markdown -> Length) -> (
+    = Int -> gt(Markdown -> length) -> (
         * False => ExcerptAt {
             Int -> IsFence(Markdown) -> (
-                * False { Int -> LineEnd(Markdown) -> Sum(1) -> ExcerptAt(Language * Markdown) }
+                * False { Int -> LineEnd(Markdown) -> sum(1) -> ExcerptAt(Language * Markdown) }
                 * True {
-                    Int -> FenceInfo(Markdown) -> Syntax -> Eq(Language -> Syntax) -> (
+                    Int -> FenceInfo(Markdown) -> Syntax -> eq(Language -> Syntax) -> (
                         * False {
                             Int
                                 -> LineEnd(Markdown)
-                                -> Sum(1)
+                                -> sum(1)
                                 -> FenceEnd(Markdown)
                                 -> ExcerptAt(Language * Markdown)
                         }

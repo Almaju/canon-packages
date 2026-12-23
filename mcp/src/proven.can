@@ -11,7 +11,7 @@ Refusal = String
 Conditions => Result<Proven, String>
 
 Conditions -> Proven
-    = Conditions -> Filter((Condition) => Bool { Condition.Held -> Not }) -> First -> (
+    = Conditions -> filter((Condition) => Bool { Condition.Held -> not }) -> first -> (
         * None => Result<Proven, String> { Ok() }
         * Some<Condition> => Result<Proven, String> { Condition.Refusal -> Err }
     )

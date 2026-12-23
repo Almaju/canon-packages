@@ -4,7 +4,7 @@ Chat => Asked
 
 Chat -> Asked
     = Chat.Messages
-        -> Folded(
+        -> folded(
             Asked("")
             * (Asked * Message) => Asked {
                 Message.Role -> (

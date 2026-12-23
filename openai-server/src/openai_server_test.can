@@ -16,7 +16,7 @@ Unit => AskedIsTheLastUserMessage {
     {"model":"echo","messages":[{"role":"user","content":"one"},{"role":"assistant","content":"1"},{"role":"user","content":"two"}]}
         -> Chat -> (
         * Err<MalformedJson> { MalformedJson -> Err }
-        * Ok<Chat> { Chat -> Asked -> Eq("two") -> TestResult }
+        * Ok<Chat> { Chat -> Asked -> eq("two") -> TestResult }
     )
 }
 
@@ -24,14 +24,14 @@ Unit => AskedJoinsTheTextPartsOfAMessage {
     {"model":"echo","messages":[{"role":"user","content":[{"type":"text","text":"look "},{"type":"image_url","image_url":{"url":"data:"}},{"type":"text","text":"here"}]}]}
         -> Chat -> (
         * Err<MalformedJson> { MalformedJson -> Err }
-        * Ok<Chat> { Chat -> Asked -> Eq("look here") -> TestResult }
+        * Ok<Chat> { Chat -> Asked -> eq("look here") -> TestResult }
     )
 }
 
 Unit => ChatWithoutStreamDoesNotStream {
     {"model":"echo","messages":[]} -> Chat -> (
         * Err<MalformedJson> { MalformedJson -> Err }
-        * Ok<Chat> { Chat -> Streams -> Not -> TestResult }
+        * Ok<Chat> { Chat -> Streams -> not -> TestResult }
     )
 }
 
@@ -40,7 +40,7 @@ Unit => CompletedCarriesTheAnswer {
         * Err<MalformedJson> { MalformedJson -> Err }
         * Ok<Field> {
             Field
-                -> Eq("[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"say \\\"hi\\\"\"},\"finish_reason\":\"stop\"}]")
+                -> eq("[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"say \\\"hi\\\"\"},\"finish_reason\":\"stop\"}]")
                 -> TestResult
         }
     )
@@ -49,14 +49,14 @@ Unit => CompletedCarriesTheAnswer {
 Unit => DeltaIsOneServerSentEvent {
     Answer("hi")
         -> Delta(Model("echo"))
-        -> Eq("data: {\"id\":\"chatcmpl-0\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"echo\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"hi\"},\"finish_reason\":null}]}\n\n")
+        -> eq("data: {\"id\":\"chatcmpl-0\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"echo\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"hi\"},\"finish_reason\":null}]}\n\n")
         -> TestResult
 }
 
 Unit => FinishedEndsWithDone {
     Model("echo")
         -> Finished
-        -> Eq("data: {\"id\":\"chatcmpl-0\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"echo\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n")
+        -> eq("data: {\"id\":\"chatcmpl-0\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"echo\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n")
         -> TestResult
 }
 
@@ -64,6 +64,6 @@ Unit => ListedNamesEveryModel {
     List(Model("fast") * Model("deep"))
         -> Catalog
         -> Listed
-        -> Eq("{\"object\":\"list\",\"data\":[{\"id\":\"fast\",\"object\":\"model\",\"created\":0,\"owned_by\":\"fast\"},{\"id\":\"deep\",\"object\":\"model\",\"created\":0,\"owned_by\":\"deep\"}]}")
+        -> eq("{\"object\":\"list\",\"data\":[{\"id\":\"fast\",\"object\":\"model\",\"created\":0,\"owned_by\":\"fast\"},{\"id\":\"deep\",\"object\":\"model\",\"created\":0,\"owned_by\":\"deep\"}]}")
         -> TestResult
 }

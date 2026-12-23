@@ -6,7 +6,7 @@ Answer * Array => Result<Array, RedisError>
 
 Answers -> Array
     = Answers
-        -> Folded(
+        -> folded(
             List()
                 -> Array
                 -> Ok
@@ -17,4 +17,4 @@ Answers -> Array
                 )
             }
         )
-Array -> Answer(Answer) = Array -> Append(Answer -> Reply?) -> Array -> Ok
+Array -> Answer(Answer) = Array -> append(Answer -> Reply?) -> Array -> Ok

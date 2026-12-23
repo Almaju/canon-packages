@@ -22,5 +22,5 @@ Int -> UrlByte
         * Int => UrlByte { Int -> Byte -> String }
     )
 Octets -> Base64Url = Octets -> Text -> String -> Base64Encoded -> String -> UrlText -> Base64Url
-String.1 -> Joined(String.2) -> UrlText = String.1 -> UrlText -> Joined(String.2 -> UrlText)
+String.1 -> joined(String.2) -> UrlText = String.1 -> UrlText -> joined(String.2 -> UrlText)
 UrlText("") = ""

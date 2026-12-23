@@ -25,7 +25,7 @@ Client * Environment * Stdout => Run {
                 )
         )?
         -> Launched
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 

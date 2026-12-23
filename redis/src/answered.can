@@ -10,7 +10,7 @@ Redis -> Answered(Frame)
                 * Unfinished {
                     Redis -> Received -> (
                         * Err<SocketError> { SocketError -> RedisError -> Err }
-                        * Ok<Received> { Redis -> Answered(Frame -> Joined(Received) -> Frame) }
+                        * Ok<Received> { Redis -> Answered(Frame -> joined(Received) -> Frame) }
                     )
                 }
             )

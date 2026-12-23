@@ -2,7 +2,7 @@ MorphScriptDefinesMorphAndTwin = TestResult
 
 Unit => MorphScriptDefinesMorphAndTwin {
     MorphScript()
-        -> Contains("const twin = ")
-        -> And(MorphScript() -> Contains("const morph = "))
+        -> contains("const twin = ")
+        -> and(MorphScript() -> contains("const morph = "))
         -> TestResult
 }

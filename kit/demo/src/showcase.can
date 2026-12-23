@@ -40,14 +40,14 @@ Shown -> Showcase
                                     -> Tile(
                                         `<b class="demo-big">0.3%</b>{
                                             List(30 * 26 * 28 * 20 * 18 * 14 * 12) -> Sparkline
-                                        }{0 -> Difference(40) -> Portion -> Trend}`
+                                        }{0 -> difference(40) -> Portion -> Trend}`
                                     )
                             }{
                                 Caption("Latency")
                                     -> Tile(
                                         `<b class="demo-big">84 ms</b>{
                                             List(50 * 48 * 52 * 47 * 45 * 46 * 44) -> Sparkline
-                                        }{0 -> Difference(6) -> Portion -> Trend}`
+                                        }{0 -> difference(6) -> Portion -> Trend}`
                                     )
                             }`)
                         }{

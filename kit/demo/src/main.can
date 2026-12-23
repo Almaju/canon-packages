@@ -108,17 +108,17 @@ Init() = Overlay("none")
         * Worn("clay")
     )
 Label -> NavRow(Shown * Target)
-    = Shown -> Eq(Target) -> (
+    = Shown -> eq(Target) -> (
         * False => NavRow { Msg(`Nav:{Target}`) -> NavItem(Label) }
         * True => NavRow { Label -> NavCurrent }
     )
 Label -> Outfit(Target * Worn)
-    = Worn -> Eq(Target) -> (
+    = Worn -> eq(Target) -> (
         * False => Outfit { Msg(`Wear:{Target}`) -> Chip(Label) }
         * True => Outfit { Msg("Noop") -> ChipOn(Label) }
     )
 Label -> Thumb(Shown * Target)
-    = Shown -> Eq(Target) -> (
+    = Shown -> eq(Target) -> (
         * False => Thumb { Msg(`Nav:{Target}`) -> BottomItem(Label) }
         * True => Thumb { Label -> BottomCurrent }
     )
@@ -172,10 +172,10 @@ Model -> Html
         }`)
     }{Model.Overlay -> Floating}`)
 Model -> Msg(Msg)
-    = Msg -> Substring(From(1) * To(4)) -> Prefix -> (
+    = Msg -> substring(From(1) * To(4)) -> Prefix -> (
         * "Chos" => Model {
             Msg
-                -> Substring(From(6) * Msg -> Length -> To)
+                -> substring(From(6) * Msg -> length -> To)
                 -> Selected
                 -> Model(
                     Model.Level
@@ -190,7 +190,7 @@ Model -> Msg(Msg)
         }
         * "Levl" => Model {
             Msg
-                -> Substring(From(6) * Msg -> Length -> To)
+                -> substring(From(6) * Msg -> length -> To)
                 -> Level
                 -> Model(
                     Model.Selected
@@ -205,7 +205,7 @@ Model -> Msg(Msg)
         }
         * "Nav:" => Model {
             Msg
-                -> Substring(From(5) * Msg -> Length -> To)
+                -> substring(From(5) * Msg -> length -> To)
                 -> Shown
                 -> Model(
                     Model.Selected
@@ -220,7 +220,7 @@ Model -> Msg(Msg)
         }
         * "Over" => Model {
             Msg
-                -> Substring(From(6) * Msg -> Length -> To)
+                -> substring(From(6) * Msg -> length -> To)
                 -> Overlay
                 -> Model(
                     Model.Selected
@@ -235,7 +235,7 @@ Model -> Msg(Msg)
         }
         * "Schm" => Model {
             Msg
-                -> Substring(From(6) * Msg -> Length -> To)
+                -> substring(From(6) * Msg -> length -> To)
                 -> Scheme
                 -> Model(
                     Model.Selected
@@ -250,7 +250,7 @@ Model -> Msg(Msg)
         }
         * "Soun" => Model {
             Msg
-                -> Substring(From(6) * Msg -> Length -> To)
+                -> substring(From(6) * Msg -> length -> To)
                 -> Sound
                 -> Model(
                     Model.Selected
@@ -265,7 +265,7 @@ Model -> Msg(Msg)
         }
         * "Tabs" => Model {
             Msg
-                -> Substring(From(6) * Msg -> Length -> To)
+                -> substring(From(6) * Msg -> length -> To)
                 -> Tabbed
                 -> Model(
                     Model.Selected
@@ -280,7 +280,7 @@ Model -> Msg(Msg)
         }
         * "Type" => Model {
             Msg
-                -> Substring(From(6) * Msg -> Length -> To)
+                -> substring(From(6) * Msg -> length -> To)
                 -> Typed
                 -> Model(
                     Model.Selected
@@ -295,7 +295,7 @@ Model -> Msg(Msg)
         }
         * "Wear" => Model {
             Msg
-                -> Substring(From(6) * Msg -> Length -> To)
+                -> substring(From(6) * Msg -> length -> To)
                 -> Worn
                 -> Model(
                     Model.Selected
@@ -407,7 +407,7 @@ Model -> Pane
                         -> Tile(
                             `{List(60 * 52 * 58 * 44 * 40 * 36 * 30) -> Sparkline}{
                                 0
-                                    -> Difference(8)
+                                    -> difference(8)
                                     -> Portion
                                     -> Trend
                             }`
@@ -1080,12 +1080,12 @@ Overlay -> Floating
     )
 Scheme -> Flip
     = ButtonGroup(`{
-        Scheme -> Eq("light") -> (
+        Scheme -> eq("light") -> (
             * False => Html { Msg("Schm:light") -> Toggle(`{Icon("sun")}`) -> Html }
             * True => Html { Msg("Schm:auto") -> ToggleOn(`{Icon("sun")}`) -> Html }
         )
     }{
-        Scheme -> Eq("dark") -> (
+        Scheme -> eq("dark") -> (
             * False => Html { Msg("Schm:dark") -> Toggle(`{Icon("moon")}`) -> Html }
             * True => Html { Msg("Schm:auto") -> ToggleOn(`{Icon("moon")}`) -> Html }
         )
@@ -1098,12 +1098,12 @@ Scheme -> Forced
         * String => Forced { Html("") -> Forced }
     )
 Selected -> Choice(Label * Target)
-    = Selected -> Eq(Target) -> (
+    = Selected -> eq(Target) -> (
         * False => Choice { Label -> Caption -> Pick -> Html -> Choice }
         * True => Choice { Label -> Caption -> Picked -> Html -> Choice }
     )
 Selected -> Plan(Label * Target)
-    = Selected -> Eq(Target) -> (
+    = Selected -> eq(Target) -> (
         * False => Plan { Msg(`Chos:{Target}`) -> Radio(Label) -> Html -> Plan }
         * True => Plan { Label -> RadioOn -> Html -> Plan }
     )

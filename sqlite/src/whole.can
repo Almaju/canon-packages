@@ -8,7 +8,7 @@ Column * RowResult => Whole
 Ran => Whole
 
 Column -> Whole(RowResult)
-    = RowResult -> At(Column) -> (
+    = RowResult -> at(Column) -> (
         * None => Whole { 0 }
         * Some<Value> => Whole {
             Value -> (
@@ -21,7 +21,7 @@ Column -> Whole(RowResult)
         }
     )
 Ran -> Whole
-    = Ran -> First -> (
+    = Ran -> first -> (
         * None => Whole { 0 }
         * Some<RowResult> => Whole { RowResult -> Whole(Column(1)) }
     )

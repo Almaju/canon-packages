@@ -9,10 +9,10 @@ String => Syntax
 Separator -> Leading(String)
     = Separator -> SplitAt(String) -> (
         * 0 => Leading { String }
-        * Int => Leading { String -> Substring(From(1) * Int -> Difference(1) -> To) }
+        * Int => Leading { String -> substring(From(1) * Int -> difference(1) -> To) }
     )
 String -> Syntax
-    = String -> Lowercased -> Leading(Separator(",")) -> Leading(Separator(" ")) -> (
+    = String -> lowercased -> Leading(Separator(",")) -> Leading(Separator(" ")) -> (
         * "bash" => Syntax { "shell" }
         * "c" => Syntax { "c" }
         * "c#" => Syntax { "c" }

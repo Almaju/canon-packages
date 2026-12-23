@@ -3,19 +3,19 @@ Signal = Html
 Receiver * Sender * String => Signal
 
 Receiver -> Signal(Sender * String)
-    = Receiver -> Gt(Sender) -> (
+    = Receiver -> gt(Sender) -> (
         * False => Signal {
             Html(`<div class="kit-signal kit-signal-back" style="grid-column:{Receiver}/span {
                 Sender
-                    -> Difference(Receiver)
-                    -> Sum(1)
-            };--kit-span:{Sender -> Difference(Receiver) -> Sum(1)}">{String}</div>`)
+                    -> difference(Receiver)
+                    -> sum(1)
+            };--kit-span:{Sender -> difference(Receiver) -> sum(1)}">{String}</div>`)
         }
         * True => Signal {
             Html(`<div class="kit-signal" style="grid-column:{Sender}/span {
                 Receiver
-                    -> Difference(Sender)
-                    -> Sum(1)
-            };--kit-span:{Receiver -> Difference(Sender) -> Sum(1)}">{String}</div>`)
+                    -> difference(Sender)
+                    -> sum(1)
+            };--kit-span:{Receiver -> difference(Sender) -> sum(1)}">{String}</div>`)
         }
     )

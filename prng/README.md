@@ -13,8 +13,8 @@ Stdout => Run {
     Seed("any text")
         -> Next
         -> Below(Bound(6))
-        -> Sum(1)
-        -> Print(Stdout)
+        -> sum(1)
+        -> print(Stdout)
     Ok()
 }
 ```

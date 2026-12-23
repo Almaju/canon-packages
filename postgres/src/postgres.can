@@ -42,8 +42,8 @@ Postgres -> Challenge(Challenge)
         * Ok<Int> => Result<Postgres, PostgresError> {
             Challenge.ServerFirst
                 -> Attribute(AttributeName("r="))
-                -> Substring(From(1) * Challenge.Nonce -> Length -> To)
-                -> Eq(Challenge.Nonce) -> (
+                -> substring(From(1) * Challenge.Nonce -> length -> To)
+                -> eq(Challenge.Nonce) -> (
                 * False { PostgresError("SCRAM server nonce does not extend ours") -> Err }
                 * True {
                     Postgres

@@ -40,25 +40,25 @@ String => Option<HexSymbol>
 
 HexSymbol => HexValue
 
-Hex -> HexDecoded = Hex -> Lowercased -> Hex -> HexRead? -> Ok
+Hex -> HexDecoded = Hex -> lowercased -> Hex -> HexRead? -> Ok
 HexDigits(`{HexDigits}{HexSymbol}`) = Some(`{HexDigits}{HexSymbol}`)
 HexDigits(`{HexSymbol}`) = Some(`{HexSymbol}`)
 HexEncoded("") = ""
 HexEncoded(`{Byte}{String}`) = `{Byte -> HexNumber -> HexBlock(HexWidth(2))}{String -> HexEncoded}`
-HexLetter -> Ge(97) = True()
-HexLetter -> Le(102) = True()
-HexNumber -> Ge(0) = True()
+HexLetter -> ge(97) = True()
+HexLetter -> le(102) = True()
 HexNumber -> HexBlock(HexWidth) -> HexNumber = HexNumber
-HexNumber -> HexBlock(HexWidth) -> Length -> Ge(HexWidth) = True()
+HexNumber -> HexBlock(HexWidth) -> length -> ge(HexWidth) = True()
+HexNumber -> ge(0) = True()
 HexNumber(`{HexDigits}{HexSymbol}`) = HexDigits
     -> HexNumber
-    -> Product(16)
-    -> Sum(HexSymbol -> HexValue)
+    -> product(16)
+    -> sum(HexSymbol -> HexValue)
 HexNumber(`{HexSymbol}`) = HexSymbol
     -> HexValue
     -> HexNumber
 HexSymbol(`{HexLetter}`) = Some(`{HexLetter}`)
 HexSymbol(`{IntDigit}`) = Some(`{IntDigit}`)
-HexValue(`{HexLetter}`) = HexLetter -> Difference(87)
-HexValue(`{IntDigit}`) = IntDigit -> Difference(48)
+HexValue(`{HexLetter}`) = HexLetter -> difference(87)
+HexValue(`{IntDigit}`) = IntDigit -> difference(48)
 String -> HexEncoded -> HexRead = String -> Ok

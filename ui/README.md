@@ -13,14 +13,14 @@ Card = Html
 
 String => Card {
     H2("Hello")
-        -> Joined(String -> Escaped -> P)
-        -> Joined(Href("/more") -> A("read more"))
+        -> joined(String -> Escaped -> P)
+        -> joined(Href("/more") -> A("read more"))
         -> Div
         -> Class("card")
 }
 
 Stdout => Run {
-    Card("a <b>user</b> wrote this") -> Print(Stdout)
+    Card("a <b>user</b> wrote this") -> print(Stdout)
     Ok()
 }
 ```

@@ -8,25 +8,25 @@ Cursor -> Member(Member)
     = Cursor.Offset -> Decoded32(Member.Payload) -> (
         * 4294967295 => Cursor {
             Object(`{Cursor.Object -> Separated}{Member.Column.ColumnName -> Encoded}:null`)
-                -> Cursor(Cursor.Offset -> Sum(4) -> Offset)
+                -> Cursor(Cursor.Offset -> sum(4) -> Offset)
         }
         * Int => Cursor {
             Object(`{Cursor.Object -> Separated}{Member.Column.ColumnName -> Encoded}:{
                 Member.Column.Oid
                     -> Rendered(
                         Member.Payload
-                            -> Substring(
+                            -> substring(
                                 Cursor.Offset
-                                    -> Sum(4)
+                                    -> sum(4)
                                     -> From
                                 * Cursor.Offset
-                                    -> Sum(3)
-                                    -> Sum(Int)
+                                    -> sum(3)
+                                    -> sum(Int)
                                     -> To
                             )
                             -> Text
                     )
             }`)
-                -> Cursor(Cursor.Offset -> Sum(4) -> Sum(Int) -> Offset)
+                -> Cursor(Cursor.Offset -> sum(4) -> sum(Int) -> Offset)
         }
     )

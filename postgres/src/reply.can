@@ -3,35 +3,35 @@ Reply = Backend
 Postgres => Result<Reply, PostgresError>
 
 Postgres -> Reply
-    = Postgres.Pending -> Length -> Ge(5) -> (
+    = Postgres.Pending -> length -> ge(5) -> (
         * False => Result<Reply, PostgresError> { Postgres -> Refilled }
         * True => Result<Reply, PostgresError> {
-            Offset(2) -> Decoded32(Postgres.Pending) -> Sum(1) -> Gt(Postgres.Pending -> Length) -> (
+            Offset(2) -> Decoded32(Postgres.Pending) -> sum(1) -> gt(Postgres.Pending -> length) -> (
                 * False {
                     Postgres.Pending
-                        -> Substring(
+                        -> substring(
                             From(6)
                             * Offset(2)
                                 -> Decoded32(Postgres.Pending)
-                                -> Sum(1)
+                                -> sum(1)
                                 -> To
                         )
                         -> Payload
                         -> Backend(
                             Postgres.Pending
-                                -> Substring(
+                                -> substring(
                                     Offset(2)
                                         -> Decoded32(Postgres.Pending)
-                                        -> Sum(2)
+                                        -> sum(2)
                                         -> From
                                     * Postgres.Pending
-                                        -> Length
+                                        -> length
                                         -> To
                                 )
                                 -> Pending
                                 -> Postgres(Postgres.Socket)
                             * Postgres.Pending
-                                -> ByteAt(1)
+                                -> byteAt(1)
                                 -> Tag
                         )
                         -> Ok

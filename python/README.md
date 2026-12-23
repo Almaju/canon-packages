@@ -11,16 +11,16 @@ Label * Token * Tokens <- python
 
 Stdout => Run {
     Tokens("def f():\n    return 1  # one\n")
-        -> Folded(
+        -> folded(
             0
             * (Int * Token) => Int {
-                Token.Kind -> Label -> Eq("comment") -> (
+                Token.Kind -> Label -> eq("comment") -> (
                     * False { Int }
-                    * True { Int -> Sum(1) }
+                    * True { Int -> sum(1) }
                 )
             }
         )
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```

@@ -9,7 +9,7 @@ Secret * TokenRequest * Unix => Result<Token, String>
 Opened -> Redeemed(Secret * Unix * Verifier)
     = List(
         Opened
-            -> StartsWith("code.")
+            -> startsWith("code.")
             -> Held
             -> Condition(Refusal("this is not an authorization code"))
         * Opened
@@ -17,7 +17,7 @@ Opened -> Redeemed(Secret * Unix * Verifier)
             -> Held
             -> Condition(Refusal("the code has expired"))
         * Opened
-            -> EndsWith(`.{Verifier -> Challenge}`)
+            -> endsWith(`.{Verifier -> Challenge}`)
             -> Held
             -> Condition(Refusal("code_verifier does not match the code_challenge"))
     )
@@ -31,7 +31,7 @@ Opened -> Redeemed(Secret * Unix * Verifier)
         }
     )
 Secret -> Token(TokenRequest * Unix)
-    = TokenRequest -> Form -> Parameter(Named("grant_type")) -> Eq("authorization_code") -> (
+    = TokenRequest -> Form -> Parameter(Named("grant_type")) -> eq("authorization_code") -> (
         * False => Result<Token, String> { Err("grant_type must be authorization_code") }
         * True => Result<Token, String> {
             TokenRequest

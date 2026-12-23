@@ -26,16 +26,16 @@ Kind => Commented {
 
 Stdout => Run {
     Tokens("/// Adds one.\nfn inc(x: i32) -> i32 { x + 1 } // done")
-        -> Folded(
+        -> folded(
             0
             * (Int * Token) => Int {
                 Token.Kind -> Commented -> (
                     * False { Int }
-                    * True { Int -> Sum(1) }
+                    * True { Int -> sum(1) }
                 )
             }
         )
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```

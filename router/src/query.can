@@ -11,9 +11,9 @@ Int => Option<RouteByte>
 String => Option<RouteText>
 
 Query(`{RouteText}?{String}`) = String
-RouteByte -> Eq(63) = False()
-RouteByte -> Ge(0) = True()
-RouteByte -> Le(255) = True()
+RouteByte -> eq(63) = False()
+RouteByte -> ge(0) = True()
+RouteByte -> le(255) = True()
 RouteText("") = Some("")
 RouteText(`{RouteByte}{RouteText}`) = Some(`{RouteByte}{RouteText}`)
 String -> Query = ""

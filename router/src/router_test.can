@@ -11,7 +11,7 @@ SegmentsKeepOrder = TestResult
 Unit => ParamFindsLaterKey {
     Query("/s?a=1&b=2") -> Param(Key("b")) -> (
         * None { Err("b missing") }
-        * Some<Param> { Param -> Eq("2") -> TestResult }
+        * Some<Param> { Param -> eq("2") -> TestResult }
     )
 }
 
@@ -24,20 +24,20 @@ Unit => ParamIgnoresPrefixMatch {
 
 Unit => QueryOfBarePathIsEmpty {
     Query("/notes")
-        -> Eq("")
+        -> eq("")
         -> TestResult
 }
 
 Unit => SegmentsDropQueryAndEmpties {
     Segments("/notes/12/?x=1")
-        -> Length
-        -> Eq(2)
+        -> length
+        -> eq(2)
         -> TestResult
 }
 
 Unit => SegmentsKeepOrder {
-    Segments("/notes/12") -> At(2) -> (
+    Segments("/notes/12") -> at(2) -> (
         * None { Err("no second segment") }
-        * Some<String> { String -> Eq("12") -> TestResult }
+        * Some<String> { String -> eq("12") -> TestResult }
     )
 }

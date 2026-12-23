@@ -21,9 +21,9 @@ Client * Environment * Stdout => Run {
     Repository("acme/app")
         -> Issues(Client * Environment)?
         -> List((Issue) => String { Issue.Title })
-        -> Length
+        -> length
         -> String
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```

@@ -21,7 +21,7 @@ MonotonicClock * Path * Stdout => Result<Shown, IoError> {
         -> Schedule(Milliseconds(200) -> Backoff)
         -> Retried((Unit) => Result<String, IoError> { Path -> File -> Read } * MonotonicClock)?
         -> String
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```

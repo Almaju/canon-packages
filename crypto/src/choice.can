@@ -3,4 +3,4 @@ Int^3 => Choice
 Choice = Int
 
 Int.1 -> Choice(Int.2 * Int.3)
-    = Int.1 -> BitAnd(Int.2) -> BitXor(Int.1 -> BitXor(4294967295) -> BitAnd(Int.3))
+    = Int.1 -> bitAnd(Int.2) -> bitXor(Int.1 -> bitXor(4294967295) -> bitAnd(Int.3))

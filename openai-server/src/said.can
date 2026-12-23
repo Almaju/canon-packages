@@ -16,7 +16,7 @@ Content -> Said
     )
 Elements -> Said
     = Elements
-        -> Folded(
+        -> folded(
             Said("")
             * (Json * Said) => Said {
                 Json -> Part -> (
@@ -24,7 +24,7 @@ Elements -> Said
                     * Ok<Part> {
                         Part.Text -> (
                             * None { Said }
-                            * Some<String> { Said -> Joined(String) }
+                            * Some<String> { Said -> joined(String) }
                         )
                     }
                 )

@@ -10,8 +10,8 @@ Install it with the command and version on [the package index](https://almaju.gi
 TraceInsert * TraceTable <- trace
 
 Stdout => Run {
-    TraceTable() -> Print(Stdout)
-    TraceInsert() -> Print(Stdout)
+    TraceTable() -> print(Stdout)
+    TraceInsert() -> print(Stdout)
     Ok()
 }
 ```

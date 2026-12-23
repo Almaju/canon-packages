@@ -5,5 +5,5 @@ RoutePath => Segments
 String => Segments
 
 RoutePath -> Segments
-    = RoutePath -> Split(Separator("/")) -> Filter((String) => Bool { String -> Length -> Gt(0) })
+    = RoutePath -> Split(Separator("/")) -> filter((String) => Bool { String -> length -> gt(0) })
 String -> Segments = String -> RoutePath -> Segments

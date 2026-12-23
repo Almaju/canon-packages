@@ -12,7 +12,7 @@ Gpt * Prompt * Reply <- openai
 Client * Environment * Stdout => Run {
     Gpt("gpt-6.3-astra")
         -> Reply(Client * Environment * Prompt("Write a haiku about WebAssembly"))?
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```

@@ -10,16 +10,16 @@ Opened -> Checked(Sealed * Secret)
     = Sealed
         -> Payload
         -> Signature(Secret)
-        -> Eq(Opened -> Payload -> Sealed(Secret) -> Payload -> Signature(Secret)) -> (
+        -> eq(Opened -> Payload -> Sealed(Secret) -> Payload -> Signature(Secret)) -> (
         * False => Checked { None() }
         * True => Checked { Opened -> Some }
     )
 Sealed -> Opened(Secret)
-    = Sealed -> Length -> Gt(44) -> (
+    = Sealed -> length -> gt(44) -> (
         * False => Option<Opened> { None() }
         * True => Option<Opened> {
             Sealed
-                -> Substring(From(1) * Sealed -> Length -> Difference(44) -> To)
+                -> substring(From(1) * Sealed -> length -> difference(44) -> To)
                 -> Opened
                 -> Checked(Sealed * Secret)
         }

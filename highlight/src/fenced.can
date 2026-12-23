@@ -36,37 +36,37 @@ FenceAt -> Closed(InfoStop * Past * Shut * String)
     = Shut -> (
         * 0 => Closed {
             String
-                -> Length
-                -> Sum(1)
+                -> length
+                -> sum(1)
                 -> Shut
                 -> Closed(FenceAt * InfoStop * Past * String)
         }
         * Shut => Closed {
-            `{String -> Substring(Past -> From * FenceAt -> Tail(String) -> To) -> Escaped}<pre data-info="{
+            `{String -> substring(Past -> From * FenceAt -> Tail(String) -> To) -> Escaped}<pre data-info="{
                 String
-                    -> Substring(FenceAt -> Sum(3) -> From * InfoStop -> Difference(1) -> To)
+                    -> substring(FenceAt -> sum(3) -> From * InfoStop -> difference(1) -> To)
                     -> Escaped
             }"><code>{
                 String
-                    -> Substring(InfoStop -> Sum(1) -> From * Shut -> Difference(1) -> To)
+                    -> substring(InfoStop -> sum(1) -> From * Shut -> difference(1) -> To)
                     -> Highlighted(
                         String
-                            -> Substring(
+                            -> substring(
                                 FenceAt
-                                    -> Sum(3)
+                                    -> sum(3)
                                     -> From
                                 * InfoStop
-                                    -> Difference(1)
+                                    -> difference(1)
                                     -> To
                             )
                             -> Syntax
                     )
-            }</code></pre>{Shut -> Sum(4) -> Past(String) -> Walked(String)}`
+            }</code></pre>{Shut -> sum(4) -> Past(String) -> Walked(String)}`
         }
     )
 FenceAt -> Found(Past * String)
     = FenceAt -> (
-        * 0 => Found { String -> Substring(Past -> From * String -> Length -> To) -> Escaped }
+        * 0 => Found { String -> substring(Past -> From * String -> length -> To) -> Escaped }
         * FenceAt => Found {
             FenceAt
                 -> Position
@@ -77,7 +77,7 @@ FenceAt -> Found(Past * String)
     )
 FenceAt -> Lined(InfoStop * Past * String)
     = InfoStop -> (
-        * 0 => Lined { String -> Substring(Past -> From * String -> Length -> To) -> Escaped }
+        * 0 => Lined { String -> substring(Past -> From * String -> length -> To) -> Escaped }
         * InfoStop => Lined {
             InfoStop
                 -> Position
@@ -87,22 +87,22 @@ FenceAt -> Lined(InfoStop * Past * String)
         }
     )
 FenceAt -> Tail(String)
-    = String -> ByteAt(FenceAt -> Difference(1)) -> (
-        * None => Tail { FenceAt -> Difference(1) }
+    = String -> byteAt(FenceAt -> difference(1)) -> (
+        * None => Tail { FenceAt -> difference(1) }
         * Some<Byte> => Tail {
-            Byte -> Eq(10) -> (
-                * False { FenceAt -> Difference(1) }
-                * True { FenceAt -> Difference(2) }
+            Byte -> eq(10) -> (
+                * False { FenceAt -> difference(1) }
+                * True { FenceAt -> difference(2) }
             )
         }
     )
 Int -> Past(String)
-    = String -> ByteAt(Int) -> (
+    = String -> byteAt(Int) -> (
         * None => Past { Int }
         * Some<Byte> => Past {
-            Byte -> Eq(10) -> (
+            Byte -> eq(10) -> (
                 * False { Int }
-                * True { Int -> Sum(1) }
+                * True { Int -> sum(1) }
             )
         }
     )

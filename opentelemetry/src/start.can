@@ -6,6 +6,6 @@ SystemClock => Start
 
 SystemClock -> Start
     = SystemClock -> Now.Instant.Seconds
-        -> Product(1000000000)
-        -> Sum(SystemClock -> Now.Instant.Nanoseconds)
+        -> product(1000000000)
+        -> sum(SystemClock -> Now.Instant.Nanoseconds)
         -> Start

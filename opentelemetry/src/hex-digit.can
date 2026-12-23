@@ -2,4 +2,4 @@ HexDigit = String
 
 Int => HexDigit
 
-Int -> HexDigit = "0123456789abcdef" -> Substring(Int -> Sum(1) -> From * Int -> Sum(1) -> To)
+Int -> HexDigit = "0123456789abcdef" -> substring(Int -> sum(1) -> From * Int -> sum(1) -> To)

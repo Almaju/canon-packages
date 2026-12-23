@@ -16,8 +16,8 @@ Stdout => Run {
         -> Assignment(Key("greeting") * Text("bonjour"))?
         -> Expiration(Key("greeting") * TimeToLive(60))?
         -> Lookup(Key("greeting"))? -> (
-        * Found => Unit { Found -> Print(Stdout) }
-        * Missing => Unit { "nothing yet" -> Print(Stdout) }
+        * Found => Unit { Found -> print(Stdout) }
+        * Missing => Unit { "nothing yet" -> print(Stdout) }
     )
     Ok()
 }

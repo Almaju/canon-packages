@@ -15,21 +15,21 @@ Stdout => Run {
     List("milk" * "eggs" * "bread")
         -> ReplacedAt(Position(2) * "butter")
         -> RemovedAt(Position(1))
-        -> Folded(
+        -> folded(
             Shopping("")
             * (Shopping * String) => Shopping { Shopping(`{Shopping}{String} `) }
         )
-        -> Print(Stdout)
+        -> print(Stdout)
     Ok()
 }
 ```
 
-The prelude reads a list by position (`At(2)`, `Take`, `Skip`) but
-builds a new one only at its ends (`Append`, `Joined`); changing the
+The prelude reads a list by position (`at(2)`, `take`, `skip`) but
+builds a new one only at its ends (`append`, `joined`); changing the
 middle meant a recursion that walks the list and counts down.
 `list -> RemovedAt(Position(n))` is the list without its `n`th
 element, `list -> ReplacedAt(Position(n) * value)` the list with
-`value` in its place. Positions count from 1, like `At`; a position
+`value` in its place. Positions count from 1, like `at`; a position
 outside the list leaves it whole. Both are generic over the element,
-so an update in place reads the element with `At` and writes it back
+so an update in place reads the element with `at` and writes it back
 (`examples/todo-fullstack`, toggling a todo).

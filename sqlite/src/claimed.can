@@ -16,7 +16,7 @@ Database -> Claimed(Lease * Queue)
                     List(Queue -> Text -> Value * Lease -> Integer -> Value) -> Parameters
                     * Statement("UPDATE job SET state = 'claimed', attempt = attempt + 1, due = datetime('now', '+' || ?2 || ' seconds') WHERE id = (SELECT id FROM job WHERE queue = ?1 AND state IN ('queued', 'claimed') AND due <= datetime('now') ORDER BY id LIMIT 1) RETURNING id, attempt, payload")
                 )?
-                -> First -> (
+                -> first -> (
                 * None { None() -> Claimed -> Ok }
                 * Some<RowResult> {
                     RowResult

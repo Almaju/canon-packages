@@ -122,24 +122,24 @@ Cursor => Word
 
 Code => Wordy
 
-Code -> Digit = Code -> Ge(48) -> And(Code -> Le(57)) -> Digit
+Code -> Digit = Code -> ge(48) -> and(Code -> le(57)) -> Digit
 Code -> Wordy
     = Code
-        -> Ge(128)
-        -> Or(Code -> Digit)
-        -> Or(Code -> Ge(65) -> And(Code -> Le(90)))
-        -> Or(Code -> Eq(95))
-        -> Or(Code -> Ge(97) -> And(Code -> Le(122)))
+        -> ge(128)
+        -> or(Code -> Digit)
+        -> or(Code -> ge(65) -> and(Code -> le(90)))
+        -> or(Code -> eq(95))
+        -> or(Code -> ge(97) -> and(Code -> le(122)))
         -> Wordy
 Cursor -> Apostrophe
     = Ahead(0) -> Peek(Cursor) -> Code -> (
-        * 0 + 10 => Apostrophe { Cursor.Position -> Difference(1) -> Apostrophe }
+        * 0 + 10 => Apostrophe { Cursor.Position -> difference(1) -> Apostrophe }
         * 39 => Apostrophe { Cursor.Position -> Apostrophe }
         * Int => Apostrophe { Ahead(1) -> Peek(Cursor) -> Cursor -> Apostrophe }
     )
 Cursor -> HashRun
     = Ahead(0) -> Peek(Cursor) -> Code -> (
-        * 35 => HashRun { Ahead(1) -> Peek(Cursor) -> Cursor -> HashRun -> Sum(1) -> HashRun }
+        * 35 => HashRun { Ahead(1) -> Peek(Cursor) -> Cursor -> HashRun -> sum(1) -> HashRun }
         * Int => HashRun { HashRun(0) }
     )
 Cursor -> Next
@@ -175,53 +175,53 @@ Cursor -> Numeral
     = Ahead(0) -> Peek(Cursor) -> Code -> (
         * 43 + 45 => Numeral {
             Ahead(0)
-                -> Peek(Cursor.Position -> Difference(1) -> Position -> Cursor(Cursor.Input))
+                -> Peek(Cursor.Position -> difference(1) -> Position -> Cursor(Cursor.Input))
                 -> Code
-                -> Eq(101)
-                -> Or(
+                -> eq(101)
+                -> or(
                     Ahead(0)
                         -> Peek(
                             Cursor.Position
-                                -> Difference(1)
+                                -> difference(1)
                                 -> Position
                                 -> Cursor(Cursor.Input)
                         )
                         -> Code
-                        -> Eq(69)
+                        -> eq(69)
                 )
-                -> And(Ahead(1) -> Peek(Cursor) -> Code -> Digit) -> (
-                * False { Cursor.Position -> Difference(1) -> Numeral }
+                -> and(Ahead(1) -> Peek(Cursor) -> Code -> Digit) -> (
+                * False { Cursor.Position -> difference(1) -> Numeral }
                 * True { Ahead(1) -> Peek(Cursor) -> Cursor -> Numeral }
             )
         }
         * 46 => Numeral {
             Ahead(1) -> Peek(Cursor) -> Code -> Digit -> (
-                * False { Cursor.Position -> Difference(1) -> Numeral }
+                * False { Cursor.Position -> difference(1) -> Numeral }
                 * True { Ahead(1) -> Peek(Cursor) -> Cursor -> Numeral }
             )
         }
         * Int => Numeral {
             Int -> Code -> Wordy -> (
-                * False { Cursor.Position -> Difference(1) -> Numeral }
+                * False { Cursor.Position -> difference(1) -> Numeral }
                 * True { Ahead(1) -> Peek(Cursor) -> Cursor -> Numeral }
             )
         }
     )
 Cursor -> Quoted
     = Ahead(0) -> Peek(Cursor) -> Code -> (
-        * 0 => Quoted { Cursor.Position -> Difference(1) -> Quoted }
+        * 0 => Quoted { Cursor.Position -> difference(1) -> Quoted }
         * 34 => Quoted { Cursor.Position -> Quoted }
         * 92 => Quoted { Ahead(2) -> Peek(Cursor) -> Cursor -> Quoted }
         * Int => Quoted { Ahead(1) -> Peek(Cursor) -> Cursor -> Quoted }
     )
 Cursor -> Rest
     = Ahead(0) -> Peek(Cursor) -> Code -> (
-        * 0 + 10 => Rest { Cursor.Position -> Difference(1) -> Rest }
+        * 0 + 10 => Rest { Cursor.Position -> difference(1) -> Rest }
         * Int => Rest { Ahead(1) -> Peek(Cursor) -> Cursor -> Rest }
     )
 Cursor -> Word
     = Ahead(0) -> Peek(Cursor) -> Code -> Wordy -> (
-        * False => Word { Cursor.Position -> Difference(1) -> Word }
+        * False => Word { Cursor.Position -> difference(1) -> Word }
         * True => Word { Ahead(1) -> Peek(Cursor) -> Cursor -> Word }
     )
 Letter -> Next
@@ -238,7 +238,7 @@ Letter -> Next
         * 35 => Next {
             Ahead(1) -> Peek(Letter.Cursor) -> Cursor -> HashRun -> (
                 * HashRun {
-                    HashRun -> Sum(1) -> Ahead -> Peek(Letter.Cursor) -> Code -> Eq(34) -> (
+                    HashRun -> sum(1) -> Ahead -> Peek(Letter.Cursor) -> Code -> eq(34) -> (
                         * False {
                             Ahead(2)
                                 -> Peek(Letter.Cursor)
@@ -249,7 +249,7 @@ Letter -> Next
                         }
                         * True {
                             HashRun
-                                -> Sum(2)
+                                -> sum(2)
                                 -> Ahead
                                 -> Peek(Letter.Cursor)
                                 -> Cursor
@@ -268,19 +268,19 @@ Mark -> Remark
     = Ahead(2)
         -> Peek(Mark.Cursor)
         -> Code
-        -> Eq(33)
-        -> Or(
+        -> eq(33)
+        -> or(
             Ahead(2)
                 -> Peek(Mark.Cursor)
                 -> Code
-                -> Eq(Mark.Marker.Int)
-                -> And(
+                -> eq(Mark.Marker.Int)
+                -> and(
                     Ahead(3)
                         -> Peek(Mark.Cursor)
                         -> Code
-                        -> Eq(42)
-                        -> Or(Ahead(3) -> Peek(Mark.Cursor) -> Code -> Eq(47))
-                        -> Not
+                        -> eq(42)
+                        -> or(Ahead(3) -> Peek(Mark.Cursor) -> Code -> eq(47))
+                        -> not
                 )
         ) -> (
         * False => Remark { Comment() -> Kind -> Remark }
@@ -288,30 +288,30 @@ Mark -> Remark
     )
 Nest -> Block
     = Ahead(0) -> Peek(Nest.Cursor) -> Code -> (
-        * 0 => Block { Nest.Cursor.Position -> Difference(1) -> Block }
+        * 0 => Block { Nest.Cursor.Position -> difference(1) -> Block }
         * 42 => Block {
-            Ahead(1) -> Peek(Nest.Cursor) -> Code -> Eq(47) -> (
+            Ahead(1) -> Peek(Nest.Cursor) -> Code -> eq(47) -> (
                 * False { Nest -> Nest(Ahead(1) -> Peek(Nest.Cursor) -> Cursor) -> Block }
                 * True {
-                    Nest.Depth -> Eq(1) -> (
+                    Nest.Depth -> eq(1) -> (
                         * False {
                             Nest.Depth
-                                -> Difference(1)
+                                -> difference(1)
                                 -> Depth
                                 -> Nest(Ahead(2) -> Peek(Nest.Cursor) -> Cursor)
                                 -> Block
                         }
-                        * True { Nest.Cursor.Position -> Sum(1) -> Block }
+                        * True { Nest.Cursor.Position -> sum(1) -> Block }
                     )
                 }
             )
         }
         * 47 => Block {
-            Ahead(1) -> Peek(Nest.Cursor) -> Code -> Eq(42) -> (
+            Ahead(1) -> Peek(Nest.Cursor) -> Code -> eq(42) -> (
                 * False { Nest -> Nest(Ahead(1) -> Peek(Nest.Cursor) -> Cursor) -> Block }
                 * True {
                     Nest.Depth
-                        -> Sum(1)
+                        -> sum(1)
                         -> Depth
                         -> Nest(Ahead(2) -> Peek(Nest.Cursor) -> Cursor)
                         -> Block
@@ -321,12 +321,12 @@ Nest -> Block
         * Int => Block { Nest -> Nest(Ahead(1) -> Peek(Nest.Cursor) -> Cursor) -> Block }
     )
 Peek -> Code
-    = Peek.Cursor.Input -> ByteAt(Peek.Cursor.Position -> Sum(Peek.Ahead.Int)) -> (
+    = Peek.Cursor.Input -> byteAt(Peek.Cursor.Position -> sum(Peek.Ahead.Int)) -> (
         * None => Code { Code(0) }
         * Some<Byte> => Code { Byte -> Int -> Code }
     )
 Peek -> Cursor
-    = Peek.Cursor.Position -> Sum(Peek.Ahead.Int) -> Position -> Cursor(Peek.Cursor.Input)
+    = Peek.Cursor.Position -> sum(Peek.Ahead.Int) -> Position -> Cursor(Peek.Cursor.Input)
 Prefix -> Next
     = Ahead(1) -> Peek(Prefix.Cursor) -> Code -> (
         * 34 => Next {
@@ -342,8 +342,8 @@ Prefix -> Next
             Ahead(2)
                 -> Peek(Prefix.Cursor)
                 -> Code
-                -> Eq(34)
-                -> Or(Ahead(2) -> Peek(Prefix.Cursor) -> Code -> Eq(35)) -> (
+                -> eq(34)
+                -> or(Ahead(2) -> Peek(Prefix.Cursor) -> Code -> eq(35)) -> (
                 * False { Prefix.Cursor -> Word -> End -> Lexed(Identifier() -> Kind) }
                 * True { Ahead(1) -> Peek(Prefix.Cursor) -> Cursor -> Letter -> Next }
             )
@@ -361,9 +361,9 @@ Quote -> Next
                 -> Lexed(Literal() -> Kind)
         }
         * Int => Next {
-            Ahead(2) -> Peek(Quote.Cursor) -> Code -> Eq(39) -> (
+            Ahead(2) -> Peek(Quote.Cursor) -> Code -> eq(39) -> (
                 * False {
-                    Int -> Ge(128) -> (
+                    Int -> ge(128) -> (
                         * False {
                             Int -> Code -> Wordy -> (
                                 * False {
@@ -391,17 +391,17 @@ Quote -> Next
                         }
                     )
                 }
-                * True { Quote.Cursor.Position -> Sum(2) -> End -> Lexed(Literal() -> Kind) }
+                * True { Quote.Cursor.Position -> sum(2) -> End -> Lexed(Literal() -> Kind) }
             )
         }
     )
 Raw -> Fence
     = Ahead(0) -> Peek(Raw.Cursor) -> Code -> (
-        * 0 => Fence { Raw.Cursor.Position -> Difference(1) -> Fence }
+        * 0 => Fence { Raw.Cursor.Position -> difference(1) -> Fence }
         * 34 => Fence {
-            Ahead(1) -> Peek(Raw.Cursor) -> Cursor -> HashRun -> Ge(Raw.Hashes) -> (
+            Ahead(1) -> Peek(Raw.Cursor) -> Cursor -> HashRun -> ge(Raw.Hashes) -> (
                 * False { Raw -> Raw(Ahead(1) -> Peek(Raw.Cursor) -> Cursor) -> Fence }
-                * True { Raw.Cursor.Position -> Sum(Raw.Hashes.Int) -> Fence }
+                * True { Raw.Cursor.Position -> sum(Raw.Hashes.Int) -> Fence }
             )
         }
         * Int => Fence { Raw -> Raw(Ahead(1) -> Peek(Raw.Cursor) -> Cursor) -> Fence }
@@ -409,10 +409,10 @@ Raw -> Fence
 Scan -> Tokens
     = Ahead(0) -> Peek(Scan.Position -> Cursor(Scan.Input)) -> Code -> (
         * 0 => Tokens { Scan.Found -> Tokens }
-        * 9 + 13 + 32 => Tokens { Scan -> Scan(Scan.Position -> Sum(1) -> Position) -> Tokens }
+        * 9 + 13 + 32 => Tokens { Scan -> Scan(Scan.Position -> sum(1) -> Position) -> Tokens }
         * 10 => Tokens {
             Scan
-                -> Scan(Scan.Line -> Sum(1) -> Line * Scan.Position -> Sum(1) -> Position)
+                -> Scan(Scan.Line -> sum(1) -> Line * Scan.Position -> sum(1) -> Position)
                 -> Tokens
         }
         * Int => Tokens { Scan.Position -> Cursor(Scan.Input) -> Next -> Step(Scan) -> Tokens }
@@ -440,10 +440,10 @@ Step -> Tokens
     = Step.Scan
         -> Scan(
             Step.Scan.Found
-                -> Joined(
+                -> joined(
                     List(
                         Step.Scan.Input
-                            -> Substring(Step.Scan.Position -> From * Step.Next.Lexed.End -> To)
+                            -> substring(Step.Scan.Position -> From * Step.Next.Lexed.End -> To)
                             -> Lexeme
                             -> Token(
                                 Step.Next.Lexed.Kind
@@ -456,10 +456,10 @@ Step -> Tokens
             * Breaks(0)
                 -> Tally(Step.Scan.Position -> Cursor(Step.Scan.Input) * Step.Next.Lexed.End)
                 -> Breaks
-                -> Sum(Step.Scan.Line.Int)
+                -> sum(Step.Scan.Line.Int)
                 -> Line
             * Step.Next.Lexed.End
-                -> Sum(1)
+                -> sum(1)
                 -> Position
         )
         -> Tokens
@@ -467,19 +467,19 @@ String -> Tokens = List() -> Found -> Scan(String -> Input * Line(1) * Position(
 Symbol -> Next = Symbol -> Reach -> End -> Lexed(Punctuation() -> Kind)
 Symbol -> Reach
     = Symbol.Cursor.Input
-        -> Substring(Symbol.Cursor.Position -> From * Symbol.Cursor.Position -> Sum(2) -> To) -> (
-        * "..." + "..=" => Reach { Symbol.Cursor.Position -> Sum(2) -> Reach }
+        -> substring(Symbol.Cursor.Position -> From * Symbol.Cursor.Position -> sum(2) -> To) -> (
+        * "..." + "..=" => Reach { Symbol.Cursor.Position -> sum(2) -> Reach }
         * String => Reach {
             Symbol.Cursor.Input
-                -> Substring(
+                -> substring(
                     Symbol.Cursor.Position -> From
                     * Symbol.Cursor.Position
-                        -> Sum(1)
+                        -> sum(1)
                         -> To
                 ) -> (
                 * "!=" + "%=" + "&&" + "&=" + "*=" + "+=" + "-=" + "->" + ".." + "/=" + "::" + "<=" + "==" + "=>" + ">=" + "^=" + "|=" + "||" {
                     Symbol.Cursor.Position
-                        -> Sum(1)
+                        -> sum(1)
                         -> Reach
                 }
                 * String { Symbol.Cursor.Position -> Reach }
@@ -487,13 +487,13 @@ Symbol -> Reach
         }
     )
 Tally -> Breaks
-    = Tally.Cursor.Position -> Gt(Tally.End) -> (
+    = Tally.Cursor.Position -> gt(Tally.End) -> (
         * False => Breaks {
-            Ahead(0) -> Peek(Tally.Cursor) -> Code -> Eq(10) -> (
+            Ahead(0) -> Peek(Tally.Cursor) -> Code -> eq(10) -> (
                 * False { Tally -> Tally(Ahead(1) -> Peek(Tally.Cursor) -> Cursor) -> Breaks }
                 * True {
                     Tally.Breaks
-                        -> Sum(1)
+                        -> sum(1)
                         -> Breaks
                         -> Tally(Ahead(1) -> Peek(Tally.Cursor) -> Cursor * Tally.End)
                         -> Breaks
