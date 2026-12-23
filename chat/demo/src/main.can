@@ -47,24 +47,46 @@ Variant = Int
 
 View = Html
 
-Variant => Answer {
-    Variant -> (
-        * 1 {
-            "Nothing answers here: this reply is canned. It arrives a few characters at a time, the way a model streams, as a `Streaming` message with its caret.\n\n- Once whole, it becomes an `AssistantMessage` with its row of `Actions`.\n- The arrows walk the three branches of this reply, and **Again** streams the next one.\n\n> The model of this page is plain values: the turns shown, the latest question, how much of the reply has arrived.\n\n```python\ndef greet(name):\n    return f\"Hello, {name}!\"  # colored by the highlight package\n```"
-        }
-        * 2 {
-            "A second take, streamed again.\n\n| Element | What it shows |\n|---|---|\n| `Streaming` | a reply still arriving |\n| `Waiting` | the composer with its stop button |\n\nPress the square in the composer to stop a reply and show it whole."
-        }
-        * Int {
-            "Third and last branch. The `BranchPicker` stops here: its right arrow is disabled."
-        }
-    )
-}
+Variant => Answer
 
-Model => Arriving {
-    Model.Shown -> (
-        * 0 { Typing() -> Html -> Arriving }
-        * Int {
+Model => Arriving
+
+Page => Composing
+
+Page => Decision
+
+Page => Details
+
+Label * Page * Target => Entry
+
+Model => Html
+
+Unit => Init
+
+Model * Msg => Model
+
+Picked => Models
+
+Page => Overlay
+
+Page => Renamed
+
+Page => Sidebar
+
+Model => Turn
+
+Model => View
+
+Init() = Earlier("") -> Model(Latest("") * Page("live") * Picked("smart") * Shown(0) * Variant(1))
+Label -> Entry(Page * Target)
+    = Page -> StartsWith(Target) -> (
+        * False => Entry { Msg(`Open:{Target}`) -> ThreadItem(Label) }
+        * True => Entry { Label -> CurrentThread }
+    )
+Model -> Arriving
+    = Model.Shown -> (
+        * 0 => Arriving { Typing() -> Html -> Arriving }
+        * Int => Arriving {
             Model.Variant
                 -> Answer
                 -> Substring(From(1) * Int -> To)
@@ -75,121 +97,13 @@ Model => Arriving {
                 -> Arriving
         }
     )
-}
-
-Page => Composing {
-    Page -> (
-        * "composer-mic" {
-            Hint("Listening…")
-                -> PromptBox(
-                    Msg("Send:")
-                    * Toolbar(`{Msg("Open:composer") -> Attach}{Msg("Open:composer") -> Dictating}`)
-                    * Tray("")
-                )
-                -> Html
-                -> Composing
-        }
-        * String {
-            Hint("Ask anything")
-                -> PromptBox(
-                    Msg("Send:")
-                    * Toolbar(`{Msg("Open:composer") -> Attach}{Msg("Open:composer-mic") -> Dictate}`)
-                    * Tray(`{Name("brief.pdf") -> Attached(Detail("240 kB") * Msg("Open:composer"))}{
-                        Name("dawn.svg") -> Attached(Detail("image") * Msg("Open:composer"))
-                    }`)
-                )
-                -> Html
-                -> Composing
-        }
-    )
-}
-
-Page => Decision {
-    Page -> (
-        * "agents-no" {
-            Denied("Refused: the card leaves a <code>Denied</code> line")
-                -> Html
-                -> Decision
-        }
-        * "agents-yes" {
-            Approved("Allowed: the card leaves an <code>Approved</code> line")
-                -> Html
-                -> Decision
-        }
-        * String {
-            Title("Run this command?")
-                -> Approval(
-                    Detail("git push origin main")
-                    * `{Msg("Open:agents-yes") -> Approve("Allow")}{
-                        Msg("Open:agents-no") -> Deny("Refuse")
-                    }`
-                )
-                -> Html
-                -> Decision
-        }
-    )
-}
-
-Page => Details {
-    Page -> (
-        * "panel-files" {
-            Title("Thread details")
-                -> SidePanel(
-                    Msg("Open:panel-closed")
-                    * `{Tabs(`{Msg("Open:panel") -> Tab("Details")}{CurrentTab("Files")}`)}{
-                        Caption("Files")
-                            -> Section(Vacant("No files yet: this is a <code>Vacant</code>."))
-                    }`
-                )
-                -> Html
-                -> Details
-        }
-        * String {
-            Title("Thread details")
-                -> SidePanel(
-                    Msg("Open:panel-closed")
-                    * `{Tabs(`{CurrentTab("Details")}{Msg("Open:panel-files") -> Tab("Files")}`)}{
-                        Caption("Run")
-                            -> Section(
-                                `{Caption("Status") -> Property(Summary("Running"))}{
-                                    Caption("Model") -> Property(Summary("Smart"))
-                                }{Caption("Started") -> Property(Summary("2 min ago"))}`
-                            )
-                    }{Caption("Context") -> Section(Caption("Used") -> Meter(Portion(62)))}{
-                        Caption("Plan")
-                            -> Section(
-                                Steps(`{StepDone("Read the brief")}{StepActive("Draft the answer")}{
-                                    StepPending("Check the sources")
-                                }`)
-                            )
-                    }`
-                )
-                -> Html
-                -> Details
-        }
-    )
-}
-
-Label * Page * Target => Entry {
-    Page -> StartsWith(Target) -> (
-        * False { Msg(`Open:{Target}`) -> ThreadItem(Label) }
-        * True { Label -> CurrentThread }
-    )
-}
-
-Model => Html {
-    Shell(`{Theme()}{Stylesheet()}{Palette()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}pre{{position:relative}}.md-copy{{position:absolute;top:.4rem;right:.5rem;padding:.1rem .45rem;border:0;border-radius:.4rem;background:var(--kit-hover);color:var(--kit-muted);font:.7rem ui-monospace,monospace;cursor:pointer;opacity:0}}pre:hover .md-copy{{opacity:1}}</style>{
+Model -> Html
+    = Shell(`{Theme()}{Stylesheet()}{Palette()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}pre{{position:relative}}.md-copy{{position:absolute;top:.4rem;right:.5rem;padding:.1rem .45rem;border:0;border-radius:.4rem;background:var(--kit-hover);color:var(--kit-muted);font:.7rem ui-monospace,monospace;cursor:pointer;opacity:0}}pre:hover .md-copy{{opacity:1}}</style>{
         Model.Page -> Sidebar
     }{Model -> View}`)
-}
-
-Unit => Init {
-    Earlier("") -> Model(Latest("") * Page("live") * Picked("smart") * Shown(0) * Variant(1))
-}
-
-Model * Msg => Model {
-    Msg -> Substring(From(1) * To(4)) -> Prefix -> (
-        * "Agai" {
+Model -> Msg(Msg)
+    = Msg -> Substring(From(1) * To(4)) -> Prefix -> (
+        * "Agai" => Model {
             Model.Variant -> (
                 * 1 {
                     Model.Earlier
@@ -205,7 +119,7 @@ Model * Msg => Model {
                 }
             )
         }
-        * "Bran" {
+        * "Bran" => Model {
             Msg -> Substring(From(8) * Msg -> Length -> To) -> Int -> (
                 * Err<MalformedInt> { Model }
                 * Ok<Int> {
@@ -221,7 +135,7 @@ Model * Msg => Model {
                 }
             )
         }
-        * "Mode" {
+        * "Mode" => Model {
             Model.Earlier
                 -> Model(
                     Model.Latest
@@ -233,7 +147,7 @@ Model * Msg => Model {
                         -> Picked
                 )
         }
-        * "Open" {
+        * "Open" => Model {
             Model.Earlier
                 -> Model(
                     Model.Latest
@@ -245,10 +159,10 @@ Model * Msg => Model {
                         -> Page
                 )
         }
-        * "Rese" {
+        * "Rese" => Model {
             Earlier("") -> Model(Latest("") * Model.Picked * Page("live") * Shown(0) * Variant(1))
         }
-        * "Send" {
+        * "Send" => Model {
             Msg -> Substring(From(6) * Msg -> Length -> To) -> (
                 * "" { Model }
                 * String {
@@ -265,11 +179,11 @@ Model * Msg => Model {
                 }
             )
         }
-        * "Stop" {
+        * "Stop" => Model {
             Model.Earlier
                 -> Model(Model.Latest * Model.Page * Model.Picked * Model.Variant * Shown(100000))
         }
-        * "Tick" {
+        * "Tick" => Model {
             Model.Earlier
                 -> Model(
                     Model.Latest
@@ -281,112 +195,12 @@ Model * Msg => Model {
                     * Model.Variant
                 )
         }
-        * Prefix { Model }
+        * Prefix => Model { Model }
     )
-}
-
-Picked => Models {
-    Picked -> (
-        * "fast" {
-            Models(`{Label("Smart") -> ModelChoice(Slug("smart"))}{
-                Label("Fast") -> ModelChosen(Slug("fast"))
-            }`)
-        }
-        * String {
-            Models(`{Label("Smart") -> ModelChosen(Slug("smart"))}{
-                Label("Fast") -> ModelChoice(Slug("fast"))
-            }`)
-        }
-    )
-}
-
-Page => Overlay {
-    Page -> (
-        * "overlays-popup" {
-            Title("Help")
-                -> Popup(
-                    Msg("Open:overlays")
-                    * `{
-                        AssistantMessage("<p>A <code>Popup</code> holds a thread and a composer.</p>")
-                            -> Messages
-                    }{Hint("Ask anything") -> Composer(Msg("Noop:"))}`
-                )
-                -> Html
-                -> Overlay
-        }
-        * "overlays-toast" {
-            Overlay(`{Toast("Copied: this is a Toast")}{
-                Label("Open the chat") -> Launcher(Msg("Open:overlays-popup"))
-            }`)
-        }
-        * "overlays-voice" {
-            Label("Listening…")
-                -> Voice(Msg("Open:overlays"))
-                -> Html
-                -> Overlay
-        }
-        * "overlays-zoom" {
-            Caption("Dawn")
-                -> Lightbox(Address("dawn.svg") * Msg("Open:overlays"))
-                -> Html
-                -> Overlay
-        }
-        * String {
-            Label("Open the chat")
-                -> Launcher(Msg("Open:overlays-popup"))
-                -> Html
-                -> Overlay
-        }
-    )
-}
-
-Page => Renamed {
-    Page -> (
-        * "live" {
-            Title("Live thread")
-                -> ThreadEntry(
-                    Msg("Open:live")
-                    * `{Badge("1")}{Msg("Open:rename") -> Action("&#9998;")}`
-                )
-                -> Html
-                -> Renamed
-        }
-        * "rename" { Draft("Live thread") -> Renaming(Msg("Open:live")) -> Html -> Renamed }
-        * String {
-            Title("Live thread")
-                -> ThreadEntry(Msg("Open:live") * Msg("Open:rename") -> Action("&#9998;"))
-                -> Html
-                -> Renamed
-        }
-    )
-}
-
-Page => Sidebar {
-    ThreadList(`{Msg("Reset") -> NewThread("New chat")}{
-        Hint("Search") -> ThreadSearch(Msg("Find:"))
-    }{Label("Try it") -> ThreadGroup}{Page -> Renamed}{Label("Elements") -> ThreadGroup}{
-        Page -> Entry(Label("Long thread") * Target("long"))
-    }{Page -> Entry(Label("Approvals and agents") * Target("agents"))}{
-        Page -> Entry(Label("Terminal, tests, files") * Target("code"))
-    }{Page -> Entry(Label("Composer") * Target("composer"))}{
-        Page -> Entry(Label("Menus, quotes, reactions") * Target("extras"))
-    }{Page -> Entry(Label("Overlays") * Target("overlays"))}{
-        Page -> Entry(Label("Messages") * Target("messages"))
-    }{Page -> Entry(Label("Sources, code, media") * Target("sources"))}{
-        Page -> Entry(Label("Diagrams") * Target("diagrams"))
-    }{Page -> Entry(Label("Questions, steps, artifacts") * Target("cards"))}{
-        Page -> Entry(Label("Side panel") * Target("panel"))
-    }{Page -> Entry(Label("States") * Target("status"))}{
-        Page -> Entry(Label("Tools and reasoning") * Target("tools"))
-    }{Page -> Entry(Label("Waiting and errors") * Target("states"))}`)
-        -> Html
-        -> Sidebar
-}
-
-Model => Turn {
-    Model.Latest -> (
-        * "" { Turn("") }
-        * String {
+Model -> Turn
+    = Model.Latest -> (
+        * "" => Turn { Turn("") }
+        * String => Turn {
             Turn(`{Model.Earlier}{String -> Escaped -> UserMessage}{
                 Model.Variant
                     -> Answer
@@ -396,11 +210,9 @@ Model => Turn {
             }`)
         }
     )
-}
-
-Model => View {
-    Model.Page -> (
-        * "agents" + "agents-no" + "agents-yes" {
+Model -> View
+    = Model.Page -> (
+        * "agents" + "agents-no" + "agents-yes" => View {
             Thread(`{
                 Breadcrumbs(`{Msg("Open:live") -> Crumb("Demo")}{
                     Msg("Open:agents") -> Crumb("Agents")
@@ -430,7 +242,7 @@ Model => View {
                 }`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
-        * "cards" {
+        * "cards" => View {
             Thread(`{
                 Messages(`{UserMessage("Plan the release.")}{Shimmer("Planning the release…")}{
                     Steps(`{StepDone("Read the changelog: <code>StepDone</code>")}{
@@ -456,7 +268,7 @@ Model => View {
                 }`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
-        * "cards-a" {
+        * "cards-a" => View {
             Thread(`{
                 Messages(`{UserMessage("Plan the release.")}{
                     Title("Ship today or wait for the review?")
@@ -466,7 +278,7 @@ Model => View {
                 }{Msg("Open:cards") -> Action("Ask again") -> Actions}`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
-        * "cards-b" {
+        * "cards-b" => View {
             Thread(`{
                 Messages(`{UserMessage("Plan the release.")}{
                     Title("Ship today or wait for the review?")
@@ -474,7 +286,7 @@ Model => View {
                 }{Msg("Open:cards") -> Action("Ask again") -> Actions}`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
-        * "cards-open" {
+        * "cards-open" => View {
             `{
                 Thread(`{
                     Messages(`{UserMessage("Plan the release.")}{
@@ -490,7 +302,7 @@ Model => View {
                     )
             }`
         }
-        * "code" {
+        * "code" => View {
             Thread(`{
                 Messages(`{UserMessage("Run the tests and fix what fails.")}{
                     AssistantMessage("<p>A <code>Terminal</code> shows a command and what it printed; <code>Checks</code> list the results as <code>CheckPassed</code>, <code>CheckFailed</code> and <code>CheckSkipped</code>; a <code>StackTrace</code> folds under its error.</p>")
@@ -551,14 +363,14 @@ Model => View {
                 }`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
-        * "composer" + "composer-mic" {
+        * "composer" + "composer-mic" => View {
             Thread(`{Header(`Composer{Msg("Model:") -> ModelPicker(Model.Picked -> Models)}`)}{
                 Messages(`{
                     AssistantMessage("<p>A <code>PromptBox</code> is the composer with two more slots: a <code>Tray</code> of <code>Attached</code> files, each with its cross, and a <code>Toolbar</code> holding <code>Attach</code> and <code>Dictate</code>. Press the microphone: it becomes <code>Dictating</code>. Above, a <code>Header</code> holds a <code>ModelPicker</code>.</p>")
                 }{Note(`Model picked: {Model.Picked}`)}`)
             }{Model.Page -> Composing}`)
         }
-        * "diagrams" {
+        * "diagrams" => View {
             Thread(`{
                 Messages(`{UserMessage("How does a pull request ship?")}{
                     AssistantMessage("<p>A <code>Flowchart</code>, drawn by the package without any script: <code>FlowNode</code>, <code>FlowArrow</code>, <code>FlowDecision</code>, two <code>FlowBranch</code>es, <code>FlowEnd</code>.</p>")
@@ -590,7 +402,7 @@ Model => View {
                 }`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
-        * "extras" {
+        * "extras" => View {
             Thread(`{
                 Header(`Menus, quotes, reactions{
                     Caption("More")
@@ -651,7 +463,7 @@ Model => View {
                     )
             }`)
         }
-        * "long" {
+        * "long" => View {
             Thread(`{
                 Messages(`{UserMessage("Tell me a long story.")}{
                     AssistantMessage("<p>Scroll this thread: the text fades out above the composer instead of being cut by its edge, and the composer casts a soft shadow.</p><p>Once upon a time a compiler refused every program that could be written two ways. Its authors kept removing choices until only one shape was left for each idea.</p><p>The programs grew dull to write and easy to read, which was the point: most of them would be written by machines and read by people.</p>")
@@ -662,7 +474,7 @@ Model => View {
                 }{Label("Latest messages") -> ToBottom}`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
-        * "messages" {
+        * "messages" => View {
             Thread(`{
                 Messages(`{Label("Yesterday") -> Divider}{
                     Attachments(`{Name("brief.pdf") -> Attachment(Detail("240 kB"))}{
@@ -679,7 +491,7 @@ Model => View {
                 }{Note("Smart · 3 s")}`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
-        * "messages-edit" {
+        * "messages-edit" => View {
             Thread(`{
                 Messages(`{Label("Yesterday") -> Divider}{
                     Draft("Summarise the brief.")
@@ -689,7 +501,7 @@ Model => View {
                 }`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
-        * "overlays" + "overlays-popup" + "overlays-toast" + "overlays-voice" + "overlays-zoom" {
+        * "overlays" + "overlays-popup" + "overlays-toast" + "overlays-voice" + "overlays-zoom" => View {
             Thread(`{
                 Messages(`{UserMessage("What can float over the thread?")}{
                     AssistantMessage("<p>A <code>Thumbnail</code> opens a <code>Lightbox</code>: press the picture, press again to close.</p>")
@@ -702,7 +514,7 @@ Model => View {
                 }`)
             }{Model.Page -> Overlay}`)
         }
-        * "panel" + "panel-files" {
+        * "panel" + "panel-files" => View {
             `{
                 Thread(`{Header(`Release plan{Caption("Running") -> Pill(Hue("blue"))}`)}{
                     Messages(`{UserMessage("Plan the release.")}{
@@ -711,14 +523,14 @@ Model => View {
                 }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
             }{Model.Page -> Details}`
         }
-        * "panel-closed" {
+        * "panel-closed" => View {
             Thread(`{Header(`Release plan{Msg("Open:panel") -> Action("Details")}`)}{
                 Messages(`{UserMessage("Plan the release.")}{
                     AssistantMessage("<p>The panel is closed. The <code>Action</code> in the <code>Header</code> opens it again.</p>")
                 }`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
-        * "sources" {
+        * "sources" => View {
             Thread(`{
                 Messages(`{UserMessage("What is Canon, with sources?")}{
                     AssistantMessage(`<p>Canon compiles to WebAssembly components{
@@ -755,7 +567,7 @@ Model => View {
                 }`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
-        * "states" {
+        * "states" => View {
             Thread(`{
                 Messages(`{UserMessage("What does a thread look like while it waits?")}{
                     AssistantMessage("<p><code>Typing</code> stands in for the reply that has not started, and <code>Waiting</code> replaces the composer: its button sends the message that stops the run.</p>")
@@ -764,7 +576,7 @@ Model => View {
                 }{Msg("Retry") -> Action("Retry") -> Actions}`)
             }{Hint("Waiting for the reply…") -> Waiting(Msg("Noop"))}`)
         }
-        * "status" {
+        * "status" => View {
             Thread(`{
                 Hue("yellow")
                     -> Banner("A yellow <code>Banner</code>: you are offline, replies will be sent when you are back.")
@@ -782,7 +594,7 @@ Model => View {
                 }{Vacant("A <code>Vacant</code> says nothing is here yet.")}`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
-        * "tools" {
+        * "tools" => View {
             Thread(`{
                 Messages(`{UserMessage("What is the weather in Lisbon?")}{
                     Label("Thought for 2 seconds")
@@ -798,7 +610,7 @@ Model => View {
                 }{Tool("forecast") -> ToolRunning(Arguments("{\"city\":\"Lisbon\",\"days\":3}"))}`)
             }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
         }
-        * String {
+        * String => View {
             Model.Latest -> (
                 * "" {
                     Thread(`{
@@ -843,4 +655,197 @@ Model => View {
             )
         }
     )
-}
+Page -> Composing
+    = Page -> (
+        * "composer-mic" => Composing {
+            Hint("Listening…")
+                -> PromptBox(
+                    Msg("Send:")
+                    * Toolbar(`{Msg("Open:composer") -> Attach}{Msg("Open:composer") -> Dictating}`)
+                    * Tray("")
+                )
+                -> Html
+                -> Composing
+        }
+        * String => Composing {
+            Hint("Ask anything")
+                -> PromptBox(
+                    Msg("Send:")
+                    * Toolbar(`{Msg("Open:composer") -> Attach}{Msg("Open:composer-mic") -> Dictate}`)
+                    * Tray(`{Name("brief.pdf") -> Attached(Detail("240 kB") * Msg("Open:composer"))}{
+                        Name("dawn.svg") -> Attached(Detail("image") * Msg("Open:composer"))
+                    }`)
+                )
+                -> Html
+                -> Composing
+        }
+    )
+Page -> Decision
+    = Page -> (
+        * "agents-no" => Decision {
+            Denied("Refused: the card leaves a <code>Denied</code> line")
+                -> Html
+                -> Decision
+        }
+        * "agents-yes" => Decision {
+            Approved("Allowed: the card leaves an <code>Approved</code> line")
+                -> Html
+                -> Decision
+        }
+        * String => Decision {
+            Title("Run this command?")
+                -> Approval(
+                    Detail("git push origin main")
+                    * `{Msg("Open:agents-yes") -> Approve("Allow")}{
+                        Msg("Open:agents-no") -> Deny("Refuse")
+                    }`
+                )
+                -> Html
+                -> Decision
+        }
+    )
+Page -> Details
+    = Page -> (
+        * "panel-files" => Details {
+            Title("Thread details")
+                -> SidePanel(
+                    Msg("Open:panel-closed")
+                    * `{Tabs(`{Msg("Open:panel") -> Tab("Details")}{CurrentTab("Files")}`)}{
+                        Caption("Files")
+                            -> Section(Vacant("No files yet: this is a <code>Vacant</code>."))
+                    }`
+                )
+                -> Html
+                -> Details
+        }
+        * String => Details {
+            Title("Thread details")
+                -> SidePanel(
+                    Msg("Open:panel-closed")
+                    * `{Tabs(`{CurrentTab("Details")}{Msg("Open:panel-files") -> Tab("Files")}`)}{
+                        Caption("Run")
+                            -> Section(
+                                `{Caption("Status") -> Property(Summary("Running"))}{
+                                    Caption("Model") -> Property(Summary("Smart"))
+                                }{Caption("Started") -> Property(Summary("2 min ago"))}`
+                            )
+                    }{Caption("Context") -> Section(Caption("Used") -> Meter(Portion(62)))}{
+                        Caption("Plan")
+                            -> Section(
+                                Steps(`{StepDone("Read the brief")}{StepActive("Draft the answer")}{
+                                    StepPending("Check the sources")
+                                }`)
+                            )
+                    }`
+                )
+                -> Html
+                -> Details
+        }
+    )
+Page -> Overlay
+    = Page -> (
+        * "overlays-popup" => Overlay {
+            Title("Help")
+                -> Popup(
+                    Msg("Open:overlays")
+                    * `{
+                        AssistantMessage("<p>A <code>Popup</code> holds a thread and a composer.</p>")
+                            -> Messages
+                    }{Hint("Ask anything") -> Composer(Msg("Noop:"))}`
+                )
+                -> Html
+                -> Overlay
+        }
+        * "overlays-toast" => Overlay {
+            Overlay(`{Toast("Copied: this is a Toast")}{
+                Label("Open the chat") -> Launcher(Msg("Open:overlays-popup"))
+            }`)
+        }
+        * "overlays-voice" => Overlay {
+            Label("Listening…")
+                -> Voice(Msg("Open:overlays"))
+                -> Html
+                -> Overlay
+        }
+        * "overlays-zoom" => Overlay {
+            Caption("Dawn")
+                -> Lightbox(Address("dawn.svg") * Msg("Open:overlays"))
+                -> Html
+                -> Overlay
+        }
+        * String => Overlay {
+            Label("Open the chat")
+                -> Launcher(Msg("Open:overlays-popup"))
+                -> Html
+                -> Overlay
+        }
+    )
+Page -> Renamed
+    = Page -> (
+        * "live" => Renamed {
+            Title("Live thread")
+                -> ThreadEntry(
+                    Msg("Open:live")
+                    * `{Badge("1")}{Msg("Open:rename") -> Action("&#9998;")}`
+                )
+                -> Html
+                -> Renamed
+        }
+        * "rename" => Renamed {
+            Draft("Live thread")
+                -> Renaming(Msg("Open:live"))
+                -> Html
+                -> Renamed
+        }
+        * String => Renamed {
+            Title("Live thread")
+                -> ThreadEntry(Msg("Open:live") * Msg("Open:rename") -> Action("&#9998;"))
+                -> Html
+                -> Renamed
+        }
+    )
+Page -> Sidebar
+    = ThreadList(`{Msg("Reset") -> NewThread("New chat")}{
+        Hint("Search") -> ThreadSearch(Msg("Find:"))
+    }{Label("Try it") -> ThreadGroup}{Page -> Renamed}{Label("Elements") -> ThreadGroup}{
+        Page -> Entry(Label("Long thread") * Target("long"))
+    }{Page -> Entry(Label("Approvals and agents") * Target("agents"))}{
+        Page -> Entry(Label("Terminal, tests, files") * Target("code"))
+    }{Page -> Entry(Label("Composer") * Target("composer"))}{
+        Page -> Entry(Label("Menus, quotes, reactions") * Target("extras"))
+    }{Page -> Entry(Label("Overlays") * Target("overlays"))}{
+        Page -> Entry(Label("Messages") * Target("messages"))
+    }{Page -> Entry(Label("Sources, code, media") * Target("sources"))}{
+        Page -> Entry(Label("Diagrams") * Target("diagrams"))
+    }{Page -> Entry(Label("Questions, steps, artifacts") * Target("cards"))}{
+        Page -> Entry(Label("Side panel") * Target("panel"))
+    }{Page -> Entry(Label("States") * Target("status"))}{
+        Page -> Entry(Label("Tools and reasoning") * Target("tools"))
+    }{Page -> Entry(Label("Waiting and errors") * Target("states"))}`)
+        -> Html
+        -> Sidebar
+Picked -> Models
+    = Picked -> (
+        * "fast" => Models {
+            Models(`{Label("Smart") -> ModelChoice(Slug("smart"))}{
+                Label("Fast") -> ModelChosen(Slug("fast"))
+            }`)
+        }
+        * String => Models {
+            Models(`{Label("Smart") -> ModelChosen(Slug("smart"))}{
+                Label("Fast") -> ModelChoice(Slug("fast"))
+            }`)
+        }
+    )
+Variant -> Answer
+    = Variant -> (
+        * 1 => Answer {
+            "Nothing answers here: this reply is canned. It arrives a few characters at a time, the way a model streams, as a `Streaming` message with its caret.\n\n- Once whole, it becomes an `AssistantMessage` with its row of `Actions`.\n- The arrows walk the three branches of this reply, and **Again** streams the next one.\n\n> The model of this page is plain values: the turns shown, the latest question, how much of the reply has arrived.\n\n```python\ndef greet(name):\n    return f\"Hello, {name}!\"  # colored by the highlight package\n```"
+        }
+        * 2 => Answer {
+            "A second take, streamed again.\n\n| Element | What it shows |\n|---|---|\n| `Streaming` | a reply still arriving |\n| `Waiting` | the composer with its stop button |\n\nPress the square in the composer to stop a reply and show it whole."
+        }
+        * Int => Answer {
+            "Third and last branch. The `BranchPicker` stops here: its right arrow is disabled."
+        }
+    )
