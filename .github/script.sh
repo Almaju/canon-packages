@@ -2,7 +2,7 @@
 # Write src/<name>-script.can from <name>/script.js, for every package
 # that ships a page script: the script on one line (indentation and
 # comment lines dropped, so every statement ends with `;`), as the
-# string its `Unit => <Name>Script` constructor returns. Run it after
+# string its `Unit => <Name>Script` constructor gives. Run it after
 # changing a script.js; CI fails when the result differs from what is
 # committed.
 set -euo pipefail
@@ -17,6 +17,6 @@ js = ''.join(line for line in lines if not line.startswith('//'))
 kind = name.capitalize() + 'Script'
 text = js.replace('\\', '\\\\').replace('"', '\\"')
 open(f'{name}/src/{name}-script.can', 'w', encoding='utf-8').write(
-    f'{kind} = String\n\nUnit => {kind} {{\n    "{text}"\n}}\n')
+    f'{kind} = String\n\nUnit => {kind}\n\n{kind}() = "{text}"\n')
 PY
 done
