@@ -1,11 +1,12 @@
 Recommended = Html
 
-Label * Name * String => Recommended {
-    Html(`<button class="chat-choice chat-recommended" name="{Name -> Escaped}" value="{
+Label * Name * String => Recommended
+
+Msg * String => Recommended
+
+Label -> Recommended(Name * String)
+    = Html(`<button class="chat-choice chat-recommended" name="{Name -> Escaped}" value="{
         Label -> Escaped
     }"><span>{String}</span></button>`)
-}
-
-Msg * String => Recommended {
-    Html(`<button class="chat-choice chat-recommended" data-msg="{Msg -> Escaped}"><span>{String}</span></button>`)
-}
+Msg -> Recommended(String)
+    = Html(`<button class="chat-choice chat-recommended" data-msg="{Msg -> Escaped}"><span>{String}</span></button>`)

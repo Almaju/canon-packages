@@ -1,7 +1,8 @@
 SidePanel = Html
 
-Msg * String * Title => SidePanel {
-    Html(`<aside class="chat-side"><div class="chat-panel-head"><b>{Title -> Escaped}</b><button class="chat-action" data-msg="{
+Msg * String * Title => SidePanel
+
+Msg -> SidePanel(String * Title)
+    = Html(`<aside class="chat-side"><div class="chat-panel-head"><b>{Title -> Escaped}</b><button class="chat-action" data-msg="{
         Msg -> Escaped
     }">&#215;</button></div><div class="chat-side-body">{String}</div></aside>`)
-}

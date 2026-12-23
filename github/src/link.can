@@ -1,5 +1,5 @@
 Link = String
 
-Link => JsonKey {
-    "html_url"
-}
+Link => JsonKey
+
+Link -> JsonKey = "html_url"

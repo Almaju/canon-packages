@@ -8,9 +8,9 @@ Origin = Token
 
 Token = Kind * Lexeme * Line * Offset
 
-Unit => Origin {
-    Comment()
-        -> Kind
-        -> Token(Lexeme("") * Line(0) * Offset(0))
-        -> Origin
-}
+Unit => Origin
+
+Origin() = Comment()
+    -> Kind
+    -> Token(Lexeme("") * Line(0) * Offset(0))
+    -> Origin

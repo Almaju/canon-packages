@@ -1,8 +1,9 @@
 Posted = Channel * Timestamp
 
-Channel * Client * Environment * Text => Result<Posted, String> {
-    {"channel":Channel,"text":Text}
+Channel * Client * Environment * Text => Result<Posted, String>
+
+Channel -> Posted(Client * Environment * Text)
+    = {"channel":Channel,"text":Text}
         -> Body
         -> Reply(Client * Endpoint("chat.postMessage") * Environment)?
         -> Posted
-}

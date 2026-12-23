@@ -1,5 +1,5 @@
 Choose = Html
 
-String * Typed => Choose {
-    Html(`<option value="{Typed -> Escaped}">{String -> Escaped}</option>`)
-}
+String * Typed => Choose
+
+String -> Choose(Typed) = Html(`<option value="{Typed -> Escaped}">{String -> Escaped}</option>`)

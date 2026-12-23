@@ -1,5 +1,5 @@
 Main = Html
 
-String => Main {
-    Html(`<main class="kit-main">{String}</main>`)
-}
+String => Main
+
+String -> Main = Html(`<main class="kit-main">{String}</main>`)

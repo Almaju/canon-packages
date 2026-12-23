@@ -1,5 +1,5 @@
 ThreadGroup = Html
 
-Label => ThreadGroup {
-    Html(`<div class="chat-group">{Label -> Escaped}</div>`)
-}
+Label => ThreadGroup
+
+Label -> ThreadGroup = Html(`<div class="chat-group">{Label -> Escaped}</div>`)

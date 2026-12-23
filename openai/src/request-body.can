@@ -1,5 +1,5 @@
 RequestBody = Json
 
-Gpt * Prompt => RequestBody {
-    {"input":Prompt,"model":Gpt}
-}
+Gpt * Prompt => RequestBody
+
+Gpt -> RequestBody(Prompt) = {"input":Prompt,"model":Gpt}

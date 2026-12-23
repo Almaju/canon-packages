@@ -1,19 +1,21 @@
 Said = String
 
-Content => Said {
-    Content -> Decoded -> (
-        * Err<MalformedJson> {
+Content => Said
+
+Elements => Said
+
+Content -> Said
+    = Content -> Decoded -> (
+        * Err<MalformedJson> => Said {
             Content -> Elements -> (
                 * Err<MalformedJson> { "" }
                 * Ok<Elements> { Elements -> Said }
             )
         }
-        * Ok<Decoded> { Decoded -> Said }
+        * Ok<Decoded> => Said { Decoded -> Said }
     )
-}
-
-Elements => Said {
-    Elements
+Elements -> Said
+    = Elements
         -> Folded(
             Said("")
             * (Json * Said) => Said {
@@ -28,4 +30,3 @@ Elements => Said {
                 )
             }
         )
-}

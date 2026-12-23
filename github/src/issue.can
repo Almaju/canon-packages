@@ -1,7 +1,9 @@
 Issue = Endpoint * Link * State * Title
 
-Client * Description * Environment * Repository * Title => Result<Issue, String> {
-    {"body":Description,"title":Title}
+Client * Description * Environment * Repository * Title => Result<Issue, String>
+
+Client -> Issue(Description * Environment * Repository * Title)
+    = {"body":Description,"title":Title}
         -> Body
         -> Answer(
             Client
@@ -10,4 +12,3 @@ Client * Description * Environment * Repository * Title => Result<Issue, String>
             * Method("POST")
         )?
         -> Issue
-}

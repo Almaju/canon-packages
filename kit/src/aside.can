@@ -1,5 +1,5 @@
 Aside = Html
 
-String => Aside {
-    Html(`<aside class="kit-aside">{String}</aside>`)
-}
+String => Aside
+
+String -> Aside = Html(`<aside class="kit-aside">{String}</aside>`)

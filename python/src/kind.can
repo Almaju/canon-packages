@@ -28,16 +28,17 @@ Opening = Unit
 
 Punctuation = Unit
 
-Kind => Label {
-    Kind -> (
-        * Closing { "closing" }
-        * Comment { "comment" }
-        * Dedent { "dedent" }
-        * Identifier { "identifier" }
-        * Indent { "indent" }
-        * Literal { "literal" }
-        * Newline { "newline" }
-        * Opening { "opening" }
-        * Punctuation { "punctuation" }
+Kind => Label
+
+Kind -> Label
+    = Kind -> (
+        * Closing => Label { "closing" }
+        * Comment => Label { "comment" }
+        * Dedent => Label { "dedent" }
+        * Identifier => Label { "identifier" }
+        * Indent => Label { "indent" }
+        * Literal => Label { "literal" }
+        * Newline => Label { "newline" }
+        * Opening => Label { "opening" }
+        * Punctuation => Label { "punctuation" }
     )
-}

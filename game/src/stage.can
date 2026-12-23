@@ -1,5 +1,6 @@
 Stage = Html
 
-Height * Html * Width => Stage {
-    <svg viewBox="0 0 {Width} {Height}" data-msg-frame="frame" style="display:block;width:100%;height:100vh">{Html}</svg>
-}
+Height * Html * Width => Stage
+
+Height -> Stage(Html * Width)
+    = <svg viewBox="0 0 {Width} {Height}" data-msg-frame="frame" style="display:block;width:100%;height:100vh">{Html}</svg>

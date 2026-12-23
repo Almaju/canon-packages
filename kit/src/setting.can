@@ -1,5 +1,6 @@
 Setting = Html
 
-Caption * String * Summary => Setting {
-    Html(`<div class="kit-setting"><div><span>{Caption -> Escaped}</span><small>{Summary -> Escaped}</small></div><div>{String}</div></div>`)
-}
+Caption * String * Summary => Setting
+
+Caption -> Setting(String * Summary)
+    = Html(`<div class="kit-setting"><div><span>{Caption -> Escaped}</span><small>{Summary -> Escaped}</small></div><div>{String}</div></div>`)

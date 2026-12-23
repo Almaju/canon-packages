@@ -1,5 +1,5 @@
 ElAttr = Html
 
-Attr * String * Tag => ElAttr {
-    Html(`<{Tag} {Attr}>{String}</{Tag}>`)
-}
+Attr * String * Tag => ElAttr
+
+Attr -> ElAttr(String * Tag) = Html(`<{Tag} {Attr}>{String}</{Tag}>`)

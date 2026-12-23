@@ -1,5 +1,5 @@
 FlowDecision = Html
 
-String => FlowDecision {
-    Html(`<div class="kit-flow-node kit-flow-decision">{String}</div>`)
-}
+String => FlowDecision
+
+String -> FlowDecision = Html(`<div class="kit-flow-node kit-flow-decision">{String}</div>`)

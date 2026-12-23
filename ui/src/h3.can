@@ -1,5 +1,5 @@
 H3 = Html
 
-String => H3 {
-    Html(`<h3>{String}</h3>`)
-}
+String => H3
+
+String -> H3 = Html(`<h3>{String}</h3>`)

@@ -1,7 +1,9 @@
 Reply = Json
 
-Body * Client * Endpoint * Environment => Result<Reply, String> {
-    Body
+Body * Client * Endpoint * Environment => Result<Reply, String>
+
+Body -> Reply(Client * Endpoint * Environment)
+    = Body
         -> Fetched(
             Client
             * Method("POST")
@@ -17,4 +19,3 @@ Body * Client * Endpoint * Environment => Result<Reply, String> {
         -> Accepted?
         -> Reply
         -> Ok
-}
