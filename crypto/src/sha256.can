@@ -1,7 +1,9 @@
 Sha256 = List<Int>
 
-Digest => Sha256 {
-    List(Digest.1 * Digest.2 * Digest.3 * Digest.4 * Digest.5 * Digest.6 * Digest.7 * Digest.8)
+Digest => Sha256
+
+Digest -> Sha256
+    = List(Digest.1 * Digest.2 * Digest.3 * Digest.4 * Digest.5 * Digest.6 * Digest.7 * Digest.8)
         -> Folded(
             List() -> Sha256
             * (Sha256 * Word) => Sha256 {
@@ -22,4 +24,3 @@ Digest => Sha256 {
                     )
             }
         )
-}

@@ -160,24 +160,9 @@ Package => Pull
 
 String => Recolored
 
-Folder * Tags => Referenced {
-    File(`{Folder}/README.md`) -> Read -> (
-        * Err<IoError> { Ok() }
-        * Ok<Read> {
-            Folder(`{Folder}/src`) -> Listed -> (
-                * Err<IoError> => Bool { False() }
-                * Ok<Listed> => Bool { True() }
-            ) -> Api -> Package(Folder -> Modules * Folder -> Substring(From(3) * Folder -> Length -> To) -> Name * Folder -> Output * Read -> String -> Readme * Tags * Folder -> Types * Folder -> Wit) -> Referenced
-        }
-    )
-}
+Folder * Tags => Referenced
 
-Package => Referenced {
-    Package
-        -> Pages
-        -> List((Leaf) => Wrapped { Leaf -> Wrapped(Package) })
-    Ok()
-}
+Package => Referenced
 
 Package => Rendered
 
@@ -397,6 +382,16 @@ Folder -> Output
         * Err<IoError> => Output { Output("") }
         * Ok<Read> => Output { Read -> String -> Output }
     )
+Folder -> Referenced(Tags)
+    = File(`{Folder}/README.md`) -> Read -> (
+        * Err<IoError> => Referenced { Ok() }
+        * Ok<Read> => Referenced {
+            Folder(`{Folder}/src`) -> Listed -> (
+                * Err<IoError> => Bool { False() }
+                * Ok<Listed> => Bool { True() }
+            ) -> Api -> Package(Folder -> Modules * Folder -> Substring(From(3) * Folder -> Length -> To) -> Name * Folder -> Output * Read -> String -> Readme * Tags * Folder -> Types * Folder -> Wit) -> Referenced
+        }
+    )
 Folder -> Types
     = File(`_site/{Folder}/types.txt`) -> Read -> (
         * Err<IoError> => Types { Types("") }
@@ -577,6 +572,10 @@ Package -> Pull
             } -o {Package.Name}.wasm</code><button class="kit-button copy">Copy</button></div>
         }
         * True => Pull { "" }
+    )
+Package -> Referenced
+    = Package -> Pages -> List((Leaf) => Wrapped { Leaf -> Wrapped(Package) }) -> Length -> (
+        * Int => Referenced { Ok() }
     )
 Package -> Rendered
     = Package.Output -> Eq("") -> (

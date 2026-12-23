@@ -1,5 +1,11 @@
-Digest * Rounds => Digest {
-    Digest.1
+Digest * Rounds => Digest
+
+Octets => Digest
+
+Digest = Int^8
+
+Digest -> Rounds(Rounds)
+    = Digest.1
         -> Sum(Rounds.1)
         -> BitAnd(4294967295)
         -> Digest(
@@ -25,10 +31,8 @@ Digest * Rounds => Digest {
                 -> Sum(Rounds.8)
                 -> BitAnd(4294967295)
         )
-}
-
-Octets => Digest {
-    Octets
+Octets -> Digest
+    = Octets
         -> Padded
         -> Blocks
         -> Folded(
@@ -53,6 +57,3 @@ Octets => Digest {
                     )
             }
         )
-}
-
-Digest = Int^8
