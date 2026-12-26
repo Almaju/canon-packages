@@ -7,11 +7,11 @@ example, is at **https://almaju.github.io/canon-packages/**, built from
 these folders.
 
 ```sh
-canon add https://github.com/Almaju/canon-packages//postgres@v0.1.0
+canon add https://github.com/Almaju/canon-packages//postgres@v0.4.0
 ```
 
-`canon add` fetches this repository at the tag `postgres@v0.1.0` and
-writes the pin `src/postgres@0.1.0`, one line naming the `postgres/`
+`canon add` fetches this repository at the tag `postgres@v0.4.0` and
+writes the pin `src/postgres@0.4.0`, one line naming the `postgres/`
 folder (after the `//`) of this repository.
 A program then imports its names by the package's name
 (`Rows from postgres`).
@@ -40,7 +40,7 @@ wkg oci pull ghcr.io/almaju/canon-packages/ansi:0.1.0 -o ansi.wasm
 ```
 
 A package depends on another of this repository the way a program does,
-by a pin in its `src/` (`markdown/src/highlight@0.2.0`), and imports it by
+by a pin in its `src/` (`markdown/src/highlight@0.5.0`), and imports it by
 name (`Highlighted from highlight`). A program that adds the package gets
 what it pins: one pinned version, released, never the folder beside it.
 
