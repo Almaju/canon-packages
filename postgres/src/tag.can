@@ -1,5 +1,1 @@
-Option(Byte) -> Tag
-  Tag = 0 when Option = Nothing
-  Tag = Byte when Option = Byte
-
-Tag = Int
+Tag = Text

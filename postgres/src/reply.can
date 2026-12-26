@@ -1,21 +1,16 @@
+End = Int
+
 Postgres -> Reply | PostgresError
+  End = Decoded32(Offset = 2 & Pending(Postgres)) + 1
   Reply = Backend(
-    Payload = Substring(Pending(Postgres) & From = 6 & To = Decoded32(Offset = 2 & Pending(Postgres)) + 1)
+    Payload = Substring(Pending(Postgres) & From = 6 & To = End)
     & Postgres(
-        Pending = Substring(
-          Pending(Postgres)
-          & From = Decoded32(Offset = 2 & Pending(Postgres)) + 2
-          & To = Length(Pending(Postgres))
-        )
+        Pending = Substring(Pending(Postgres) & From = End + 1 & To = Length(Pending(Postgres)))
         & Socket(Postgres)
       )
-    & Tag(ByteAt(Pending(Postgres) & 1))
+    & Tag = Substring(Pending(Postgres) & From = 1 & To = 1)
   )
-    when Length(Pending(Postgres)) >= 5
-      & Decoded32(Offset = 2 & Pending(Postgres)) + 1 <= Length(Pending(Postgres))
-  Reply = Refilled(Postgres)
-    when Length(Pending(Postgres)) >= 5
-      & Decoded32(Offset = 2 & Pending(Postgres)) + 1 > Length(Pending(Postgres))
-  Reply = Refilled(Postgres) when Length(Pending(Postgres)) < 5
+    when Length(Pending(Postgres)) >= 5 & End <= Length(Pending(Postgres))
+  Reply = Refilled(Postgres) when Length(Pending(Postgres)) < 5 | End > Length(Pending(Postgres))
 
 Reply = Backend

@@ -1,4 +1,0 @@
-Nothing -> NulByte
-  NulByte = Text(Byte = 0)
-
-NulByte = Text

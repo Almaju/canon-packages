@@ -1,4 +1,4 @@
 Describe = Frame
 
 Nothing -> Describe
-  Describe = Frame(Payload = "P{NulByte()}" & Tag = 68)
+  Describe = Frame(Payload = "P\u0000" & Tag = "D")

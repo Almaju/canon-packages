@@ -2,12 +2,12 @@ Bind = Frame
 
 Parameters -> Bind
   Bind = Frame(
-    Payload = "{NulByte()}{NulByte()}{Encoded16(0)}{Encoded16(Length(Parameters))}{
+    Payload = "\u0000\u0000{Encoded16(0)}{Encoded16(Length(Parameters))}{
       Folded(
         Parameters
         & Payload = ""
         & (Payload & Text -> Payload = "{Payload}{Encoded32(Length(Text))}{Text}")
       )
     }{Encoded16(0)}"
-    & Tag = 66
+    & Tag = "B"
   )

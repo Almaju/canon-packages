@@ -1,4 +1,4 @@
 Frame = Text
 
 Payload & Tag -> Frame
-  Frame = "{Text(Byte = Tag)}{Encoded32(Length(Payload) + 4)}{Payload}"
+  Frame = "{Tag}{Encoded32(Length(Payload) + 4)}{Payload}"

@@ -1,4 +1,4 @@
-Base64 & Octets & SaltedPassword & Text from crypto
+Base64 & Octets & SaltedPassword from crypto
 
 ClientProof(
   AuthMessage(
@@ -9,8 +9,9 @@ ClientProof(
 )
   = "qvT2SWdEH5Q06albL+hjSYuUhCG7VndFyzIb7CK4n9k="
 
-Failure(Payload = "SERROR{NulByte()}C42601{NulByte()}Mboom{NulByte()}{NulByte()}") = "boom"
+Failure(Payload = "SERROR\u0000C42601\u0000Mboom\u0000\u0000") = "boom"
 Rendered(Oid = 16 & Text = "t") = "true"
+Rendered(Oid = 1700 & Text = "NaN") = "\"NaN\""
 Rendered(Oid = 25 & Text = "a\"b") = "\"a\\\"b\""
 
 ServerSignature(

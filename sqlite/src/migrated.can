@@ -1,93 +1,40 @@
-Integer & Value & Words from spin.sqlite.sqlite.value
+Integer & String & Value from spin.sqlite.sqlite.value
 
-Applied = Nothing
+Applied = Database
+Begun = Database
 
 Database & Name & Step & Steps -> Stepped | Text
-  ! Ran(
-    Database
-    & Parameters = (Name then Step)
-    & Statement = "INSERT INTO migration (schema, step) VALUES (?, ?)"
+  Stepped = Database when First(Steps) = Nothing
+  Stepped = Stepped(
+    Database = Executed(
+      Database
+      & Parameters = (String(Name) then Integer(Step))
+      & Statement = "INSERT INTO migration (schema, step) VALUES (?, ?)"
+    )
+    & Name
+    & Step = Step + 1
+    & Steps = Skipped(Steps & 1)
   )
-    when First(Steps) = Statement & Ran(Database & Parameters() & Statement) = Ran
-  Stepped = Nothing when First(Steps) = Nothing
-  Stepped = Stepped(Database & Name & Step = Step + 1 & Skipped(Steps & 1))
     when First(Steps) = Statement & Ran(Database & Parameters() & Statement) = Ran
   Text = "{Name}, step {Step}: {Text}"
     when First(Steps) = Statement & Ran(Database & Parameters() & Statement) = Text
 
 Database & Schema -> Applied | Text
-  ! Ran(Database & Parameters() & Statement = "COMMIT")
-    when Ran(Database & Parameters() & Statement = "BEGIN IMMEDIATE") = Ran
-      & Pending(Database & Schema) = Pending
-      & Stepped(
-          Database
-          & Name(Schema)
-          & Step = Length(Steps(Schema)) - Length(Pending) + 1
-          & Steps = Pending
-        ) = Stepped
-  ! Ran(Database & Parameters() & Statement = "ROLLBACK")
-    when Ran(Database & Parameters() & Statement = "BEGIN IMMEDIATE") = Ran
-      & Pending(Database & Schema) = Pending
-      & Stepped(
-          Database
-          & Name(Schema)
-          & Step = Length(Steps(Schema)) - Length(Pending) + 1
-          & Steps = Pending
-        ) = Text
-  ! Ran(Database & Parameters() & Statement = "ROLLBACK")
-    when Ran(Database & Parameters() & Statement = "BEGIN IMMEDIATE") = Ran
-      & Pending(Database & Schema) = Text
-  Applied = Nothing
-    when Ran(Database & Parameters() & Statement = "BEGIN IMMEDIATE") = Ran
-      & Pending(Database & Schema) = Pending
-      & Stepped(
-          Database
-          & Name(Schema)
-          & Step = Length(Steps(Schema)) - Length(Pending) + 1
-          & Steps = Pending
-        ) = Stepped
-  Text = Text
-    when Ran(Database & Parameters() & Statement = "BEGIN IMMEDIATE") = Ran
-      & Pending(Database & Schema) = Pending
-      & Stepped(
-          Database
-          & Name(Schema)
-          & Step = Length(Steps(Schema)) - Length(Pending) + 1
-          & Steps = Pending
-        ) = Text
-  Text = Text
-    when Ran(Database & Parameters() & Statement = "BEGIN IMMEDIATE") = Ran
-      & Pending(Database & Schema) = Text
-  Text = Text when Ran(Database & Parameters() & Statement = "BEGIN IMMEDIATE") = Text
+  ! Executed(Database = Begun & Parameters() & Statement = "ROLLBACK")
+    when Stepped(Database = Begun & Schema) = Text
+  Applied = Executed(Database = Stepped & Parameters() & Statement = "COMMIT")
+    when Stepped(Database = Begun & Schema) = Stepped
+  Begun = Executed(Database & Parameters() & Statement = "BEGIN IMMEDIATE")
 
 Database & Schema -> Migrated | Text
-  ! Applied(Database & Schema)
-    when Ran(
-        Database
-        & Parameters()
-        & Statement = "CREATE TABLE IF NOT EXISTS migration (schema TEXT NOT NULL, step INTEGER NOT NULL, at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (schema, step))"
-      ) = Ran
-      & Length(Pending(Database & Schema)) != 0
-  Migrated = Nothing
-    when Ran(
-        Database
-        & Parameters()
-        & Statement = "CREATE TABLE IF NOT EXISTS migration (schema TEXT NOT NULL, step INTEGER NOT NULL, at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (schema, step))"
-      ) = Ran
-      & Length(Pending(Database & Schema)) != 0
-  Migrated = Nothing
-    when Ran(
-        Database
-        & Parameters()
-        & Statement = "CREATE TABLE IF NOT EXISTS migration (schema TEXT NOT NULL, step INTEGER NOT NULL, at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (schema, step))"
-      ) = Ran
-      & Length(Pending(Database & Schema)) = 0
-  Text = Text
-    when Ran(
-      Database
-      & Parameters()
-      & Statement = "CREATE TABLE IF NOT EXISTS migration (schema TEXT NOT NULL, step INTEGER NOT NULL, at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (schema, step))"
-    ) = Text
+  Migrated = Applied(Database = Prepared & Schema)
+    when Length(Pending(Database = Prepared & Schema)) != 0
+  Migrated = Prepared when Length(Pending(Database = Prepared & Schema)) = 0
+  Prepared = Executed(
+    Database
+    & Parameters()
+    & Statement = "CREATE TABLE IF NOT EXISTS migration (schema TEXT NOT NULL, step INTEGER NOT NULL, at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (schema, step))"
+  )
 
 Database & Schema -> Pending | Text
   Pending = Skipped(
@@ -95,13 +42,22 @@ Database & Schema -> Pending | Text
     & Whole(
         Ran(
           Database
-          & Parameters = List(Name(Schema))
+          & Parameters = List(String(Name(Schema)))
           & Statement = "SELECT count(*) FROM migration WHERE schema = ?"
         )
       )
   )
 
-Migrated = Nothing
+Database & Schema -> Stepped | Text
+  Stepped = Stepped(
+    Database
+    & Name(Schema)
+    & Step = Length(Steps(Schema)) - Length(Pending(Database & Schema)) + 1
+    & Steps = Pending(Database & Schema)
+  )
+
+Migrated = Database
 Pending = Steps
+Prepared = Database
 Step = Int
-Stepped = Nothing
+Stepped = Database

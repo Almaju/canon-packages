@@ -1,4 +1,6 @@
-Startup = Text
+Database & User -> Startup
+  Settings = "{Encoded32(196608)}user\u0000{User}\u0000database\u0000{Database}\u0000\u0000"
+  Startup = "{Encoded32(Length(Settings) + 4)}{Settings}"
 
-Text -> Startup
-  Startup = "{Encoded32(Length(Text) + 4)}{Text}"
+Settings = Text
+Startup = Text

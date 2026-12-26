@@ -1,13 +1,4 @@
 Array = Text
 
 Objects -> Array
-  Array = "[{
-    Folded(
-      Objects
-      & Array = ""
-      & (Array & Text -> Array
-          Array = "{Array},{Text}" when Length(Array) != 0
-          Array = Text when Length(Array) = 0
-        )
-    )
-  }]"
+  Array = "[{Folded(Objects & Array = "" & (Array & Text -> Array = "{Separated(Array)}{Text}"))}]"

@@ -1,4 +1,4 @@
-AccessDenied & DatabaseFull & Error & InvalidConnection & Io & NoSuchDatabase from spin.sqlite.sqlite.error
+Error & Io from spin.sqlite.sqlite.error
 
 Error -> Reason
   Reason = "sqlite: access denied" when Error = AccessDenied

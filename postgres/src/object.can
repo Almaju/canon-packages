@@ -1,12 +1,12 @@
 Columns & Payload -> Object
   Object = "{{{
-    Folded(
-      Columns
-      & Cursor(Payload)
-      & (Column & Cursor -> Cursor = Cursor(Cursor & Member(Column & Payload)))
+    Object(
+      Folded(
+        Columns
+        & Cursor(Payload)
+        & (Column & Cursor -> Cursor = Cursor(Cursor & Member(Column & Payload)))
+      )
     )
   }}}"
-
-Cursor -> Object
 
 Object = Text

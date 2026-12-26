@@ -1,24 +1,20 @@
-Text from crypto
-
 Cursor & Member -> Cursor
   Cursor = Cursor(
     Object = "{Separated(Object(Cursor))}{Encoded(ColumnName(Column(Member)))}:null"
     & Offset = Offset(Cursor) + 4
   )
-    when Decoded32(Offset(Cursor) & Payload(Member)) = 4294967295
+    when Size = 4294967295
   Cursor = Cursor(
     Object = "{Separated(Object(Cursor))}{Encoded(ColumnName(Column(Member)))}:{
       Rendered(
         Oid(Column(Member))
-        & Text = Substring(
-            Payload(Member)
-            & From = Offset(Cursor) + 4
-            & To = Offset(Cursor) + 3 + Decoded32(Offset(Cursor) & Payload(Member))
-          )
+        & Substring(Payload(Member) & From = Offset(Cursor) + 4 & To = Offset(Cursor) + 3 + Size)
       )
     }"
-    & Offset = Offset(Cursor) + 4 + Decoded32(Offset(Cursor) & Payload(Member))
+    & Offset = Offset(Cursor) + 4 + Size
   )
-    when Decoded32(Offset(Cursor) & Payload(Member)) != 4294967295
+    when Size != 4294967295
+  Size = Decoded32(Offset(Cursor) & Payload(Member))
 
 Member = Column & Payload
+Size = Int

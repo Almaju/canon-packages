@@ -1,16 +1,13 @@
-Blob & Integer & Null & Real & Text & Value from spin.sqlite.sqlite.value
+Blob & Integer & Real & String & Value from spin.sqlite.sqlite.value
 RowResult from spin.sqlite.sqlite.row-result
 
 Column & RowResult -> Whole
   Whole = 0 when At(RowResult & Column) = Nothing
-  Whole = 0 when At(RowResult & Column) = Value & Value = Blob
-  Whole = 0 when At(RowResult & Column) = Value & Value = Null
-  Whole = 0 when At(RowResult & Column) = Value & Value = Real
-  Whole = 0 when At(RowResult & Column) = Value & Value = Text
+  Whole = 0 when At(RowResult & Column) = Value & Value = (Blob | Null | Real | String)
   Whole = Integer when At(RowResult & Column) = Value & Value = Integer
 
 Ran -> Whole
-  Whole = 0 when Ran = Nothing
-  Whole = Whole(Column = 1 & RowResult) when Ran = RowResult
+  Whole = 0 when First(Ran) = Nothing
+  Whole = Whole(Column = 1 & RowResult) when First(Ran) = RowResult
 
 Whole = Int

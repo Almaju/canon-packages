@@ -1,25 +1,11 @@
 Database -> Queued | Text
-  Queued = Nothing
-    when Migrated(
-      Database
-      & Schema(
-          Name = "sqlite.job"
-          & Steps = (Statement(
-                 "CREATE TABLE job (id INTEGER PRIMARY KEY, queue TEXT NOT NULL, payload TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'queued', attempt INTEGER NOT NULL DEFAULT 0, due TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, reason TEXT NOT NULL DEFAULT '', at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)"
-               )
-               then Statement("CREATE INDEX job_next ON job (queue, state, due)"))
-        )
-    ) = Migrated
-  Text = Text
-    when Migrated(
-      Database
-      & Schema(
-          Name = "sqlite.job"
-          & Steps = (Statement(
-                 "CREATE TABLE job (id INTEGER PRIMARY KEY, queue TEXT NOT NULL, payload TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'queued', attempt INTEGER NOT NULL DEFAULT 0, due TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, reason TEXT NOT NULL DEFAULT '', at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)"
-               )
-               then Statement("CREATE INDEX job_next ON job (queue, state, due)"))
-        )
-    ) = Text
+  Queued = Migrated(
+    Database
+    & Schema(
+        Name = "sqlite.job"
+        & Steps = ("CREATE TABLE job (id INTEGER PRIMARY KEY, queue TEXT NOT NULL, payload TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'queued', attempt INTEGER NOT NULL DEFAULT 0, due TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, reason TEXT NOT NULL DEFAULT '', at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)"
+             then "CREATE INDEX job_next ON job (queue, state, due)")
+      )
+  )
 
-Queued = Nothing
+Queued = Migrated

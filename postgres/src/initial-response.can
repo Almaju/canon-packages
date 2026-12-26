@@ -1,4 +1,4 @@
 InitialResponse = Text
 
 Nonce -> InitialResponse
-  InitialResponse = "SCRAM-SHA-256{NulByte()}{Encoded32(Length("n,,n=,r={Nonce}"))}n,,n=,r={Nonce}"
+  InitialResponse = "SCRAM-SHA-256\u0000{Encoded32(Length("n,,n=,r={Nonce}"))}n,,n=,r={Nonce}"
