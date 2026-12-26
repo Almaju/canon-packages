@@ -1,7 +1,7 @@
-Branch & Branches & Msg & Text -> BranchStep
-  BranchStep = "<button class=\"chat-action\" data-msg=\"{Escaped(Msg)}\">{Text}</button>"
-    when Branch >= 1 & Branch <= Branches
-  BranchStep = "<button class=\"chat-action\" disabled>{Text}</button>"
+Branch & Branches & Html & Msg -> BranchStep
+  BranchStep = <button class="chat-action" data-msg="{Msg}">{Html}</button>
+    when 1 <= Branch <= Branches
+  BranchStep = <button class="chat-action" disabled>{Html}</button>
     when Branch < 1 | Branch > Branches
 
 BranchStep = Html

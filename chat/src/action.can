@@ -1,4 +1,4 @@
 Action = Html
 
-Msg & Text -> Action
-  Action = "<button class=\"chat-action\" data-msg=\"{Escaped(Msg)}\">{Text}</button>"
+Html & Msg -> Action
+  Action = <button class="chat-action" data-msg="{Msg}">{Html}</button>

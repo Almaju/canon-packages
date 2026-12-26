@@ -1,4 +1,4 @@
-Suggestions = Html
+Html -> Suggestions
+  Suggestions = <div class="chat-suggestions">{Html}</div>
 
-Text -> Suggestions
-  Suggestions = "<div class=\"chat-suggestions\">{Text}</div>"
+Suggestions = Html

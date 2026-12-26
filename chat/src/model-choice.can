@@ -1,4 +1,4 @@
 Label & Slug -> ModelChoice
-  ModelChoice = "<option value=\"{Escaped(Slug)}\">{Escaped(Label)}</option>"
+  ModelChoice = <option value="{Slug}">{Label}</option>
 
 ModelChoice = Html

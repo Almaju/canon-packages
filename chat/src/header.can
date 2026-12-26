@@ -1,4 +1,4 @@
 Header = Html
 
-Text -> Header
-  Header = "<header class=\"chat-header\">{Text}</header>"
+Html -> Header
+  Header = <header class="chat-header">{Html}</header>

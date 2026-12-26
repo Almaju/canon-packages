@@ -1,6 +1,4 @@
-Msg & Text & Title -> SidePanel
-  SidePanel = "<aside class=\"chat-side\"><div class=\"chat-panel-head\"><b>{Escaped(Title)}</b><button class=\"chat-action\" data-msg=\"{
-    Escaped(Msg)
-  }\">&#215;</button></div><div class=\"chat-side-body\">{Text}</div></aside>"
+Html & Msg & Title -> SidePanel
+  SidePanel = <aside class="chat-side"><div class="chat-panel-head"><b>{Title}</b><button class="chat-action" data-msg="{Msg}">&#215;</button></div><div class="chat-side-body">{Html}</div></aside>
 
 SidePanel = Html

@@ -1,4 +1,4 @@
-Messages = Html
+Html -> Messages
+  Messages = <div class="chat-messages"><div class="chat-column">{Html}</div></div>
 
-Text -> Messages
-  Messages = "<div class=\"chat-messages\"><div class=\"chat-column\">{Text}</div></div>"
+Messages = Html

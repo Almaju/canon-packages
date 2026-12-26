@@ -1,4 +1,4 @@
-Quote = Html
+Html -> Quote
+  Quote = <blockquote class="chat-quote">{Html}</blockquote>
 
-Text -> Quote
-  Quote = "<blockquote class=\"chat-quote\">{Text}</blockquote>"
+Quote = Html

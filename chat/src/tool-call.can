@@ -1,6 +1,4 @@
 Arguments & Outcome & Tool -> ToolCall
-  ToolCall = "<details class=\"chat-fold chat-tool\"><summary>{Escaped(Tool)}</summary><pre>{
-    Escaped(Arguments)
-  }</pre><pre>{Escaped(Outcome)}</pre></details>"
+  ToolCall = <details class="chat-fold chat-tool"><summary>{Tool}</summary><pre>{Arguments}</pre><pre>{Outcome}</pre></details>
 
 ToolCall = Html

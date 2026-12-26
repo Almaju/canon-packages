@@ -1,4 +1,4 @@
-Label & Text -> Reasoning
-  Reasoning = "<details class=\"chat-fold\"><summary>{Escaped(Label)}</summary><div class=\"chat-fold-body\">{Text}</div></details>"
+Html & Label -> Reasoning
+  Reasoning = <details class="chat-fold"><summary>{Label}</summary><div class="chat-fold-body">{Html}</div></details>
 
 Reasoning = Html

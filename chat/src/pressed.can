@@ -1,4 +1,4 @@
-Pressed = Html
+Html -> Pressed
+  Pressed = <span class="chat-action chat-pressed">{Html}</span>
 
-Text -> Pressed
-  Pressed = "<span class=\"chat-action chat-pressed\">{Text}</span>"
+Pressed = Html

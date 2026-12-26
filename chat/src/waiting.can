@@ -1,6 +1,4 @@
 Hint & Msg -> Waiting
-  Waiting = "<form class=\"chat-composer\"><input id=\"chat-waiting\" autocomplete=\"off\" placeholder=\"{
-    Escaped(Hint)
-  }\"><button class=\"chat-send chat-stop\" type=\"button\" data-msg=\"{Escaped(Msg)}\"></button></form>"
+  Waiting = <form class="chat-composer"><input id="chat-waiting" autocomplete="off" placeholder="{Hint}"><button class="chat-send chat-stop" type="button" data-msg="{Msg}"></button></form>
 
 Waiting = Html

@@ -1,4 +1,4 @@
 Frame = Html
 
 Link & Title -> Frame
-  Frame = "<iframe class=\"chat-frame\" src=\"{Escaped(Link)}\" title=\"{Escaped(Title)}\" sandbox=\"allow-scripts\"></iframe>"
+  Frame = <iframe class="chat-frame" src="{Link}" title="{Title}" sandbox="allow-scripts"></iframe>

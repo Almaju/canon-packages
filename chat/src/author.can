@@ -1,4 +1,4 @@
 Author = Html
 
 Detail & Name -> Author
-  Author = "<div class=\"chat-author\"><b>{Escaped(Name)}</b><small>{Escaped(Detail)}</small></div>"
+  Author = <div class="chat-author"><b>{Name}</b><small>{Detail}</small></div>

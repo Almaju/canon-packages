@@ -1,4 +1,4 @@
 Actions = Html
 
-Text -> Actions
-  Actions = "<div class=\"chat-actions\">{Text}</div>"
+Html -> Actions
+  Actions = <div class="chat-actions">{Html}</div>

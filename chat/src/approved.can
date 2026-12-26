@@ -1,4 +1,4 @@
 Approved = Html
 
-Text -> Approved
-  Approved = "<div class=\"chat-settled chat-approved\">{Text}</div>"
+Html -> Approved
+  Approved = <div class="chat-settled chat-approved">{Html}</div>

@@ -1,6 +1,4 @@
 Detail & Link & Title -> Source
-  Source = "<a class=\"chat-source\" href=\"{Escaped(Link)}\" target=\"_blank\" rel=\"noreferrer\"><b>{
-    Escaped(Title)
-  }</b><small>{Escaped(Detail)}</small></a>"
+  Source = <a class="chat-source" href="{Link}" target="_blank" rel="noreferrer"><b>{Title}</b><small>{Detail}</small></a>
 
 Source = Html

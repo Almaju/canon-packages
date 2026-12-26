@@ -1,4 +1,4 @@
 Label -> ThreadGroup
-  ThreadGroup = "<div class=\"chat-group\">{Escaped(Label)}</div>"
+  ThreadGroup = <div class="chat-group">{Label}</div>
 
 ThreadGroup = Html

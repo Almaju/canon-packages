@@ -1,6 +1,4 @@
-Detail & Name & Text -> Subagent
-  Subagent = "<details class=\"chat-fold chat-subagent\"><summary><b>{Escaped(Name)}</b><small>{
-    Escaped(Detail)
-  }</small></summary><div class=\"chat-fold-body\">{Text}</div></details>"
+Detail & Html & Name -> Subagent
+  Subagent = <details class="chat-fold chat-subagent"><summary><b>{Name}</b><small>{Detail}</small></summary><div class="chat-fold-body">{Html}</div></details>
 
 Subagent = Html

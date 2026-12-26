@@ -1,6 +1,4 @@
 Artifact = Html
 
 Detail & Msg & Title -> Artifact
-  Artifact = "<button class=\"chat-artifact\" data-msg=\"{Escaped(Msg)}\"><b>{Escaped(Title)}</b><small>{
-    Escaped(Detail)
-  }</small></button>"
+  Artifact = <button class="chat-artifact" data-msg="{Msg}"><b>{Title}</b><small>{Detail}</small></button>

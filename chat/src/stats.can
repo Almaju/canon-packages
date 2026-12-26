@@ -1,4 +1,4 @@
-Stats = Html
+Html -> Stats
+  Stats = <div class="chat-stats">{Html}</div>
 
-Text -> Stats
-  Stats = "<div class=\"chat-stats\">{Text}</div>"
+Stats = Html

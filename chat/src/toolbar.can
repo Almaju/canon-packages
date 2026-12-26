@@ -1,4 +1,4 @@
-Text -> Toolbar
-  Toolbar = "<div class=\"chat-toolbar\">{Text}</div>"
+Html -> Toolbar
+  Toolbar = <div class="chat-toolbar">{Html}</div>
 
 Toolbar = Html

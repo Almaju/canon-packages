@@ -1,4 +1,4 @@
-Plain = Html
+Html -> Plain
+  Plain = <div class="chat-assistant chat-plain">{Html}</div>
 
-Text -> Plain
-  Plain = "<div class=\"chat-assistant chat-plain\">{Text}</div>"
+Plain = Html
