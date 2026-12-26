@@ -32,20 +32,15 @@ Database -> Noted | Text
 Noted = Database
 
 Run -> 0 | 1 ! Output
-  ! new Output
-    = old Output
-        then Counted(
-               Database = Noted(
-                 Database = Migrated(
-                   Database(Name = "notes")
-                   & Schema(
-                       Name = "notes"
-                       & Steps = ("CREATE TABLE note (body TEXT)"
-                            then "CREATE VIEW notes AS SELECT count(*) AS n FROM note")
-                     )
-                 )
-               )
-             )
+  ! new Output = old Output then Counted(Database = Noted(Database = Migrated))
+  Migrated = Migrated(
+    Database(Name = "notes")
+    & Schema(
+        Name = "notes"
+        & Steps = ("CREATE TABLE note (body TEXT)"
+             then "CREATE VIEW notes AS SELECT count(*) AS n FROM note")
+      )
+  )
 ```
 
 The first run creates `notes.db`, applies both steps, and prints

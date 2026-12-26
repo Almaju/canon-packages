@@ -7,63 +7,63 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon,run
-Answer * Description * InputSchema * Instructions * Invocation * Name * Notified * Output * Reply * Returned * Rpc * Server * Tool * Version <- mcp
+Answer & Content & Description & InputSchema & Instructions & Invocation & Name & Notified & Reply & Returned & Rpc & Server & Tool & Tools & Version from mcp
 
 Greeter = Server
 
-Unit => Greeter {
-    Instructions("Greet people by name.")
-        -> Server(
-            List(
-                Description("Greets someone.")
-                    -> Tool(
-                        Name("greet")
-                        * {"type":"object","properties":{"who":{"type":"string"}},"required":["who"]}
-                            -> InputSchema
-                    )
-            )
-            * Name("greeter")
-            * Version("1")
-        )
-}
+Greeter & Rpc -> Told | MalformedJson
+  Told = "notified" when Reply(Rpc & Server = Greeter) = Notified
+  Told = Answer when Reply(Rpc & Server = Greeter) = Answer
+  Told = Returned(Content = "hello {Decoded(Field(Arguments(Invocation) & "who"))}" & Invocation)
+    when Reply(Rpc & Server = Greeter) = Invocation
 
-Stdout => Run {
-    Rpc("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"greet\",\"arguments\":{\"who\":\"Ada\"}}}")
-        -> Reply(Greeter().Server) -> (
-        * Answer => Unit { Answer -> print(Stdout) }
-        * Invocation => Unit {
-            Invocation
-                -> Returned(Output(`hello {Invocation.Arguments -> Field("who")? -> Decoded?}`))
-                -> print(Stdout)
-        }
-        * Notified => Unit { "notified" -> print(Stdout) }
-    )
-    Ok()
-}
+Nothing -> Greeter
+  Greeter = Server(
+    Instructions = "Greet people by name."
+    & Name = "greeter"
+    & Tools = List(
+        Tool(
+          Description = "Greets someone."
+          & InputSchema = {"type":"object","properties":{"who":{"type":"string"}},"required":["who"]}
+          & Name = "greet"
+        )
+      )
+    & Version = "1"
+  )
+
+Run -> 0 | 1 ! Output
+  ! new Output
+    = old Output
+        then Told(
+               Greeter()
+               & Rpc = "{{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{{\"name\":\"greet\",\"arguments\":{{\"who\":\"Ada\"}}}}}}"
+             )
+
+Told = Text
 ```
 
-Pure Canon over the prelude: no storage, no other package.
+Pure Canon: no storage, no host component.
 
 ## The protocol
 
 A `Server` is its `Name`, `Version`, `Instructions` and `Tools`; a `Tool`
 is a `Name`, a `Description` and an `InputSchema` (a JSON Schema, written
-as a JSON literal). `Rpc(body) -> Reply(server)` reads one JSON-RPC
+as a JSON literal). `Reply(Rpc & Server)` reads one JSON-RPC
 message and is one of three things:
 
 - an `Answer`, ready to send: the reply to `initialize`, `ping` and
   `tools/list`, or a JSON-RPC error (malformed JSON, an unknown method,
   a tool that was not declared);
 - an `Invocation`, a `tools/call` for a declared tool, which the program
-  runs itself: dispatch on `Invocation.Name`, read `Invocation.Arguments`
+  runs itself: look at `Name(Invocation)`, read `Arguments(Invocation)`
   (the `arguments` object, `{}` when absent), then answer with
-  `Invocation -> Returned(Output("…"))`, or with
-  `Failure("…") -> Failed(Invocation)` when the tool failed;
+  `Returned(Content = "…" & Invocation)`, or with
+  `Failed(Failure = "…" & Invocation)` when the tool failed;
 - `Notified`, a notification, which takes no answer.
 
-`-> Replied` is the `200` response of any JSON the package builds (an
+`Replied(Json)` is the `200` response of any JSON the package builds (an
 `Answer`, a `Returned`, a `Failed`, a metadata document, a `Token`),
-`Accepted()` the `202` of a notification, and `String -> Denied` the
+`Accepted()` the `202` of a notification, and `Denied("…")` the
 `400` of a refused token request.
 
 ## Behind OAuth
@@ -76,159 +76,119 @@ is not marked as used; it is worth nothing without the verifier whose
 `S256` challenge it carries, which is checked.
 
 ```canon
-Accepted * Answer * Authorization * Bearer * ClaudeCallbacks * Denied * Description * Endpoint * Granted * InputSchema * Instructions * Invocation * Issuer * Name * Notified * Output * Registered * Registration * Replied * Reply * ResourceMetadata * Returned * Rpc * Secret * Server * ServerMetadata * Token * TokenRequest * Tool * Unauthorized * Version * authorized <- mcp
+Accepted & Answer & Authorization & Authorized & Bearer & ClaudeCallbacks & Content & Created & Denied & Description & Endpoint & Granted & InputSchema & Instructions & Invocation & Issuer & Name & Notified & Redirects & Registered & Registration & Replied & Reply & ResourceMetadata & Returned & Rpc & Secret & Server & ServerMetadata & Token & TokenRequest & Tool & Tools & Unauthorized & Version from mcp
 
 Consented = Response
-
 Exchanged = Response
-
 Greeter = Server
+Heard = Response
 
-Route = String
+Nothing -> Greeter
+  Greeter = Server(
+    Instructions = "Greet people by name."
+    & Name = "greeter"
+    & Tools = List(
+        Tool(
+          Description = "Greets someone."
+          & InputSchema = {"type":"object","properties":{"who":{"type":"string"}}}
+          & Name = "greet"
+        )
+      )
+    & Version = "1"
+  )
 
+Nothing -> Site
+  Site = "https://example.com"
+
+Request & Secret & Unix -> Consented
+  Consented = Denied("no path") when SignedIn(Request) = True & Path(Request) = Nothing
+  Consented = Denied(Text)
+    when SignedIn(Request) = True
+      & Path(Request) = Path
+      & Granted(Authorization = Path & Redirects = ClaudeCallbacks() & Secret & Unix) = Text
+  Consented = Response(Body = "" & Headers(Headers() & "location" & Granted) & Status = 302)
+    when SignedIn(Request) = True
+      & Path(Request) = Path
+      & Granted(Authorization = Path & Redirects = ClaudeCallbacks() & Secret & Unix) = Granted
+  Consented = Response(Body = "sign in first" & Headers() & Status = 401)
+    when SignedIn(Request) = False
+
+Request & Secret & Unix -> Exchanged
+  Exchanged = Denied(Text) when Token(Secret & TokenRequest = Text(Chunks(Request)) & Unix) = Text
+  Exchanged = Replied(Token)
+    when Token(Secret & TokenRequest = Text(Chunks(Request)) & Unix) = Token
+
+Request & Secret & Unix -> Routed
+  Routed = Consented(Request & Secret & Unix) when Route(Request) = "GET /authorize"
+  Routed = Created(Registered(Registration = Text(Chunks(Request))))
+    when Route(Request) = "POST /register"
+  Routed = Exchanged(Request & Secret & Unix) when Route(Request) = "POST /token"
+  Routed = Replied(ResourceMetadata(Endpoint = "https://example.com/mcp" & Issuer = Site()))
+    when Route(Request) = "GET /.well-known/oauth-protected-resource"
+  Routed = Replied(ServerMetadata(Site()))
+    when Route(Request) = "GET /.well-known/oauth-authorization-server"
+  Routed = Response(Body = "not found" & Headers() & Status = 404)
+    when Route(Request)
+      != ("GET /.well-known/oauth-authorization-server"
+            | "GET /.well-known/oauth-protected-resource"
+            | "GET /authorize"
+            | "POST /mcp"
+            | "POST /register"
+            | "POST /token")
+  Routed = Served(Request & Secret & Unix) when Route(Request) = "POST /mcp"
+
+Request & Secret & Unix -> Served
+  Served = Heard(Rpc = Text(Chunks(Request)))
+    when Header(Request & "authorization") = Header & Authorized(Bearer = Header & Secret & Unix) = True
+  Served = Unauthorized(Site())
+    when Header(Request & "authorization") = Header & Authorized(Bearer = Header & Secret & Unix) = False
+  Served = Unauthorized(Site()) when Header(Request & "authorization") = Nothing
+
+Request -> Response ! Clock & Environment
+  ! Response = Response(Body = "MCP_SECRET is not set" & Headers() & Status = 500)
+    when EnvironmentVariable("MCP_SECRET") = Nothing
+  ! Response = Routed(Request & Secret = EnvironmentVariable & Unix(Clock))
+    when EnvironmentVariable("MCP_SECRET") = EnvironmentVariable
+
+Request -> Route
+  Route = "" when Path(Request) = Nothing
+  Route = "{Method(Request)} {Path}" when Path(Request) = Path & SplitAt(Separator = "?" & Path) = 0
+  Route = "{Method(Request)} {Substring(Path & From = 1 & To = SplitAt(Separator = "?" & Path) - 1)}"
+    when Path(Request) = Path & SplitAt(Separator = "?" & Path) != 0
+
+Request -> SignedIn
+  SignedIn = (Header(Request & "x-forwarded-user") != Nothing)
+
+Route = Text
 Routed = Response
 
+Rpc -> Heard
+  Heard = Accepted() when Reply(Rpc & Server = Greeter()) = Notified
+  Heard = Replied(Answer) when Reply(Rpc & Server = Greeter()) = Answer
+  Heard = Replied(Returned(Content = "called with {Arguments(Invocation)}" & Invocation))
+    when Reply(Rpc & Server = Greeter()) = Invocation
+
 Served = Response
-
 SignedIn = Bool
-
 Site = Issuer
-
-Request * Secret * SystemClock => Consented {
-    Request -> SignedIn -> (
-        * False { Body("sign in first") -> Response(Headers() * Status(401)) }
-        * True {
-            Request.path() -> (
-                * None { Denied("no path") }
-                * Some<String> {
-                    String
-                        -> Authorization
-                        -> Granted(ClaudeCallbacks() * Secret * SystemClock -> Unix) -> (
-                        * Err<String> { String -> Denied }
-                        * Ok<Granted> {
-                            Body("")
-                                -> Response(
-                                    Headers().set("location" * Granted -> String)
-                                    * Status(302)
-                                )
-                        }
-                    )
-                }
-            )
-        }
-    )
-}
-
-Request * Secret * SystemClock => Exchanged {
-    Secret -> Token(Request.body() -> String -> TokenRequest * SystemClock -> Unix) -> (
-        * Err<String> { String -> Denied }
-        * Ok<Token> { Token -> Replied }
-    )
-}
-
-Unit => Greeter {
-    Instructions("Greet people by name.")
-        -> Server(
-            List(
-                Description("Greets someone.")
-                    -> Tool(
-                        Name("greet")
-                        * {"type":"object","properties":{"who":{"type":"string"}}} -> InputSchema
-                    )
-            )
-            * Name("greeter")
-            * Version("1")
-        )
-}
-
-Environment * Request * SystemClock => Response {
-    Environment -> EnvironmentVariable("MCP_SECRET") -> (
-        * None { Body("MCP_SECRET is not set") -> Response(Headers() * Status(500)) }
-        * Some<String> { Request -> Routed(String -> Secret * SystemClock) }
-    )
-}
-
-Request => Route {
-    Request.path() -> (
-        * None { "" }
-        * Some<String> {
-            String -> SplitAt(Separator("?")) -> (
-                * 0 { `{Request.method()} {String}` }
-                * Int {
-                    `{Request.method()} {String -> substring(From(1) * Int -> difference(1) -> To)}`
-                }
-            )
-        }
-    )
-}
-
-Request * Secret * SystemClock => Routed {
-    Request -> Route -> (
-        * "GET /.well-known/oauth-authorization-server" { Site() -> ServerMetadata -> Replied }
-        * "GET /.well-known/oauth-protected-resource" {
-            Endpoint("https://example.com/mcp")
-                -> ResourceMetadata(Site())
-                -> Replied
-        }
-        * "GET /authorize" { Request -> Consented(Secret * SystemClock) }
-        * "POST /mcp" { Request -> Served(Secret * SystemClock) }
-        * "POST /register" { Request.body() -> String -> Registration -> Registered -> Replied }
-        * "POST /token" { Request -> Exchanged(Secret * SystemClock) }
-        * Route { Body("not found") -> Response(Headers() * Status(404)) }
-    )
-}
-
-Request * Secret * SystemClock => Served {
-    Request.header("authorization") -> (
-        * None { Site() -> Unauthorized }
-        * Some<String> {
-            String -> Bearer -> authorized(Secret * SystemClock -> Unix) -> (
-                * False { Site() -> Unauthorized }
-                * True {
-                    Request.body() -> String -> Rpc -> Reply(Greeter().Server) -> (
-                        * Answer { Answer -> Replied }
-                        * Invocation {
-                            Invocation
-                                -> Returned(Output(`called with {Invocation.Arguments}`))
-                                -> Replied
-                        }
-                        * Notified { Accepted() }
-                    )
-                }
-            )
-        }
-    )
-}
-
-Request => SignedIn {
-    Request.header("x-forwarded-user") -> (
-        * None { False() }
-        * Some<String> { True() }
-    )
-}
-
-Unit => Site {
-    "https://example.com"
-}
 ```
 
 The six routes are the whole flow:
 
-- `issuer -> Unauthorized` is the `401` that sends a client to
-  `endpoint -> ResourceMetadata(issuer)` and `issuer -> ServerMetadata`,
+- `Unauthorized(Issuer)` is the `401` that sends a client to
+  `ResourceMetadata(Endpoint & Issuer)` and `ServerMetadata(Issuer)`,
   the two `/.well-known` documents, which name `/authorize`, `/token` and
   `/register` under the issuer.
-- `Registration(body) -> Registered -> Created` answers dynamic client
+- `Created(Registered(Registration))` answers dynamic client
   registration with a `201`. Nothing is stored: the redirect a client may use is
   decided by the `Redirects` handed to `Granted`.
-- `Authorization(path) -> Granted(redirects * secret * SystemClock -> Unix)` is where
-  the browser goes back to, a code in its query, or an `Err` saying what
+- `Granted(Authorization & Redirects & Secret & Unix)` is where
+  the browser goes back to, a code in its query, or a `Text` saying what
   the request lacks. It accepts only an `S256` challenge and a
   `redirect_uri` among the `Redirects`; `ClaudeCallbacks()` are Claude's.
   **Who is asking is the program's business**: call it only once the
   person has signed in, as `SignedIn` stands for here.
-- `secret -> Token(TokenRequest(body) * SystemClock -> Unix)` exchanges the code for
-  a token when the `code_verifier` hashes to the challenge.
-- `Bearer(header) -> authorized(secret * SystemClock -> Unix)` says whether an
+- `Token(Secret & TokenRequest & Unix)` exchanges the code for a token when the `code_verifier` hashes to the challenge.
+- `Authorized(Bearer & Secret & Unix)` says whether an
   `Authorization` header carries a token this secret signed and that has
   not expired.
