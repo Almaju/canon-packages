@@ -65,7 +65,7 @@ EndsWith(
 Exchanged(
   TokenRequest = "grant_type=authorization_code&code={
     Code(
-      Challenge(Verifier = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
+      Challenge = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
       & Secret = "s3cret"
       & Unix = 1000
     )
@@ -159,7 +159,7 @@ Token(
   Secret = "s3cret"
   & TokenRequest = "grant_type=authorization_code&code={
       Code(
-        Challenge(Verifier = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
+        Challenge = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
         & Secret = "other"
         & Unix = 1000
       )
@@ -172,7 +172,7 @@ Token(
   Secret = "s3cret"
   & TokenRequest = "grant_type=authorization_code&code={
       Code(
-        Challenge(Verifier = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
+        Challenge = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
         & Secret = "s3cret"
         & Unix = 1000
       )
@@ -185,7 +185,7 @@ Token(
   Secret = "s3cret"
   & TokenRequest = "grant_type=authorization_code&code={
       Code(
-        Challenge(Verifier = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
+        Challenge = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
         & Secret = "s3cret"
         & Unix = 1000
       )
