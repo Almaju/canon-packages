@@ -1,455 +1,258 @@
-Ahead = Int
-Block = Int
+Ahead = Code
+BlockEnd = Int
 Breaks = Int
-Class = Bool
-Closer = Int
+
+Character
+  = Break
+      | Closer
+      | Digit
+      | Dot
+      | Finish
+      | Hash
+      | Letter
+      | Opener
+      | Quote
+      | Slash
+      | Space
+      | Symbol
+      | Tick
+
 Code = Int
 
-Code -> Digit
-  Digit = (Code >= 48 & Code <= 57)
-
-Code -> Wordy
-  Wordy
-    = (Code >= 128
-         | Digit(Code) = True
-         | Code = 36
-         | (Code >= 65 & Code <= 90)
-         | Code = 95
-         | (Code >= 97 & Code <= 122))
-
-Cursor = Input & Position
-
-Cursor -> Block
-  Block = Block(Cursor = Peek(Ahead = 1 & Cursor))
-    when Code(Peek(Ahead = 0 & Cursor)) = 42 & Code(Peek(Ahead = 1 & Cursor)) != 47
-  Block = Block(Cursor = Peek(Ahead = 1 & Cursor)) when Code(Peek(Ahead = 0 & Cursor)) != (0 | 42)
-  Block = Position(Cursor) + 1
-    when Code(Peek(Ahead = 0 & Cursor)) = 42 & Code(Peek(Ahead = 1 & Cursor)) = 47
-  Block = Position(Cursor) - 1 when Code(Peek(Ahead = 0 & Cursor)) = 0
-
-Cursor -> Next
-  Next = Lexed(End = Closer(Single(Cursor = Peek(Ahead = 1 & Cursor) & Fence = Int)) & Kind = Literal)
-    when Code(Peek(Ahead = 0 & Cursor)) = (34 | 39)
-  Next = Lexed(End = Closer(Template = Peek(Ahead = 1 & Cursor)) & Kind = Literal)
-    when Code(Peek(Ahead = 0 & Cursor)) = 96
-  Next = Lexed(End = Numeral(Cursor) & Kind = Literal)
-    when Code(Peek(Ahead = 0 & Cursor)) = (48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57)
-  Next = Lexed(End = Numeral(Cursor) & Kind = Literal)
-    when Code(Peek(Ahead = 0 & Cursor)) = 46 & Digit(Code(Peek(Ahead = 1 & Cursor))) = True
-  Next = Lexed(End = Position(Cursor) & Kind = Closing)
-    when Code(Peek(Ahead = 0 & Cursor)) = (41 | 93 | 125)
-  Next = Lexed(End = Position(Cursor) & Kind = Opening)
-    when Code(Peek(Ahead = 0 & Cursor)) = (40 | 91 | 123)
-  Next = Lexed(End = Rest(Cursor) & Kind = Comment)
-    when Code(Peek(Ahead = 0 & Cursor)) = 35 & Code(Peek(Ahead = 1 & Cursor)) = 33
-  Next = Lexed(End = Word(Cursor) & Kind = Identifier)
-    when Code(Peek(Ahead = 0 & Cursor))
-        != (34
-              | 39
-              | 35
-              | 40
-              | 91
-              | 123
-              | 41
-              | 93
-              | 125
-              | 46
-              | 48
-              | 49
-              | 50
-              | 51
-              | 52
-              | 53
-              | 54
-              | 55
-              | 56
-              | 57
-              | 96)
-      & Wordy(Code = Code(Peek(Ahead = 0 & Cursor))) = True
-  Next = Next(Symbol = Cursor)
-    when Code(Peek(Ahead = 0 & Cursor))
-        != (34
-              | 39
-              | 35
-              | 40
-              | 91
-              | 123
-              | 41
-              | 93
-              | 125
-              | 46
-              | 48
-              | 49
-              | 50
-              | 51
-              | 52
-              | 53
-              | 54
-              | 55
-              | 56
-              | 57
-              | 96)
-      & Wordy(Code = Code(Peek(Ahead = 0 & Cursor))) = False
-  Next = Next(Symbol = Cursor)
-    when Code(Peek(Ahead = 0 & Cursor)) = 35 & Code(Peek(Ahead = 1 & Cursor)) != 33
-  Next = Next(Symbol = Cursor)
-    when Code(Peek(Ahead = 0 & Cursor)) = 46 & Digit(Code(Peek(Ahead = 1 & Cursor))) = False
-
-Cursor -> Numeral
-  Numeral = Numeral(Cursor = Peek(Ahead = 1 & Cursor))
-    when Code(Peek(Ahead = 0 & Cursor)) != (43 | 45 | 46)
-      & Wordy(Code = Code(Peek(Ahead = 0 & Cursor))) = True
-  Numeral = Numeral(Cursor = Peek(Ahead = 1 & Cursor))
-    when Code(Peek(Ahead = 0 & Cursor)) = (43 | 45)
-      & (Code(Peek(Ahead = 0 & Cursor(Input(Cursor) & Position = Position(Cursor) - 1))) = 101
-           | Code(Peek(Ahead = 0 & Cursor(Input(Cursor) & Position = Position(Cursor) - 1))) = 69)
-      & Digit(Code(Peek(Ahead = 1 & Cursor))) = True
-  Numeral = Numeral(Cursor = Peek(Ahead = 1 & Cursor)) when Code(Peek(Ahead = 0 & Cursor)) = 46
-  Numeral = Position(Cursor) - 1
-    when Code(Peek(Ahead = 0 & Cursor)) != (43 | 45 | 46)
-      & Wordy(Code = Code(Peek(Ahead = 0 & Cursor))) = False
-  Numeral = Position(Cursor) - 1
-    when Code(Peek(Ahead = 0 & Cursor)) = (43 | 45)
-      & (Code(Peek(Ahead = 0 & Cursor(Input(Cursor) & Position = Position(Cursor) - 1)))
-             != (69 | 101)
-           | Digit(Code(Peek(Ahead = 1 & Cursor))) = False)
-
-Cursor -> Rest
-  Rest = Position(Cursor) - 1 when Code(Peek(Ahead = 0 & Cursor)) = (0 | 10 | 13)
-  Rest = Rest(Cursor = Peek(Ahead = 1 & Cursor))
-    when Code(Peek(Ahead = 0 & Cursor)) != (0 | 10 | 13)
-
-Cursor -> Word
-  Word = Position(Cursor) - 1 when Wordy(Code(Peek(Ahead = 0 & Cursor))) = False
-  Word = Word(Cursor = Peek(Ahead = 1 & Cursor)) when Wordy(Code(Peek(Ahead = 0 & Cursor))) = True
+Code -> Character
+  Character = Break when Code = 10
+  Character = Closer when Code = (41 | 93 | 125)
+  Character = Digit when 48 <= Code <= 57
+  Character = Dot when Code = 46
+  Character = Finish when Code = 0
+  Character = Hash when Code = 35
+  Character = Letter when 65 <= Code <= 90 | 97 <= Code <= 122 | Code = (36 | 95) | Code >= 128
+  Character = Opener when Code = (40 | 91 | 123)
+  Character = Quote when Code = (34 | 39)
+  Character = Slash when Code = 47
+  Character = Space when Code = (9 | 11 | 12 | 13 | 32)
+  Character = Symbol
+    when Code < 0
+      | 1 <= Code <= 8
+      | 14 <= Code <= 31
+      | 42 <= Code <= 45
+      | 58 <= Code <= 64
+      | Code = (33 | 37 | 38 | 92 | 94 | 124 | 126 | 127)
+  Character = Tick when Code = 96
 
 Depth = Int
-Digit = Bool
+
+Depth & Input & Offset -> HoleEnd
+  Code = Code(Input & Offset)
+  HoleEnd = HoleEnd(Depth & Input & Offset = Offset + 1) when Code != (0 | 34 | 39 | 96 | 123 | 125)
+  HoleEnd = HoleEnd(Depth & Input & Offset = QuoteEnd(Fence = Code & Input & Offset = Offset + 1) + 1)
+    when Code = (34 | 39)
+  HoleEnd = HoleEnd(Depth & Input & Offset = TemplateEnd(Input & Offset = Offset + 1) + 1)
+    when Code = 96
+  HoleEnd = HoleEnd(Depth = Depth + 1 & Input & Offset = Offset + 1) when Code = 123
+  HoleEnd = HoleEnd(Depth = Depth - 1 & Input & Offset = Offset + 1) when Code = 125 & Depth != 1
+  HoleEnd = Offset - 1 when Code = 0
+  HoleEnd = Offset when Code = 125 & Depth = 1
+
 Divides = Bool
+
+Divides & Input & Line & Offset & Tokens -> Scanned
+  Character = Character(Code(Input & Offset))
+  Scanned = Scanned(
+    Divides(Divides & Token)
+    & Input
+    & Line = Line + Breaks(Lexeme(Token))
+    & Offset = Offset + Length(Lexeme(Token))
+    & Tokens = (Tokens then Token)
+  )
+    when Character != (Break | Finish | Space)
+  Scanned = Scanned(Divides & Input & Line & Offset = Offset + 1 & Tokens) when Character = Space
+  Scanned = Scanned(Divides & Input & Line = Line + 1 & Offset = Offset + 1 & Tokens)
+    when Character = Break
+  Scanned = Tokens when Character = Finish
+  Token = Token(Input & Kind(Divides & Input & Offset) & Line & Offset)
+
+Divides & Input & Offset -> Kind
+  Ahead = Code(Input & Offset = Offset + 1)
+  Character = Character(Code(Input & Offset))
+  Kind = Closing when Character = Closer
+  Kind = Comment when Character = Hash & Ahead = 33
+  Kind = Comment when Character = Slash & Ahead = (42 | 47)
+  Kind = Identifier when Character = Letter
+  Kind = Literal when Character = (Digit | Quote | Tick)
+  Kind = Literal when Character = Dot & Character(Code = Ahead) = Digit
+  Kind = Literal when Character = Slash & Ahead != (42 | 47 | 62) & Divides = False
+  Kind = Opening when Character = Opener
+  Kind = Punctuation when Character = (Break | Finish | Space | Symbol)
+  Kind = Punctuation when Character = Dot & Character(Code = Ahead) != Digit
+  Kind = Punctuation when Character = Hash & Ahead != 33
+  Kind = Punctuation when Character = Slash & Ahead != (42 | 47 | 62) & Divides = True
+  Kind = Punctuation when Character = Slash & Ahead = 62
+
+Divides & Token -> Divides
+  Divides = (Lexeme(Token)
+     != ("await"
+           | "case"
+           | "delete"
+           | "do"
+           | "else"
+           | "in"
+           | "instanceof"
+           | "new"
+           | "of"
+           | "return"
+           | "throw"
+           | "typeof"
+           | "void"
+           | "yield"))
+    when Kind(Token) = Identifier
+  Divides = (Lexeme(Token) = "<") when Kind(Token) = Punctuation
+  Divides = Divides when Kind(Token) = Comment
+  Divides = False when Kind(Token) = Opening
+  Divides = True when Kind(Token) = (Closing | Literal)
+
 End = Int
-Fence = Int
-Found = List(Token)
+Fence = Code
+
+Fence & Input & Offset -> QuoteEnd
+  Code = Code(Input & Offset)
+  QuoteEnd = Offset - 1 when Code = (0 | 10)
+  QuoteEnd = Offset when Code != (0 | 10 | 92) & Code = Fence
+  QuoteEnd = QuoteEnd(Fence & Input & Offset = Offset + 1)
+    when Code != (0 | 10 | 92) & Code != Fence
+  QuoteEnd = QuoteEnd(Fence & Input & Offset = Offset + 2) when Code = 92
+
+Grouped = Bool
+
+Grouped & Input & Offset -> PatternEnd
+  Code = Code(Input & Offset)
+  PatternEnd = Offset - 1 when Code = (0 | 10)
+  PatternEnd = PatternEnd(Grouped & Input & Offset = Offset + 1)
+    when Code != (0 | 10 | 47 | 91 | 92 | 93)
+  PatternEnd = PatternEnd(Grouped & Input & Offset = Offset + 1) when Code = 47 & Grouped = True
+  PatternEnd = PatternEnd(Grouped & Input & Offset = Offset + 2) when Code = 92
+  PatternEnd = PatternEnd(Grouped = False & Input & Offset = Offset + 1) when Code = 93
+  PatternEnd = PatternEnd(Grouped = True & Input & Offset = Offset + 1) when Code = 91
+  PatternEnd = WordEnd(Input & Offset = Offset + 1) when Code = 47 & Grouped = False
+
+HoleEnd = Int
 Input = Text
-Last = Token
 
-Last -> Divides
-  Divides = False
-    when Kind(Last) = Identifier
-      & Lexeme(Last)
-          = ("await"
-                | "case"
-                | "delete"
-                | "do"
-                | "else"
-                | "in"
-                | "instanceof"
-                | "new"
-                | "of"
-                | "return"
-                | "throw"
-                | "typeof"
-                | "void"
-                | "yield")
-  Divides = False when Kind(Last) = Comment
-  Divides = False when Kind(Last) = Opening
-  Divides = False when Kind(Last) = Punctuation
-  Divides = True
-    when Kind(Last) = Identifier
-      & Lexeme(Last)
-          != ("await"
-                | "case"
-                | "delete"
-                | "do"
-                | "else"
-                | "in"
-                | "instanceof"
-                | "new"
-                | "of"
-                | "return"
-                | "throw"
-                | "typeof"
-                | "void"
-                | "yield")
-  Divides = True when Kind(Last) = Closing
-  Divides = True when Kind(Last) = Literal
+Input & Kind & Line & Offset -> Token
+  Lexeme = Substring(Input & From = Offset & To = End(Input & Kind & Offset))
+  Token = Token(Kind & Lexeme & Line & Offset)
 
-Lexed = End & Kind
-Next = Lexed
-Numeral = Int
-Pattern = Class & Cursor
+Input & Kind & Offset -> End
+  Ahead = Code(Input & Offset = Offset + 1)
+  Character = Character(Code(Input & Offset))
+  End = BlockEnd(Input & Offset = Offset + 2) when Kind = Comment & Ahead = 42
+  End = LineEnd(Input & Offset) when Kind = Comment & Ahead != 42
+  End = NumberEnd(Input & Offset) when Kind = Literal & Character != (Quote | Slash | Tick)
+  End = Offset when Kind = (Closing | Opening)
+  End = PatternEnd(Grouped = False & Input & Offset = Offset + 1)
+    when Kind = Literal & Character = Slash
+  End = QuoteEnd(Fence = Code(Input & Offset) & Input & Offset = Offset + 1)
+    when Kind = Literal & Character = Quote
+  End = SymbolEnd(Input & Offset) when Kind = Punctuation
+  End = TemplateEnd(Input & Offset = Offset + 1) when Kind = Literal & Character = Tick
+  End = WordEnd(Input & Offset) when Kind = Identifier
 
-Pattern -> Closer
-  Closer = Closer(Pattern(Class = False & Cursor = Peek(Ahead = 1 & Cursor(Pattern))))
-    when Code(Peek(Ahead = 0 & Cursor(Pattern))) = 93
-  Closer = Closer(Pattern(Class = True & Cursor = Peek(Ahead = 1 & Cursor(Pattern))))
-    when Code(Peek(Ahead = 0 & Cursor(Pattern))) = 91
-  Closer = Closer(Pattern(Pattern & Cursor = Peek(Ahead = 1 & Cursor(Pattern))))
-    when Code(Peek(Ahead = 0 & Cursor(Pattern))) != (0 | 10 | 47 | 91 | 92 | 93)
-  Closer = Closer(Pattern(Pattern & Cursor = Peek(Ahead = 1 & Cursor(Pattern))))
-    when Code(Peek(Ahead = 0 & Cursor(Pattern))) = 47 & Class(Pattern) = True
-  Closer = Closer(Pattern(Pattern & Cursor = Peek(Ahead = 2 & Cursor(Pattern))))
-    when Code(Peek(Ahead = 0 & Cursor(Pattern))) = 92
-  Closer = Position(Cursor(Pattern)) - 1 when Code(Peek(Ahead = 0 & Cursor(Pattern))) = (0 | 10)
-  Closer = Word(Cursor = Peek(Ahead = 1 & Cursor(Pattern)))
-    when Code(Peek(Ahead = 0 & Cursor(Pattern))) = 47 & Class(Pattern) = False
+Input & Offset -> BlockEnd
+  BlockEnd = Cut + 1 when Cut != 0
+  BlockEnd = Length(Input) when Cut = 0
+  Cut = Cut(Position = Offset & Separator = "*/" & Text = Input)
 
-Peek = Ahead & Cursor
+Input & Offset -> Code
+  Code = 0 when ByteAt(Input & Offset) = Nothing
+  Code = Byte when ByteAt(Input & Offset) = Byte
 
-Peek -> Code
-  Code = 0 when ByteAt(Input(Cursor(Peek)) & Position(Cursor(Peek)) + Ahead(Peek)) = Nothing
-  Code = Byte when ByteAt(Input(Cursor(Peek)) & Position(Cursor(Peek)) + Ahead(Peek)) = Byte
+Input & Offset -> LineEnd
+  LineEnd = LineEnd(Input & Offset = Offset + 1) when Code(Input & Offset) != (0 | 10 | 13)
+  LineEnd = Offset - 1 when Code(Input & Offset) = (0 | 10 | 13)
 
-Peek -> Cursor
+Input & Offset -> NumberEnd
+  Character = Character(Code(Input & Offset))
+  NumberEnd = NumberEnd(Input & Offset = Offset + 1)
+    when Character != (Digit | Dot | Letter) & Signed(Input & Offset) = True
+  NumberEnd = NumberEnd(Input & Offset = Offset + 1) when Character = (Digit | Dot | Letter)
+  NumberEnd = Offset - 1 when Character != (Digit | Dot | Letter) & Signed(Input & Offset) = False
 
-Position = Int
-Reach = Int
-Rest = Int
-Scan = Found & Input & Last & Line & Position
+Input & Offset -> Signed
+  Signed
+    = (Code(Input & Offset) = (43 | 45)
+         & Code(Input & Offset = Offset - 1) = (69 | 101)
+         & Character(Code(Input & Offset = Offset + 1)) = Digit)
 
-Scan -> Tokens
-  Tokens = Found(Scan) when Code(Peek(Ahead = 0 & Cursor(Input(Scan) & Position(Scan)))) = 0
-  Tokens = Tokens(Scan(Scan & Line = Line(Scan) + 1 & Position = Position(Scan) + 1))
-    when Code(Peek(Ahead = 0 & Cursor(Input(Scan) & Position(Scan)))) = 10
-  Tokens = Tokens(Scan(Scan & Position = Position(Scan) + 1))
-    when Code(Peek(Ahead = 0 & Cursor(Input(Scan) & Position(Scan)))) = (9 | 11 | 12 | 13 | 32)
-  Tokens = Tokens(Step(Next(Cursor(Input(Scan) & Position(Scan))) & Scan))
-    when Code(Peek(Ahead = 0 & Cursor(Input(Scan) & Position(Scan))))
-      != (0 | 9 | 11 | 12 | 13 | 32 | 10 | 47)
-  Tokens = Tokens(Step(Next(Slash(Cursor(Input(Scan) & Position(Scan)) & Last(Scan))) & Scan))
-    when Code(Peek(Ahead = 0 & Cursor(Input(Scan) & Position(Scan)))) = 47
+Input & Offset -> SymbolEnd
+  Pair = Substring(Input & From = Offset & To = Offset + 1)
+  SymbolEnd = Offset + 1 when Tripled(Triple) = False & Paired(Pair) = True
+  SymbolEnd = Offset + 2 when Tripled(Triple) = True
+  SymbolEnd = Offset when Tripled(Triple) = False & Paired(Pair) = False
+  Triple = Substring(Input & From = Offset & To = Offset + 2)
 
-Single = Cursor & Fence
+Input & Offset -> TemplateEnd
+  Ahead = Code(Input & Offset = Offset + 1)
+  Code = Code(Input & Offset)
+  TemplateEnd = Offset - 1 when Code = 0
+  TemplateEnd = Offset when Code = 96
+  TemplateEnd = TemplateEnd(Input & Offset = HoleEnd(Depth = 1 & Input & Offset = Offset + 2) + 1)
+    when Code = 36 & Ahead = 123
+  TemplateEnd = TemplateEnd(Input & Offset = Offset + 1) when Code != (0 | 36 | 92 | 96)
+  TemplateEnd = TemplateEnd(Input & Offset = Offset + 1) when Code = 36 & Ahead != 123
+  TemplateEnd = TemplateEnd(Input & Offset = Offset + 2) when Code = 92
 
-Single -> Closer
-  Closer = Closer(Single(Single & Cursor = Peek(Ahead = 1 & Cursor(Single))))
-    when Code(Peek(Ahead = 0 & Cursor(Single))) != (0 | 10 | 92)
-      & Code(Peek(Ahead = 0 & Cursor(Single))) != Fence(Single)
-  Closer = Closer(Single(Single & Cursor = Peek(Ahead = 2 & Cursor(Single))))
-    when Code(Peek(Ahead = 0 & Cursor(Single))) = 92
-  Closer = Position(Cursor(Single))
-    when Code(Peek(Ahead = 0 & Cursor(Single))) != (0 | 10 | 92)
-      & Code(Peek(Ahead = 0 & Cursor(Single))) = Fence(Single)
-  Closer = Position(Cursor(Single)) - 1 when Code(Peek(Ahead = 0 & Cursor(Single))) = (0 | 10)
+Input & Offset -> WordEnd
+  Character = Character(Code(Input & Offset))
+  WordEnd = Offset - 1 when Character != (Digit | Letter)
+  WordEnd = WordEnd(Input & Offset = Offset + 1) when Character = (Digit | Letter)
 
-Slash = Cursor & Last
+Lexeme -> Breaks
+  Breaks = Length(Lines(Lexeme)) - 1
 
-Slash -> Next
-  Next = Lexed(
-    End = Closer(Pattern(Class = False & Cursor = Peek(Ahead = 1 & Cursor(Slash))))
-    & Kind = Literal
-  )
-    when Code(Peek(Ahead = 1 & Cursor(Slash))) != (42 | 47 | 62)
-      & Divides(Last(Slash)) = False
-      & Lexeme(Last(Slash)) != "<"
-  Next = Lexed(End = Block(Cursor = Peek(Ahead = 2 & Cursor(Slash))) & Kind = Comment)
-    when Code(Peek(Ahead = 1 & Cursor(Slash))) = 42
-  Next = Lexed(End = Rest(Cursor(Slash)) & Kind = Comment)
-    when Code(Peek(Ahead = 1 & Cursor(Slash))) = 47
-  Next = Next(Symbol = Cursor(Slash))
-    when Code(Peek(Ahead = 1 & Cursor(Slash))) != (42 | 47 | 62)
-      & (Divides(Last(Slash)) = True | Lexeme(Last(Slash)) = "<")
-  Next = Next(Symbol = Cursor(Slash)) when Code(Peek(Ahead = 1 & Cursor(Slash))) = 62
+LineEnd = Int
+NumberEnd = Int
+Pair = Text
 
-Step = Next & Scan
+Pair -> Paired
+  Paired = (Pair
+     = ("!="
+           | "%="
+           | "&&"
+           | "&="
+           | "**"
+           | "*="
+           | "++"
+           | "+="
+           | "--"
+           | "-="
+           | "/="
+           | "<<"
+           | "<="
+           | "=="
+           | "=>"
+           | ">="
+           | "?."
+           | "??"
+           | "^="
+           | "|="
+           | "||"))
 
-Step -> Token
-  Token = Token(
-    Kind(Next(Step))
-    & Lexeme = Substring(Input(Scan(Step)) & From = Position(Scan(Step)) & To = End(Next(Step)))
-    & Line(Scan(Step))
-    & Offset = Position(Scan(Step))
-  )
-
-Step -> Tokens
-  Tokens = Tokens(
-    Scan(
-      Scan(Step)
-      & Found = (Found(Scan(Step)) then Token(Step))
-      & Last = Token(Step)
-      & Line = Tally(Breaks = 0 & Cursor(Input(Scan(Step)) & Position(Scan(Step))) & End(Next(Step)))
-          + Line(Scan(Step))
-      & Position = End(Next(Step)) + 1
-    )
-  )
-    when Kind(Next(Step)) = Closing
-  Tokens = Tokens(
-    Scan(
-      Scan(Step)
-      & Found = (Found(Scan(Step)) then Token(Step))
-      & Last = Token(Step)
-      & Line = Tally(Breaks = 0 & Cursor(Input(Scan(Step)) & Position(Scan(Step))) & End(Next(Step)))
-          + Line(Scan(Step))
-      & Position = End(Next(Step)) + 1
-    )
-  )
-    when Kind(Next(Step)) = Identifier
-  Tokens = Tokens(
-    Scan(
-      Scan(Step)
-      & Found = (Found(Scan(Step)) then Token(Step))
-      & Last = Token(Step)
-      & Line = Tally(Breaks = 0 & Cursor(Input(Scan(Step)) & Position(Scan(Step))) & End(Next(Step)))
-          + Line(Scan(Step))
-      & Position = End(Next(Step)) + 1
-    )
-  )
-    when Kind(Next(Step)) = Literal
-  Tokens = Tokens(
-    Scan(
-      Scan(Step)
-      & Found = (Found(Scan(Step)) then Token(Step))
-      & Last = Token(Step)
-      & Line = Tally(Breaks = 0 & Cursor(Input(Scan(Step)) & Position(Scan(Step))) & End(Next(Step)))
-          + Line(Scan(Step))
-      & Position = End(Next(Step)) + 1
-    )
-  )
-    when Kind(Next(Step)) = Opening
-  Tokens = Tokens(
-    Scan(
-      Scan(Step)
-      & Found = (Found(Scan(Step)) then Token(Step))
-      & Last = Token(Step)
-      & Line = Tally(Breaks = 0 & Cursor(Input(Scan(Step)) & Position(Scan(Step))) & End(Next(Step)))
-          + Line(Scan(Step))
-      & Position = End(Next(Step)) + 1
-    )
-  )
-    when Kind(Next(Step)) = Punctuation
-  Tokens = Tokens(
-    Scan(
-      Scan(Step)
-      & Found = (Found(Scan(Step)) then Token(Step))
-      & Last(Scan(Step))
-      & Line = Tally(Breaks = 0 & Cursor(Input(Scan(Step)) & Position(Scan(Step))) & End(Next(Step)))
-          + Line(Scan(Step))
-      & Position = End(Next(Step)) + 1
-    )
-  )
-    when Kind(Next(Step)) = Comment
-
-Substitution = Cursor & Depth
-
-Substitution -> Closer
-  Closer = Closer(
-    Substitution(
-      Cursor(
-        Input(Cursor(Substitution))
-        & Position = Closer(Single(Cursor = Peek(Ahead = 1 & Cursor(Substitution)) & Fence = Int)) + 1
-      )
-      & Depth(Substitution)
-    )
-  )
-    when Code(Peek(Ahead = 0 & Cursor(Substitution))) = (34 | 39)
-  Closer = Closer(
-    Substitution(
-      Cursor(
-        Input(Cursor(Substitution))
-        & Position = Closer(Template = Peek(Ahead = 1 & Cursor(Substitution))) + 1
-      )
-      & Depth(Substitution)
-    )
-  )
-    when Code(Peek(Ahead = 0 & Cursor(Substitution))) = 96
-  Closer = Closer(
-    Substitution(Cursor = Peek(Ahead = 1 & Cursor(Substitution)) & Depth = Depth(Substitution) + 1)
-  )
-    when Code(Peek(Ahead = 0 & Cursor(Substitution))) = 123
-  Closer = Closer(
-    Substitution(Cursor = Peek(Ahead = 1 & Cursor(Substitution)) & Depth = Depth(Substitution) - 1)
-  )
-    when Code(Peek(Ahead = 0 & Cursor(Substitution))) = 125 & Depth(Substitution) != 1
-  Closer = Closer(Substitution(Substitution & Cursor = Peek(Ahead = 1 & Cursor(Substitution))))
-    when Code(Peek(Ahead = 0 & Cursor(Substitution))) != (0 | 34 | 39 | 96 | 123 | 125)
-  Closer = Position(Cursor(Substitution))
-    when Code(Peek(Ahead = 0 & Cursor(Substitution))) = 125 & Depth(Substitution) = 1
-  Closer = Position(Cursor(Substitution)) - 1 when Code(Peek(Ahead = 0 & Cursor(Substitution))) = 0
-
-Symbol = Cursor
-
-Symbol -> Next
-  Next = Lexed(End = Reach(Symbol) & Kind = Punctuation)
-
-Symbol -> Reach
-  Reach = Position(Symbol)
-    when Substring(Input(Symbol) & From = Position(Symbol) & To = Position(Symbol) + 2)
-        != ("!==" | "&&=" | "**=" | "..." | "<<=" | "===" | "??=" | "||=")
-      & Substring(Input(Symbol) & From = Position(Symbol) & To = Position(Symbol) + 1)
-          != ("!="
-                | "%="
-                | "&&"
-                | "&="
-                | "**"
-                | "*="
-                | "++"
-                | "+="
-                | "--"
-                | "-="
-                | "/="
-                | "<<"
-                | "<="
-                | "=="
-                | "=>"
-                | ">="
-                | "?."
-                | "??"
-                | "^="
-                | "|="
-                | "||")
-  Reach = Position(Symbol) + 1
-    when Substring(Input(Symbol) & From = Position(Symbol) & To = Position(Symbol) + 2)
-        != ("!==" | "&&=" | "**=" | "..." | "<<=" | "===" | "??=" | "||=")
-      & Substring(Input(Symbol) & From = Position(Symbol) & To = Position(Symbol) + 1)
-          = ("!="
-                | "%="
-                | "&&"
-                | "&="
-                | "**"
-                | "*="
-                | "++"
-                | "+="
-                | "--"
-                | "-="
-                | "/="
-                | "<<"
-                | "<="
-                | "=="
-                | "=>"
-                | ">="
-                | "?."
-                | "??"
-                | "^="
-                | "|="
-                | "||")
-  Reach = Position(Symbol) + 2
-    when Substring(Input(Symbol) & From = Position(Symbol) & To = Position(Symbol) + 2)
-      = ("!==" | "&&=" | "**=" | "..." | "<<=" | "===" | "??=" | "||=")
-
-Tally = Breaks & Cursor & End
-
-Tally -> Breaks
-
-Template = Cursor
-
-Template -> Closer
-  Closer = Closer(
-    Template = Cursor(
-      Input(Template)
-      & Position = Closer(Substitution(Cursor = Peek(Ahead = 2 & Template) & Depth = 1)) + 1
-    )
-  )
-    when Code(Peek(Ahead = 0 & Template)) = 36 & Code(Peek(Ahead = 1 & Template)) = 123
-  Closer = Closer(Template = Peek(Ahead = 1 & Template))
-    when Code(Peek(Ahead = 0 & Template)) != (0 | 36 | 92 | 96)
-  Closer = Closer(Template = Peek(Ahead = 1 & Template))
-    when Code(Peek(Ahead = 0 & Template)) = 36 & Code(Peek(Ahead = 1 & Template)) != 123
-  Closer = Closer(Template = Peek(Ahead = 2 & Template)) when Code(Peek(Ahead = 0 & Template)) = 92
-  Closer = Position(Template) - 1 when Code(Peek(Ahead = 0 & Template)) = 0
-  Closer = Position(Template) when Code(Peek(Ahead = 0 & Template)) = 96
+Paired = Bool
+PatternEnd = Int
+QuoteEnd = Int
+Scanned = Tokens
+Signed = Bool
+SymbolEnd = Int
+TemplateEnd = Int
 
 Text -> Tokens
-  Tokens = Tokens(Scan(Found = List() & Input = Text & Last = Origin() & Line = 1 & Position = 1))
+  Tokens = Scanned(Divides = False & Input = Text & Line = 1 & Offset = 1 & Tokens = List())
 
 Tokens = List(Token)
-Word = Int
-Wordy = Bool
+Triple = Text
+
+Triple -> Tripled
+  Tripled = (Triple = ("!==" | "&&=" | "**=" | "..." | "<<=" | "===" | "??=" | "||="))
+
+Tripled = Bool
+WordEnd = Int
