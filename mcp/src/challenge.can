@@ -1,6 +1,6 @@
-Digest & Octets & Sha256 & String from crypto
+Digest & Octets & Sha256 from crypto
 
 Challenge = Text
 
 Verifier -> Challenge
-  Challenge = Base64Url(Sha256(Digest(Octets(String = Verifier))))
+  Challenge = Base64Url(Sha256(Digest(Octets(Text = Verifier))))

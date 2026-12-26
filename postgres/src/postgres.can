@@ -1,4 +1,4 @@
-Base64 & Iterations & Octets & Salt & SaltedPassword & Secret & String from crypto
+Base64 & Iterations & Octets & Salt & SaltedPassword & Secret from crypto
 
 Challenge & Postgres -> Postgres | PostgresError
   Postgres = Postgres(
@@ -8,7 +8,7 @@ Challenge & Postgres -> Postgres | PostgresError
         & SaltedPassword(
             Iterations = Int
             & Salt = Octets(Base64 = Attribute(AttributeName = "s=" & ServerFirst(Challenge)))
-            & Secret = Octets(String = Password(Challenge))
+            & Secret = Octets(Text = Password(Challenge))
           )
         & ServerFirst(Challenge)
       )
