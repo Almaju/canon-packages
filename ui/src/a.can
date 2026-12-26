@@ -1,4 +1,0 @@
-Alpha = Html
-
-Href & Text -> Alpha
-  Alpha = "<a href=\"{Escaped(Href)}\">{Text}</a>"

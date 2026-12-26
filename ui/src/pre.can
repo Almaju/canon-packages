@@ -1,4 +1,4 @@
-Pre = Html
+Html -> Pre
+  Pre = <pre>{Html}</pre>
 
-Text -> Pre
-  Pre = "<pre>{Text}</pre>"
+Pre = Html

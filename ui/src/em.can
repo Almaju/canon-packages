@@ -1,4 +1,4 @@
 Em = Html
 
-Text -> Em
-  Em = "<em>{Text}</em>"
+Html -> Em
+  Em = <em>{Html}</em>

@@ -1,4 +1,4 @@
 Div = Html
 
-Text -> Div
-  Div = "<div>{Text}</div>"
+Html -> Div
+  Div = <div>{Html}</div>

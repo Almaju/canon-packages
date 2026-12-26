@@ -1,4 +1,4 @@
 H2 = Html
 
-Text -> H2
-  H2 = "<h2>{Text}</h2>"
+Html -> H2
+  H2 = <h2>{Html}</h2>

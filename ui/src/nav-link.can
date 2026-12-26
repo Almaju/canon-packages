@@ -1,4 +1,4 @@
-Href & Msg & Text -> NavLink
-  NavLink = "<a data-nav=\"{Escaped(Msg)}\" href=\"{Escaped(Href)}\">{Text}</a>"
+Href & Html & Msg -> NavLink
+  NavLink = <a data-nav="{Msg}" href="{Href}">{Html}</a>
 
 NavLink = Html

@@ -1,4 +1,4 @@
-Td = Html
+Html -> Td
+  Td = <td>{Html}</td>
 
-Text -> Td
-  Td = "<td>{Text}</td>"
+Td = Html

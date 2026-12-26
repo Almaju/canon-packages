@@ -1,4 +1,4 @@
-Ol = Html
+Html -> Ol
+  Ol = <ol>{Html}</ol>
 
-Text -> Ol
-  Ol = "<ol>{Text}</ol>"
+Ol = Html

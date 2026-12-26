@@ -1,4 +1,4 @@
-Table = Html
+Html -> Table
+  Table = <table>{Html}</table>
 
-Text -> Table
-  Table = "<table>{Text}</table>"
+Table = Html

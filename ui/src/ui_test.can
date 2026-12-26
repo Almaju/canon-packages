@@ -1,36 +1,31 @@
-A(Href = "/x?a=1&b=2" & "go") = "<a href=\"/x?a=1&amp;b=2\">go</a>"
+Anchor(Href = "/x?a=1&b=2" & Html = "go") = <a href="/x?a=1&amp;b=2">go</a>
 
-Button(Endpoint = "/todos?a=1&b=2" & Msg = "Load:" & "load")
-  = "<button data-fetch=\"/todos?a=1&amp;b=2\" data-fetch-msg=\"Load:\">load</button>"
+Button(Endpoint = "/todos?a=1&b=2" & Msg = "Load:" & Html = "load")
+  = <button data-fetch="/todos?a=1&amp;b=2" data-fetch-msg="Load:">load</button>
 
-Button(Msg = "inc" & "click") = "<button data-msg=\"inc\">click</button>"
-Div("hi") = "<div>hi</div>"
-El("hi" & Tag = "p") = "<p>hi</p>"
-ElAttr(Attr = "class=\"x\"" & "hi" & Tag = "p") = "<p class=\"x\">hi</p>"
+Button(Msg = "inc" & Html = "click") = <button data-msg="inc">click</button>
+Div(Html = "hi") = <div>hi</div>
+El(Html = "hi" & Tag = "p") = <p>hi</p>
+ElAttr(Attr = "class=\"x\"" & Html = "hi" & Tag = "p") = <p class="x">hi</p>
 
-Form(Endpoint = "/todos" & Msg = "Saved:" & "f")
-  = "<form data-fetch=\"/todos\" data-fetch-msg=\"Saved:\">f</form>"
+Form(Endpoint = "/todos" & Msg = "Saved:" & Html = "f")
+  = <form data-fetch="/todos" data-fetch-msg="Saved:">f</form>
 
-Form(Msg = "Add:" & "f") = "<form data-msg-form=\"Add:\">f</form>"
-H1("Title") = "<h1>Title</h1>"
-Html(Class = "card" & Div("hi")) = "<div class=\"card\">hi</div>"
-Html(Class = "cta" & Button(Msg = "go" & "x")) = "<button class=\"cta\" data-msg=\"go\">x</button>"
-Img(Alt = "a<b" & Src = "/p.png") = "<img src=\"/p.png\" alt=\"a&lt;b\">"
-
-Input(Msg = "Name:" & Placeholder = "who?")
-  = "<input data-msg-input=\"Name:\" placeholder=\"who?\">"
-
-Li("item") = "<li>item</li>"
-
-Load(Endpoint = "/inbox" & Msg = "Inbox:")
-  = "<div data-fetch-msg=\"Inbox:\" data-load=\"/inbox\"></div>"
+Form(Msg = "Add:" & Html = "f") = <form data-msg-form="Add:">f</form>
+H1(Html = "Title") = <h1>Title</h1>
+Html(Class = "card" & Div(Html = "hi")) = <div class="card">hi</div>
+Html(Class = "cta" & Button(Msg = "go" & Html = "x")) = <button class="cta" data-msg="go">x</button>
+Img(Alt = "a<b" & Src = "/p.png") = <img src="/p.png" alt="a&lt;b">
+Input(Msg = "Name:" & Placeholder = "who?") = <input data-msg-input="Name:" placeholder="who?">
+Li(Html = "item") = <li>item</li>
+Load(Endpoint = "/inbox" & Msg = "Inbox:") = <div data-fetch-msg="Inbox:" data-load="/inbox"></div>
 
 Load(Every = 5000 & Load(Endpoint = "/inbox" & Msg = "Inbox:"))
-  = "<div data-every=\"5000\" data-fetch-msg=\"Inbox:\" data-load=\"/inbox\"></div>"
+  = <div data-every="5000" data-fetch-msg="Inbox:" data-load="/inbox"></div>
 
-NavLink(Href = "/done?a=1&b=2" & Msg = "Path:" & "done")
-  = "<a data-nav=\"Path:\" href=\"/done?a=1&amp;b=2\">done</a>"
+NavLink(Href = "/done?a=1&b=2" & Msg = "Path:" & Html = "done")
+  = <a data-nav="Path:" href="/done?a=1&amp;b=2">done</a>
 
-Span("hi") = "<span>hi</span>"
-Table(Tr(Td("1"))) = "<table><tr><td>1</td></tr></table>"
-Ul("items") = "<ul>items</ul>"
+Span(Html = "hi") = <span>hi</span>
+Table(Tr(Td(Html = "1"))) = <table><tr><td>1</td></tr></table>
+Ul(Html = "items") = <ul>items</ul>

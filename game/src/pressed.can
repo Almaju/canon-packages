@@ -1,5 +1,4 @@
 Frame & Text -> Pressed
-  Pressed = Contains(Folded(Held(Frame) & Keys = " " & (Keys & Text -> Keys = "{Keys}{Text} ")) & " {Text} ")
+  Pressed = Contains(Held(Frame) & Contained = Text)
 
-Keys = Text
 Pressed = Bool

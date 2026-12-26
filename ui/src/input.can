@@ -1,7 +1,7 @@
 Input = Html
 
 Msg & Placeholder -> Input
-  Input = "<input data-msg-input=\"{Escaped(Msg)}\" placeholder=\"{Escaped(Placeholder)}\">"
+  Input = <input data-msg-input="{Msg}" placeholder="{Placeholder}">
 
 Placeholder -> Input
-  Input = "<input placeholder=\"{Escaped(Placeholder)}\">"
+  Input = <input placeholder="{Placeholder}">

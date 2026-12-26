@@ -1,4 +1,0 @@
-Pi = Html
-
-Text -> Pi
-  Pi = "<p>{Text}</p>"
