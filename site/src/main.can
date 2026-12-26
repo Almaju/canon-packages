@@ -1,322 +1,172 @@
 Address & AppBar & Brand & Breadcrumbs & Canvas & Caption & Chip & ChipOn & Chips & Crumb & CurrentCrumb & Ghost & Hue & Icon & Layout & Main & NavGroup & NavItem & Prose & Sidebar & Spacer & Tag & Theme from kit
-Highlighted & Palette & Syntax from highlight
+Highlighted & Palette & Snippet & Syntax from highlight
 Markdown from markdown
 
 Address & Label -> Hub
   Hub = <a class="kit-button kit-button-ghost" href="{Address}">{Icon("github")}{Label}</a>
 
+After = Text
 Api = Bool
 Bar = Html
 
 Bar & Content & Current & Heading & Side & Up -> Page
-  Page = "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>{
-    Escaped(Heading)
-  }</title><link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='ui-monospace,Menlo,monospace' font-size='17' font-weight='700' fill='%23e8a24b' text-anchor='middle'%3E*%3C/text%3E%3C/svg%3E\">{
-    Theme()
-  }{Palette()}<style>{Style()}.kit-sidebar a[href=\"{Current}\"]{{background:var(--kit-bg);box-shadow:var(--kit-shadow);color:var(--kit-fg);font-weight:500}}</style></head><body>{
-    Html(
-      "{Html("{Html("<a href=\"{Up}\"><b>&#10033;</b> canon packages</a>")}{Side}")}{
-        Html("{Bar}{Content}")
-      }"
-    )
-  }<script>{Script()}</script></body></html>"
+  Page = "<!DOCTYPE html>{
+    <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{Heading}</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='ui-monospace,Menlo,monospace' font-size='17' font-weight='700' fill='%23e8a24b' text-anchor='middle'%3E*%3C/text%3E%3C/svg%3E">{
+      Theme()
+    }{Palette()}<style>{Style()}.kit-sidebar a[href="{Current}"]{{background:var(--kit-bg);box-shadow:var(--kit-shadow);color:var(--kit-fg);font-weight:500}}</style></head><body>{
+      Layout(
+        Html = "{Sidebar(Html = "{Brand(<a href="{Up}"><b>&#10033;</b> canon packages</a>)}{Side}")}{
+          Main(Html = "{AppBar(Html = Bar)}{Canvas(Html = Content)}")
+        }"
+      )
+    }<script>{Script()}</script></body></html>
+  }"
 
+Before = Text
 Body = Html
 Card = Html
-Chunks = List(Text)
+Cards = List(Card)
 
-Chunks & Opening -> Colored
-  Colored = "" when First(Chunks) = Nothing
-  Colored = Folded(
-    Skipped(Chunks & 1)
-    & Kept = Text
-    & (Kept & Text -> Kept
-        = "{Kept}{Opening}{
-            Recolored(Substring(Text & From = 1 & To = SplitAt(Separator = "</code>" & Text) - 1))
-          }{Substring(Text & From = SplitAt(Separator = "</code>" & Text) & To = Length(Text))}"
-      )
+Cards & Side -> Page
+  Page = Page(
+    Bar = "{Breadcrumbs(CurrentCrumb(Html = "packages"))}{Spacer()}{Links()}"
+    & Content = "{
+        <div class="find">{
+          Chips(
+            Html = "{ChipOn(Msg = "" & Html = "All <span id=\"count\"></span>")}{
+              Chip(Msg = "language" & Html = "Language")
+            }{Chip(Msg = "frontend" & Html = "Frontend")}{Chip(Msg = "backend" & Html = "Backend")}{
+              Chip(Msg = "data" & Html = "Data")
+            }{Chip(Msg = "services" & Html = "AI and services")}{
+              Chip(Msg = "source" & Html = "Source code")
+            }"
+          )
+        }</div>
+      }{<ul class="pkgs">{Folded(Cards & Html = "" & (Card & Html -> Html = "{Html}{Card}"))}</ul>}{
+        <p class="none" hidden>No package or type matches.</p>
+      }"
+    & Current = ""
+    & Heading = "Canon packages"
+    & Side
+    & Up = "./"
   )
-    when First(Chunks) = Text
 
-Chunks & Package -> Body
-  Body = "{Body("")}{Body("")}{
-    Folded(
-      List(Skipped(Chunks & 2) & (Text -> Segment = Segment(Text)))
-      & Body = ""
-      & (Body & Segment -> Body = "{Body}{Segment}")
-    )
-  }"
-    when First(Chunks) = Nothing & At(Chunks & 2) = Nothing
-  Body = "{Body("")}{Html("{Snippet(Text)}{Rendered(Package)}{Following(Text)}")}{
-    Folded(
-      List(Skipped(Chunks & 2) & (Text -> Segment = Segment(Text)))
-      & Body = ""
-      & (Body & Segment -> Body = "{Body}{Segment}")
-    )
-  }"
-    when First(Chunks) = Nothing & At(Chunks & 2) = Text
-  Body = "{Html(Markdown = Text)}{Body("")}{
-    Folded(
-      List(Skipped(Chunks & 2) & (Text -> Segment = Segment(Text)))
-      & Body = ""
-      & (Body & Segment -> Body = "{Body}{Segment}")
-    )
-  }"
-    when First(Chunks) = Text & At(Chunks & 2) = Nothing
-  Body = "{Html(Markdown = Text)}{Html("{Snippet(Text)}{Rendered(Package)}{Following(Text)}")}{
-    Folded(
-      List(Skipped(Chunks & 2) & (Text -> Segment = Segment(Text)))
-      & Body = ""
-      & (Body & Segment -> Body = "{Body}{Segment}")
-    )
-  }"
-    when First(Chunks) = Text & At(Chunks & 2) = Text
-
-Chunks & Put -> Swapped
-  Swapped = "" when First(Chunks) = Nothing
-  Swapped = Folded(Skipped(Chunks & 1) & Kept = Text & (Kept & Text -> Kept = "{Kept}{Put}{Text}"))
-    when First(Chunks) = Text
-
-Chunks -> Terminal
-  Terminal = "{Escaped(Text)}{
-    Folded(
-      List(Skipped(Chunks & 1) & (Text -> Escape = Escape(Text)))
-      & Terminal = ""
-      & (Escape & Terminal -> Terminal = "{Terminal}{Escape}")
-    )
-  }"
-    when First(Chunks) = Text
-  Terminal = "{Terminal("")}{
-    Folded(
-      List(Skipped(Chunks & 1) & (Text -> Escape = Escape(Text)))
-      & Terminal = ""
-      & (Escape & Terminal -> Terminal = "{Terminal}{Escape}")
-    )
-  }"
-    when First(Chunks) = Nothing
-
-Chunks -> Unlinked
-  Unlinked = "" when First(Chunks) = Nothing
-  Unlinked = Folded(
-    Skipped(Chunks & 1)
-    & Kept = Text
-    & (Kept & Text -> Kept
-        = "{Kept}{
-            Substring(Text & From = SplitAt(Separator = "\">" & Text) + 2 & To = Length(Text))
-          }"
-      )
-  )
-    when First(Chunks) = Text
-
-Colored = Text
+Colored = Html
 Content = Html
 Current = Text
 Demo = Html
 Description = Text
 Entries = Html
-Escape = Html
+
+File -> Held
+  Held = "" when Read(File) = IoError
+  Held = Text(Read) when Read(File) = Read
+
+Filled = List(Text)
 Find = Text
 
 Find & Put & Text -> Swapped
-  Swapped = Swapped(Chunks = Split(Separator = Find & Text) & Put)
+  Pieces = Split(Separator = Find & Text)
+  Swapped = Folded(Skipped(Pieces & 1) & Kept = Lead(Pieces) & (Kept & Text -> Kept = "{Kept}{Put}{Text}"))
 
-Folder & Listed & Tags -> Card
-  Card = "" when Read(File = "{Folder}/README.md") = IoError
-  Card = Card(
-    Package(
-      Api = False
-      & Modules(Folder)
-      & Name = Substring(Folder & From = 3 & To = Length(Folder))
-      & Output(Folder)
-      & Readme = Text(Read)
-      & Tags
-      & Types(Folder)
-      & Wit(Folder)
-    )
+Folder & Tags -> Package
+  Package = Package(
+    Api(Folder)
+    & Modules = Filled(Held(File = "_site/{Folder}/modules.txt"))
+    & Name(Folder)
+    & Output = Held(File = "_site/{Folder}/output.txt")
+    & Readme(Folder)
+    & Tags
+    & Types = Held(File = "_site/{Folder}/types.txt")
+    & Wit = Held(File = "_site/{Folder}/interface.wit")
   )
-    when Read(File = "{Folder}/README.md") = Read & Listed(Folder = "{Folder}/src") = IoError
-  Card = Card(
-    Package(
-      Api = True
-      & Modules(Folder)
-      & Name = Substring(Folder & From = 3 & To = Length(Folder))
-      & Output(Folder)
-      & Readme = Text(Read)
-      & Tags
-      & Types(Folder)
-      & Wit(Folder)
-    )
-  )
-    when Read(File = "{Folder}/README.md") = Read & Listed(Folder = "{Folder}/src") = Listed
 
-Folder & Tags -> Referenced
-  Referenced = Nothing when Read(File = "{Folder}/README.md") = IoError
-  Referenced = Referenced(
-    Package(
-      Api = False
-      & Modules(Folder)
-      & Name = Substring(Folder & From = 3 & To = Length(Folder))
-      & Output(Folder)
-      & Readme = Text(Read)
-      & Tags
-      & Types(Folder)
-      & Wit(Folder)
-    )
-  )
-    when Read(File = "{Folder}/README.md") = Read & Listed(Folder = "{Folder}/src") = IoError
-  Referenced = Referenced(
-    Package(
-      Api = True
-      & Modules(Folder)
-      & Name = Substring(Folder & From = 3 & To = Length(Folder))
-      & Output(Folder)
-      & Readme = Text(Read)
-      & Tags
-      & Types(Folder)
-      & Wit(Folder)
-    )
-  )
-    when Read(File = "{Folder}/README.md") = Read & Listed(Folder = "{Folder}/src") = Listed
+Folder -> Api
+  Api = False when Listed(Folder = "{Folder}/src") = IoError
+  Api = True when Listed(Folder = "{Folder}/src") = Listed
 
-Folder -> Modules
-  Modules = Filtered(Lines(Text(Read)) & Test = (Text -> Bool = Text != ""))
-    when Read(File = "_site/{Folder}/modules.txt") = Read
-  Modules = List() when Read(File = "_site/{Folder}/modules.txt") = IoError
+Folder -> Name
+  Name = Substring(Folder & From = 3 & To = Length(Folder))
 
-Folder -> Output
-  Output = "" when Read(File = "_site/{Folder}/output.txt") = IoError
-  Output = Text(Read) when Read(File = "_site/{Folder}/output.txt") = Read
-
-Folder -> Types
-  Types = "" when Read(File = "_site/{Folder}/types.txt") = IoError
-  Types = Text(Read) when Read(File = "_site/{Folder}/types.txt") = Read
-
-Folder -> Wit
-  Wit = "" when Read(File = "_site/{Folder}/interface.wit") = IoError
-  Wit = Text(Read) when Read(File = "_site/{Folder}/interface.wit") = Read
+Folder -> Readme
+  Readme = Held(File = "{Folder}/README.md")
 
 Following = Html
 Heading = Text
+Held = Text
 Hub = Html
 Inside = Text
 Install = Html
 Kept = Text
 Label = Text
+Lead = Text
 Leaf = Text
 
-Leaf & Package -> Wrapped
-  Wrapped = ""
-    when Read(File = "_site/{Name(Package)}/{Leaf}") = Read
-      & Written(
-          Contents = Page(
-            Bar(Package & Root(Leaf))
-            & Content = Html(
-                "<div class=\"doc\">{
-                  Colored(
-                    Opening = "<pre class=\"def\"><code>"
-                    & Colored(Opening = "<code class=\"sig\">" & Inside(Text(Read)))
-                  )
-                }</div>"
-              )
-            & Current = "{Root(Leaf)}{Leaf}"
-            & Heading = Titled(Text(Read))
-            & Side(Package & Root(Leaf))
-            & Up = "{Root(Leaf)}../"
+Leaf & Package -> Wrapped | IoError
+  File = "_site/{Name(Package)}/{Leaf}"
+  Root = Root(Leaf)
+  Text = Text(Read(File))
+  Wrapped = Written(
+    Contents = Page(
+      Bar(Package & Root)
+      & Content = <div class="doc">{
+          Colored(
+            Opening = "<pre class=\"def\"><code>"
+            & Text = Colored(Opening = "<code class=\"sig\">" & Text = Inside(Text))
           )
-          & Path = "_site/{Name(Package)}/{Leaf}"
-        ) = IoError
-  Wrapped = ""
-    when Read(File = "_site/{Name(Package)}/{Leaf}") = Read
-      & Written(
-          Contents = Page(
-            Bar(Package & Root(Leaf))
-            & Content = Html(
-                "<div class=\"doc\">{
-                  Colored(
-                    Opening = "<pre class=\"def\"><code>"
-                    & Colored(Opening = "<code class=\"sig\">" & Inside(Text(Read)))
-                  )
-                }</div>"
-              )
-            & Current = "{Root(Leaf)}{Leaf}"
-            & Heading = Titled(Text(Read))
-            & Side(Package & Root(Leaf))
-            & Up = "{Root(Leaf)}../"
-          )
-          & Path = "_site/{Name(Package)}/{Leaf}"
-        ) = Written
-  Wrapped = "" when Read(File = "_site/{Name(Package)}/{Leaf}") = IoError
+        }</div>
+      & Current = "{Root}{Leaf}"
+      & Heading = Titled(Text)
+      & Side(Package & Root)
+      & Up = "{Root}../"
+    )
+    & Path = File
+  )
 
 Leaf -> Root
-  Root = "./"
-    when Folded(
-      Skipped(Split(Separator = "/" & Leaf) & 1)
-      & Kept = ""
-      & (Kept & Text -> Kept = "{Kept}../")
-    ) = ""
+  Root = "./" when Contains(Leaf & "/") = False
   Root = Folded(
     Skipped(Split(Separator = "/" & Leaf) & 1)
     & Kept = ""
     & (Kept & Text -> Kept = "{Kept}../")
   )
-    when Folded(
-      Skipped(Split(Separator = "/" & Leaf) & 1)
-      & Kept = ""
-      & (Kept & Text -> Kept = "{Kept}../")
-    ) != ""
+    when Contains(Leaf & "/") = True
 
 Link = Html
 Linked = Text
 Links = Html
 
-Listed & Tags -> Page
-  Page = Page(
-    Folded(
-      List(Folders(Listed) & (Folder -> Card = Card(Folder & Listed & Tags)))
-      & Rows = ""
-      & (Card & Rows -> Rows = "{Rows}{Card}")
-    )
-    & Side(Listed)
+Listed & Tags -> Packages
+  Packages = List(
+    Filtered(Folders(Listed) & Test = (Folder -> Bool = Readme(Folder) != ""))
+    & (Folder -> Package = Package(Folder & Tags))
   )
 
+Listed & Tags -> Page | IoError
+  Page = Page(Cards = Card(Packages(Listed & Tags)) & Side(Listed))
+
 Listed & Usage -> Entries
-  Entries = "{Label(Usage)}{
+  Entries = "{NavGroup(Caption = Label(Usage))}{
     Folded(
-      List(
-        Filtered(
-          Folders(Listed)
-          & Test = (Folder -> Bool
-              = (Usage(Name = Substring(Folder & From = 3 & To = Length(Folder))) = Usage)
-            )
+      Filtered(Folders(Listed) & Test = (Folder -> Bool = Usage(Name(Folder)) = Usage))
+      & Html = ""
+      & (Folder & Html -> Html
+          = "{Html}{NavItem(Address = "{Name(Folder)}/" & Html = Name(Folder))}"
         )
-        & (Folder -> Text = Substring(Folder & From = 3 & To = Length(Folder)))
-      )
-      & Kept = ""
-      & (Kept & Text -> Kept = "{Kept}{NavItem(Address = "{Text}/" & Text)}")
     )
   }"
 
 Listed -> Side
-  Side = "<input id=\"search\" class=\"search\" type=\"search\" placeholder=\"Search packages, types…\" aria-label=\"Search packages and types\" autofocus>{
-    Entries(Usage(Name = "language") & Listed)
-  }{Entries(Usage(Name = "frontend") & Listed)}{Entries(Usage(Name = "backend") & Listed)}{
-    Entries(Usage(Name = "data") & Listed)
-  }{Entries(Usage(Name = "services") & Listed)}{Entries(Usage(Name = "source") & Listed)}"
+  Side = "{
+    <input id="search" class="search" type="search" placeholder="Search packages, types…" aria-label="Search packages and types" autofocus>
+  }{Entries(Listed & Usage = "language")}{Entries(Listed & Usage = "frontend")}{
+    Entries(Listed & Usage = "backend")
+  }{Entries(Listed & Usage = "data")}{Entries(Listed & Usage = "services")}{
+    Entries(Listed & Usage = "source")
+  }"
 
 Modules = List(Text)
 Name = Text
-
-Name & Tags -> Version
-  Version = "built in"
-    when First(Reversed(Filtered(Tags & Test = (Text -> Bool = StartsWith(Text & "{Name}@v")))))
-        = Nothing
-      & Name = "canon"
-  Version = "unreleased"
-    when First(Reversed(Filtered(Tags & Test = (Text -> Bool = StartsWith(Text & "{Name}@v")))))
-        = Nothing
-      & Name != "canon"
-  Version = Substring(Text & From = Length(Name) + 3 & To = Length(Text))
-    when First(Reversed(Filtered(Tags & Test = (Text -> Bool = StartsWith(Text & "{Name}@v"))))) = Text
 
 Name -> Usage
   Usage = "backend" when Name = ("acp" | "mcp" | "openai-server" | "router" | "trace")
@@ -325,36 +175,35 @@ Name -> Usage
   Usage = "language" when Name = "canon"
   Usage = "other"
     when Name
-      = (Text
-            without ("acp"
-                       | "mcp"
-                       | "openai-server"
-                       | "router"
-                       | "trace"
-                       | "ansi"
-                       | "go"
-                       | "javascript"
-                       | "python"
-                       | "rust"
-                       | "anthropic"
-                       | "cloud-agents"
-                       | "github"
-                       | "openai"
-                       | "slack"
-                       | "stripe"
-                       | "canon"
-                       | "chat"
-                       | "highlight"
-                       | "kit"
-                       | "markdown"
-                       | "morph"
-                       | "ui"
-                       | "encoding"
-                       | "lists"
-                       | "postgres"
-                       | "prng"
-                       | "redis"
-                       | "sqlite"))
+      != ("acp"
+            | "ansi"
+            | "anthropic"
+            | "canon"
+            | "chat"
+            | "cloud-agents"
+            | "encoding"
+            | "github"
+            | "go"
+            | "highlight"
+            | "javascript"
+            | "kit"
+            | "lists"
+            | "markdown"
+            | "mcp"
+            | "morph"
+            | "openai"
+            | "openai-server"
+            | "postgres"
+            | "prng"
+            | "python"
+            | "redis"
+            | "router"
+            | "rust"
+            | "slack"
+            | "sqlite"
+            | "stripe"
+            | "trace"
+            | "ui")
   Usage = "services"
     when Name = ("anthropic" | "cloud-agents" | "github" | "openai" | "slack" | "stripe")
   Usage = "source" when Name = ("ansi" | "go" | "javascript" | "python" | "rust")
@@ -362,9 +211,9 @@ Name -> Usage
 Named = Text
 
 Nothing -> Links
-  Links = "{Ghost(Address = "https://almaju.github.io/canon/doc/" & "Docs")}{
-    Ghost(Address = "https://almaju.github.io/canon-packages/canon/" & "Prelude")
-  }{Hub(Address = "https://github.com/Almaju/canon-packages" & Label(Usage = "GitHub"))}"
+  Links = "{Ghost(Address = "https://almaju.github.io/canon/doc/" & Html = "Docs")}{
+    Ghost(Address = "https://almaju.github.io/canon-packages/canon/" & Html = "Prelude")
+  }{Hub(Address = "https://github.com/Almaju/canon-packages" & Label = "GitHub")}"
 
 Nothing -> Script
   Script = "document.querySelectorAll('button.kit-tab').forEach(function(t){{t.addEventListener('click',function(){{document.querySelectorAll('button.kit-tab').forEach(function(u){{u.classList.toggle('kit-tab-current',u===t)}});document.querySelectorAll('.install[data-pane]').forEach(function(p){{p.hidden=p.dataset.pane!==t.dataset.pane}})}})}});document.querySelectorAll('button.copy').forEach(function(b){{b.addEventListener('click',function(){{navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function(){{b.textContent='Copied';setTimeout(function(){{b.textContent='Copy'}},1500)}})}})}});var s=document.getElementById('search'),usage='',cards=document.querySelectorAll('li.pkg');cards.forEach(function(li){{li.addEventListener('click',function(e){{if(!e.target.closest('a'))location.href=li.querySelector('.head a').getAttribute('href')}})}});function show(){{var q=s.value.trim().toLowerCase(),n=0;cards.forEach(function(li){{var name=li.querySelector('.head a').getAttribute('href'),types=q?li.dataset.types.split(' ').filter(function(t){{return t&&t.toLowerCase().indexOf(q)>=0}}):[],hits=li.querySelector('.hits');hits.hidden=!types.length;hits.innerHTML=types.length?'Types: '+types.slice(0,6).map(function(t){{return '<a href='+name+'api/type/'+t+'.html><code>'+t+'</code></a>'}}).join(' ')+(types.length>6?' …':''):'';li.hidden=(usage&&li.dataset.usage!==usage)||(!types.length&&li.dataset.search.toLowerCase().indexOf(q)<0);n+=li.hidden?0:1}});document.querySelector('.none').hidden=n>0}}if(s&&cards.length){{document.getElementById('count').textContent=cards.length;document.querySelectorAll('button.kit-chip').forEach(function(c){{c.addEventListener('click',function(){{usage=c.dataset.msg;document.querySelectorAll('button.kit-chip').forEach(function(d){{d.classList.toggle('kit-chip-on',d===c)}});show()}})}});s.value=new URLSearchParams(location.search).get('q')||'';s.addEventListener('input',show);show()}}"
@@ -372,132 +221,162 @@ Nothing -> Script
 Nothing -> Style
   Style = "html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}}:root{{--mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;--accent:#9a6a10;--t:#1f7a64;--s:#4d7a1f;--n:#9a3f84;--o:#9a6a10}}@media (prefers-color-scheme:dark){{:root{{--accent:#e8a24b;--t:#8ad4c0;--s:#a9c181;--n:#d699b6;--o:#e8a24b}}}}code,pre{{font-family:var(--mono)}}a{{color:inherit}}.kit-brand a{{color:var(--kit-fg);text-decoration:none;font-family:var(--mono);letter-spacing:.04em}}.kit-brand b{{color:var(--accent);margin-right:.3em}}.kit-appbar .kit-button{{padding:.3rem .6rem;color:var(--kit-muted)}}.kit-appbar .kit-button:hover{{color:var(--kit-fg)}}.kit-crumb{{font-family:var(--mono)}}.sep{{color:var(--kit-muted)}}.kit-canvas-column{{max-width:58rem}}.search{{box-sizing:border-box;width:100%;margin:0 0 .4rem;padding:.45rem .75rem;border:0;border-radius:.6rem;background:var(--kit-bg);box-shadow:var(--kit-shadow);color:var(--kit-fg);font:inherit;font-size:.875rem;outline:none}}.search:focus{{box-shadow:var(--kit-pop)}}.results{{list-style:none;margin:0 0 .4rem;padding:0}}.results a,.mods .kit-nav-item{{display:block;padding:.25rem .75rem;border-radius:.5rem;color:var(--kit-muted);font:.84rem/1.5 var(--mono);text-decoration:none}}.results a:hover,.mods .kit-nav-item:hover{{background:var(--kit-hover);color:var(--kit-fg)}}.mods{{display:contents}}.find{{display:flex;flex-direction:column;gap:.75rem}}#count{{opacity:.7;margin-left:2px}}ul.pkgs{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.75rem}}li.pkg{{display:flex;flex-direction:column;gap:.25rem;padding:.8rem 1rem;border-radius:.9rem;background:var(--kit-bg);box-shadow:var(--kit-shadow);cursor:pointer;transition:box-shadow .15s}}li.pkg:hover{{box-shadow:var(--kit-pop)}}.head{{display:flex;align-items:baseline;gap:.5rem}}.head a{{font:600 1rem var(--mono);text-decoration:none}}.ver{{color:var(--kit-muted);font:.8rem var(--mono)}}.desc{{margin:0;font-size:.875rem;color:var(--kit-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}.tag{{margin-top:auto;padding-top:.25rem;font-size:.75rem;color:var(--kit-muted)}}.hits{{margin:0;font-size:.8rem}}.hits code{{margin-right:2px}}.none{{color:var(--kit-muted)}}.title{{display:flex;align-items:center;gap:.75rem}}h1{{margin:0;font:700 1.9rem/1.2 var(--mono);letter-spacing:-.02em}}.lead{{margin:0;color:var(--kit-muted);font-size:1.05rem}}.get{{display:flex;flex-direction:column;gap:.5rem;max-width:40rem}}.get .kit-tabs{{align-self:flex-start}}.install{{display:flex;align-items:center;gap:.5rem;padding:.35rem .35rem .35rem .75rem;border-radius:.6rem;background:var(--kit-bg);box-shadow:var(--kit-shadow)}}.install code{{flex:1;word-break:break-all;font-size:.8rem}}.install .kit-button{{padding:.2rem .6rem;font-size:.75rem}}.links{{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}}pre,.def{{margin:0;padding:1rem 1.25rem;border-radius:.9rem;background:var(--kit-bg);box-shadow:var(--kit-shadow);overflow-x:auto}}pre code{{font-size:.84rem;line-height:1.7;background:none!important;padding:0!important}}.kit-prose pre{{margin-top:1.2em}}pre{{position:relative}}.md-copy{{position:absolute;top:.5rem;right:.6rem;padding:.15rem .5rem;border:0;border-radius:.4rem;background:var(--kit-hover);color:var(--kit-muted);font:.7rem var(--mono);cursor:pointer;opacity:0}}pre:hover .md-copy,.md-copy:focus{{opacity:1}}table{{border-collapse:collapse;font-size:.875rem}}td,th{{border:1px solid var(--kit-line);padding:.35rem .75rem;text-align:left}}.out{{position:relative;margin:0;padding:.9rem 1.25rem;border-radius:0 0 .9rem .9rem;background:var(--kit-sunken);font:.82rem/1.6 var(--mono);white-space:pre-wrap}}.kit-prose>.out{{margin-top:0}}pre:has(+.out){{border-radius:.9rem .9rem 0 0}}.out::before{{content:'output';position:absolute;top:.4rem;right:.75rem;font:.65rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--kit-muted)}}.render{{font-family:inherit;white-space:normal}}.render::before{{content:'rendered'}}.render h1,.render h2{{margin:0 0 .3em;font-size:1.2rem;border:0}}.render p{{margin:0 0 .4em}}.a1{{font-weight:700}}.a2{{opacity:.6}}.a3{{font-style:italic}}.a4{{text-decoration:underline}}.a30{{color:var(--kit-muted)}}.a31{{color:#e5534b}}.a32{{color:var(--s)}}.a33{{color:var(--o)}}.a34{{color:#6cb6ff}}.a35{{color:var(--n)}}.a36{{color:var(--t)}}.a37{{color:var(--kit-fg)}}[hidden]{{display:none!important}}.doc code a{{color:inherit;text-decoration:none}}.doc code a:hover{{text-decoration:underline}}.doc h1{{font:700 1.6rem/1.3 inherit;letter-spacing:-.02em;margin:0 0 .4em}}.doc .kind{{color:var(--kit-muted);font-weight:400}}.doc h2{{margin:2.2em 0 .6em;color:var(--kit-muted);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}}.doc h3.ex{{margin:1.6em 0 0;font-size:.9rem;font-weight:600}}.doc h3.ex+.def{{margin-top:.5em}}.doc .meta{{color:var(--kit-muted);font-size:.8rem}}.doc .meta a{{color:inherit}}.doc a{{color:var(--kit-fg);text-decoration-color:var(--kit-line);text-underline-offset:.2em}}.def{{margin:1.2em 0}}.def code,.sig{{font-size:.84rem;white-space:pre-wrap}}.decls,.index,.types{{list-style:none;margin:0;padding:0}}.decls li,.index li{{display:flex;gap:1.5rem;justify-content:space-between;align-items:baseline;padding:.55rem .1rem;border-top:1px solid var(--kit-line)}}.types>li{{padding:.6rem .1rem;border-top:1px solid var(--kit-line)}}.decls li:first-child,.index li:first-child,.types>li:first-child{{border-top:0}}.examples{{list-style:none;margin:.25rem 0 0;padding:0 0 0 1.2rem;font-size:.84rem}}.examples li::before{{content:'\\2713  ';color:var(--kit-muted)}}@media (max-width:47.99rem){{.kit-appbar .kit-button{{display:none}}.decls li,.index li{{flex-direction:column;gap:2px}}h1{{font-size:1.6rem}}}}"
 
-Nothing -> Terminal ! Output
-
 Opening = Text
 
 Opening & Text -> Colored
-  Colored = Colored(Chunks = Split(Separator = Opening & Text) & Opening)
+  Colored = Folded(
+    Skipped(Split(Separator = Opening & Text) & 1)
+    & Kept = Lead(Pieces = Split(Separator = Opening & Text))
+    & (Kept & Text -> Kept
+        = "{Kept}{Opening}{Recolored(Before(Separator = "</code>" & Text))}</code>{
+            After(Separator = "</code>" & Text)
+          }"
+      )
+  )
 
 Output = Text
+
+Output -> Terminal
+  Pieces = Split(Separator = "\u001b[" & Text = Output)
+  Terminal = Folded(
+    Skipped(Pieces & 1)
+    & Html = Escaped(Lead(Pieces))
+    & (Html & Text -> Html
+        = "{Html}{Sgr(Before(Separator = "m" & Text))}{Escaped(After(Separator = "m" & Text))}"
+      )
+  )
+
 Package = Api & Modules & Name & Output & Readme & Tags & Types & Wit
+
+Package & Pieces -> Body
+  Body = "{Html(Markdown = Lead(Pieces))}{Sample(Text)}{Rendered(Package)}{Following(Text)}{
+    Folded(
+      Skipped(Pieces & 2)
+      & Html = ""
+      & (Html & Text -> Html = "{Html}{Sample(Text)}{Following(Text)}")
+    )
+  }"
+    when At(Pieces & 2) = Text
+  Body = Html(Markdown = Lead(Pieces)) when At(Pieces & 2) = Nothing
 
 Package & Root -> Bar
   Bar = "{
-    Html(
-      "{Crumb(Address = "{Root}../" & "packages")}<span class=\"sep\">/</span>{
-        Crumb(Address = Root & Name(Package))
+    Breadcrumbs(
+      Html = "{Crumb(Address = "{Root}../" & Html = "packages")}{<span class="sep">/</span>}{
+        Crumb(Address = Root & Html = Name(Package))
       }"
     )
-  }{Tag(Caption = Version(Name(Package) & Tags(Package)) & Hue = "")}{Spacer()}{Links()}"
+  }{Tag(Caption = Version(Package) & Hue = "")}{Spacer()}{Links()}"
 
 Package & Root -> Side
   Side = "" when Api(Package) = False
-  Side = "<input class=\"search\" type=\"search\" placeholder=\"Search {Name(Package)} types…\" aria-label=\"Search types\" autocomplete=\"off\"><ul class=\"results\" hidden></ul>{
-    Name(Package)
-  }{NavItem(Address = Root & "Overview")}{
-    NavItem(Address = "{Root}api/index.html" & "API reference")
-  }{Caption("Modules")}<div class=\"mods\">{
-    Folded(
-      Modules(Package)
-      & Kept = ""
-      & (Kept & Text -> Kept = "{Kept}{NavItem(Address = "{Root}api/module/{Text}.html" & Text)}")
-    )
-  }</div><script src=\"{Root}api/search.js\"></script>"
+  Side = "{
+    <input class="search" type="search" placeholder="Search {Name(Package)} types…" aria-label="Search types" autocomplete="off">
+  }{<ul class="results" hidden></ul>}{NavGroup(Caption = Name(Package))}{
+    NavItem(Address = Root & Html = "Overview")
+  }{NavItem(Address = "{Root}api/index.html" & Html = "API reference")}{
+    NavGroup(Caption = "Modules")
+  }{
+    <div class="mods">{
+      Folded(
+        Modules(Package)
+        & Html = ""
+        & (Html & Text -> Html
+            = "{Html}{NavItem(Address = "{Root}api/module/{Text}.html" & Html = Text)}"
+          )
+      )
+    }</div>
+  }{<script src="{Root}api/search.js"></script>}"
     when Api(Package) = True
 
 Package -> Body
   Body = Body(
-    Chunks = Split(
-      Separator = "```canon"
-      & Folded(
-          Skipped(Lines(Readme(Package)) & 6)
-          & Kept = ""
-          & (Kept & Text -> Kept = "{Kept}{Text}\n")
-        )
-    )
-    & Package
+    Package
+    & Pieces = Split(
+        Separator = "```canon"
+        & Folded(
+            Skipped(Lines(Readme(Package)) & 6)
+            & Kept = ""
+            & (Kept & Text -> Kept = "{Kept}{Text}\n")
+          )
+      )
   )
 
-Package -> Card
-  Card = ""
-    when Written(Contents = Page(Package) & Path = "_site/{Name(Package)}/index.html") = IoError
-  Card = "<li class=\"pkg\" data-usage=\"{Usage(Name(Package))}\" data-search=\"{Name(Package)} {
-    Escaped(Description(Readme(Package)))
-  }\" data-types=\"{Types(Package)}\"><div class=\"head\"><a href=\"{Name(Package)}/\">{
-    Name(Package)
-  }</a><span class=\"ver\">{Version(Name(Package) & Tags(Package))}</span></div><p class=\"desc\">{
-    Escaped(Description(Readme(Package)))
-  }</p><p class=\"hits\" hidden></p><span class=\"tag\">{Label(Usage(Name(Package)))}</span></li>"
+Package -> Card | IoError
+  Card = <li class="pkg" data-usage="{Usage(Name(Package))}" data-search="{Name(Package)} {
+    Description(Readme(Package))
+  }" data-types="{Types(Package)}"><div class="head"><a href="{Name(Package)}/">{Name(Package)}</a><span class="ver">{
+    Version(Package)
+  }</span></div><p class="desc">{Description(Readme(Package))}</p><p class="hits" hidden></p><span class="tag">{
+    Label(Usage(Name(Package)))
+  }</span></li>
     when Written(Contents = Page(Package) & Path = "_site/{Name(Package)}/index.html") = Written
 
 Package -> Demo
   Demo = "" when Listed(Folder = "{Name(Package)}/demo") = IoError
-  Demo = Ghost(Address = "demo/" & "Demo") when Listed(Folder = "{Name(Package)}/demo") = Listed
+  Demo = Ghost(Address = "demo/" & Html = "Demo")
+    when Listed(Folder = "{Name(Package)}/demo") = Listed
 
 Package -> Install
   Install = <div class="install" data-pane="canon"><code>canon add https://github.com/Almaju/canon-packages//{
     Name(Package)
-  }@v{Version(Name(Package) & Tags(Package))}</code><button class="kit-button copy">Copy</button></div>
+  }@v{Version(Package)}</code><button class="kit-button copy">Copy</button></div>
     when Name(Package) != "canon"
   Install = <div class="install"><code>Comes with every Canon toolchain: nothing to add.</code></div>
     when Name(Package) = "canon"
 
 Package -> Link
   Link = "" when Api(Package) = False
-  Link = Ghost(Address = "api/index.html" & "API reference") when Api(Package) = True
+  Link = Ghost(Address = "api/index.html" & Html = "API reference") when Api(Package) = True
 
 Package -> Page
   Page = Page(
-    Bar(Package & Root(Leaf = "./"))
-    & Content = Html(
-        "<div class=\"title\"><h1>{Name(Package)}</h1>{
-          Tag(Caption = Version(Name(Package) & Tags(Package)) & Hue = "")
-        }</div><p class=\"lead\">{Escaped(Description(Readme(Package)))}</p><div class=\"get\">{
-          Tab(Package)
-        }{Install(Package)}{Pull(Package)}</div><p class=\"links\">{Demo(Package)}{Link(Package)}{
-          Source(Package)
-        }</p>{Html("{Body(Package)}{Wasi(Package)}")}"
-      )
+    Bar(Package & Root = "./")
+    & Content = "{
+        <div class="title"><h1>{Name(Package)}</h1>{Tag(Caption = Version(Package) & Hue = "")}</div>
+      }{<p class="lead">{Description(Readme(Package))}</p>}{
+        <div class="get">{Tab(Package)}{Install(Package)}{Pull(Package)}</div>
+      }{<p class="links">{Demo(Package)}{Link(Package)}{Source(Package)}</p>}{
+        Prose(Html = "{Body(Package)}{Wasi(Package)}")
+      }"
     & Current = "./"
     & Heading = "{Name(Package)} · Canon packages"
-    & Side(Package & Root(Leaf = "./"))
+    & Side(Package & Root = "./")
     & Up = "../"
   )
-
-Package -> Pages
-  Pages = Filtered(Lines(Text(Read)) & Test = (Text -> Bool = Text != ""))
-    when Read(File = "_site/{Name(Package)}/pages.txt") = Read
-  Pages = List() when Read(File = "_site/{Name(Package)}/pages.txt") = IoError
 
 Package -> Pull
   Pull = "" when Wit(Package) = ""
   Pull = <div class="install" data-pane="wasi" hidden><code>wkg oci pull ghcr.io/almaju/canon-packages/{
     Name(Package)
-  }:{Version(Name(Package) & Tags(Package))} -o {Name(Package)}.wasm</code><button class="kit-button copy">Copy</button></div>
+  }:{Version(Package)} -o {Name(Package)}.wasm</code><button class="kit-button copy">Copy</button></div>
     when Wit(Package) != ""
 
-Package -> Referenced
-  List = List(Pages(Package) & (Leaf -> Wrapped = Wrapped(Leaf & Package)))
-  Referenced = Nothing
+Package -> Referenced | IoError
+  Referenced = List(
+    Filled(Held(File = "_site/{Name(Package)}/pages.txt"))
+    & (Leaf -> Wrapped | IoError = Wrapped(Leaf & Package))
+  )
+
+Package -> Release | Nothing
+  Release = After(Separator = "@v" & Text = First(Texts))
+  Texts = Reversed(Filtered(Tags(Package) & Test = (Text -> Bool = StartsWith(Text & "{Name(Package)}@v"))))
 
 Package -> Rendered
+  Html = Output(Package)
   Rendered = "" when Output(Package) = ""
-  Rendered = "<div class=\"out render\">{Html = Output(Package)}</div>"
+  Rendered = <div class="out render">{Html}</div>
     when Output(Package) != "" & Name(Package) = ("markdown" | "ui")
-  Rendered = "<pre class=\"out\">{Output(Package)}</pre>"
-    when Output(Package) != "" & Name(Package) = (Text without ("markdown" | "ui"))
+  Rendered = <pre class="out">{Terminal(Output(Package))}</pre>
+    when Output(Package) != "" & Name(Package) != ("markdown" | "ui")
 
 Package -> Source
   Source = Hub(
     Address = "https://github.com/Almaju/canon-packages/tree/main/{Name(Package)}"
-    & Label(Usage = "Source")
+    & Label = "Source"
   )
     when Name(Package) != "canon"
-  Source = Hub(
-    Address = "https://github.com/Almaju/canon/tree/main/packages/canon"
-    & Label(Usage = "Source")
-  )
+  Source = Hub(Address = "https://github.com/Almaju/canon/tree/main/packages/canon" & Label = "Source")
     when Name(Package) = "canon"
 
 Package -> Tab
@@ -505,19 +384,30 @@ Package -> Tab
   Tab = <div class="kit-tabs"><button class="kit-tab kit-tab-current" data-pane="canon">Canon</button><button class="kit-tab" data-pane="wasi">WASI</button></div>
     when Wit(Package) != ""
 
+Package -> Version
+  Version = "built in" when Name(Package) = "canon"
+  Version = "unreleased" when Name(Package) != "canon" & Release(Package) = Nothing
+  Version = Release when Name(Package) != "canon" & Release(Package) = Release
+
 Package -> Wasi
   Wasi = "" when Wit(Package) = ""
   Wasi = <section><h2>Without Canon</h2>
             <p>Every release is also a WebAssembly component, for any language with a component host: <code>wkg oci pull ghcr.io/almaju/canon-packages/{
     Name(Package)
-  }:{Version(Name(Package) & Tags(Package))} -o {Name(Package)}.wasm</code> fetches it, and the one built from main is served here as <a href="{
+  }:{Version(Package)} -o {Name(Package)}.wasm</code> fetches it, and the one built from main is served here as <a href="{
     Name(Package)
   }.wasm">{Name(Package)}.wasm</a>. It exports this interface (<a href="interface.wit">interface.wit</a>):</p>
-            <pre><code>{Highlighted(Wit(Package) & Syntax = "wit")}</code></pre></section>
+            <pre><code>{Highlighted(Snippet = Wit(Package) & Syntax = "wit")}</code></pre></section>
     when Wit(Package) != ""
 
+Packages = List(Package)
 Page = Html
-Pages = List(Text)
+Pieces = List(Text)
+
+Pieces -> Lead
+  Lead = "" when First(Pieces) = Nothing
+  Lead = Text when First(Pieces) = Text
+
 Plain = Text
 Pull = Html
 Put = Text
@@ -527,98 +417,74 @@ Readme -> Description
   Description = "" when At(Lines(Readme) & 3) = Nothing
   Description = Text when At(Lines(Readme) & 3) = Text
 
-Recolored = Html
-Referenced = Run
+Recolored = Text
+Referenced = List(Wrapped)
+Release = Text
 Rendered = Html
 Root = Text
-Rows = Html
 
-Rows & Side -> Page
-  Page = Page(
-    Bar = Html("{CurrentCrumb("packages")}{Spacer()}{Links()}")
-    & Content = Html(
-        "<div class=\"find\">{
-          Html(
-            "{ChipOn(Msg = "" & "All <span id=\"count\"></span>")}{
-              Chip(Msg = "language" & "Language")
-            }{Chip(Msg = "frontend" & "Frontend")}{Chip(Msg = "backend" & "Backend")}{
-              Chip(Msg = "data" & "Data")
-            }{Chip(Msg = "services" & "AI and services")}{Chip(Msg = "source" & "Source code")}"
-          )
-        }</div><ul class=\"pkgs\">{Rows}</ul><p class=\"none\" hidden>No package or type matches.</p>"
-      )
-    & Current = ""
-    & Heading = "Canon packages"
-    & Side
-    & Up = "./"
+Run -> 0 | 1 ! Environment
+  ! 0 when First(Args(Environment)) = Nothing
+  ! Referenced(
+    Package(
+      Folder = Required(At(Args(Environment) & 2) & "api takes the folder of a package")
+      & Tags = Skipped(Args(Environment) & 2)
+    )
   )
-
-Run -> 0 ! Environment
-  ! 0 = Referenced(Folder = At(Args(Environment) & 2) & Tags = Skipped(Args(Environment) & 2))
-    when First(Args(Environment)) = Text & Text = "api" & At(Args(Environment) & 2) = Text
+    when First(Args(Environment)) = "api"
   ! Written(
     Contents = Page(Listed(Folder = ".") & Tags = Args(Environment))
     & Path = "_site/index.html"
   )
-    when First(Args(Environment)) = Text & Text != "api"
+    when First(Args(Environment)) != "api"
 
-Script = Text
-Segment = Html
+Sample = Html
+Script = Html
+
+Separator & Text -> After
+  After = Substring(Text & From = SplitAt(Separator & Text) + Length(Separator) & To = Length(Text))
+
+Separator & Text -> Before
+  Before = Substring(Text & From = 1 & To = SplitAt(Separator & Text) - 1)
+
 Sgr = Html
 Side = Html
-Snippet = Html
 Source = Html
-Style = Text
+Style = Html
 Swapped = Text
 Tab = Html
 Tags = List(Text)
 Terminal = Html
 
-Text -> Escape
-  Escape = "{Sgr(Substring(Text & From = 1 & To = SplitAt(Separator = "m" & Text) - 1))}{
-    Escaped(Substring(Text & From = SplitAt(Separator = "m" & Text) + 1 & To = Length(Text)))
-  }"
+Text -> Filled
+  Filled = Filtered(Lines(Text) & Test = (Text -> Bool = Text != ""))
 
 Text -> Following
-  Following = Html(
-    Markdown = Substring(Text & From = SplitAt(Separator = "\n```" & Text) + 4 & To = Length(Text))
-  )
+  Following = Html(Markdown = After(Separator = "\n```" & Text))
 
 Text -> Inside
-  Inside = Substring(
-    Text
-    & From = SplitAt(Separator = "<main class=\"main\">" & Text) + 19
-    & To = SplitAt(Separator = "</main>" & Text) - 1
-  )
+  Inside = Before(Separator = "</main>" & Text = After(Separator = "<main class=\"main\">" & Text))
 
 Text -> Named
-  Named = Substring(
-    Text
-    & From = SplitAt(Separator = "\">" & Text) + 2
-    & To = SplitAt(Separator = "</a>" & Text) - 1
-  )
+  Named = Before(Separator = "</a>" & Text = After(Separator = "\">" & Text))
 
 Text -> Plain
   Plain = Swapped(
     Find = "&amp;"
     & Put = "&"
-    & Swapped(
+    & Text = Swapped(
         Find = "&#39;"
         & Put = "'"
-        & Swapped(
+        & Text = Swapped(
             Find = "&quot;"
             & Put = "\""
-            & Swapped(
+            & Text = Swapped(
                 Find = "&gt;"
                 & Put = ">"
-                & Swapped(
+                & Text = Swapped(
                     Find = "&lt;"
                     & Put = "<"
-                    & Swapped(
-                        Find = "</a>"
-                        & Put = ""
-                        & Unlinked(Chunks = Split(Separator = "<a href=\"" & Text))
-                      )
+                    & Text = Swapped(Find = "</a>" & Put = "" & Text = Unlinked(Text))
                   )
               )
           )
@@ -628,42 +494,37 @@ Text -> Plain
 Text -> Recolored
   Recolored = Folded(
     Skipped(Split(Separator = "<a href=\"" & Text) & 1)
-    & Linked = Highlighted(Plain(Text) & Syntax = "canon")
+    & Linked = Highlighted(Snippet = Plain(Text) & Syntax = "canon")
     & (Linked & Text -> Linked
         = Swapped(
             Find = ">{Named(Text)}</span>"
-            & Put = "><a href=\"{Substring(Text & From = 1 & To = SplitAt(Separator = "\"" & Text) - 1)}\">{
-                Named(Text)
-              }</a></span>"
-            & Linked
+            & Put = "><a href=\"{Before(Separator = "\"" & Text)}\">{Named(Text)}</a></span>"
+            & Text = Linked
           )
       )
   )
 
-Text -> Segment
-  Segment = "{Snippet(Text)}{Following(Text)}"
+Text -> Sample
+  Sample = <pre><code>{
+    Highlighted(
+      Before(Separator = "\n```" & Text = After(Separator = "\n" & Text))
+      & Syntax = "canon"
+    )
+  }</code></pre>
 
 Text -> Sgr
   Sgr = "</span>" when Text = "0"
   Sgr = "<span class=\"a{Text}\">" when Text != "0"
 
-Text -> Snippet
-  Snippet = "<pre><code>{
-    Highlighted(
-      Substring(
-        Text
-        & From = SplitAt(Separator = "\n" & Text) + 1
-        & To = SplitAt(Separator = "\n```" & Text) - 1
-      )
-      & Syntax = "canon"
-    )
-  }</code></pre>"
-
 Text -> Titled
-  Titled = Substring(
-    Text
-    & From = SplitAt(Separator = "<title>" & Text) + 7
-    & To = SplitAt(Separator = "</title>" & Text) - 1
+  Titled = Before(Separator = "</title>" & Text = After(Separator = "<title>" & Text))
+
+Text -> Unlinked
+  Pieces = Split(Separator = "<a href=\"" & Text)
+  Unlinked = Folded(
+    Skipped(Pieces & 1)
+    & Kept = Lead(Pieces)
+    & (Kept & Text -> Kept = "{Kept}{After(Separator = "\">" & Text)}")
   )
 
 Titled = Text
@@ -679,10 +540,10 @@ Usage -> Label
   Label = "Frontend" when Usage = "frontend"
   Label = "Language" when Usage = "language"
   Label = "More"
-    when Usage = (Text without ("backend" | "data" | "frontend" | "language" | "services" | "source"))
+    when Usage != ("backend" | "data" | "frontend" | "language" | "services" | "source")
   Label = "Source code" when Usage = "source"
 
 Version = Text
 Wasi = Html
 Wit = Text
-Wrapped = Text
+Wrapped = Path

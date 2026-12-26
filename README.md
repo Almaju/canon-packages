@@ -14,10 +14,10 @@ canon add https://github.com/Almaju/canon-packages//postgres@v0.1.0
 writes the pin `src/postgres@0.1.0`, one line naming the `postgres/`
 folder (after the `//`) of this repository.
 A program then imports its names by the package's name
-(`Rows <- postgres`).
+(`Rows from postgres`).
 
 A program not written in Canon takes a package as a WebAssembly
-component instead, its constructors exported as the WIT interface
+component instead, its passages exported as the WIT interface
 `canon:<name>/<name>` (shown on its page of the index):
 
 ```sh
@@ -36,12 +36,12 @@ wkg oci pull ghcr.io/almaju/canon-packages/ansi:0.1.0 -o ansi.wasm
   wit/            # optional: the WIT its bindings import
   components/     # optional: components exporting that WIT, linked at build
   script.js       # optional: a page script, written into src/<name>-script.can
-                  # as `Unit => <Name>Script` by .github/script.sh
+                  # as `Nothing -> <Name>Script` by .github/script.sh
 ```
 
 A package depends on another of this repository the way a program does,
 by a pin in its `src/` (`markdown/src/highlight@0.2.0`), and imports it by
-name (`Highlighted <- highlight`). A program that adds the package gets
+name (`Highlighted from highlight`). A program that adds the package gets
 what it pins: one pinned version, released, never the folder beside it.
 
 Releasing is raising `VERSION` in a pull request: once it merges, CI
@@ -62,7 +62,7 @@ fragment that is not a whole program is fenced ```` ```text ````.
 or a new tag, `site/build.sh` rebuilds the index and GitHub Pages
 publishes it: `site/` is a Canon program that writes an index of every package
 (searchable by package and by type, filtered by usage: the `Usage`
-table in `site/src/main.can`, where a new package goes) and a page per
+of a name in `site/src/main.can`, where a new package goes) and a page per
 package (its README rendered by `markdown`, its first example followed
 by what it prints, beside its `canon doc` API reference), every page
 listing all the packages to move between them.
