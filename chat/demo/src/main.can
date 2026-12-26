@@ -719,7 +719,7 @@ Page -> Composing
     Hint = "Listening…"
     & Msg = "asked"
     & Toolbar(Html = "{Attach(Msg(Page = ComposerPage))}{Dictating(Msg(Page = ComposerPage))}")
-    & Tray = ""
+    & Tray(Html = "")
   )
     when Page = DictatingPage
 
