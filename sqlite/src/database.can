@@ -1,12 +1,8 @@
-Open <- spin.sqlite.sqlite
-Error <- spin.sqlite.sqlite.error
+Error from spin.sqlite.sqlite.error
+Open from spin.sqlite.sqlite
 
 Database = Open
 
-Name => Result<Database, String>
-
-Name -> Database
-    = Name -> Open -> (
-        * Err<Error> => Result<Database, String> { Error -> Reason -> Err }
-        * Ok<Open> => Result<Database, String> { Open -> Database -> Ok }
-    )
+Name -> Database | Text
+  Database = Open when Name = Open
+  Text = Reason(Error) when Name = Error

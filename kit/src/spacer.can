@@ -1,5 +1,4 @@
+Nothing -> Spacer
+  Spacer = <span class="kit-spacer"></span>
+
 Spacer = Html
-
-Unit => Spacer
-
-Spacer() = <span class="kit-spacer"></span>

@@ -1,7 +1,6 @@
-Value <- spin.sqlite.sqlite.value
+Value from spin.sqlite.sqlite.value
 
-Parameters = List<Value>
+Nothing -> Parameters
+  Parameters = List()
 
-Unit => Parameters
-
-Parameters() = List()
+Parameters = List(Value)

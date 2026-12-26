@@ -1,5 +1,4 @@
 H3 = Html
 
-String => H3
-
-String -> H3 = Html(`<h3>{String}</h3>`)
+Text -> H3
+  H3 = "<h3>{Text}</h3>"

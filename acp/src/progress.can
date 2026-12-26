@@ -1,5 +1,4 @@
-Progress = Option<String>
+Progress = Nothing | Text
 
-Progress => JsonKey
-
-Progress -> JsonKey = "status"
+Progress -> JsonKey
+  JsonKey = "status"

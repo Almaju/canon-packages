@@ -1,5 +1,4 @@
+Html -> MenuBar
+  MenuBar = <nav class="kit-menubar">{Html}</nav>
+
 MenuBar = Html
-
-String => MenuBar
-
-String -> MenuBar = Html(`<nav class="kit-menubar">{String}</nav>`)

@@ -1,0 +1,4 @@
+Added = Graph
+
+Graph & Id & Label & Spot -> Added
+  Added = Graph(Graph & Nodes = (Nodes(Graph) then Node(Id & Label & Spot)))

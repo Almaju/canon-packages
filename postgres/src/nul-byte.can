@@ -1,5 +1,4 @@
-NulByte = String
+Nothing -> NulByte
+  NulByte = Text(Byte = 0)
 
-Unit => NulByte
-
-NulByte() = Byte(0) -> String
+NulByte = Text

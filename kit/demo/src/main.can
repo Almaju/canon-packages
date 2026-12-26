@@ -1,1138 +1,1180 @@
-Highlighted * Palette * Syntax <- highlight
-Accordion * Actor * Address * Affixed * Anchor * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * BottomBar * BottomCurrent * BottomItem * BottomSheet * Brand * Breadcrumbs * ButtonGroup * Calendar * Callout * Canvas * Caption * Carousel * Cell * Chart * Check * Checkbox * CheckboxOn * Checks * Chip * ChipOn * Chips * Commands * Compare * Crumb * CurrentCrumb * CurrentTab * Danger * DataRow * DataTable * DateBox * DayLink * DayName * DayOff * DayPicked * Dialog * Diff * DiffAdded * DiffKept * DiffRemoved * Donut * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Fold * Footer * Ghost * Grid * HeadCell * HeadRow * HoverCard * Hue * Icon * IconButton * Invalid * ItemList * Labelled * Layout * Least * Level * Lightbox * ListItem * Main * Menu * MenuBar * MenuItem * Meter * Metric * Milestone * More * Most * NavCurrent * NavGroup * NavItem * NumberBox * PageCurrent * PageLink * Pages * Pick * Picked * Picker * Pill * Popover * Portion * Presence * Primary * Printout * Progress * Property * Prose * Radio * RadioOn * Radios * Rating * Receiver * Resizable * Row * Rule * Scroll * Secondary * Section * Sender * Sequence * Sheet * Shortcut * Side * Sidebar * Signal * Skeleton * Skin * Slide * Slider * Spacer * Sparkline * Spinner * Stack * StackTrace * Step * StepActive * StepDone * StepPending * Stepper * Steps * Suggest * Summary * Swatch * Switch * SwitchOn * Tab * Tabs * Tag * Terminal * TextArea * TextBox * Theme * Thumbnail * Tile * Timeline * Toast * Toggle * ToggleOn * Tooltip * Tracks * TreeFile * TreeFolder * Trend * Typed * Vacant <- kit
+Accordion & Actor & Address & Affixed & Anchor & AppBar & Aside & Avatar & Avatars & Badge & Banner & Bar & Bars & Beside & BottomBar & BottomCurrent & BottomItem & BottomSheet & Brand & Breadcrumbs & ButtonGroup & Calendar & Callout & Canvas & Caption & Carousel & Cell & Chart & Check & Checkbox & CheckboxOn & Checks & Chip & ChipOn & Chips & Commands & Compare & Crumb & CurrentCrumb & CurrentTab & Danger & DataRow & DataTable & DateBox & DayLink & DayName & DayOff & DayPicked & Dialog & Diff & DiffAdded & DiffKept & DiffRemoved & Donut & Entered & FileTree & FlowArrow & FlowBranch & FlowBranches & FlowDecision & FlowEnd & FlowNode & Flowchart & Fold & Footer & Ghost & Grid & HeadCell & HeadRow & HoverCard & Hue & Icon & IconButton & Invalid & ItemList & Labelled & Layout & Least & Level & Lightbox & ListItem & Main & Menu & MenuBar & MenuItem & Meter & Metric & Milestone & More & Most & NavCurrent & NavGroup & NavItem & NumberBox & PageCurrent & PageLink & Pages & Pick & Picked & Picker & Pill & Popover & Portion & Portions & Presence & Primary & Printout & Progress & Property & Prose & Radio & RadioOn & Radios & Rating & Receiver & Resizable & Row & Rule & Scroll & Secondary & Section & Sender & Sequence & Sheet & Shortcut & Side & Sidebar & Signal & Skeleton & Skin & Slide & Slider & Spacer & Sparkline & Spinner & Stack & StackTrace & Step & StepActive & StepDone & StepPending & Stepper & Steps & Suggest & Summary & Swatch & Switch & SwitchOn & Tab & Tabs & Tag & Terminal & TextArea & TextBox & Theme & Thumbnail & Tile & Timeline & Toast & Toggle & ToggleOn & Tooltip & Tracks & TreeFile & TreeFolder & Trend & Typed & Vacant from kit
+Highlighted & Palette & Syntax from highlight
+
+Caption & Code & Html -> Example
+  Example = Tile(
+    Caption
+    & Html = "<div class=\"demo-preview\">{Html}</div><pre class=\"demo-code\"><code>{
+        Highlighted(Code & Syntax("canon"))
+      }</code></pre>"
+  )
 
 Choice = Html
-
 Example = Html
-
 Flip = Html
-
 Floating = Html
-
 Forced = Html
-
 Init = Model
+Label = Text
 
-Label = String
+Label & Scheme & Target -> Shade
+  Shade = Toggle(Msg = "Schm:{Target}" & Icon(Label)) when Scheme != Target
+  Shade = ToggleOn(Msg = "Schm:auto" & Icon(Label)) when Scheme = Target
 
-Model = Level * Overlay * Scheme * Selected * Shown * Sound * Tabbed * Typed * Worn
+Label & Selected & Target -> Choice
+  Choice = Pick(Caption = Label) when Selected != Target
+  Choice = Picked(Caption = Label) when Selected = Target
+
+Label & Selected & Target -> Plan
+  Plan = Radio(Msg = "Chos:{Target}" & Html = Label) when Selected != Target
+  Plan = RadioOn(Html = Label) when Selected = Target
+
+Label & Shown & Target -> NavRow
+  NavRow = NavCurrent(Html = Label) when Shown = Target
+  NavRow = NavItem(Msg = "Nav:{Target}" & Html = Label) when Shown != Target
+
+Label & Shown & Target -> Thumb
+  Thumb = BottomCurrent(Html = Label) when Shown = Target
+  Thumb = BottomItem(Msg = "Nav:{Target}" & Html = Label) when Shown != Target
+
+Label & Target & Worn -> Outfit
+  Outfit = Chip(Msg = "Wear:{Target}" & Html = Label) when Worn != Target
+  Outfit = ChipOn(Msg = "Noop" & Html = Label) when Worn = Target
+
+Level -> Volume
+  Volume = Slider(Msg = "Levl:" & Portion = 40) when Int(Text = Level) = MalformedInt
+  Volume = Slider(Msg = "Levl:" & Portion = Int) when Int(Text = Level) = Int
+
+Model = Level & Overlay & Scheme & Selected & Shown & Sound & Tabbed & Typed & Worn
+
+Model & Msg -> Model
+  Model = Model
+    when Substring(Msg & From = 1 & To = 4)
+      != ("Chos" | "Levl" | "Nav:" | "Over" | "Schm" | "Soun" | "Tabs" | "Type" | "Wear")
+  Model = Model(
+    Level = Substring(Msg & From = 6 & To = Length(Msg))
+    & Overlay = "none"
+    & Scheme(Model)
+    & Selected(Model)
+    & Shown(Model)
+    & Sound(Model)
+    & Tabbed(Model)
+    & Typed(Model)
+    & Worn(Model)
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Levl"
+  Model = Model(
+    Level(Model)
+    & Overlay = "none"
+    & Scheme = Substring(Msg & From = 6 & To = Length(Msg))
+    & Selected(Model)
+    & Shown(Model)
+    & Sound(Model)
+    & Tabbed(Model)
+    & Typed(Model)
+    & Worn(Model)
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Schm"
+  Model = Model(
+    Level(Model)
+    & Overlay = "none"
+    & Scheme(Model)
+    & Selected = Substring(Msg & From = 6 & To = Length(Msg))
+    & Shown(Model)
+    & Sound(Model)
+    & Tabbed(Model)
+    & Typed(Model)
+    & Worn(Model)
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Chos"
+  Model = Model(
+    Level(Model)
+    & Overlay = "none"
+    & Scheme(Model)
+    & Selected(Model)
+    & Shown = Substring(Msg & From = 5 & To = Length(Msg))
+    & Sound(Model)
+    & Tabbed(Model)
+    & Typed(Model)
+    & Worn(Model)
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Nav:"
+  Model = Model(
+    Level(Model)
+    & Overlay = "none"
+    & Scheme(Model)
+    & Selected(Model)
+    & Shown(Model)
+    & Sound = Substring(Msg & From = 6 & To = Length(Msg))
+    & Tabbed(Model)
+    & Typed(Model)
+    & Worn(Model)
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Soun"
+  Model = Model(
+    Level(Model)
+    & Overlay = "none"
+    & Scheme(Model)
+    & Selected(Model)
+    & Shown(Model)
+    & Sound(Model)
+    & Tabbed = Substring(Msg & From = 6 & To = Length(Msg))
+    & Typed(Model)
+    & Worn(Model)
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Tabs"
+  Model = Model(
+    Level(Model)
+    & Overlay = "none"
+    & Scheme(Model)
+    & Selected(Model)
+    & Shown(Model)
+    & Sound(Model)
+    & Tabbed(Model)
+    & Typed = Substring(Msg & From = 6 & To = Length(Msg))
+    & Worn(Model)
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Type"
+  Model = Model(
+    Level(Model)
+    & Overlay = "none"
+    & Scheme(Model)
+    & Selected(Model)
+    & Shown(Model)
+    & Sound(Model)
+    & Tabbed(Model)
+    & Typed(Model)
+    & Worn = Substring(Msg & From = 6 & To = Length(Msg))
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Wear"
+  Model = Model(
+    Level(Model)
+    & Overlay = Substring(Msg & From = 6 & To = Length(Msg))
+    & Scheme(Model)
+    & Selected(Model)
+    & Shown(Model)
+    & Sound(Model)
+    & Tabbed(Model)
+    & Typed(Model)
+    & Worn(Model)
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Over"
+
+Model -> Html
+  Html = "{Theme()}{Palette()}{Skin("{Worn(Model)}")}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}.demo-preview{{max-height:24rem;padding:1rem;border-radius:.5rem;background:var(--kit-canvas);overflow:auto;transform:translateZ(0)}}.demo-preview:has(.kit-dialog,.kit-sheet,.kit-lightbox,.kit-toast,.kit-layout,.kit-sidebar){{height:18rem}}.demo-code{{margin:0;padding:.75rem 1rem;border-radius:.5rem;background:var(--kit-soft);overflow:auto;font:.8rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}}.demo-code code{{padding:0;background:none;font-size:1em}}h3{{margin:1.5rem 0 0;font-size:1.1rem}}.demo-sample{{display:flex;align-items:center;gap:.5rem;min-height:3.5rem;padding:.75rem;border-radius:.5rem;background:var(--kit-canvas)}}.demo-sample>*{{flex:1 1 auto}}.demo-sample>.kit-button,.demo-sample>.kit-swatch,.demo-sample>.kit-pill{{flex:none}}.demo-app{{flex:1;display:flex;min-height:0;padding:.75rem}}.demo-app>.kit-layout{{flex:1;border-radius:.9rem;box-shadow:var(--kit-pop);overflow:hidden;transform:translateZ(0)}}.demo-app .kit-appbar .kit-input{{max-width:16rem}}.demo-app .kit-tile small{{color:var(--kit-muted)}}.demo-app h2{{margin:0 0 1rem}}.demo-app .kit-canvas>*+*{{margin-top:1rem}}.demo-app .demo-big{{display:block;color:var(--kit-fg);font-weight:600;font-size:1.5rem;letter-spacing:-.02em}}.demo-shot{{aspect-ratio:4/3;border-radius:.5rem;background:linear-gradient(135deg,color-mix(in srgb,var(--kit-hue) 45%,var(--kit-soft)),color-mix(in srgb,var(--kit-hue) 12%,var(--kit-soft)))}}.demo-center{{display:flex;justify-content:center;padding:.5rem}}.demo-mail{{display:grid;grid-template-columns:minmax(18rem,24rem) 1fr;flex:1;min-height:0}}.demo-mail>section{{display:flex;flex-direction:column;min-width:0;min-height:0}}.demo-mail-list{{border-right:1px solid var(--kit-line)}}.demo-mail-search{{padding:.75rem}}.demo-mail-rows{{display:flex;flex-direction:column;gap:.5rem;padding:0 .75rem .75rem;overflow-y:auto}}.demo-mail-row{{display:flex;flex-direction:column;gap:.3rem;padding:.75rem;border:1px solid var(--kit-line);border-radius:.6rem;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background-color .15s}}.demo-mail-row:hover{{background:var(--kit-hover)}}.demo-mail-row.demo-mail-on{{background:var(--kit-soft)}}.demo-mail-row>div{{display:flex;align-items:center;gap:.4rem;font-size:.875rem}}.demo-mail-row b{{font-weight:500}}.demo-mail-unread b{{font-weight:650;color:var(--kit-strong)}}.demo-mail-row i{{width:.45rem;height:.45rem;border-radius:50%;background:var(--kit-accent)}}.demo-mail-row time{{margin-left:auto;color:var(--kit-muted);font-size:.75rem}}.demo-mail-unread time{{color:var(--kit-fg)}}.demo-mail-row strong{{font-size:.8rem;font-weight:500}}.demo-mail-row p{{margin:0;color:var(--kit-muted);font-size:.8rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}.demo-mail-row span{{display:flex;gap:.25rem}}.demo-mail-row span:empty{{display:none}}.demo-mail .kit-appbar{{gap:.25rem}}.demo-sep{{width:1px;height:1.25rem;margin:0 .25rem;background:var(--kit-line)}}.demo-mail-head{{display:flex;align-items:flex-start;gap:.75rem;padding:1rem;border-bottom:1px solid var(--kit-line)}}.demo-mail-head>div{{display:flex;flex-direction:column;gap:.1rem;font-size:.85rem}}.demo-mail-head b{{color:var(--kit-strong);font-weight:600}}.demo-mail-head small{{color:var(--kit-muted);font-size:.75rem}}.demo-mail-head time{{margin-left:auto;color:var(--kit-muted);font-size:.75rem;white-space:nowrap}}.demo-mail-body{{flex:1;min-height:0;padding:1rem;overflow-y:auto;font-size:.9rem}}.demo-mail-reply{{display:flex;flex-direction:column;gap:.5rem;padding:1rem;border-top:1px solid var(--kit-line)}}.demo-mail-reply .kit-textarea{{min-height:5rem}}.demo-count{{margin-left:auto;color:var(--kit-muted);font-size:.75rem;font-weight:400}}.demo-app .kit-sidebar .kit-icon{{opacity:.75}}@media (max-width:720px){{.demo-mail{{grid-template-columns:1fr}}.demo-mail-read{{display:none}}}}.demo-split{{display:grid;grid-template-columns:minmax(15rem,1fr) 1.4fr;gap:1rem;align-items:start}}@media (max-width:720px){{.demo-split{{grid-template-columns:1fr}}}}h2{{margin:0;font-size:1.75rem;letter-spacing:-.02em}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
+    Forced(Scheme(Model))
+  }{
+    Layout(
+      Html = "{
+        Sidebar(
+          Html = "{Brand(Html = "{Avatar(Html = "K")}kit")}{
+            NavRow(Label = "Overview" & Shown(Model) & Target = "home")
+          }{NavGroup(Caption = "Actions and inputs")}{
+            NavRow(Label = "Buttons" & Shown(Model) & Target = "buttons")
+          }{NavRow(Label = "Forms" & Shown(Model) & Target = "forms")}{
+            NavGroup(Caption = "Content")
+          }{NavRow(Label = "Text" & Shown(Model) & Target = "text")}{
+            NavRow(Label = "Cards and panels" & Shown(Model) & Target = "cards")
+          }{NavRow(Label = "Data" & Shown(Model) & Target = "data")}{
+            NavGroup(Caption = "Feedback")
+          }{NavRow(Label = "States" & Shown(Model) & Target = "states")}{
+            NavRow(Label = "Over the page" & Shown(Model) & Target = "over")
+          }{NavGroup(Caption = "Structure and style")}{
+            NavRow(Label = "Navigation" & Shown(Model) & Target = "navigation")
+          }{NavRow(Label = "Layout" & Shown(Model) & Target = "layout")}{
+            NavRow(Label = "Themes and colours" & Shown(Model) & Target = "themes")
+          }{NavGroup(Caption = "Developer tools")}{
+            NavRow(Label = "Code and files" & Shown(Model) & Target = "code")
+          }{NavRow(Label = "Diagrams" & Shown(Model) & Target = "diagrams")}{
+            NavGroup(Caption = "Showcases")
+          }{NavRow(Label = "Shop" & Shown(Model) & Target = "shop")}{
+            NavRow(Label = "Finance" & Shown(Model) & Target = "finance")
+          }{NavRow(Label = "Mail" & Shown(Model) & Target = "mail")}{
+            NavRow(Label = "Dashboard" & Shown(Model) & Target = "dashboard")
+          }{Footer(Html = "{Avatar(Html = "AL")}Ada Lovelace")}"
+        )
+      }{
+        Main(
+          Html = "{
+            AppBar(
+              Html = "kit{Tag(Caption = Release() & Hue = "")}{Spacer()}{
+                IconButton(Caption = "Search" & Msg = "Over:search" & Icon("search"))
+              }{Popover(Caption = "Theme" & Wardrobe(Worn(Model)))}{Flip(Scheme(Model))}"
+            )
+          }{Pane(Model)}{
+            BottomBar(
+              Html = "{Thumb(Label = "Buttons" & Shown(Model) & Target = "buttons")}{
+                Thumb(Label = "Forms" & Shown(Model) & Target = "forms")
+              }{Thumb(Label = "Data" & Shown(Model) & Target = "data")}{
+                Thumb(Label = "Layout" & Shown(Model) & Target = "layout")
+              }"
+            )
+          }"
+        )
+      }"
+    )
+  }{Floating(Overlay(Model))}"
+
+Model -> Pane
+  Pane = Beside(
+    Html = "{
+      Canvas(
+        Html = "<h2>Layout</h2><p>This page is the layout: a <code>Layout</code> holds a <code>Sidebar</code> (a drawer on a phone, behind the menu button) with its <code>Brand</code>, <code>NavGroup</code>s and <code>NavItem</code>s, and a <code>Main</code> made of an <code>AppBar</code>, a <code>Canvas</code> that scrolls and, on a phone, a <code>BottomBar</code>. To the right, an <code>Aside</code>, held next to the canvas by a <code>Beside</code>.</p><p>A <code>Grid</code> fills as many columns as fit:</p>{
+          Grid(
+            Html = "{Tile(Caption = "One" & <p>A Tile.</p>)}{Tile(Caption = "Two" & <p>A Tile.</p>)}{
+              Tile(Caption = "Three" & <p>A Tile.</p>)
+            }{Tile(Caption = "Four" & <p>A Tile.</p>)}"
+          )
+        }<p>A <code>Row</code> lines up, a <code>Spacer</code> pushes the rest to the end:</p>{
+          Row(
+            Html = "{Secondary(Msg = "Noop" & Html = "Back")}{Spacer()}{
+              Ghost(Msg = "Noop" & Html = "Skip")
+            }{Primary(Msg = "Noop" & Html = "Next")}"
+          )
+        }<p>A <code>Stack</code> piles:</p>{
+          Stack(
+            Html = "{Tile(Caption = "First" & <p>A Tile.</p>)}{Tile(Caption = "Second" & <p>A Tile.</p>)}"
+          )
+        }{Footer(Html = "A Footer ends the page.")}{Examples("layout")}"
+      )
+    }{
+      Aside(
+        Html = "{
+          Section(
+            Caption = "An Aside"
+            & <p>Beside the canvas on a desktop, under it on a phone.</p>
+          )
+        }{Property(Caption = "Status" & Summary = "Running")}"
+      )
+    }"
+  )
+    when Shown(Model) = "layout"
+  Pane = Canvas(
+    Html = "<h2>Buttons</h2>{
+      Row(
+        Html = "{
+          ButtonGroup(
+            Html = "{Secondary(Msg = "Noop" & Html = "Day")}{Secondary(Msg = "Noop" & Html = "Week")}{
+              Secondary(Msg = "Noop" & Html = "Month")
+            }"
+          )
+        }{
+          ButtonGroup(
+            Html = "{ToggleOn(Msg = "Noop" & <b>B</b>)}{Toggle(Msg = "Noop" & <i>I</i>)}{
+              Toggle(Msg = "Noop" & <u>U</u>)
+            }"
+          )
+        }{IconButton(Caption = "Add" & Msg = "Noop" & Icon("plus"))}"
+      )
+    }{
+      Row(
+        Html = "{Primary(Msg = "Noop" & Html = "Primary")}{Secondary(Msg = "Noop" & Html = "Secondary")}{
+          Ghost(Msg = "Noop" & Html = "Ghost")
+        }{Danger(Msg = "Noop" & Html = "Danger")}"
+      )
+    }{
+      Row(
+        Html = "{Icon("alert")}{Icon("arrow-left")}{Icon("arrow-right")}{Icon("bell")}{Icon("calendar")}{
+          Icon("check")
+        }{Icon("chevron-down")}{Icon("chevron-left")}{Icon("chevron-right")}{Icon("chevron-up")}{
+          Icon("clock")
+        }{Icon("close")}{Icon("copy")}{Icon("download")}{Icon("edit")}{Icon("external")}{
+          Icon("file")
+        }{Icon("filter")}{Icon("folder")}{Icon("home")}{Icon("info")}{Icon("link")}{Icon("lock")}{
+          Icon("mail")
+        }{Icon("menu")}{Icon("moon")}{Icon("more")}{Icon("plus")}{Icon("refresh")}{Icon("search")}{
+          Icon("send")
+        }{Icon("settings")}{Icon("star")}{Icon("sun")}{Icon("trash")}{Icon("user")}<span>An <code>Icon</code> by name: <code>Icon(\"search\")</code>.</span>"
+      )
+    }{
+      Row(
+        Html = "{Primary(Html = "Disabled")}{Secondary(Html = "{Spinner()} Saving")}<span>A button with no message is disabled; a Spinner in it says it is busy.</span>"
+      )
+    }{
+      Row(
+        Html = "{
+          Tooltip(
+            Caption = "A Tooltip, shown on hover"
+            & Secondary(Msg = "Noop" & Html = "Hover me")
+          )
+        }{Mute(Sound(Model))}"
+      )
+    }<p>Styled components in pure Canon: this page is a Canon program, and no script draws it.</p>{
+      Examples("buttons")
+    }"
+  )
+    when Shown(Model)
+      != ("cards"
+            | "code"
+            | "dashboard"
+            | "data"
+            | "diagrams"
+            | "finance"
+            | "forms"
+            | "home"
+            | "layout"
+            | "mail"
+            | "navigation"
+            | "over"
+            | "shop"
+            | "states"
+            | "text"
+            | "themes")
+  Pane = Canvas(
+    Html = "<h2>Cards and panels</h2>{
+      Tile(
+        Caption = "A Tile"
+        & Html = "<p>A card under its caption, here with an <code>Avatar</code>, a <code>Rule</code> and <code>Property</code> rows.</p>{
+            Row(
+              Html = "{Avatar(Html = "AL")}{Avatar(Html = "CC")}{
+                Avatar(Address = "dawn.svg" & Caption = "Dawn")
+              }"
+            )
+          }{Rule()}{Property(Caption = "Status" & Summary = "Running")}{
+            Property(Caption = "Model" & Summary = "Smart")
+          }{Meter(Caption = "Used" & Portion = 62)}{Progress(Portion = 40)}{
+            Footer(
+              Html = "{Ghost(Msg = "Noop" & Html = "Cancel")}{Primary(Msg = "Noop" & Html = "Save")}"
+            )
+          }"
+      )
+    }{Fold(Caption = "A Fold: press to open" & <p>Content folded under its caption.</p>)}{
+      Accordion(
+        Html = "{Fold(Caption = "An Accordion stacks folds" & <p>The first answer.</p>)}{
+          Fold(Caption = "Is it scripted?" & <p>No: plain details tags.</p>)
+        }{Fold(Caption = "Can several be open?" & <p>Yes.</p>)}"
+      )
+    }{
+      Carousel(
+        Html = "{Slide(Html = "A Carousel")}{Slide(Html = "snaps from")}{Slide(Html = "Slide to Slide")}{
+          Slide(Html = "sideways")
+        }"
+      )
+    }{Resizable(<p>A <code>Resizable</code>: drag its corner to make it wider.</p>)}{
+      Compare(
+        Html = "{
+          Side(
+            Caption = "Before"
+            & Html = "{Pill(Caption = "1 failed" & Hue = "red")}<p>One <code>Side</code>.</p>"
+          )
+        }{
+          Side(
+            Caption = "After"
+            & Html = "{Pill(Caption = "78 passed" & Hue = "green")}<p>The other.</p>"
+          )
+        }"
+      )
+    }{Examples("cards")}"
+  )
+    when Shown(Model) = "cards"
+  Pane = Canvas(
+    Html = "<h2>Code and files</h2>{
+      Terminal(
+        Entered = "canon test kit/src"
+        & Printout = "running 78 test(s)\n[ ok ] TileIsACardUnderItsCaption"
+      )
+    }{
+      Checks(
+        Caption = "77 passed, 1 failed"
+        & Html = "{Check(Caption = "TileIsACardUnderItsCaption" & Hue = "green" & Summary = "")}{
+            Check(Caption = "SwitchSendsItsMsg" & Hue = "red" & Summary = "expected On, got Off")
+          }{Check(Caption = "SlowNetwork" & Hue = "" & Summary = "")}"
+      )
+    }{
+      StackTrace(
+        Caption = "Error: unknown type Tag"
+        & Summary = "at kit/src/tagged.can:1\nat kit/src/kit_test.can:412"
+      )
+    }{
+      FileTree(
+        TreeFolder(
+          Caption = "kit"
+          & Html = "{
+              TreeFolder(
+                Caption = "src"
+                & Html = "{TreeFile(Caption = "theme.can" & Msg = "Noop")}{
+                    TreeFile(Caption = "tile.can" & Msg = "Noop")
+                  }"
+              )
+            }{TreeFile(Caption = "README.md" & Msg = "Noop")}"
+        )
+      )
+    }{
+      Diff(
+        Caption = "kit/theme.css"
+        & Html = "{DiffKept(".kit-tab")}{DiffRemoved("    font-size: 16px")}{
+            DiffAdded("    font-size: .875rem")
+          }"
+      )
+    }{Examples("code")}"
+  )
+    when Shown(Model) = "code"
+  Pane = Canvas(
+    Html = "<h2>Data</h2>{
+      Grid(
+        Html = "{Metric(Caption = "Revenue" & Html = "$4,200" & Summary = "+12% this month")}{
+          Metric(Caption = "Sessions" & Html = "128" & Summary = "3 running")
+        }{Metric(Caption = "Errors" & Html = "0" & Summary = "none today")}"
+      )
+    }{
+      Grid(
+        Html = "{
+          Tile(
+            Caption = "Visits this week"
+            & Html = "{Sparkline(Portions = (12 then 30 then 24 then 48 then 40 then 70 then 64))}{
+                Trend(Portion = 12)
+              }"
+          )
+        }{
+          Tile(
+            Caption = "Bounce rate"
+            & Html = "{Sparkline(Portions = (60 then 52 then 58 then 44 then 40 then 36 then 30))}{
+                Trend(Portion = 0 - 8)
+              }"
+          )
+        }"
+      )
+    }{
+      Chart(
+        Caption = "Visits this month"
+        & Portions = (20
+             then 26
+             then 24
+             then 38
+             then 35
+             then 52
+             then 48
+             then 61
+             then 58
+             then 72
+             then 69
+             then 80)
+      )
+    }{
+      DataTable(
+        Html = "{
+          HeadRow(
+            Html = "{HeadCell(Html = "Project")}{HeadCell(Html = "State")}{HeadCell(Html = "Owner")}{
+              HeadCell(Html = "Updated")
+            }"
+          )
+        }{
+          DataRow(
+            Html = "{Cell(Html = "Coulisse")}{Cell(Pill(Caption = "Running" & Hue = "blue"))}{
+              Cell(Html = "Ada")
+            }{Cell(Html = "2 min ago")}"
+          )
+        }{
+          DataRow(
+            Html = "{Cell(Html = "Canon")}{Cell(Pill(Caption = "Done" & Hue = "green"))}{
+              Cell(Html = "Grace")
+            }{Cell(Html = "1 h ago")}"
+          )
+        }{
+          DataRow(
+            Html = "{Cell(Html = "Encore")}{Cell(Pill(Caption = "Queued" & Hue = ""))}{
+              Cell(Html = "Linus")
+            }{Cell(Html = "yesterday")}"
+          )
+        }"
+      )
+    }{
+      Pages(
+        Html = "{PageLink(Msg = "Noop" & Html = "&#8249;")}{PageCurrent(Html = "1")}{
+          PageLink(Msg = "Noop" & Html = "2")
+        }{PageLink(Msg = "Noop" & Html = "3")}{PageLink(Msg = "Noop" & Html = "&#8250;")}"
+      )
+    }{
+      Row(
+        Html = "{
+          Calendar(
+            Caption = "December 2026"
+            & Html = "{DayName(Html = "Mo")}{DayName(Html = "Tu")}{DayName(Html = "We")}{
+                DayName(Html = "Th")
+              }{DayName(Html = "Fr")}{DayName(Html = "Sa")}{DayName(Html = "Su")}{
+                DayOff(Html = "30")
+              }{DayLink(Msg = "Noop" & Html = "1")}{DayLink(Msg = "Noop" & Html = "2")}{
+                DayLink(Msg = "Noop" & Html = "3")
+              }{DayLink(Msg = "Noop" & Html = "4")}{DayLink(Msg = "Noop" & Html = "5")}{
+                DayLink(Msg = "Noop" & Html = "6")
+              }{DayLink(Msg = "Noop" & Html = "7")}{DayLink(Msg = "Noop" & Html = "8")}{
+                DayLink(Msg = "Noop" & Html = "9")
+              }{DayLink(Msg = "Noop" & Html = "10")}{DayLink(Msg = "Noop" & Html = "11")}{
+                DayLink(Msg = "Noop" & Html = "12")
+              }{DayLink(Msg = "Noop" & Html = "13")}{DayLink(Msg = "Noop" & Html = "14")}{
+                DayLink(Msg = "Noop" & Html = "15")
+              }{DayLink(Msg = "Noop" & Html = "16")}{DayLink(Msg = "Noop" & Html = "17")}{
+                DayLink(Msg = "Noop" & Html = "18")
+              }{DayLink(Msg = "Noop" & Html = "19")}{DayLink(Msg = "Noop" & Html = "20")}{
+                DayPicked(Html = "21")
+              }{DayLink(Msg = "Noop" & Html = "22")}{DayLink(Msg = "Noop" & Html = "23")}{
+                DayLink(Msg = "Noop" & Html = "24")
+              }{DayLink(Msg = "Noop" & Html = "25")}{DayLink(Msg = "Noop" & Html = "26")}{
+                DayLink(Msg = "Noop" & Html = "27")
+              }{DayLink(Msg = "Noop" & Html = "28")}{DayLink(Msg = "Noop" & Html = "29")}{
+                DayLink(Msg = "Noop" & Html = "30")
+              }{DayLink(Msg = "Noop" & Html = "31")}{DayOff(Html = "1")}{DayOff(Html = "2")}{
+                DayOff(Html = "3")
+              }"
+          )
+        }{Donut(Caption = "62%" & Portion = 62)}"
+      )
+    }{
+      ItemList(
+        Html = "{
+          ListItem(Caption = "Sound" & Mute(Sound(Model)) & Summary = "Play a sound on each reply")
+        }{
+          ListItem(
+            Caption = "Team"
+            & Avatars(Html = "{Avatar(Html = "AL")}{Avatar(Html = "GH")}{Avatar(Html = "LT")}")
+            & Summary = "Three people can see this"
+          )
+        }{
+          ListItem(
+            Caption = "Plan"
+            & Tag(Caption = "Pro" & Hue = "")
+            & Summary = "Renews on January 1"
+          )
+        }"
+      )
+    }{Examples("data")}"
+  )
+    when Shown(Model) = "data"
+  Pane = Canvas(
+    Html = "<h2>Diagrams</h2>{
+      Flowchart(
+        Html = "{FlowNode(Html = "Open a pull request")}{FlowArrow(Caption = "")}{
+          FlowDecision(Html = "Checks green?")
+        }{
+          FlowBranches(
+            Html = "{FlowBranch(Html = "{FlowArrow(Caption = "yes")}{FlowEnd(Html = "Merged")}")}{
+              FlowBranch(Html = "{FlowArrow(Caption = "no")}{FlowNode(Html = "Fix and push")}")
+            }"
+          )
+        }"
+      )
+    }{
+      Sequence(
+        Html = "{Actor(Html = "Browser")}{Actor(Html = "Server")}{Actor(Html = "Model")}{
+          Signal(Receiver = 2 & Sender = 1 & Html = "POST /chat")
+        }{Signal(Receiver = 3 & Sender = 2 & Html = "prompt")}{
+          Signal(Receiver = 1 & Sender = 3 & Html = "stream")
+        }"
+        & Tracks = 3
+      )
+    }{
+      Bars(
+        Html = "{Bar(Caption = "Components" & Portion = 93)}{Bar(Caption = "Tests" & Portion = 78)}{
+          Bar(Caption = "Scripts" & Portion = 0)
+        }"
+      )
+    }{
+      Timeline(
+        Html = "{Milestone(Caption = "Asked" & Summary = "12:03")}{
+          Milestone(Caption = "Reviewed" & Summary = "12:04")
+        }{Milestone(Caption = "Merged" & Summary = "12:06")}"
+      )
+    }{Examples("diagrams")}"
+  )
+    when Shown(Model) = "diagrams"
+  Pane = Canvas(
+    Html = "<h2>Forms</h2>{
+      Labelled(
+        Caption = "Name"
+        & TextBox(Caption = "Ada Lovelace" & Msg = "Type:" & Typed = "")
+        & Summary = "A TextBox sends its value when you leave it."
+      )
+    }{
+      Labelled(
+        Caption = "Notes"
+        & TextArea(Caption = "A TextArea takes several lines" & Msg = "Type:" & Typed = "")
+        & Summary = ""
+      )
+    }{
+      Grid(
+        Html = "{
+          Labelled(
+            Caption = "Birthday"
+            & DateBox(Msg = "Type:" & Typed = "2026-12-21")
+            & Summary = "A DateBox"
+          )
+        }{
+          Labelled(
+            Caption = "Plan"
+            & Picker(
+                Msg = "Chos:"
+                & Html = "{Choice(Selected(Model) & Label = "Free" & Target = "Free")}{
+                    Choice(Selected(Model) & Label = "Pro" & Target = "Pro")
+                  }{Choice(Selected(Model) & Label = "Team" & Target = "Team")}"
+              )
+            & Summary = "A Picker: the radios below follow it"
+          )
+        }"
+      )
+    }{
+      Grid(
+        Html = "{
+          Labelled(
+            Caption = "Website"
+            & Affixed(
+                Html = "<span>https://</span>{
+                  TextBox(Caption = "example.com" & Msg = "Type:" & Typed = "")
+                }"
+              )
+            & Summary = "An Affixed field: text beside the input"
+          )
+        }{
+          Labelled(
+            Caption = "Language"
+            & Suggest(
+                Caption = "Pick or type"
+                & Msg = "Type:"
+                & Html = "{Pick(Caption = "Canon")}{Pick(Caption = "Rust")}{Pick(Caption = "Python")}"
+                & Typed = ""
+              )
+            & Summary = "A Suggest offers values as you type"
+          )
+        }{
+          Labelled(
+            Caption = "Seats"
+            & NumberBox(Least = 1 & Most = 50 & Msg = "Type:" & Step = 1 & Typed = "5")
+            & Summary = "A NumberBox, from 1 to 50"
+          )
+        }{
+          Invalid(
+            Caption = "Email"
+            & TextBox(Caption = "ada@example.com" & Msg = "Type:" & Typed = "ada.example.com")
+            & Summary = "An email needs an @"
+          )
+        }{
+          Labelled(
+            Caption = "Your rating"
+            & Rating(4 & Msg = "Type:")
+            & Summary = "A Rating sends the star pressed"
+          )
+        }"
+      )
+    }<p>Last value sent: <code>{Escaped(Typed(Model))}</code></p>{
+      Radios(
+        Html = "{Plan(Selected(Model) & Label = "Free" & Target = "Free")}{
+          Plan(Selected(Model) & Label = "Pro" & Target = "Pro")
+        }{Plan(Selected(Model) & Label = "Team" & Target = "Team")}"
+      )
+    }{
+      Row(
+        Html = "{CheckboxOn(Msg = "Noop" & Html = "A CheckboxOn")}{
+          Checkbox(Msg = "Noop" & Html = "A Checkbox")
+        }"
+      )
+    }{Labelled(Caption = "Volume" & Volume(Level(Model)) & Summary = "A Slider sends its percent")}{
+      Rule()
+    }{Row(Html = "{Primary(Msg = "Noop" & Html = "Save")}{Ghost(Msg = "Noop" & Html = "Cancel")}")}{
+      Examples("forms")
+    }"
+  )
+    when Shown(Model) = "forms"
+  Pane = Canvas(
+    Html = "<h2>Navigation</h2>{
+      MenuBar(
+        Html = "{
+          Popover(
+            Caption = "File"
+            & Menu(
+                Html = "{MenuItem(Caption = "New" & Msg = "Noop" & Summary = "A blank file")}{
+                  MenuItem(Caption = "Open" & Msg = "Noop" & Summary = "From disk")
+                }"
+              )
+          )
+        }{
+          Popover(
+            Caption = "Edit"
+            & Menu(
+                Html = "{MenuItem(Caption = "Undo" & Msg = "Noop" & Summary = "The last change")}{
+                  MenuItem(Caption = "Redo" & Msg = "Noop" & Summary = "What was undone")
+                }"
+              )
+          )
+        }{
+          Popover(
+            Caption = "View"
+            & Menu(MenuItem(Caption = "Zoom in" & Msg = "Noop" & Summary = "Larger text"))
+          )
+        }"
+      )
+    }{
+      Stepper(
+        Html = "{StepDone(Html = "Account")}{StepActive(Html = "Workspace")}{StepPending(Html = "Invite")}"
+      )
+    }{
+      Breadcrumbs(
+        Html = "{Crumb(Msg = "Noop" & Html = "Projects")}{Crumb(Msg = "Noop" & Html = "Canon")}{
+          CurrentCrumb(Html = "Packages")
+        }"
+      )
+    }{Strip(Tabbed(Model))}{
+      Row(
+        Html = "{
+          Chips(
+            Html = "{ChipOn(Msg = "Noop" & Html = "All")}{Chip(Msg = "Noop" & Html = "Open")}{
+              Chip(Msg = "Noop" & Html = "Closed")
+            }"
+          )
+        }{
+          More(
+            Caption = "More"
+            & Html = "{Ghost(Msg = "Noop" & Html = "Rename")}{Ghost(Msg = "Noop" & Html = "Archive")}"
+          )
+        }"
+      )
+    }{
+      Menu(
+        Html = "{MenuItem(Caption = "/clear" & Msg = "Noop" & Summary = "Start over")}{
+          MenuItem(Caption = "/model" & Msg = "Noop" & Summary = "Pick another model")
+        }"
+      )
+    }{Examples("navigation")}"
+  )
+    when Shown(Model) = "navigation"
+  Pane = Canvas(
+    Html = "<h2>Over the page</h2>{Thumbnail(Address = "dawn.svg" & Caption = "Dawn" & Msg = "Over:zoom")}{
+      Row(
+        Html = "{Secondary(Msg = "Over:dialog" & Html = "Open a dialog")}{
+          Secondary(Msg = "Over:toast" & Html = "Show a toast")
+        }{Secondary(Msg = "Over:sheet" & Html = "Open a sheet")}{
+          Secondary(Msg = "Over:drawer" & Html = "Open a bottom sheet")
+        }{Secondary(Msg = "Over:commands" & Html = "Commands {Shortcut(Html = "K")}")}"
+      )
+    }{
+      Row(
+        Html = "{
+          Popover(
+            Caption = "A Popover"
+            & Html = "<p>Content under its button, open until pressed again.</p>{
+                Primary(Msg = "Noop" & Html = "Apply")
+              }"
+          )
+        }{
+          HoverCard(
+            Caption = "@ada"
+            & Html = "{Row(Html = "{Avatar(Html = "AL")}<b>Ada Lovelace</b>")}<span>A <code>HoverCard</code> shows on hover.</span>"
+          )
+        }"
+      )
+    }{Examples("over")}"
+  )
+    when Shown(Model) = "over"
+  Pane = Canvas(
+    Html = "<h2>States</h2>{
+      Callout(
+        Caption = "Heads up"
+        & Hue = "blue"
+        & Html = "A <code>Callout</code> carries a title and a tone."
+      )
+    }{Callout(Caption = "Saved" & Hue = "green" & Html = "Every change is on the server.")}{
+      Callout(Caption = "Check this" & Hue = "orange" & Html = "The key expires in three days.")
+    }{Callout(Caption = "Failed" & Hue = "red" & Html = "The build stopped at step two.")}{
+      Row(
+        Html = "{Presence(Avatar(Html = "AL") & Hue = "green")}{
+          Presence(Avatar(Html = "GH") & Hue = "orange")
+        }{Presence(Avatar(Html = "LT") & Hue = "")}<span>A <code>Presence</code> dot: online, away, offline</span>"
+      )
+    }{
+      Row(
+        Html = "{Pill(Caption = "Queued" & Hue = "")}{Pill(Caption = "Running" & Hue = "blue")}{
+          Pill(Caption = "Done" & Hue = "green")
+        }{Pill(Caption = "Failed" & Hue = "red")}{Tag(Caption = "beta" & Hue = "")}<span>Inbox{
+          Badge(Html = "3")
+        }</span>{Spinner()}"
+      )
+    }{Banner(Hue = "" & Html = "A Banner says something to everyone.")}{
+      Banner(Hue = "green" & Html = "A green Banner says it went well.")
+    }{Banner(Hue = "red" & Html = "A red one says it went wrong.")}{
+      Banner(Hue = "yellow" & Html = "A yellow one warns.")
+    }{Skeleton()}{Vacant(Html = "A <code>Vacant</code> says nothing is here yet.")}{
+      Steps(
+        Html = "{StepDone(Html = "Read the brief")}{StepActive(Html = "Draft the answer")}{
+          StepPending(Html = "Check the sources")
+        }"
+      )
+    }{Examples("states")}"
+  )
+    when Shown(Model) = "states"
+  Pane = Canvas(
+    Html = "<h2>Text</h2>{
+      Prose(
+        Html = "<h1>Prose styles plain tags</h1><p>Wrap any markup in <code>Prose</code> and its headings, lists and quotes take the look of the kit. A link is an <a href=\"#\">anchor</a> in the text.</p><h2>A second level</h2><ul><li>One item</li><li>Another, with <code>code</code></li></ul><blockquote>A quote stands back from the text.</blockquote><h3>A third level</h3><p>And the paragraph that follows it.</p>"
+      )
+    }{Rule()}<p>Outside <code>Prose</code>: an {Anchor(Address = "#" & Html = "Anchor")}, and keys to press {
+      Shortcut(Html = "Ctrl")
+    } {Shortcut(Html = "K")}.</p>{
+      Scroll(
+        Html = "<p>A <code>Scroll</code> keeps long content in a box.</p><p>Line two.</p><p>Line three.</p><p>Line four.</p><p>Line five.</p><p>Line six.</p><p>Line seven.</p><p>Line eight.</p>"
+      )
+    }{Examples("text")}"
+  )
+    when Shown(Model) = "text"
+  Pane = Canvas(
+    Html = "<h2>Themes and colours</h2><p><code>Theme()</code> is clay. <code>Skin(\"ocean\")</code> after it changes the accent, its tint and the neutrals; it follows light and dark.</p>{
+      Wardrobe(Worn(Model))
+    }{
+      Row(
+        Html = "{Primary(Msg = "Noop" & Html = "Primary")}{Secondary(Msg = "Noop" & Html = "Secondary")}{
+          Badge(Html = "3")
+        }{Pill(Caption = "running" & Hue = "blue")}{Pill(Caption = "done" & Hue = "green")}{
+          Pill(Caption = "failed" & Hue = "red")
+        }{Anchor(Address = "#" & Html = "A link")}"
+      )
+    }{
+      Section(
+        Caption = "Palette"
+        & Row(
+            Html = "{Tag(Caption = "red" & Hue = "red")}{Tag(Caption = "orange" & Hue = "orange")}{
+              Tag(Caption = "yellow" & Hue = "yellow")
+            }{Tag(Caption = "green" & Hue = "green")}{Tag(Caption = "teal" & Hue = "teal")}{
+              Tag(Caption = "blue" & Hue = "blue")
+            }{Tag(Caption = "purple" & Hue = "purple")}{Tag(Caption = "pink" & Hue = "pink")}"
+          )
+      )
+    }{
+      Section(
+        Caption = "Swatches"
+        & Row(
+            Html = "<span>{Swatch(Hue = "red")}red</span><span>{Swatch(Hue = "orange")}orange</span><span>{
+              Swatch(Hue = "yellow")
+            }yellow</span><span>{Swatch(Hue = "green")}green</span><span>{Swatch(Hue = "teal")}teal</span><span>{
+              Swatch(Hue = "blue")
+            }blue</span><span>{Swatch(Hue = "purple")}purple</span><span>{Swatch(Hue = "pink")}pink</span>"
+          )
+      )
+    }{Examples("themes")}"
+  )
+    when Shown(Model) = "themes"
+  Pane = Canvas(
+    Html = "<h2>kit</h2><p>Components for web apps in pure Canon: no script, light and dark, one <code>Theme()</code>. Each page shows the components of a family, then every example with its code, taken from the tests of kit.</p>{
+      Grid(
+        Html = "{
+          Tile(
+            Address = "#buttons"
+            & Caption = "Buttons"
+            & Html = "<div class=\"demo-sample\">{Primary(Msg = "Noop" & Html = "Primary")}{
+                Secondary(Msg = "Noop" & Html = "Secondary")
+              }</div><p>Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon</p>"
+          )
+        }{
+          Tile(
+            Address = "#forms"
+            & Caption = "Forms"
+            & Html = "<div class=\"demo-sample\">{TextBox(Caption = "Name" & Msg = "Noop" & Typed = "")}</div><p>TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid</p>"
+          )
+        }{
+          Tile(
+            Address = "#text"
+            & Caption = "Text"
+            & Html = "<div class=\"demo-sample\"><p>Plain tags given the look of the kit.</p></div><p>Prose, Anchor, Shortcut</p>"
+          )
+        }{
+          Tile(
+            Address = "#cards"
+            & Caption = "Cards and panels"
+            & Html = "<div class=\"demo-sample\">{
+                Avatars(Html = "{Avatar(Html = "AL")}{Avatar(Html = "GH")}{Avatar(Html = "LT")}")
+              }</div><p>Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar</p>"
+          )
+        }{
+          Tile(
+            Address = "#data"
+            & Caption = "Data"
+            & Html = "<div class=\"demo-sample\">{
+                Sparkline(Portions = (12 then 30 then 24 then 48 then 40 then 70 then 64))
+              }</div><p>Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars</p>"
+          )
+        }{
+          Tile(
+            Address = "#states"
+            & Caption = "States"
+            & Html = "<div class=\"demo-sample\">{Pill(Caption = "Running" & Hue = "blue")}{
+                Pill(Caption = "Done" & Hue = "green")
+              }</div><p>Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant</p>"
+          )
+        }{
+          Tile(
+            Address = "#over"
+            & Caption = "Over the page"
+            & Html = "<div class=\"demo-sample\">{Popover(Caption = "Filters" & <p>Open only.</p>)}</div><p>Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast</p>"
+          )
+        }{
+          Tile(
+            Caption = "Navigation"
+            & Html = "<div class=\"demo-sample\">{
+                Breadcrumbs(
+                  Html = "{Crumb(Msg = "Noop" & Html = "Projects")}{CurrentCrumb(Html = "Canon")}"
+                )
+              }</div><p>MenuBar, Stepper, Breadcrumbs, Tabs, Chips, NavItem, BottomBar, Timeline</p>{
+                Footer(Ghost(Msg = "Nav:navigation" & Html = "Open{Icon("arrow-right")}"))
+              }"
+          )
+        }{
+          Tile(
+            Address = "#layout"
+            & Caption = "Layout"
+            & Html = "<div class=\"demo-sample\"><p>The page you are reading is a Layout.</p></div><p>Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer</p>"
+          )
+        }{
+          Tile(
+            Address = "#themes"
+            & Caption = "Themes and colours"
+            & Html = "<div class=\"demo-sample\">{Swatch(Hue = "red")}{Swatch(Hue = "green")}{
+                Swatch(Hue = "blue")
+              }{Swatch(Hue = "purple")}</div><p>Theme, Skin, Hue, Swatch</p>"
+          )
+        }{
+          Tile(
+            Address = "#code"
+            & Caption = "Code and files"
+            & Html = "<div class=\"demo-sample\">{
+                Checks(
+                  Caption = "2 passed"
+                  & Check(Caption = "adds" & Hue = "green" & Summary = "")
+                )
+              }</div><p>Terminal, Checks, StackTrace, FileTree, Diff</p>"
+          )
+        }{
+          Tile(
+            Address = "#diagrams"
+            & Caption = "Diagrams"
+            & Html = "<div class=\"demo-sample\">{FlowDecision(Html = "Green?")}</div><p>Flowchart, Sequence</p>"
+          )
+        }"
+      )
+    }<h3>Showcases</h3><p>Whole apps made of kit, to see how it holds together.</p>{
+      Grid(
+        Html = "{Tile(Address = "#shop" & Caption = "Shop" & <p>A catalogue with its cart.</p>)}{
+          Tile(Address = "#finance" & Caption = "Finance" & <p>Accounts, cash flow, budget.</p>)
+        }{Tile(Address = "#mail" & Caption = "Mail" & <p>An inbox and a message.</p>)}{
+          Tile(
+            Address = "#dashboard"
+            & Caption = "Dashboard"
+            & <p>Metrics, a deploy, who is on call.</p>
+          )
+        }"
+      )
+    }"
+  )
+    when Shown(Model) = "home"
+  Pane = Showcase(Shown = "dashboard") when Shown(Model) = "dashboard"
+  Pane = Showcase(Shown = "finance") when Shown(Model) = "finance"
+  Pane = Showcase(Shown = "mail") when Shown(Model) = "mail"
+  Pane = Showcase(Shown = "shop") when Shown(Model) = "shop"
 
 Mute = Html
-
 NavRow = Html
 
-Outfit = Html
+Nothing -> Init
+  Init = Model(
+    Level = "40"
+    & Overlay = "none"
+    & Scheme = ""
+    & Selected = "Pro"
+    & Shown = "home"
+    & Sound = "off"
+    & Tabbed = "overview"
+    & Typed = ""
+    & Worn = "clay"
+  )
 
-Overlay = String
+Outfit = Html
+Overlay = Text
+
+Overlay -> Floating
+  Floating = ""
+    when Overlay != ("commands" | "dialog" | "drawer" | "search" | "sheet" | "toast" | "zoom")
+  Floating = BottomSheet(
+    Caption = "Share"
+    & Msg = "Over:none"
+    & Html = "<p>A <code>BottomSheet</code> rises from the bottom: the phone's way to ask.</p>{
+        Primary(Msg = "Over:none" & Html = "Copy the link")
+      }"
+  )
+    when Overlay = "drawer"
+  Floating = Commands(
+    Caption = "Go to a family of components"
+    & Msg = "Over:none"
+    & Html = "{
+        MenuItem(
+          Caption = "Buttons"
+          & Msg = "Nav:buttons"
+          & Summary = "Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon"
+        )
+      }{
+        MenuItem(
+          Caption = "Forms"
+          & Msg = "Nav:forms"
+          & Summary = "TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid"
+        )
+      }{MenuItem(Caption = "Text" & Msg = "Nav:text" & Summary = "Prose, Anchor, Shortcut")}{
+        MenuItem(
+          Caption = "Cards and panels"
+          & Msg = "Nav:cards"
+          & Summary = "Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar"
+        )
+      }{
+        MenuItem(
+          Caption = "Data"
+          & Msg = "Nav:data"
+          & Summary = "Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars"
+        )
+      }{
+        MenuItem(
+          Caption = "States"
+          & Msg = "Nav:states"
+          & Summary = "Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant"
+        )
+      }{
+        MenuItem(
+          Caption = "Over the page"
+          & Msg = "Nav:over"
+          & Summary = "Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast"
+        )
+      }{
+        MenuItem(
+          Caption = "Navigation"
+          & Msg = "Nav:navigation"
+          & Summary = "MenuBar, Stepper, Breadcrumbs, Tabs, Chips, NavItem, BottomBar, Timeline"
+        )
+      }{
+        MenuItem(
+          Caption = "Layout"
+          & Msg = "Nav:layout"
+          & Summary = "Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer"
+        )
+      }{
+        MenuItem(
+          Caption = "Themes and colours"
+          & Msg = "Nav:themes"
+          & Summary = "Theme, Skin, Hue, Swatch"
+        )
+      }{
+        MenuItem(
+          Caption = "Code and files"
+          & Msg = "Nav:code"
+          & Summary = "Terminal, Checks, StackTrace, FileTree, Diff"
+        )
+      }{MenuItem(Caption = "Diagrams" & Msg = "Nav:diagrams" & Summary = "Flowchart, Sequence")}{
+        MenuItem(Caption = "Shop" & Msg = "Nav:shop" & Summary = "A catalogue with its cart")
+      }{
+        MenuItem(
+          Caption = "Finance"
+          & Msg = "Nav:finance"
+          & Summary = "Accounts, cash flow, budget"
+        )
+      }{MenuItem(Caption = "Mail" & Msg = "Nav:mail" & Summary = "An inbox and a message")}{
+        MenuItem(
+          Caption = "Dashboard"
+          & Msg = "Nav:dashboard"
+          & Summary = "Metrics, a deploy, who is on call"
+        )
+      }"
+  )
+    when Overlay = "search"
+  Floating = Commands(
+    Caption = "Type a command or search"
+    & Msg = "Over:none"
+    & Html = "{MenuItem(Caption = "New file" & Msg = "Over:none" & Summary = "Create a file here")}{
+        MenuItem(
+          Caption = "Open settings"
+          & Msg = "Over:none"
+          & Summary = "Colours, sound, account"
+        )
+      }{MenuItem(Caption = "Sign out" & Msg = "Over:none" & Summary = "See you soon")}"
+  )
+    when Overlay = "commands"
+  Floating = Dialog(
+    Caption = "Delete this project?"
+    & Msg = "Over:none"
+    & Html = "<p>A <code>Dialog</code> asks over the page. This cannot be undone.</p>{
+        Row(
+          Html = "{Danger(Msg = "Over:none" & Html = "Delete")}{
+            Ghost(Msg = "Over:none" & Html = "Cancel")
+          }"
+        )
+      }"
+  )
+    when Overlay = "dialog"
+  Floating = Lightbox(Address = "dawn.svg" & Caption = "Dawn" & Msg = "Over:none")
+    when Overlay = "zoom"
+  Floating = Sheet(
+    Caption = "Edit profile"
+    & Msg = "Over:none"
+    & Html = "<p>A <code>Sheet</code> slides in from the side and keeps the page behind it.</p>{
+        Labelled(
+          Caption = "Name"
+          & TextBox(Caption = "Ada Lovelace" & Msg = "Type:" & Typed = "")
+          & Summary = ""
+        )
+      }{
+        Row(
+          Html = "{Primary(Msg = "Over:none" & Html = "Save")}{Ghost(Msg = "Over:none" & Html = "Cancel")}"
+        )
+      }"
+  )
+    when Overlay = "sheet"
+  Floating = Toast(Html = "Saved: this is a Toast") when Overlay = "toast"
 
 Pane = Html
-
 Plan = Html
+Prefix = Text
+Scheme = Text
 
-Prefix = String
+Scheme -> Flip
+  Flip = ButtonGroup(
+    Html = "{Shade(Label = "sun" & Scheme & Target = "light")}{
+      Shade(Label = "moon" & Scheme & Target = "dark")
+    }"
+  )
 
-Scheme = String
+Scheme -> Forced
+  Forced = "" when Scheme != ("dark" | "light")
+  Forced = <style>:root{{color-scheme:dark}}</style> when Scheme = "dark"
+  Forced = <style>:root{{color-scheme:light}}</style> when Scheme = "light"
 
-Selected = String
+Selected = Text
+Shade = Html
+Shown = Text
+Sound = Text
 
-Shown = String
-
-Sound = String
+Sound -> Mute
+  Mute = Switch(Msg = "Soun:on" & Html = "Sound") when Sound != "on"
+  Mute = SwitchOn(Msg = "Soun:off" & Html = "Sound") when Sound = "on"
 
 Strip = Html
+Tabbed = Text
 
-Tabbed = String
-
-Target = String
-
-Thumb = Html
-
-Volume = Html
-
-Wardrobe = Html
-
-Worn = String
-
-Selected * Label * Target => Choice
-
-Caption * Code * Html => Example
-
-Scheme => Flip
-
-Overlay => Floating
-
-Scheme => Forced
-
-Model => Html
-
-Unit => Init
-
-Model * Msg => Model
-
-Sound => Mute
-
-Label * Shown * Target => NavRow
-
-Label * Target * Worn => Outfit
-
-Model => Pane
-
-Selected * Label * Target => Plan
-
-Tabbed => Strip
-
-Label * Shown * Target => Thumb
-
-Level => Volume
-
-Worn => Wardrobe
-
-Caption -> Example(Code * Html)
-    = Caption
-        -> Tile(
-            `<div class="demo-preview">{Html}</div><pre class="demo-code"><code>{
-                Code -> Highlighted(Syntax("canon"))
-            }</code></pre>`
-        )
-        -> Html
-        -> Example
-Init() = Overlay("none")
-    -> Model(
-        Selected("Pro")
-        * Level("40")
-        * Scheme("")
-        * Shown("home")
-        * Sound("off")
-        * Tabbed("overview")
-        * Typed("")
-        * Worn("clay")
-    )
-Label -> NavRow(Shown * Target)
-    = Shown -> eq(Target) -> (
-        * False => NavRow { Msg(`Nav:{Target}`) -> NavItem(Label) }
-        * True => NavRow { Label -> NavCurrent }
-    )
-Label -> Outfit(Target * Worn)
-    = Worn -> eq(Target) -> (
-        * False => Outfit { Msg(`Wear:{Target}`) -> Chip(Label) }
-        * True => Outfit { Msg("Noop") -> ChipOn(Label) }
-    )
-Label -> Thumb(Shown * Target)
-    = Shown -> eq(Target) -> (
-        * False => Thumb { Msg(`Nav:{Target}`) -> BottomItem(Label) }
-        * True => Thumb { Label -> BottomCurrent }
-    )
-Level -> Volume
-    = Level -> String -> Int -> (
-        * Err<MalformedInt> => Volume { Msg("Levl:") -> Slider(Portion(40)) -> Html -> Volume }
-        * Ok<Int> => Volume { Msg("Levl:") -> Slider(Int -> Portion) -> Html -> Volume }
-    )
-Model -> Html
-    = Html(`{Theme()}{Palette()}{Skin(`{Model.Worn}`)}<style>html,body{{height:100%;margin:0}}html{{color-scheme:light dark}}body{{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}#app{{height:100dvh}}.demo-preview{{max-height:24rem;padding:1rem;border-radius:.5rem;background:var(--kit-canvas);overflow:auto;transform:translateZ(0)}}.demo-preview:has(.kit-dialog,.kit-sheet,.kit-lightbox,.kit-toast,.kit-layout,.kit-sidebar){{height:18rem}}.demo-code{{margin:0;padding:.75rem 1rem;border-radius:.5rem;background:var(--kit-soft);overflow:auto;font:.8rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}}.demo-code code{{padding:0;background:none;font-size:1em}}h3{{margin:1.5rem 0 0;font-size:1.1rem}}.demo-sample{{display:flex;align-items:center;gap:.5rem;min-height:3.5rem;padding:.75rem;border-radius:.5rem;background:var(--kit-canvas)}}.demo-sample>*{{flex:1 1 auto}}.demo-sample>.kit-button,.demo-sample>.kit-swatch,.demo-sample>.kit-pill{{flex:none}}.demo-app{{flex:1;display:flex;min-height:0;padding:.75rem}}.demo-app>.kit-layout{{flex:1;border-radius:.9rem;box-shadow:var(--kit-pop);overflow:hidden;transform:translateZ(0)}}.demo-app .kit-appbar .kit-input{{max-width:16rem}}.demo-app .kit-tile small{{color:var(--kit-muted)}}.demo-app h2{{margin:0 0 1rem}}.demo-app .kit-canvas>*+*{{margin-top:1rem}}.demo-app .demo-big{{display:block;color:var(--kit-fg);font-weight:600;font-size:1.5rem;letter-spacing:-.02em}}.demo-shot{{aspect-ratio:4/3;border-radius:.5rem;background:linear-gradient(135deg,color-mix(in srgb,var(--kit-hue) 45%,var(--kit-soft)),color-mix(in srgb,var(--kit-hue) 12%,var(--kit-soft)))}}.demo-center{{display:flex;justify-content:center;padding:.5rem}}.demo-mail{{display:grid;grid-template-columns:minmax(18rem,24rem) 1fr;flex:1;min-height:0}}.demo-mail>section{{display:flex;flex-direction:column;min-width:0;min-height:0}}.demo-mail-list{{border-right:1px solid var(--kit-line)}}.demo-mail-search{{padding:.75rem}}.demo-mail-rows{{display:flex;flex-direction:column;gap:.5rem;padding:0 .75rem .75rem;overflow-y:auto}}.demo-mail-row{{display:flex;flex-direction:column;gap:.3rem;padding:.75rem;border:1px solid var(--kit-line);border-radius:.6rem;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background-color .15s}}.demo-mail-row:hover{{background:var(--kit-hover)}}.demo-mail-row.demo-mail-on{{background:var(--kit-soft)}}.demo-mail-row>div{{display:flex;align-items:center;gap:.4rem;font-size:.875rem}}.demo-mail-row b{{font-weight:500}}.demo-mail-unread b{{font-weight:650;color:var(--kit-strong)}}.demo-mail-row i{{width:.45rem;height:.45rem;border-radius:50%;background:var(--kit-accent)}}.demo-mail-row time{{margin-left:auto;color:var(--kit-muted);font-size:.75rem}}.demo-mail-unread time{{color:var(--kit-fg)}}.demo-mail-row strong{{font-size:.8rem;font-weight:500}}.demo-mail-row p{{margin:0;color:var(--kit-muted);font-size:.8rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}.demo-mail-row span{{display:flex;gap:.25rem}}.demo-mail-row span:empty{{display:none}}.demo-mail .kit-appbar{{gap:.25rem}}.demo-sep{{width:1px;height:1.25rem;margin:0 .25rem;background:var(--kit-line)}}.demo-mail-head{{display:flex;align-items:flex-start;gap:.75rem;padding:1rem;border-bottom:1px solid var(--kit-line)}}.demo-mail-head>div{{display:flex;flex-direction:column;gap:.1rem;font-size:.85rem}}.demo-mail-head b{{color:var(--kit-strong);font-weight:600}}.demo-mail-head small{{color:var(--kit-muted);font-size:.75rem}}.demo-mail-head time{{margin-left:auto;color:var(--kit-muted);font-size:.75rem;white-space:nowrap}}.demo-mail-body{{flex:1;min-height:0;padding:1rem;overflow-y:auto;font-size:.9rem}}.demo-mail-reply{{display:flex;flex-direction:column;gap:.5rem;padding:1rem;border-top:1px solid var(--kit-line)}}.demo-mail-reply .kit-textarea{{min-height:5rem}}.demo-count{{margin-left:auto;color:var(--kit-muted);font-size:.75rem;font-weight:400}}.demo-app .kit-sidebar .kit-icon{{opacity:.75}}@media (max-width:720px){{.demo-mail{{grid-template-columns:1fr}}.demo-mail-read{{display:none}}}}.demo-split{{display:grid;grid-template-columns:minmax(15rem,1fr) 1.4fr;gap:1rem;align-items:start}}@media (max-width:720px){{.demo-split{{grid-template-columns:1fr}}}}h2{{margin:0;font-size:1.75rem;letter-spacing:-.02em}}p{{margin:0}}code{{padding:.1em .35em;border-radius:.35em;background:var(--kit-soft);font-size:.85em}}</style>{
-        Model.Scheme -> Forced
-    }{
-        Layout(`{
-            Sidebar(`{Brand(`{Avatar("K")}kit`)}{
-                Model.Shown -> NavRow(Label("Overview") * Target("home"))
-            }{Caption("Actions and inputs") -> NavGroup}{
-                Model.Shown -> NavRow(Label("Buttons") * Target("buttons"))
-            }{Model.Shown -> NavRow(Label("Forms") * Target("forms"))}{
-                Caption("Content") -> NavGroup
-            }{Model.Shown -> NavRow(Label("Text") * Target("text"))}{
-                Model.Shown -> NavRow(Label("Cards and panels") * Target("cards"))
-            }{Model.Shown -> NavRow(Label("Data") * Target("data"))}{
-                Caption("Feedback") -> NavGroup
-            }{Model.Shown -> NavRow(Label("States") * Target("states"))}{
-                Model.Shown -> NavRow(Label("Over the page") * Target("over"))
-            }{Caption("Structure and style") -> NavGroup}{
-                Model.Shown -> NavRow(Label("Navigation") * Target("navigation"))
-            }{Model.Shown -> NavRow(Label("Layout") * Target("layout"))}{
-                Model.Shown -> NavRow(Label("Themes and colours") * Target("themes"))
-            }{Caption("Developer tools") -> NavGroup}{
-                Model.Shown -> NavRow(Label("Code and files") * Target("code"))
-            }{Model.Shown -> NavRow(Label("Diagrams") * Target("diagrams"))}{
-                Caption("Showcases") -> NavGroup
-            }{Model.Shown -> NavRow(Label("Shop") * Target("shop"))}{
-                Model.Shown -> NavRow(Label("Finance") * Target("finance"))
-            }{Model.Shown -> NavRow(Label("Mail") * Target("mail"))}{
-                Model.Shown -> NavRow(Label("Dashboard") * Target("dashboard"))
-            }{Footer(`{Avatar("AL")}Ada Lovelace`)}`)
-        }{
-            Main(`{
-                AppBar(`kit{Release() -> Caption -> Tag(Hue(""))}{Spacer()}{
-                    Caption("Search") -> IconButton(Msg("Over:search") * `{Icon("search")}`)
-                }{Caption("Theme") -> Popover(Model.Worn -> Wardrobe)}{Model.Scheme -> Flip}`)
-            }{Model -> Pane}{
-                BottomBar(`{Model.Shown -> Thumb(Label("Buttons") * Target("buttons"))}{
-                    Model.Shown -> Thumb(Label("Forms") * Target("forms"))
-                }{Model.Shown -> Thumb(Label("Data") * Target("data"))}{
-                    Model.Shown -> Thumb(Label("Layout") * Target("layout"))
-                }`)
-            }`)
-        }`)
-    }{Model.Overlay -> Floating}`)
-Model -> Msg(Msg)
-    = Msg -> substring(From(1) * To(4)) -> Prefix -> (
-        * "Chos" => Model {
-            Msg
-                -> substring(From(6) * Msg -> length -> To)
-                -> Selected
-                -> Model(
-                    Model.Level
-                    * Overlay("none")
-                    * Model.Scheme
-                    * Model.Shown
-                    * Model.Sound
-                    * Model.Tabbed
-                    * Model.Typed
-                    * Model.Worn
-                )
-        }
-        * "Levl" => Model {
-            Msg
-                -> substring(From(6) * Msg -> length -> To)
-                -> Level
-                -> Model(
-                    Model.Selected
-                    * Overlay("none")
-                    * Model.Scheme
-                    * Model.Shown
-                    * Model.Sound
-                    * Model.Tabbed
-                    * Model.Typed
-                    * Model.Worn
-                )
-        }
-        * "Nav:" => Model {
-            Msg
-                -> substring(From(5) * Msg -> length -> To)
-                -> Shown
-                -> Model(
-                    Model.Selected
-                    * Model.Level
-                    * Overlay("none")
-                    * Model.Scheme
-                    * Model.Sound
-                    * Model.Tabbed
-                    * Model.Typed
-                    * Model.Worn
-                )
-        }
-        * "Over" => Model {
-            Msg
-                -> substring(From(6) * Msg -> length -> To)
-                -> Overlay
-                -> Model(
-                    Model.Selected
-                    * Model.Level
-                    * Model.Scheme
-                    * Model.Shown
-                    * Model.Sound
-                    * Model.Tabbed
-                    * Model.Typed
-                    * Model.Worn
-                )
-        }
-        * "Schm" => Model {
-            Msg
-                -> substring(From(6) * Msg -> length -> To)
-                -> Scheme
-                -> Model(
-                    Model.Selected
-                    * Model.Level
-                    * Overlay("none")
-                    * Model.Shown
-                    * Model.Sound
-                    * Model.Tabbed
-                    * Model.Typed
-                    * Model.Worn
-                )
-        }
-        * "Soun" => Model {
-            Msg
-                -> substring(From(6) * Msg -> length -> To)
-                -> Sound
-                -> Model(
-                    Model.Selected
-                    * Model.Level
-                    * Overlay("none")
-                    * Model.Scheme
-                    * Model.Shown
-                    * Model.Tabbed
-                    * Model.Typed
-                    * Model.Worn
-                )
-        }
-        * "Tabs" => Model {
-            Msg
-                -> substring(From(6) * Msg -> length -> To)
-                -> Tabbed
-                -> Model(
-                    Model.Selected
-                    * Model.Level
-                    * Overlay("none")
-                    * Model.Scheme
-                    * Model.Shown
-                    * Model.Sound
-                    * Model.Typed
-                    * Model.Worn
-                )
-        }
-        * "Type" => Model {
-            Msg
-                -> substring(From(6) * Msg -> length -> To)
-                -> Typed
-                -> Model(
-                    Model.Selected
-                    * Model.Level
-                    * Overlay("none")
-                    * Model.Scheme
-                    * Model.Shown
-                    * Model.Sound
-                    * Model.Tabbed
-                    * Model.Worn
-                )
-        }
-        * "Wear" => Model {
-            Msg
-                -> substring(From(6) * Msg -> length -> To)
-                -> Worn
-                -> Model(
-                    Model.Selected
-                    * Model.Level
-                    * Overlay("none")
-                    * Model.Scheme
-                    * Model.Shown
-                    * Model.Sound
-                    * Model.Tabbed
-                    * Model.Typed
-                )
-        }
-        * Prefix => Model { Model }
-    )
-Model -> Pane
-    = Model.Shown -> (
-        * "cards" => Pane {
-            Canvas(`<h2>Cards and panels</h2>{
-                Caption("A Tile")
-                    -> Tile(
-                        `<p>A card under its caption, here with an <code>Avatar</code>, a <code>Rule</code> and <code>Property</code> rows.</p>{
-                            Row(`{Avatar("AL")}{Avatar("CC")}{
-                                Address("dawn.svg") -> Avatar(Caption("Dawn"))
-                            }`)
-                        }{Rule()}{Caption("Status") -> Property(Summary("Running"))}{
-                            Caption("Model") -> Property(Summary("Smart"))
-                        }{Caption("Used") -> Meter(Portion(62))}{Portion(40) -> Progress}{
-                            Footer(`{Msg("Noop") -> Ghost("Cancel")}{Msg("Noop") -> Primary("Save")}`)
-                        }`
-                    )
-            }{Caption("A Fold: press to open") -> Fold("<p>Content folded under its caption.</p>")}{
-                Accordion(`{
-                    Caption("An Accordion stacks folds") -> Fold("<p>The first answer.</p>")
-                }{Caption("Is it scripted?") -> Fold("<p>No: plain details tags.</p>")}{
-                    Caption("Can several be open?") -> Fold("<p>Yes.</p>")
-                }`)
-            }{
-                Carousel(`{Slide("A Carousel")}{Slide("snaps from")}{Slide("Slide to Slide")}{
-                    Slide("sideways")
-                }`)
-            }{Resizable("<p>A <code>Resizable</code>: drag its corner to make it wider.</p>")}{
-                Compare(`{
-                    Caption("Before")
-                        -> Side(
-                            `{Caption("1 failed") -> Pill(Hue("red"))}<p>One <code>Side</code>.</p>`
-                        )
-                }{
-                    Caption("After")
-                        -> Side(`{Caption("78 passed") -> Pill(Hue("green"))}<p>The other.</p>`)
-                }`)
-            }{Examples("cards")}`)
-        }
-        * "code" => Pane {
-            Canvas(`<h2>Code and files</h2>{
-                Entered("canon test kit/src")
-                    -> Terminal(Printout("running 78 test(s)\n[ ok ] TileIsACardUnderItsCaption"))
-            }{
-                Caption("77 passed, 1 failed")
-                    -> Checks(
-                        `{
-                            Caption("TileIsACardUnderItsCaption")
-                                -> Check(Hue("green") * Summary(""))
-                        }{
-                            Caption("SwitchSendsItsMsg")
-                                -> Check(Hue("red") * Summary("expected On, got Off"))
-                        }{Caption("SlowNetwork") -> Check(Hue("") * Summary(""))}`
-                    )
-            }{
-                Caption("Error: unknown type Tag")
-                    -> StackTrace(Summary("at kit/src/tagged.can:1\nat kit/src/kit_test.can:412"))
-            }{
-                Caption("kit")
-                    -> TreeFolder(
-                        `{
-                            Caption("src")
-                                -> TreeFolder(
-                                    `{Caption("theme.can") -> TreeFile(Msg("Noop"))}{
-                                        Caption("tile.can") -> TreeFile(Msg("Noop"))
-                                    }`
-                                )
-                        }{Caption("README.md") -> TreeFile(Msg("Noop"))}`
-                    )
-                    -> FileTree
-            }{
-                Caption("kit/theme.css")
-                    -> Diff(
-                        `{DiffKept(".kit-tab")}{DiffRemoved("    font-size: 16px")}{
-                            DiffAdded("    font-size: .875rem")
-                        }`
-                    )
-            }{Examples("code")}`)
-        }
-        * "dashboard" => Pane { Shown("dashboard") -> Showcase -> Html }
-        * "data" => Pane {
-            Canvas(`<h2>Data</h2>{
-                Grid(`{Caption("Revenue") -> Metric(Summary("+12% this month") * "$4,200")}{
-                    Caption("Sessions") -> Metric(Summary("3 running") * "128")
-                }{Caption("Errors") -> Metric(Summary("none today") * "0")}`)
-            }{
-                Grid(`{
-                    Caption("Visits this week")
-                        -> Tile(
-                            `{List(12 * 30 * 24 * 48 * 40 * 70 * 64) -> Sparkline}{
-                                Portion(12) -> Trend
-                            }`
-                        )
-                }{
-                    Caption("Bounce rate")
-                        -> Tile(
-                            `{List(60 * 52 * 58 * 44 * 40 * 36 * 30) -> Sparkline}{
-                                0
-                                    -> difference(8)
-                                    -> Portion
-                                    -> Trend
-                            }`
-                        )
-                }`)
-            }{
-                Caption("Visits this month")
-                    -> Chart(List(20 * 26 * 24 * 38 * 35 * 52 * 48 * 61 * 58 * 72 * 69 * 80))
-            }{
-                DataTable(`{
-                    HeadRow(`{HeadCell("Project")}{HeadCell("State")}{HeadCell("Owner")}{
-                        HeadCell("Updated")
-                    }`)
-                }{
-                    DataRow(`{Cell("Coulisse")}{Caption("Running") -> Pill(Hue("blue")) -> Cell}{
-                        Cell("Ada")
-                    }{Cell("2 min ago")}`)
-                }{
-                    DataRow(`{Cell("Canon")}{Caption("Done") -> Pill(Hue("green")) -> Cell}{
-                        Cell("Grace")
-                    }{Cell("1 h ago")}`)
-                }{
-                    DataRow(`{Cell("Encore")}{Caption("Queued") -> Pill(Hue("")) -> Cell}{
-                        Cell("Linus")
-                    }{Cell("yesterday")}`)
-                }`)
-            }{
-                Pages(`{Msg("Noop") -> PageLink("&#8249;")}{PageCurrent("1")}{
-                    Msg("Noop") -> PageLink("2")
-                }{Msg("Noop") -> PageLink("3")}{Msg("Noop") -> PageLink("&#8250;")}`)
-            }{
-                Row(`{
-                    Caption("December 2026")
-                        -> Calendar(
-                            `{DayName("Mo")}{DayName("Tu")}{DayName("We")}{DayName("Th")}{
-                                DayName("Fr")
-                            }{DayName("Sa")}{DayName("Su")}{DayOff("30")}{
-                                Msg("Noop") -> DayLink("1")
-                            }{Msg("Noop") -> DayLink("2")}{Msg("Noop") -> DayLink("3")}{
-                                Msg("Noop") -> DayLink("4")
-                            }{Msg("Noop") -> DayLink("5")}{Msg("Noop") -> DayLink("6")}{
-                                Msg("Noop") -> DayLink("7")
-                            }{Msg("Noop") -> DayLink("8")}{Msg("Noop") -> DayLink("9")}{
-                                Msg("Noop") -> DayLink("10")
-                            }{Msg("Noop") -> DayLink("11")}{Msg("Noop") -> DayLink("12")}{
-                                Msg("Noop") -> DayLink("13")
-                            }{Msg("Noop") -> DayLink("14")}{Msg("Noop") -> DayLink("15")}{
-                                Msg("Noop") -> DayLink("16")
-                            }{Msg("Noop") -> DayLink("17")}{Msg("Noop") -> DayLink("18")}{
-                                Msg("Noop") -> DayLink("19")
-                            }{Msg("Noop") -> DayLink("20")}{DayPicked("21")}{
-                                Msg("Noop") -> DayLink("22")
-                            }{Msg("Noop") -> DayLink("23")}{Msg("Noop") -> DayLink("24")}{
-                                Msg("Noop") -> DayLink("25")
-                            }{Msg("Noop") -> DayLink("26")}{Msg("Noop") -> DayLink("27")}{
-                                Msg("Noop") -> DayLink("28")
-                            }{Msg("Noop") -> DayLink("29")}{Msg("Noop") -> DayLink("30")}{
-                                Msg("Noop") -> DayLink("31")
-                            }{DayOff("1")}{DayOff("2")}{DayOff("3")}`
-                        )
-                }{Caption("62%") -> Donut(Portion(62))}`)
-            }{
-                ItemList(`{
-                    Caption("Sound")
-                        -> ListItem(Summary("Play a sound on each reply") * Model.Sound -> Mute)
-                }{
-                    Caption("Team")
-                        -> ListItem(
-                            Summary("Three people can see this")
-                            * Avatars(`{Avatar("AL")}{Avatar("GH")}{Avatar("LT")}`)
-                        )
-                }{
-                    Caption("Plan")
-                        -> ListItem(
-                            Summary("Renews on January 1")
-                            * `{Caption("Pro") -> Tag(Hue(""))}`
-                        )
-                }`)
-            }{Examples("data")}`)
-        }
-        * "diagrams" => Pane {
-            Canvas(`<h2>Diagrams</h2>{
-                Flowchart(`{FlowNode("Open a pull request")}{Caption("") -> FlowArrow}{
-                    FlowDecision("Checks green?")
-                }{
-                    FlowBranches(`{FlowBranch(`{Caption("yes") -> FlowArrow}{FlowEnd("Merged")}`)}{
-                        FlowBranch(`{Caption("no") -> FlowArrow}{FlowNode("Fix and push")}`)
-                    }`)
-                }`)
-            }{
-                Tracks(3)
-                    -> Sequence(
-                        `{Actor("Browser")}{Actor("Server")}{Actor("Model")}{
-                            Sender(1) -> Signal(Receiver(2) * "POST /chat")
-                        }{Sender(2) -> Signal(Receiver(3) * "prompt")}{
-                            Sender(3) -> Signal(Receiver(1) * "stream")
-                        }`
-                    )
-            }{
-                Bars(`{Caption("Components") -> Bar(Portion(93))}{
-                    Caption("Tests") -> Bar(Portion(78))
-                }{Caption("Scripts") -> Bar(Portion(0))}`)
-            }{
-                Timeline(`{Caption("Asked") -> Milestone(Summary("12:03"))}{
-                    Caption("Reviewed") -> Milestone(Summary("12:04"))
-                }{Caption("Merged") -> Milestone(Summary("12:06"))}`)
-            }{Examples("diagrams")}`)
-        }
-        * "finance" => Pane { Shown("finance") -> Showcase -> Html }
-        * "forms" => Pane {
-            Canvas(`<h2>Forms</h2>{
-                Caption("Name")
-                    -> Labelled(
-                        Summary("A TextBox sends its value when you leave it.")
-                        * Caption("Ada Lovelace") -> TextBox(Msg("Type:") * Typed(""))
-                    )
-            }{
-                Caption("Notes")
-                    -> Labelled(
-                        Summary("")
-                        * Caption("A TextArea takes several lines")
-                            -> TextArea(Msg("Type:") * Typed(""))
-                    )
-            }{
-                Grid(`{
-                    Caption("Birthday")
-                        -> Labelled(
-                            Summary("A DateBox")
-                            * Msg("Type:") -> DateBox(Typed("2026-12-21"))
-                        )
-                }{
-                    Caption("Plan")
-                        -> Labelled(
-                            Summary("A Picker: the radios below follow it")
-                            * Msg("Chos:")
-                                -> Picker(
-                                    `{Model.Selected -> Choice(Label("Free") * Target("Free"))}{
-                                        Model.Selected -> Choice(Label("Pro") * Target("Pro"))
-                                    }{Model.Selected -> Choice(Label("Team") * Target("Team"))}`
-                                )
-                        )
-                }`)
-            }{
-                Grid(`{
-                    Caption("Website")
-                        -> Labelled(
-                            Summary("An Affixed field: text beside the input")
-                            * Affixed(`<span>https://</span>{
-                                Caption("example.com") -> TextBox(Msg("Type:") * Typed(""))
-                            }`)
-                        )
-                }{
-                    Caption("Language")
-                        -> Labelled(
-                            Summary("A Suggest offers values as you type")
-                            * Caption("Pick or type")
-                                -> Suggest(
-                                    Msg("Type:")
-                                    * Typed("")
-                                    * `{Caption("Canon") -> Pick}{Caption("Rust") -> Pick}{
-                                        Caption("Python") -> Pick
-                                    }`
-                                )
-                        )
-                }{
-                    Caption("Seats")
-                        -> Labelled(
-                            Summary("A NumberBox, from 1 to 50")
-                            * Msg("Type:") -> NumberBox(Least(1) * Most(50) * Step(1) * Typed("5"))
-                        )
-                }{
-                    Caption("Email")
-                        -> Invalid(
-                            Summary("An email needs an @")
-                            * Caption("ada@example.com")
-                                -> TextBox(Msg("Type:") * Typed("ada.example.com"))
-                        )
-                }{
-                    Caption("Your rating")
-                        -> Labelled(
-                            Summary("A Rating sends the star pressed")
-                            * Msg("Type:") -> Rating(4)
-                        )
-                }`)
-            }<p>Last value sent: <code>{Model.Typed -> Escaped}</code></p>{
-                Radios(`{Model.Selected -> Plan(Label("Free") * Target("Free"))}{
-                    Model.Selected -> Plan(Label("Pro") * Target("Pro"))
-                }{Model.Selected -> Plan(Label("Team") * Target("Team"))}`)
-            }{
-                Row(`{Msg("Noop") -> CheckboxOn("A CheckboxOn")}{
-                    Msg("Noop") -> Checkbox("A Checkbox")
-                }`)
-            }{
-                Caption("Volume")
-                    -> Labelled(Summary("A Slider sends its percent") * Model.Level -> Volume)
-            }{Rule()}{Row(`{Msg("Noop") -> Primary("Save")}{Msg("Noop") -> Ghost("Cancel")}`)}{
-                Examples("forms")
-            }`)
-        }
-        * "home" => Pane {
-            Canvas(`<h2>kit</h2><p>Components for web apps in pure Canon: no script, light and dark, one <code>Theme()</code>. Each page shows the components of a family, then every example with its code, taken from the tests of kit.</p>{
-                Grid(`{
-                    Address("#buttons")
-                        -> Tile(
-                            Caption("Buttons")
-                            * `<div class="demo-sample">{Msg("Noop") -> Primary("Primary")}{
-                                Msg("Noop") -> Secondary("Secondary")
-                            }</div><p>Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon</p>`
-                        )
-                }{
-                    Address("#forms")
-                        -> Tile(
-                            Caption("Forms")
-                            * `<div class="demo-sample">{
-                                Caption("Name") -> TextBox(Msg("Noop") * Typed(""))
-                            }</div><p>TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid</p>`
-                        )
-                }{
-                    Address("#text")
-                        -> Tile(
-                            Caption("Text")
-                            * "<div class=\"demo-sample\"><p>Plain tags given the look of the kit.</p></div><p>Prose, Anchor, Shortcut</p>"
-                        )
-                }{
-                    Address("#cards")
-                        -> Tile(
-                            Caption("Cards and panels")
-                            * `<div class="demo-sample">{
-                                Avatars(`{Avatar("AL")}{Avatar("GH")}{Avatar("LT")}`)
-                            }</div><p>Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar</p>`
-                        )
-                }{
-                    Address("#data")
-                        -> Tile(
-                            Caption("Data")
-                            * `<div class="demo-sample">{
-                                List(12 * 30 * 24 * 48 * 40 * 70 * 64) -> Sparkline
-                            }</div><p>Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars</p>`
-                        )
-                }{
-                    Address("#states")
-                        -> Tile(
-                            Caption("States")
-                            * `<div class="demo-sample">{Caption("Running") -> Pill(Hue("blue"))}{
-                                Caption("Done") -> Pill(Hue("green"))
-                            }</div><p>Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant</p>`
-                        )
-                }{
-                    Address("#over")
-                        -> Tile(
-                            Caption("Over the page")
-                            * `<div class="demo-sample">{
-                                Caption("Filters") -> Popover("<p>Open only.</p>")
-                            }</div><p>Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast</p>`
-                        )
-                }{
-                    Caption("Navigation")
-                        -> Tile(
-                            `<div class="demo-sample">{
-                                Breadcrumbs(`{Msg("Noop") -> Crumb("Projects")}{
-                                    CurrentCrumb("Canon")
-                                }`)
-                            }</div><p>MenuBar, Stepper, Breadcrumbs, Tabs, Chips, NavItem, BottomBar, Timeline</p>{
-                                Footer(`{
-                                    Msg("Nav:navigation") -> Ghost(`Open{Icon("arrow-right")}`)
-                                }`)
-                            }`
-                        )
-                }{
-                    Address("#layout")
-                        -> Tile(
-                            Caption("Layout")
-                            * "<div class=\"demo-sample\"><p>The page you are reading is a Layout.</p></div><p>Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer</p>"
-                        )
-                }{
-                    Address("#themes")
-                        -> Tile(
-                            Caption("Themes and colours")
-                            * `<div class="demo-sample">{Swatch("red")}{Swatch("green")}{
-                                Swatch("blue")
-                            }{Swatch("purple")}</div><p>Theme, Skin, Hue, Swatch</p>`
-                        )
-                }{
-                    Address("#code")
-                        -> Tile(
-                            Caption("Code and files")
-                            * `<div class="demo-sample">{
-                                Caption("2 passed")
-                                    -> Checks(
-                                        `{Caption("adds") -> Check(Hue("green") * Summary(""))}`
-                                    )
-                            }</div><p>Terminal, Checks, StackTrace, FileTree, Diff</p>`
-                        )
-                }{
-                    Address("#diagrams")
-                        -> Tile(
-                            Caption("Diagrams")
-                            * `<div class="demo-sample">{FlowDecision("Green?")}</div><p>Flowchart, Sequence</p>`
-                        )
-                }`)
-            }<h3>Showcases</h3><p>Whole apps made of kit, to see how it holds together.</p>{
-                Grid(`{
-                    Address("#shop") -> Tile(Caption("Shop") * "<p>A catalogue with its cart.</p>")
-                }{
-                    Address("#finance")
-                        -> Tile(Caption("Finance") * "<p>Accounts, cash flow, budget.</p>")
-                }{Address("#mail") -> Tile(Caption("Mail") * "<p>An inbox and a message.</p>")}{
-                    Address("#dashboard")
-                        -> Tile(Caption("Dashboard") * "<p>Metrics, a deploy, who is on call.</p>")
-                }`)
-            }`)
-        }
-        * "layout" => Pane {
-            Beside(`{
-                Canvas(`<h2>Layout</h2><p>This page is the layout: a <code>Layout</code> holds a <code>Sidebar</code> (a drawer on a phone, behind the menu button) with its <code>Brand</code>, <code>NavGroup</code>s and <code>NavItem</code>s, and a <code>Main</code> made of an <code>AppBar</code>, a <code>Canvas</code> that scrolls and, on a phone, a <code>BottomBar</code>. To the right, an <code>Aside</code>, held next to the canvas by a <code>Beside</code>.</p><p>A <code>Grid</code> fills as many columns as fit:</p>{
-                    Grid(`{Caption("One") -> Tile("<p>A Tile.</p>")}{
-                        Caption("Two") -> Tile("<p>A Tile.</p>")
-                    }{Caption("Three") -> Tile("<p>A Tile.</p>")}{
-                        Caption("Four") -> Tile("<p>A Tile.</p>")
-                    }`)
-                }<p>A <code>Row</code> lines up, a <code>Spacer</code> pushes the rest to the end:</p>{
-                    Row(`{Msg("Noop") -> Secondary("Back")}{Spacer()}{Msg("Noop") -> Ghost("Skip")}{
-                        Msg("Noop") -> Primary("Next")
-                    }`)
-                }<p>A <code>Stack</code> piles:</p>{
-                    Stack(`{Caption("First") -> Tile("<p>A Tile.</p>")}{
-                        Caption("Second") -> Tile("<p>A Tile.</p>")
-                    }`)
-                }{Footer("A Footer ends the page.")}{Examples("layout")}`)
-            }{
-                Aside(`{
-                    Caption("An Aside")
-                        -> Section("<p>Beside the canvas on a desktop, under it on a phone.</p>")
-                }{Caption("Status") -> Property(Summary("Running"))}`)
-            }`)
-        }
-        * "mail" => Pane { Shown("mail") -> Showcase -> Html }
-        * "navigation" => Pane {
-            Canvas(`<h2>Navigation</h2>{
-                MenuBar(`{
-                    Caption("File")
-                        -> Popover(
-                            Menu(`{
-                                Caption("New") -> MenuItem(Msg("Noop") * Summary("A blank file"))
-                            }{Caption("Open") -> MenuItem(Msg("Noop") * Summary("From disk"))}`)
-                        )
-                }{
-                    Caption("Edit")
-                        -> Popover(
-                            Menu(`{
-                                Caption("Undo")
-                                    -> MenuItem(Msg("Noop") * Summary("The last change"))
-                            }{Caption("Redo") -> MenuItem(Msg("Noop") * Summary("What was undone"))}`)
-                        )
-                }{
-                    Caption("View")
-                        -> Popover(
-                            Menu(`{
-                                Caption("Zoom in") -> MenuItem(Msg("Noop") * Summary("Larger text"))
-                            }`)
-                        )
-                }`)
-            }{Stepper(`{StepDone("Account")}{StepActive("Workspace")}{StepPending("Invite")}`)}{
-                Breadcrumbs(`{Msg("Noop") -> Crumb("Projects")}{Msg("Noop") -> Crumb("Canon")}{
-                    CurrentCrumb("Packages")
-                }`)
-            }{Model.Tabbed -> Strip}{
-                Row(`{
-                    Chips(`{Msg("Noop") -> ChipOn("All")}{Msg("Noop") -> Chip("Open")}{
-                        Msg("Noop") -> Chip("Closed")
-                    }`)
-                }{
-                    Caption("More")
-                        -> More(`{Msg("Noop") -> Ghost("Rename")}{Msg("Noop") -> Ghost("Archive")}`)
-                }`)
-            }{
-                Menu(`{Caption("/clear") -> MenuItem(Msg("Noop") * Summary("Start over"))}{
-                    Caption("/model") -> MenuItem(Msg("Noop") * Summary("Pick another model"))
-                }`)
-            }{Examples("navigation")}`)
-        }
-        * "over" => Pane {
-            Canvas(`<h2>Over the page</h2>{
-                Caption("Dawn") -> Thumbnail(Address("dawn.svg") * Msg("Over:zoom"))
-            }{
-                Row(`{Msg("Over:dialog") -> Secondary("Open a dialog")}{
-                    Msg("Over:toast") -> Secondary("Show a toast")
-                }{Msg("Over:sheet") -> Secondary("Open a sheet")}{
-                    Msg("Over:drawer") -> Secondary("Open a bottom sheet")
-                }{Msg("Over:commands") -> Secondary(`Commands {Shortcut("K")}`)}`)
-            }{
-                Row(`{
-                    Caption("A Popover")
-                        -> Popover(
-                            `<p>Content under its button, open until pressed again.</p>{
-                                Msg("Noop") -> Primary("Apply")
-                            }`
-                        )
-                }{
-                    Caption("@ada")
-                        -> HoverCard(
-                            `{Row(`{Avatar("AL")}<b>Ada Lovelace</b>`)}<span>A <code>HoverCard</code> shows on hover.</span>`
-                        )
-                }`)
-            }{Examples("over")}`)
-        }
-        * "shop" => Pane { Shown("shop") -> Showcase -> Html }
-        * "states" => Pane {
-            Canvas(`<h2>States</h2>{
-                Caption("Heads up")
-                    -> Callout(Hue("blue") * "A <code>Callout</code> carries a title and a tone.")
-            }{Caption("Saved") -> Callout(Hue("green") * "Every change is on the server.")}{
-                Caption("Check this") -> Callout(Hue("orange") * "The key expires in three days.")
-            }{Caption("Failed") -> Callout(Hue("red") * "The build stopped at step two.")}{
-                Row(`{Avatar("AL") -> Presence(Hue("green"))}{
-                    Avatar("GH") -> Presence(Hue("orange"))
-                }{Avatar("LT") -> Presence(Hue(""))}<span>A <code>Presence</code> dot: online, away, offline</span>`)
-            }{
-                Row(`{Caption("Queued") -> Pill(Hue(""))}{Caption("Running") -> Pill(Hue("blue"))}{
-                    Caption("Done") -> Pill(Hue("green"))
-                }{Caption("Failed") -> Pill(Hue("red"))}{Caption("beta") -> Tag(Hue(""))}<span>Inbox{
-                    Badge("3")
-                }</span>{Spinner()}`)
-            }{Hue("") -> Banner("A Banner says something to everyone.")}{
-                Hue("green") -> Banner("A green Banner says it went well.")
-            }{Hue("red") -> Banner("A red one says it went wrong.")}{
-                Hue("yellow") -> Banner("A yellow one warns.")
-            }{Skeleton()}{Vacant("A <code>Vacant</code> says nothing is here yet.")}{
-                Steps(`{StepDone("Read the brief")}{StepActive("Draft the answer")}{
-                    StepPending("Check the sources")
-                }`)
-            }{Examples("states")}`)
-        }
-        * "text" => Pane {
-            Canvas(`<h2>Text</h2>{
-                Prose("<h1>Prose styles plain tags</h1><p>Wrap any markup in <code>Prose</code> and its headings, lists and quotes take the look of the kit. A link is an <a href=\"#\">anchor</a> in the text.</p><h2>A second level</h2><ul><li>One item</li><li>Another, with <code>code</code></li></ul><blockquote>A quote stands back from the text.</blockquote><h3>A third level</h3><p>And the paragraph that follows it.</p>")
-            }{Rule()}<p>Outside <code>Prose</code>: an {Address("#") -> Anchor("Anchor")}, and keys to press {
-                Shortcut("Ctrl")
-            } {Shortcut("K")}.</p>{
-                Scroll("<p>A <code>Scroll</code> keeps long content in a box.</p><p>Line two.</p><p>Line three.</p><p>Line four.</p><p>Line five.</p><p>Line six.</p><p>Line seven.</p><p>Line eight.</p>")
-            }{Examples("text")}`)
-        }
-        * "themes" => Pane {
-            Canvas(`<h2>Themes and colours</h2><p><code>Theme()</code> is clay. <code>Skin("ocean")</code> after it changes the accent, its tint and the neutrals; it follows light and dark.</p>{
-                Model.Worn -> Wardrobe
-            }{
-                Row(`{Msg("Noop") -> Primary("Primary")}{Msg("Noop") -> Secondary("Secondary")}{
-                    Badge("3")
-                }{Caption("running") -> Pill(Hue("blue"))}{Caption("done") -> Pill(Hue("green"))}{
-                    Caption("failed") -> Pill(Hue("red"))
-                }{Address("#") -> Anchor("A link")}`)
-            }{
-                Caption("Palette")
-                    -> Section(
-                        Row(`{Caption("red") -> Tag(Hue("red"))}{
-                            Caption("orange") -> Tag(Hue("orange"))
-                        }{Caption("yellow") -> Tag(Hue("yellow"))}{
-                            Caption("green") -> Tag(Hue("green"))
-                        }{Caption("teal") -> Tag(Hue("teal"))}{Caption("blue") -> Tag(Hue("blue"))}{
-                            Caption("purple") -> Tag(Hue("purple"))
-                        }{Caption("pink") -> Tag(Hue("pink"))}`)
-                    )
-            }{
-                Caption("Swatches")
-                    -> Section(
-                        Row(`<span>{Swatch("red")}red</span><span>{Swatch("orange")}orange</span><span>{
-                            Swatch("yellow")
-                        }yellow</span><span>{Swatch("green")}green</span><span>{Swatch("teal")}teal</span><span>{
-                            Swatch("blue")
-                        }blue</span><span>{Swatch("purple")}purple</span><span>{Swatch("pink")}pink</span>`)
-                    )
-            }{Examples("themes")}`)
-        }
-        * String => Pane {
-            Canvas(`<h2>Buttons</h2>{
-                Row(`{
-                    ButtonGroup(`{Msg("Noop") -> Secondary("Day")}{Msg("Noop") -> Secondary("Week")}{
-                        Msg("Noop") -> Secondary("Month")
-                    }`)
-                }{
-                    ButtonGroup(`{Msg("Noop") -> ToggleOn("<b>B</b>")}{
-                        Msg("Noop") -> Toggle("<i>I</i>")
-                    }{Msg("Noop") -> Toggle("<u>U</u>")}`)
-                }{Caption("Add") -> IconButton(Msg("Noop") * `{Icon("plus")}`)}`)
-            }{
-                Row(`{Msg("Noop") -> Primary("Primary")}{Msg("Noop") -> Secondary("Secondary")}{
-                    Msg("Noop") -> Ghost("Ghost")
-                }{Msg("Noop") -> Danger("Danger")}`)
-            }{
-                Row(`{Icon("alert")}{Icon("arrow-left")}{Icon("arrow-right")}{Icon("bell")}{
-                    Icon("calendar")
-                }{Icon("check")}{Icon("chevron-down")}{Icon("chevron-left")}{Icon("chevron-right")}{
-                    Icon("chevron-up")
-                }{Icon("clock")}{Icon("close")}{Icon("copy")}{Icon("download")}{Icon("edit")}{
-                    Icon("external")
-                }{Icon("file")}{Icon("filter")}{Icon("folder")}{Icon("home")}{Icon("info")}{
-                    Icon("link")
-                }{Icon("lock")}{Icon("mail")}{Icon("menu")}{Icon("moon")}{Icon("more")}{
-                    Icon("plus")
-                }{Icon("refresh")}{Icon("search")}{Icon("send")}{Icon("settings")}{Icon("star")}{
-                    Icon("sun")
-                }{Icon("trash")}{Icon("user")}<span>An <code>Icon</code> by name: <code>Icon("search")</code>.</span>`)
-            }{
-                Row(`{Primary("Disabled")}{Secondary(`{Spinner()} Saving`)}<span>A button with no message is disabled; a Spinner in it says it is busy.</span>`)
-            }{
-                Row(`{
-                    Caption("A Tooltip, shown on hover")
-                        -> Tooltip(Msg("Noop") -> Secondary("Hover me"))
-                }{Model.Sound -> Mute}`)
-            }<p>Styled components in pure Canon: this page is a Canon program, and no script draws it.</p>{
-                Examples("buttons")
-            }`)
-        }
-    )
-Overlay -> Floating
-    = Overlay -> (
-        * "commands" => Floating {
-            Caption("Type a command or search")
-                -> Commands(
-                    Msg("Over:none")
-                    * `{
-                        Caption("New file")
-                            -> MenuItem(Msg("Over:none") * Summary("Create a file here"))
-                    }{
-                        Caption("Open settings")
-                            -> MenuItem(Msg("Over:none") * Summary("Colours, sound, account"))
-                    }{Caption("Sign out") -> MenuItem(Msg("Over:none") * Summary("See you soon"))}`
-                )
-                -> Html
-                -> Floating
-        }
-        * "dialog" => Floating {
-            Caption("Delete this project?")
-                -> Dialog(
-                    Msg("Over:none")
-                    * `<p>A <code>Dialog</code> asks over the page. This cannot be undone.</p>{
-                        Row(`{Msg("Over:none") -> Danger("Delete")}{
-                            Msg("Over:none") -> Ghost("Cancel")
-                        }`)
-                    }`
-                )
-                -> Html
-                -> Floating
-        }
-        * "drawer" => Floating {
-            Caption("Share")
-                -> BottomSheet(
-                    Msg("Over:none")
-                    * `<p>A <code>BottomSheet</code> rises from the bottom: the phone's way to ask.</p>{
-                        Msg("Over:none") -> Primary("Copy the link")
-                    }`
-                )
-                -> Html
-                -> Floating
-        }
-        * "search" => Floating {
-            Caption("Go to a family of components")
-                -> Commands(
-                    Msg("Over:none")
-                    * `{
-                        Caption("Buttons")
-                            -> MenuItem(
-                                Msg("Nav:buttons")
-                                * Summary("Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon")
-                            )
-                    }{
-                        Caption("Forms")
-                            -> MenuItem(
-                                Msg("Nav:forms")
-                                * Summary("TextBox, TextArea, Picker, Radios, Checkbox, Switch, Slider, Affixed, Suggest, NumberBox, Rating, Invalid")
-                            )
-                    }{
-                        Caption("Text")
-                            -> MenuItem(Msg("Nav:text") * Summary("Prose, Anchor, Shortcut"))
-                    }{
-                        Caption("Cards and panels")
-                            -> MenuItem(
-                                Msg("Nav:cards")
-                                * Summary("Tile, Fold, Accordion, Carousel, Compare, Section, Property, ItemList, Avatar")
-                            )
-                    }{
-                        Caption("Data")
-                            -> MenuItem(
-                                Msg("Nav:data")
-                                * Summary("Metric, Trend, Sparkline, Chart, DataTable, Pages, Calendar, Donut, Progress, Meter, Bars")
-                            )
-                    }{
-                        Caption("States")
-                            -> MenuItem(
-                                Msg("Nav:states")
-                                * Summary("Callout, Banner, Pill, Tag, Badge, Presence, Skeleton, Spinner, Steps, Vacant")
-                            )
-                    }{
-                        Caption("Over the page")
-                            -> MenuItem(
-                                Msg("Nav:over")
-                                * Summary("Dialog, Sheet, BottomSheet, Commands, Popover, HoverCard, Tooltip, Menu, More, Lightbox, Toast")
-                            )
-                    }{
-                        Caption("Navigation")
-                            -> MenuItem(
-                                Msg("Nav:navigation")
-                                * Summary("MenuBar, Stepper, Breadcrumbs, Tabs, Chips, NavItem, BottomBar, Timeline")
-                            )
-                    }{
-                        Caption("Layout")
-                            -> MenuItem(
-                                Msg("Nav:layout")
-                                * Summary("Layout, Sidebar, Main, AppBar, Canvas, Aside, Grid, Row, Stack, Spacer, Footer")
-                            )
-                    }{
-                        Caption("Themes and colours")
-                            -> MenuItem(Msg("Nav:themes") * Summary("Theme, Skin, Hue, Swatch"))
-                    }{
-                        Caption("Code and files")
-                            -> MenuItem(
-                                Msg("Nav:code")
-                                * Summary("Terminal, Checks, StackTrace, FileTree, Diff")
-                            )
-                    }{
-                        Caption("Diagrams")
-                            -> MenuItem(Msg("Nav:diagrams") * Summary("Flowchart, Sequence"))
-                    }{
-                        Caption("Shop")
-                            -> MenuItem(Msg("Nav:shop") * Summary("A catalogue with its cart"))
-                    }{
-                        Caption("Finance")
-                            -> MenuItem(Msg("Nav:finance") * Summary("Accounts, cash flow, budget"))
-                    }{
-                        Caption("Mail")
-                            -> MenuItem(Msg("Nav:mail") * Summary("An inbox and a message"))
-                    }{
-                        Caption("Dashboard")
-                            -> MenuItem(
-                                Msg("Nav:dashboard")
-                                * Summary("Metrics, a deploy, who is on call")
-                            )
-                    }`
-                )
-                -> Html
-                -> Floating
-        }
-        * "sheet" => Floating {
-            Caption("Edit profile")
-                -> Sheet(
-                    Msg("Over:none")
-                    * `<p>A <code>Sheet</code> slides in from the side and keeps the page behind it.</p>{
-                        Caption("Name")
-                            -> Labelled(
-                                Summary("")
-                                * Caption("Ada Lovelace") -> TextBox(Msg("Type:") * Typed(""))
-                            )
-                    }{
-                        Row(`{Msg("Over:none") -> Primary("Save")}{
-                            Msg("Over:none") -> Ghost("Cancel")
-                        }`)
-                    }`
-                )
-                -> Html
-                -> Floating
-        }
-        * "toast" => Floating { Toast("Saved: this is a Toast") -> Html -> Floating }
-        * "zoom" => Floating {
-            Caption("Dawn")
-                -> Lightbox(Address("dawn.svg") * Msg("Over:none"))
-                -> Html
-                -> Floating
-        }
-        * String => Floating { Floating("") }
-    )
-Scheme -> Flip
-    = ButtonGroup(`{
-        Scheme -> eq("light") -> (
-            * False => Html { Msg("Schm:light") -> Toggle(`{Icon("sun")}`) -> Html }
-            * True => Html { Msg("Schm:auto") -> ToggleOn(`{Icon("sun")}`) -> Html }
-        )
-    }{
-        Scheme -> eq("dark") -> (
-            * False => Html { Msg("Schm:dark") -> Toggle(`{Icon("moon")}`) -> Html }
-            * True => Html { Msg("Schm:auto") -> ToggleOn(`{Icon("moon")}`) -> Html }
-        )
-    }`)
-        -> Flip
-Scheme -> Forced
-    = Scheme -> (
-        * "dark" => Forced { Html("<style>:root{color-scheme:dark}</style>") -> Forced }
-        * "light" => Forced { Html("<style>:root{color-scheme:light}</style>") -> Forced }
-        * String => Forced { Html("") -> Forced }
-    )
-Selected -> Choice(Label * Target)
-    = Selected -> eq(Target) -> (
-        * False => Choice { Label -> Caption -> Pick -> Html -> Choice }
-        * True => Choice { Label -> Caption -> Picked -> Html -> Choice }
-    )
-Selected -> Plan(Label * Target)
-    = Selected -> eq(Target) -> (
-        * False => Plan { Msg(`Chos:{Target}`) -> Radio(Label) -> Html -> Plan }
-        * True => Plan { Label -> RadioOn -> Html -> Plan }
-    )
-Sound -> Mute
-    = Sound -> (
-        * "on" => Mute { Msg("Soun:off") -> SwitchOn("Sound") -> Html -> Mute }
-        * String => Mute { Msg("Soun:on") -> Switch("Sound") -> Html -> Mute }
-    )
 Tabbed -> Strip
-    = Tabbed -> (
-        * "files" => Strip {
-            Strip(`{Tabs(`{Msg("Tabs:overview") -> Tab("Overview")}{CurrentTab("Files")}`)}{
-                Caption("Files") -> Section(Vacant("No files yet."))
-            }`)
-        }
-        * String => Strip {
-            Strip(`{Tabs(`{CurrentTab("Overview")}{Msg("Tabs:files") -> Tab("Files")}`)}{
-                Caption("Overview")
-                    -> Section("<p><code>Tabs</code> over a <code>Section</code>: press Files.</p>")
-            }`)
-        }
+  Strip = "{Tabs(Html = "{CurrentTab(Html = "Overview")}{Tab(Msg = "Tabs:files" & Html = "Files")}")}{
+    Section(
+      Caption = "Overview"
+      & <p><code>Tabs</code> over a <code>Section</code>: press Files.</p>
     )
+  }"
+    when Tabbed != "files"
+  Strip = "{Tabs(Html = "{Tab(Msg = "Tabs:overview" & Html = "Overview")}{CurrentTab(Html = "Files")}")}{
+    Section(Caption = "Files" & Vacant(Html = "No files yet."))
+  }"
+    when Tabbed = "files"
+
+Target = Text
+Thumb = Html
+Volume = Html
+Wardrobe = Html
+Worn = Text
+
 Worn -> Wardrobe
-    = Chips(`{Worn -> Outfit(Label("Clay") * Target("clay"))}{
-        Worn -> Outfit(Label("Zinc") * Target("zinc"))
-    }{Worn -> Outfit(Label("Ocean") * Target("ocean"))}{
-        Worn -> Outfit(Label("Forest") * Target("forest"))
-    }{Worn -> Outfit(Label("Violet") * Target("violet"))}{
-        Worn -> Outfit(Label("Rose") * Target("rose"))
-    }{Worn -> Outfit(Label("Amber") * Target("amber"))}`)
-        -> Html
-        -> Wardrobe
+  Wardrobe = Chips(
+    Html = "{Outfit(Label = "Clay" & Target = "clay" & Worn)}{
+      Outfit(Label = "Zinc" & Target = "zinc" & Worn)
+    }{Outfit(Label = "Ocean" & Target = "ocean" & Worn)}{
+      Outfit(Label = "Forest" & Target = "forest" & Worn)
+    }{Outfit(Label = "Violet" & Target = "violet" & Worn)}{
+      Outfit(Label = "Rose" & Target = "rose" & Worn)
+    }{Outfit(Label = "Amber" & Target = "amber" & Worn)}"
+  )

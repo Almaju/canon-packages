@@ -1,8 +1,6 @@
-Digest * Octets * Sha256 * Text <- crypto
+Digest & Octets & Sha256 & String from crypto
 
-Challenge = String
-
-Verifier => Challenge
+Challenge = Text
 
 Verifier -> Challenge
-    = Verifier -> Text -> Octets -> Digest -> Sha256 -> Octets -> Base64Url -> String -> Challenge
+  Challenge = Base64Url(Sha256(Digest(Octets(String = Verifier))))

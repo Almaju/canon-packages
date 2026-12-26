@@ -1,8 +1,4 @@
+Caption & Html -> Popover
+  Popover = <details class="kit-popover" name="kit-over"><summary class="kit-button">{Caption}</summary><div class="kit-popover-body">{Html}</div></details>
+
 Popover = Html
-
-Caption * String => Popover
-
-Caption -> Popover(String)
-    = Html(`<details class="kit-popover" name="kit-over"><summary class="kit-button">{
-        Caption -> Escaped
-    }</summary><div class="kit-popover-body">{String}</div></details>`)

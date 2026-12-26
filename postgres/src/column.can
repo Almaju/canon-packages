@@ -1,1 +1,1 @@
-Column = ColumnName * Oid
+Column = ColumnName & Oid

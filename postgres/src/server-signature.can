@@ -1,15 +1,11 @@
-Base64 * Hmac * HmacKey * HmacMessage * Octets * SaltedPassword * Text <- crypto
+Base64 & Hmac & HmacKey & HmacMessage & Octets & SaltedPassword & Words from crypto
+
+AuthMessage & SaltedPassword -> ServerSignature
+  ServerSignature = Base64(
+    Octets = Hmac(
+      HmacKey = Hmac(HmacKey = SaltedPassword & HmacMessage = Octets(Words = "Server Key"))
+      & HmacMessage = Octets(Words = AuthMessage)
+    )
+  )
 
 ServerSignature = Base64
-
-AuthMessage * SaltedPassword => ServerSignature
-
-AuthMessage -> ServerSignature(SaltedPassword)
-    = SaltedPassword
-        -> HmacKey
-        -> Hmac(Text("Server Key") -> Octets -> HmacMessage)
-        -> HmacKey
-        -> Hmac(AuthMessage -> Text -> Octets -> HmacMessage)
-        -> Octets
-        -> Base64
-        -> ServerSignature

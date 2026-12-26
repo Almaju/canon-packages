@@ -1,20 +1,14 @@
-Text * Value <- spin.sqlite.sqlite.value
+Value & Words from spin.sqlite.sqlite.value
+
+Database & Payload & Queue -> Enqueued | Text
+  Enqueued = Whole(
+    Ran(
+      Database
+      & Parameters = (Queue then Payload)
+      & Statement = "INSERT INTO job (queue, payload) VALUES (?, ?) RETURNING id"
+    )
+  )
+    when Queued(Database) = Queued
+  Text = Text when Queued(Database) = Text
 
 Enqueued = JobId
-
-Database * Payload * Queue => Result<Enqueued, String>
-
-Database -> Enqueued(Payload * Queue)
-    = Database -> Queued -> (
-        * Err<String> => Result<Enqueued, String> { String -> Err }
-        * Ok<Queued> => Result<Enqueued, String> {
-            Database
-                -> Ran(
-                    List(Queue -> Text -> Value * Payload -> Text -> Value) -> Parameters
-                    * Statement("INSERT INTO job (queue, payload) VALUES (?, ?) RETURNING id")
-                )?
-                -> Whole
-                -> Enqueued
-                -> Ok
-        }
-    )

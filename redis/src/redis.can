@@ -1,29 +1,20 @@
+Assignment & Redis -> Redis | RedisError
+  Redis = Redis(Command = ("SET" then Key(Assignment) then Text(Assignment)) & Redis)
+
+Command & Redis -> Redis | RedisError
+  Redis = Redis when Acknowledged(Reply(Command & Redis)) = Nothing
+
+Deletion & Redis -> Redis | RedisError
+  Redis = Redis(Command = ("DEL" then Deletion) & Redis)
+
+Expiration & Redis -> Redis | RedisError
+  Redis = Redis(Command = ("EXPIRE" then Key(Expiration) then Text(TimeToLive(Expiration))) & Redis)
+
+Host & Port -> Redis | RedisError
+  Redis = Socket when Socket(Host & Port) = Socket
+  RedisError = SocketError when Socket(Host & Port) = SocketError
+
+Password & Redis -> Redis | RedisError
+  Redis = Redis(Command = ("AUTH" then Password) & Redis)
+
 Redis = Socket
-
-Host * Port => Result<Redis, RedisError>
-
-Command * Redis => Result<Redis, RedisError>
-
-Password * Redis => Result<Redis, RedisError>
-
-Assignment * Redis => Result<Redis, RedisError>
-
-Deletion * Redis => Result<Redis, RedisError>
-
-Expiration * Redis => Result<Redis, RedisError>
-
-Host -> Redis(Port)
-    = Host -> Socket(Port) -> (
-        * Err<SocketError> => Result<Redis, RedisError> { SocketError -> RedisError -> Err }
-        * Ok<Socket> => Result<Redis, RedisError> { Socket -> Redis -> Ok }
-    )
-Redis -> Assignment(Assignment)
-    = Redis -> Command(List("SET" * Assignment.Key * Assignment.Text) -> Command)
-Redis -> Command(Command)
-    = Redis -> Reply(Command)? -> Acknowledged? -> (
-        * Unit => Result<Redis, RedisError> { Redis -> Ok }
-    )
-Redis -> Deletion(Deletion) = Redis -> Command(List("DEL" * Deletion) -> Command)
-Redis -> Expiration(Expiration)
-    = Redis -> Command(List("EXPIRE" * Expiration.Key * Expiration.TimeToLive -> String) -> Command)
-Redis -> Password(Password) = Redis -> Command(List("AUTH" * Password) -> Command)

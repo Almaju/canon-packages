@@ -1,8 +1,4 @@
+Address & Caption & Html -> Docked
+  Docked = <aside class="kit-docked"><div class="kit-dialog-head">{Caption}<a href="{Address}" aria-label="Close">&#215;</a></div><div class="kit-docked-body">{Html}</div></aside>
+
 Docked = Html
-
-Address * Caption * String => Docked
-
-Address -> Docked(Caption * String)
-    = Html(`<aside class="kit-docked"><div class="kit-dialog-head">{Caption -> Escaped}<a href="{
-        Address -> Escaped
-    }" aria-label="Close">&#215;</a></div><div class="kit-docked-body">{String}</div></aside>`)

@@ -1,14 +1,7 @@
 Arguments = Json
 
-Json => Arguments
-
 Json -> Arguments
-    = Json -> Field("params") -> (
-        * Err<MalformedJson> => Arguments { {} }
-        * Ok<Field> => Arguments {
-            Field -> Field("arguments") -> (
-                * Err<MalformedJson> { {} }
-                * Ok<Field> { Field.Json }
-            )
-        }
-    )
+  Arguments = Field(Field & "arguments")
+    when Field(Json & "params") = Field & Field(Field & "arguments") = Field
+  Arguments = {} when Field(Json & "params") = Field & Field(Field & "arguments") = MalformedJson
+  Arguments = {} when Field(Json & "params") = MalformedJson

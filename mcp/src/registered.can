@@ -1,22 +1,11 @@
-RedirectUris = Raw
-
+RedirectUris = Json
 Registered = Json
-
-Registration = String
-
-Registration => RedirectUris
-
-Registration => Registered
+Registration = Text
 
 Registration -> RedirectUris
-    = Registration -> Json -> (
-        * Err<MalformedJson> => RedirectUris { [] }
-        * Ok<Json> => RedirectUris {
-            Json -> Field("redirect_uris") -> (
-                * Err<MalformedJson> { [] }
-                * Ok<Field> { Field }
-            )
-        }
-    )
+  RedirectUris = Field when Json(Registration) = Json & Field(Json & "redirect_uris") = Field
+  RedirectUris = [] when Json(Registration) = Json & Field(Json & "redirect_uris") = MalformedJson
+  RedirectUris = [] when Json(Registration) = MalformedJson
+
 Registration -> Registered
-    = {"client_id":"mcp","token_endpoint_auth_method":"none","grant_types":["authorization_code"],"response_types":["code"],"redirect_uris":Registration -> RedirectUris}
+  Registered = {"client_id":"mcp","token_endpoint_auth_method":"none","grant_types":["authorization_code"],"response_types":["code"],"redirect_uris":RedirectUris(Registration)}

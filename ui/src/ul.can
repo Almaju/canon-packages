@@ -1,5 +1,4 @@
+Text -> Ul
+  Ul = "<ul>{Text}</ul>"
+
 Ul = Html
-
-String => Ul
-
-String -> Ul = Html(`<ul>{String}</ul>`)

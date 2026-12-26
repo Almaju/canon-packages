@@ -1,5 +1,4 @@
-P = Html
+Pi = Html
 
-String => P
-
-String -> P = Html(`<p>{String}</p>`)
+Text -> Pi
+  Pi = "<p>{Text}</p>"

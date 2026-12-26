@@ -1,12 +1,15 @@
-Attribute = String^2
+Attribute = Text 1 & Text 2
 
-Attribute => Encoded
+Attribute & Span -> Span
+  Span = Span(
+    Attributes = (Attributes(Span) then Attribute)
+    & Failure(Span)
+    & Name(Span)
+    & Parent(Span)
+    & SpanId(Span)
+    & Start(Span)
+    & TraceId(Span)
+  )
 
-Attribute * Span => Span
-
-Attribute -> Encoded = {"key":Attribute.1,"value":{"stringValue":Attribute.2}}
-Span -> Attribute(Attribute)
-    = Span.Attributes
-        -> append(Attribute)
-        -> Attributes
-        -> Span(Span.Failure * Span.Name * Span.Parent * Span.SpanId * Span.Start * Span.TraceId)
+Attribute -> Encoded
+  Encoded = {"key":Text(Attribute) 1,"value":{"stringValue":Text(Attribute) 2}}

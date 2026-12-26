@@ -1,20 +1,5 @@
-Array = List<Reply>
+Answers -> Array | RedisError
+  Array = List() when First(Answers) = Nothing
+  Array = Reply(Answer) then Array(Answers = Skipped(Answers & 1)) when First(Answers) = Answer
 
-Answers => Result<Array, RedisError>
-
-Answer * Array => Result<Array, RedisError>
-
-Answers -> Array
-    = Answers
-        -> folded(
-            List()
-                -> Array
-                -> Ok
-            * (Answer * Result<Array, RedisError>) => Result<Array, RedisError> {
-                Result -> (
-                    * Err<RedisError> { RedisError -> Err }
-                    * Ok<Array> { Array -> Answer(Answer) }
-                )
-            }
-        )
-Array -> Answer(Answer) = Array -> append(Answer -> Reply?) -> Array -> Ok
+Array = List(Reply)

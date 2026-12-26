@@ -1,851 +1,889 @@
-Action * Actions * Alt * Answered * Approval * Approve * Approved * Arguments * Artifact * AssistantMessage * Attach * Attached * Attachment * Attachments * Author * Branch * BranchPicker * Branches * Checkpoint * Choice * Citation * Code * CodeBlock * Composer * Copy * CurrentThread * Denied * Deny * Detail * Dictate * Dictating * Divider * Draft * Editing * Failed * Feedback * Frame * Gallery * Header * Hint * Index * Label * Language * Launcher * Link * Mention * Messages * ModelChoice * ModelChosen * ModelPicker * Name * NewThread * Next * Note * Outcome * Panel * Picture * Popup * Pressed * Previous * PromptBox * Question * Queue * Queued * Quote * Quoted * Reacted * Reaction * Reactions * Reasoning * Recommended * Renaming * Shell * Shimmer * SidePanel * Slug * Source * Sources * Speak * Stat * Stats * Streaming * Stylesheet * Subagent * Suggestion * Suggestions * Thread * ThreadEntry * ThreadGroup * ThreadItem * ThreadList * ThreadSearch * Title * ToBottom * Tool * ToolCall * ToolRunning * Toolbar * Tray * Typing * UserMessage * Video * Voice * Waiting * Welcome <- chat
-Palette <- highlight
-Actor * Address * Badge * Banner * Bar * Bars * Breadcrumbs * Caption * Check * Checks * Chip * ChipOn * Chips * Compare * Crumb * CurrentCrumb * CurrentTab * Diff * DiffAdded * DiffKept * DiffRemoved * Entered * FileTree * FlowArrow * FlowBranch * FlowBranches * FlowDecision * FlowEnd * FlowNode * Flowchart * Hue * Lightbox * Menu * MenuItem * Meter * Milestone * More * Pill * Portion * Printout * Progress * Property * Receiver * Section * Sender * Sequence * Side * Signal * Skeleton * Spinner * StackTrace * StepActive * StepDone * StepPending * Steps * Summary * Tab * Tabs * Tag * Terminal * Theme * Thumbnail * Timeline * Toast * Tracks * TreeFile * TreeFolder * Vacant <- kit
-Markdown <- markdown
+Action & Actions & Alt & Answered & Approval & Approve & Approved & Arguments & Artifact & AssistantMessage & Attach & Attached & Attachment & Attachments & Author & Branch & BranchPicker & Branches & Checkpoint & Choice & Citation & Code & CodeBlock & Composer & Copy & CurrentThread & Denied & Deny & Detail & Dictate & Dictating & Divider & Draft & Editing & Failed & Feedback & Frame & Gallery & Header & Hint & Index & Label & Language & Launcher & Link & Mention & Messages & ModelChoice & ModelChosen & ModelPicker & Name & NewThread & Next & Note & Outcome & Panel & Picture & Popup & Pressed & Previous & PromptBox & Question & Queue & Queued & Quote & Quoted & Reacted & Reaction & Reactions & Reasoning & Recommended & Renaming & Shell & Shimmer & SidePanel & Slug & Source & Sources & Speak & Stat & Stats & Streaming & Stylesheet & Subagent & Suggestion & Suggestions & Thread & ThreadEntry & ThreadGroup & ThreadItem & ThreadList & ThreadSearch & Title & ToBottom & Tool & ToolCall & ToolRunning & Toolbar & Tray & Typing & UserMessage & Video & Voice & Waiting & Welcome from chat
+Actor & Address & Badge & Banner & Bar & Bars & Breadcrumbs & Caption & Check & Checks & Chip & ChipOn & Chips & Compare & Crumb & CurrentCrumb & CurrentTab & Diff & DiffAdded & DiffKept & DiffRemoved & Entered & FileTree & FlowArrow & FlowBranch & FlowBranches & FlowDecision & FlowEnd & FlowNode & Flowchart & Hue & Lightbox & Menu & MenuItem & Meter & Milestone & More & Pill & Portion & Printout & Progress & Property & Receiver & Section & Sender & Sequence & Side & Signal & Skeleton & Spinner & StackTrace & StepActive & StepDone & StepPending & Steps & Summary & Tab & Tabs & Tag & Terminal & Theme & Thumbnail & Timeline & Toast & Tracks & TreeFile & TreeFolder & Vacant from kit
+Markdown from markdown
+Palette from highlight
 
-Answer = String
-
+Answer = Text
 Arriving = Html
-
 Composing = Html
-
 Decision = Html
-
 Details = Html
-
 Earlier = Html
-
 Entry = Html
-
 Init = Model
 
-Latest = String
+Label & Page & Target -> Entry
+  Entry = Label when StartsWith(Page & Target) = True
+  Entry = ThreadItem(Msg = "Open:{Target}" & Label) when StartsWith(Page & Target) = False
 
-Model = Earlier * Latest * Page * Picked * Shown * Variant
+Latest = Text
+Model = Earlier & Latest & Page & Picked & Shown & Variant
+
+Model & Msg -> Model
+  Model = Model
+    when Substring(Msg & From = 1 & To = 4)
+      != ("Agai" | "Bran" | "Mode" | "Open" | "Rese" | "Send" | "Stop" | "Tick")
+  Model = Model
+    when Substring(Msg & From = 1 & To = 4) = "Bran"
+      & Int(Substring(Msg & From = 8 & To = Length(Msg))) = MalformedInt
+  Model = Model
+    when Substring(Msg & From = 1 & To = 4) = "Send" & Substring(Msg & From = 6 & To = Length(Msg)) = ""
+  Model = Model(
+    Earlier = Turn(Model)
+    & Latest = Substring(Msg & From = 6 & To = Length(Msg))
+    & Page = "live"
+    & Picked(Model)
+    & Shown = 0
+    & Variant = 1
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Send" & Substring(Msg & From = 6 & To = Length(Msg)) != ""
+  Model = Model(
+    Earlier(Model)
+    & Latest(Model)
+    & Page = Substring(Msg & From = 6 & To = Length(Msg))
+    & Picked(Model)
+    & Shown(Model)
+    & Variant(Model)
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Open"
+  Model = Model(
+    Earlier(Model)
+    & Latest(Model)
+    & Page(Model)
+    & Picked = Substring(Msg & From = 7 & To = Length(Msg))
+    & Shown(Model)
+    & Variant(Model)
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Mode"
+  Model = Model(
+    Earlier(Model)
+    & Latest(Model)
+    & Page(Model)
+    & Picked(Model)
+    & Shown = 100000
+    & Variant = Int
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Bran"
+      & Int(Substring(Msg & From = 8 & To = Length(Msg))) = Int
+  Model = Model(
+    Earlier(Model)
+    & Latest(Model)
+    & Page(Model)
+    & Picked(Model)
+    & Shown = 100000
+    & Variant(Model)
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Stop"
+  Model = Model(
+    Earlier(Model)
+    & Latest(Model)
+    & Page(Model)
+    & Picked(Model)
+    & Shown = Shown(Model) + 9
+    & Variant(Model)
+  )
+    when Substring(Msg & From = 1 & To = 4) = "Tick"
+  Model = Model(Earlier = "" & Latest = "" & Page = "live" & Picked(Model) & Shown = 0 & Variant = 1)
+    when Substring(Msg & From = 1 & To = 4) = "Rese"
+  Model = Model(Earlier(Model) & Latest(Model) & Page(Model) & Picked(Model) & Shown = 0 & Variant = 1)
+    when Substring(Msg & From = 1 & To = 4) = "Agai" & Variant(Model) != (1 | 2)
+  Model = Model(Earlier(Model) & Latest(Model) & Page(Model) & Picked(Model) & Shown = 0 & Variant = 2)
+    when Substring(Msg & From = 1 & To = 4) = "Agai" & Variant(Model) = 1
+  Model = Model(Earlier(Model) & Latest(Model) & Page(Model) & Picked(Model) & Shown = 0 & Variant = 3)
+    when Substring(Msg & From = 1 & To = 4) = "Agai" & Variant(Model) = 2
+
+Model -> Arriving
+  Arriving = Html(
+    Streaming = Html(Markdown = Substring(Answer(Variant(Model)) & From = 1 & To = Shown(Model)))
+  )
+    when Shown(Model) != 0
+  Arriving = Html(Typing()) when Shown(Model) = 0
+
+Model -> Html
+  Html = "{Theme()}{Stylesheet()}{Palette()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}pre{{position:relative}}.md-copy{{position:absolute;top:.4rem;right:.5rem;padding:.1rem .45rem;border:0;border-radius:.4rem;background:var(--kit-hover);color:var(--kit-muted);font:.7rem ui-monospace,monospace;cursor:pointer;opacity:0}}pre:hover .md-copy{{opacity:1}}</style>{
+    Sidebar(Page(Model))
+  }{View(Model)}"
+
+Model -> Turn
+  Turn = "" when Latest(Model) = ""
+  Turn = "{Earlier(Model)}{Escaped(Latest(Model))}{Html(Markdown = Answer(Variant(Model)))}"
+    when Latest(Model) != ""
+
+Model -> View
+  View = "{
+    Banner(
+      Hue = "yellow"
+      & "A yellow <code>Banner</code>: you are offline, replies will be sent when you are back."
+    )
+  }{Banner(Hue = "" & "A <code>Banner</code>: this thread is shared, read only.")}{
+    Messages(
+      "{UserMessage("Which states can a run be in?")}{
+        AssistantMessage(
+          "<p>Four <code>Pill</code>s: {Pill(Caption = "Queued" & Hue = "")} {
+            Pill(Caption = "Running" & Hue = "blue")
+          } {Pill(Caption = "Done" & Hue = "green")} {Pill(Caption = "Failed" & Hue = "red")}</p><p>A <code>Spinner</code> {
+            Spinner()
+          } turns beside a line of text, a <code>Skeleton</code> stands in for text still loading:</p>"
+        )
+      }{Skeleton()}{Note("Progress, at 40 %")}{Portion(40)}{
+        Meter(Caption = "Context (a Meter)" & Portion = 62)
+      }{Vacant("A <code>Vacant</code> says nothing is here yet.")}"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model) = "status"
+  View = "{
+    Breadcrumbs(
+      "{Crumb(Msg = "Open:live" & "Demo")}{Crumb(Msg = "Open:agents" & "Agents")}{
+        CurrentCrumb("Release")
+      }"
+    )
+  }{
+    Messages(
+      "{UserMessage("Ship the release.")}{
+        AssistantMessage(
+          "<p>Before a tool that changes something, an <code>Approval</code> shows what will run, with an <code>Approve</code> and a <code>Deny</code> button. The path in the header is <code>Breadcrumbs</code>.</p>"
+        )
+      }{Decision(Page(Model))}{Checkpoint(Msg = "Open:agents" & "&#9873; Restore this checkpoint")}{
+        AssistantMessage(
+          "<p>The line above is a <code>Checkpoint</code>. Below, two <code>Subagent</code>s: each folds its own work, with an <code>Author</code> naming who speaks.</p>"
+        )
+      }{
+        Subagent(
+          Name = "Reviewer"
+          & Detail = "done in 12 s"
+          & "{Author(Name = "Reviewer" & Detail = "Fast")}{
+              AssistantMessage("<p>The diff is safe to merge.</p>")
+            }"
+        )
+      }{Subagent(Name = "Tester" & Detail = "running" & Shimmer = "Running the suite…")}{
+        Note(
+          "Under the thread, a <code>Queue</code> of two <code>Queued</code> messages waiting for the run to end."
+        )
+      }"
+    )
+  }{
+    Queue(
+      "{Queued(Msg = "Open:agents" & "Then write the release notes")}{
+        Queued(Msg = "Open:agents" & "And post them in the channel")
+      }"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model) = ("agents" | "agents-no" | "agents-yes")
+  View = "{
+    Header(
+      "Menus, quotes, reactions{
+        More(
+          Caption = "More"
+          & "{Action(Msg = "Noop" & "Rename")}{Action(Msg = "Noop" & "Archive")}"
+        )
+      }"
+    )
+  }{
+    Messages(
+      "{
+        Chips(
+          "{ChipOn(Msg = "Noop" & "All")}{Chip(Msg = "Noop" & "Unread")}{
+            Chip(Msg = "Noop" & "Mine")
+          }"
+        )
+      }{
+        UserMessage(
+          "{Quote("One constructor per element.")}Is that still true, {Mention("@reviewer")}?"
+        )
+      }{Author(Name = "Reviewer" & Detail = "12:04")}{
+        AssistantMessage(
+          "<p>Yes {Tag(Caption = "0.4.0" & Hue = "")}. Above: <code>Chips</code> to filter, a <code>Quote</code> and a <code>Mention</code> in the message, an <code>Author</code> over this reply and a <code>Tagged</code> label in it. The dots in the header are a <code>More</code> menu. Under this reply: <code>Speak</code> reads it aloud, then <code>Reactions</code>, <code>Stats</code> and a <code>Feedback</code> field.</p>"
+        )
+      }{
+        Actions(
+          "{Label("Copy")}{Label("Read aloud")}{
+            More(
+              Caption = "More"
+              & "{Action(Msg = "Noop" & "Share")}{Action(Msg = "Noop" & "Report")}"
+            )
+          }"
+        )
+      }{
+        Reactions("{Reacted(Msg = "Noop" & "&#128077; 2")}{Reaction(Msg = "Noop" & "&#127881; 1")}")
+      }{
+        Stats(
+          "{Stat(Name = "tokens" & Detail = "1 204")}{Stat(Name = "seconds" & Detail = "3.2")}{
+            Stat(Name = "tokens a second" & Detail = "376")
+          }"
+        )
+      }{Feedback(Hint = "What went wrong?" & Msg = "Noop:")}{
+        AssistantMessage(
+          "<p>A <code>Timeline</code> of <code>Milestone</code>s. In the composer: a <code>Quoted</code> passage with its cross and a <code>Menu</code> of commands, each a <code>MenuItem</code>.</p>"
+        )
+      }{
+        Timeline(
+          "{Milestone(Caption = "Asked" & Summary = "12:03")}{
+            Milestone(Caption = "Reviewed by a subagent" & Summary = "12:04")
+          }{Milestone(Caption = "Merged" & Summary = "12:06")}"
+        )
+      }"
+    )
+  }{
+    PromptBox(
+      Hint = "Type / for commands"
+      & Msg = "Send:"
+      & Toolbar = "{Msg("Noop")}"
+      & Tray = "{Quoted(Msg = "Noop" & "One constructor per element.")}{
+          Menu(
+            "{MenuItem(Caption = "/clear" & Summary = "Start a new thread" & Msg = "Reset")}{
+              MenuItem(Caption = "/model" & Summary = "Pick another model" & Msg = "Open:composer")
+            }"
+          )
+        }"
+    )
+  }"
+    when Page(Model) = "extras"
+  View = "{
+    Messages(
+      "{Earlier(Model)}{Escaped(Latest(Model))}{Arriving(Model)}<div data-every=\"40\" data-load=\"tick.txt\" data-fetch-msg=\"Tick:\"></div>"
+    )
+  }{Waiting(Hint = "Streaming…" & Msg = "Stop")}"
+    when Page(Model)
+        != ("agents"
+              | "agents-no"
+              | "agents-yes"
+              | "cards"
+              | "cards-a"
+              | "cards-b"
+              | "cards-open"
+              | "code"
+              | "composer"
+              | "composer-mic"
+              | "diagrams"
+              | "extras"
+              | "long"
+              | "messages"
+              | "messages-edit"
+              | "overlays"
+              | "overlays-popup"
+              | "overlays-toast"
+              | "overlays-voice"
+              | "overlays-zoom"
+              | "panel"
+              | "panel-files"
+              | "panel-closed"
+              | "sources"
+              | "states"
+              | "status"
+              | "tools")
+      & Latest(Model) != ""
+      & Shown(Model) < Length(Answer(Variant(Model)))
+  View = "{
+    Messages(
+      "{Label("Yesterday")}{
+        Attachments(
+          "{Attachment(Name = "brief.pdf" & Detail = "240 kB")}{
+            Attachment(Name = "dawn.svg" & Detail = "image")
+          }"
+        )
+      }{
+        UserMessage(
+          "Summarise the brief. These two files are <code>Attachment</code>s, under a <code>Divider</code>."
+        )
+      }{Action(Msg = "Open:messages-edit" & "Edit")}{
+        AssistantMessage(
+          "<p>The brief asks for a chat kit. Under this reply: <code>Copy</code> puts it in the clipboard, a <code>Pressed</code> action shows a choice already made, and a <code>Note</code> says which model wrote it.</p>"
+        )
+      }{
+        Actions(
+          "{Label("Copy")}{Pressed("&#128077;")}{Action(Msg = "Noop" & "&#128078;")}{
+            Action(Msg = "Noop" & "Again")
+          }"
+        )
+      }{Note("Smart · 3 s")}"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model) = "messages"
+  View = "{
+    Messages(
+      "{Label("Yesterday")}{
+        Editing(
+          Draft = "Summarise the brief."
+          & Msg = "Open:messages"
+          & Action(Msg = "Open:messages" & "Cancel")
+        )
+      }{
+        AssistantMessage(
+          "<p><code>Editing</code> turns the bubble into a field: Enter or the arrow sends the new text, Cancel is an <code>Action</code>.</p>"
+        )
+      }"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model) = "messages-edit"
+  View = "{
+    Messages(
+      "{Turn(Model)}{
+        Actions(
+          "{Label("Copy")}{
+            BranchPicker(
+              Branch = Variant(Model)
+              & Branches = 3
+              & Next = "Branch:{Variant(Model) + 1}"
+              & Previous = "Branch:{Variant(Model) - 1}"
+            )
+          }{Action(Msg = "Again" & "Again")}"
+        )
+      }"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model)
+        != ("agents"
+              | "agents-no"
+              | "agents-yes"
+              | "cards"
+              | "cards-a"
+              | "cards-b"
+              | "cards-open"
+              | "code"
+              | "composer"
+              | "composer-mic"
+              | "diagrams"
+              | "extras"
+              | "long"
+              | "messages"
+              | "messages-edit"
+              | "overlays"
+              | "overlays-popup"
+              | "overlays-toast"
+              | "overlays-voice"
+              | "overlays-zoom"
+              | "panel"
+              | "panel-files"
+              | "panel-closed"
+              | "sources"
+              | "states"
+              | "status"
+              | "tools")
+      & Latest(Model) != ""
+      & Shown(Model) >= Length(Answer(Variant(Model)))
+  View = "{
+    Messages(
+      "{UserMessage("How does a pull request ship?")}{
+        AssistantMessage(
+          "<p>A <code>Flowchart</code>, drawn by the package without any script: <code>FlowNode</code>, <code>FlowArrow</code>, <code>FlowDecision</code>, two <code>FlowBranch</code>es, <code>FlowEnd</code>.</p>"
+        )
+      }{
+        Flowchart(
+          "{FlowNode("Open a pull request")}{Caption("")}{FlowDecision("Checks green?")}{
+            FlowBranches(
+              "{
+                FlowBranch(
+                  "{Caption("yes")}{FlowNode("Squash and merge")}{Caption("")}{FlowEnd("Deployed")}"
+                )
+              }{FlowBranch("{Caption("no")}{FlowNode("Fix and push")}")}"
+            )
+          }"
+        )
+      }{
+        AssistantMessage(
+          "<p>A <code>Sequence</code> of three lanes: an <code>Actor</code> heads each, a <code>Signal</code> goes from one lane to another and comes back dashed.</p>"
+        )
+      }{
+        Sequence(
+          Tracks = 3
+          & "{Actor("Browser")}{Actor("Server")}{Actor("Model")}{
+              Signal(Sender = 1 & Receiver = 2 & "POST /chat")
+            }{Signal(Sender = 2 & Receiver = 3 & "prompt")}{
+              Signal(Sender = 3 & Receiver = 2 & "tokens")
+            }{Signal(Sender = 2 & Receiver = 1 & "stream")}"
+        )
+      }{AssistantMessage("<p>And <code>Bars</code>, a chart of <code>Bar</code>s.</p>")}{
+        Bars(
+          "{Bar(Caption = "Elements" & Portion = 96)}{Bar(Caption = "Tests" & Portion = 93)}{
+            Bar(Caption = "Scripts" & Portion = 0)
+          }"
+        )
+      }"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model) = "diagrams"
+  View = "{
+    Messages(
+      "{UserMessage("Plan the release.")}{
+        Question(
+          Title = "Ship today or wait for the review?"
+          & Answered = "Ship today: once picked, the question keeps only its <code>Answered</code> choice"
+        )
+      }{Action(Msg = "Open:cards" & "Ask again")}"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model) = "cards-a"
+  View = "{
+    Messages(
+      "{UserMessage("Plan the release.")}{
+        Question(Title = "Ship today or wait for the review?" & Answered = "Wait for the review")
+      }{Action(Msg = "Open:cards" & "Ask again")}"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model) = "cards-b"
+  View = "{
+    Messages(
+      "{UserMessage("Plan the release.")}{Shimmer("Planning the release…")}{
+        Steps(
+          "{StepDone("Read the changelog: <code>StepDone</code>")}{
+            StepActive("Run the checks: <code>StepActive</code>")
+          }{StepPending("Tag the version: <code>StepPending</code>")}"
+        )
+      }{
+        Question(
+          Title = "Ship today or wait for the review?"
+          & "{Recommended(Msg = "Open:cards-a" & "Ship today (a <code>Recommended</code> choice)")}{
+              Choice(Msg = "Open:cards-b" & "Wait for the review (a <code>Choice</code>)")
+            }"
+        )
+      }{
+        Artifact(
+          Title = "Release notes"
+          & Detail = "An Artifact: press to open its Panel"
+          & Msg = "Open:cards-open"
+        )
+      }"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model) = "cards"
+  View = "{
+    Messages(
+      "{UserMessage("Run the tests and fix what fails.")}{
+        AssistantMessage(
+          "<p>A <code>Terminal</code> shows a command and what it printed; <code>Checks</code> list the results as <code>CheckPassed</code>, <code>CheckFailed</code> and <code>CheckSkipped</code>; a <code>StackTrace</code> folds under its error.</p>"
+        )
+      }{
+        Terminal(
+          Entered = "canon test chat/src"
+          & Printout = "running 131 test(s) from src/chat_test.can\n[ ok ] ActionSendsItsMsg\n[FAIL] TabKeepsItsSize"
+        )
+      }{
+        Checks(
+          Caption = "129 passed, 1 failed, 1 skipped"
+          & "{Check(Caption = "ActionSendsItsMsg" & Hue = "green" & Summary = "")}{
+              Check(Caption = "TabKeepsItsSize" & Hue = "red" & Summary = "expected 14px, got 16px")
+            }{Check(Caption = "SlowNetwork" & Hue = "" & Summary = "")}"
+        )
+      }{
+        StackTrace(
+          Caption = "Error: unknown type Tag"
+          & Summary = "at chat/src/tagged.can:1\nat chat/src/chat_test.can:412"
+        )
+      }{
+        AssistantMessage(
+          "<p>A <code>FileTree</code> of <code>TreeFolder</code>s and <code>TreeFile</code>s, then a <code>Diff</code> with its <code>DiffKept</code>, <code>DiffRemoved</code> and <code>DiffAdded</code> lines.</p>"
+        )
+      }{
+        TreeFolder(
+          Caption = "chat"
+          & "{
+              TreeFolder(
+                Caption = "src"
+                & "{TreeFile(Msg = "Noop" & Caption = "stylesheet.can")}{
+                    TreeFile(Msg = "Noop" & Caption = "tab.can")
+                  }"
+              )
+            }{TreeFile(Msg = "Noop" & Caption = "README.md")}"
+        )
+      }{
+        Diff(
+          Caption = "chat/stylesheet.css"
+          & "{DiffKept(".chat-tab")}{DiffRemoved("    font-size: 16px")}{
+              DiffAdded("    font-size: .875rem")
+            }"
+        )
+      }{
+        AssistantMessage(
+          "<p>And <code>Compare</code> puts two <code>Side</code>s next to each other: before and after, or two agents on the same task.</p>"
+        )
+      }{
+        Compare(
+          "{
+            Side(
+              Caption = "Before"
+              & "{Pill(Caption = "1 failed" & Hue = "red")}<p>The selected tab was drawn smaller than the others.</p>"
+            )
+          }{
+            Side(
+              Caption = "After"
+              & "{Pill(Caption = "131 passed" & Hue = "green")}<p>Every tab keeps the same size.</p>"
+            )
+          }"
+        )
+      }"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model) = "code"
+  View = "{
+    Messages(
+      "{UserMessage("Tell me a long story.")}{
+        AssistantMessage(
+          "<p>Scroll this thread: the text fades out above the composer instead of being cut by its edge, and the composer casts a soft shadow.</p><p>Once upon a time a compiler refused every program that could be written two ways. Its authors kept removing choices until only one shape was left for each idea.</p><p>The programs grew dull to write and easy to read, which was the point: most of them would be written by machines and read by people.</p>"
+        )
+      }{UserMessage("And then?")}{
+        AssistantMessage(
+          "<p>Then came the packages. Each one was a folder, its tests were its documentation, and its version was a single line in a file.</p><p>One package drew a chat: a thread, a composer, the small buttons under a reply. It had no script of its own; the page it lived in was a pure function of a model.</p><p>People asked for more elements, so it grew: attachments, sources, code, diagrams, a panel on the side.</p>"
+        )
+      }{UserMessage("Does it end well?")}{
+        AssistantMessage(
+          "<p>It ends with a demo, which is where you are. Every element is on one of these threads.</p><p>The last lines of a long reply are the ones under the fade right now, unless you have scrolled to the very end.</p><p>That is all. Scroll up and down to watch the edge.</p>"
+        )
+      }{Label("Latest messages")}"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model) = "long"
+  View = "{
+    Messages(
+      "{UserMessage("What can float over the thread?")}{
+        AssistantMessage(
+          "<p>A <code>Thumbnail</code> opens a <code>Lightbox</code>: press the picture, press again to close.</p>"
+        )
+      }{Thumbnail(Caption = "Dawn" & Address = "dawn.svg" & Msg = "Open:overlays-zoom")}{
+        AssistantMessage(
+          "<p><code>Voice</code> covers the thread while listening, a <code>Toast</code> is a short notice, and the round <code>Launcher</code> at the bottom right opens a <code>Popup</code>: a whole chat over any page.</p>"
+        )
+      }{
+        Actions(
+          "{Action(Msg = "Open:overlays-voice" & "Voice mode")}{
+            Action(Msg = "Open:overlays-toast" & "Show a toast")
+          }"
+        )
+      }"
+    )
+  }{Overlay(Page(Model))}"
+    when Page(Model)
+      = ("overlays" | "overlays-popup" | "overlays-toast" | "overlays-voice" | "overlays-zoom")
+  View = "{
+    Messages(
+      "{UserMessage("What does a thread look like while it waits?")}{
+        AssistantMessage(
+          "<p><code>Typing</code> stands in for the reply that has not started, and <code>Waiting</code> replaces the composer: its button sends the message that stops the run.</p>"
+        )
+      }{Typing()}{UserMessage("And when the run fails?")}{
+        Failed(
+          "The model did not answer. <code>Failed</code> says why; an <code>Action</code> under it retries."
+        )
+      }{Action(Msg = "Retry" & "Retry")}"
+    )
+  }{Waiting(Hint = "Waiting for the reply…" & Msg = "Noop")}"
+    when Page(Model) = "states"
+  View = "{
+    Messages(
+      "{UserMessage("What is Canon, with sources?")}{
+        AssistantMessage(
+          "<p>Canon compiles to WebAssembly components{
+            Citation(Index = 1 & Link = "https://github.com/Almaju/canon")
+          } and its packages live in one repository{
+            Citation(Index = 2 & Link = "https://github.com/Almaju/canon-packages")
+          }. Those two chips are <code>Citation</code>s.</p>"
+        )
+      }{
+        Sources(
+          Label = "2 sources"
+          & "{
+              Source(
+                Title = "Canon"
+                & Detail = "github.com"
+                & Link = "https://github.com/Almaju/canon"
+              )
+            }{
+              Source(
+                Title = "canon-packages"
+                & Detail = "github.com"
+                & Link = "https://github.com/Almaju/canon-packages"
+              )
+            }"
+        )
+      }{
+        CodeBlock(
+          Code = "Stdout => Run {{\n    \"hello\" -> print(Stdout)\n    Ok()\n}}"
+          & Language = "canon"
+        )
+      }{
+        Gallery(
+          "{Picture(Alt = "Dawn" & Link = "dawn.svg")}{Picture(Alt = "Dusk" & Link = "dusk.svg")}"
+        )
+      }{Link("clip.mp4")}{
+        Note("A CodeBlock with its copy button, a Gallery of two Pictures, a Video.")
+      }"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model) = "sources"
+  View = "{
+    Messages(
+      "{UserMessage("What is the weather in Lisbon?")}{
+        Reasoning(
+          Label = "Thought for 2 seconds"
+          & "The user wants today's weather. <code>Reasoning</code> folds this away under its label."
+        )
+      }{
+        ToolCall(
+          Tool = "weather"
+          & Arguments = "{{\"city\":\"Lisbon\"}}"
+          & Outcome = "{{\"sky\":\"clear\",\"celsius\":17}}"
+        )
+      }{
+        AssistantMessage(
+          "<p>Clear sky and 17 °C in Lisbon. The folded line above is a <code>ToolCall</code>: open it to read what was sent and what came back. Below, a <code>ToolRunning</code> has no outcome yet.</p>"
+        )
+      }{ToolRunning(Tool = "forecast" & Arguments = "{{\"city\":\"Lisbon\",\"days\":3}}")}"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model) = "tools"
+  View = "{
+    Thread(
+      "{
+        Messages(
+          "{UserMessage("Plan the release.")}{
+            Artifact(
+              Title = "Release notes"
+              & Detail = "Open beside the thread"
+              & Msg = "Open:cards"
+            )
+          }"
+        )
+      }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    )
+  }{
+    Panel(
+      Title = "Release notes"
+      & Msg = "Open:cards"
+      & Frame(Link = "preview.html" & Title = "Release notes")
+    )
+  }"
+    when Page(Model) = "cards-open"
+  View = "{
+    Thread(
+      "{Header("Release plan{Pill(Caption = "Running" & Hue = "blue")}")}{
+        Messages(
+          "{UserMessage("Plan the release.")}{
+            AssistantMessage(
+              "<p>A <code>SidePanel</code> sits to the right of the thread (under it on a phone). It holds <code>Tabs</code>, <code>Section</code>s, <code>Property</code> rows, a <code>Meter</code>. Its cross sends the message that closes it.</p>"
+            )
+          }"
+        )
+      }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    )
+  }{Details(Page(Model))}"
+    when Page(Model) = ("panel" | "panel-files")
+  View = "{
+    Welcome(
+      "<h1>chat</h1><p>Every element of a chat with an assistant, as a Canon package. Write here to see a reply stream in, or pick a thread to see the other elements.</p>{
+        Suggestions(
+          "{Suggestion(Msg = "Send:Show me a reply that streams" & "Show me a reply that streams")}{
+            Suggestion(Msg = "Send:Show me a reply with branches" & "Show me a reply with branches")
+          }"
+        )
+      }"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model)
+        != ("agents"
+              | "agents-no"
+              | "agents-yes"
+              | "cards"
+              | "cards-a"
+              | "cards-b"
+              | "cards-open"
+              | "code"
+              | "composer"
+              | "composer-mic"
+              | "diagrams"
+              | "extras"
+              | "long"
+              | "messages"
+              | "messages-edit"
+              | "overlays"
+              | "overlays-popup"
+              | "overlays-toast"
+              | "overlays-voice"
+              | "overlays-zoom"
+              | "panel"
+              | "panel-files"
+              | "panel-closed"
+              | "sources"
+              | "states"
+              | "status"
+              | "tools")
+      & Latest(Model) = ""
+  View = "{Header("Composer{ModelPicker(Msg = "Model:" & Models(Picked(Model)))}")}{
+    Messages(
+      "{
+        AssistantMessage(
+          "<p>A <code>PromptBox</code> is the composer with two more slots: a <code>Tray</code> of <code>Attached</code> files, each with its cross, and a <code>Toolbar</code> holding <code>Attach</code> and <code>Dictate</code>. Press the microphone: it becomes <code>Dictating</code>. Above, a <code>Header</code> holds a <code>ModelPicker</code>.</p>"
+        )
+      }{Note("Model picked: {Picked(Model)}")}"
+    )
+  }{Composing(Page(Model))}"
+    when Page(Model) = ("composer" | "composer-mic")
+  View = "{Header("Release plan{Action(Msg = "Open:panel" & "Details")}")}{
+    Messages(
+      "{UserMessage("Plan the release.")}{
+        AssistantMessage(
+          "<p>The panel is closed. The <code>Action</code> in the <code>Header</code> opens it again.</p>"
+        )
+      }"
+    )
+  }{Composer(Hint = "Ask anything" & Msg = "Send:")}"
+    when Page(Model) = "panel-closed"
 
 Models = Html
 
+Nothing -> Init
+  Init = Model(Earlier = "" & Latest = "" & Page = "live" & Picked = "smart" & Shown = 0 & Variant = 1)
+
 Overlay = Html
+Page = Text
 
-Page = String
+Page -> Composing
+  Composing = Html(
+    PromptBox(
+      Hint = "Ask anything"
+      & Msg = "Send:"
+      & Toolbar = "{Msg("Open:composer")}{Msg("Open:composer-mic")}"
+      & Tray = "{Attached(Name = "brief.pdf" & Detail = "240 kB" & Msg = "Open:composer")}{
+          Attached(Name = "dawn.svg" & Detail = "image" & Msg = "Open:composer")
+        }"
+    )
+  )
+    when Page != "composer-mic"
+  Composing = Html(
+    PromptBox(
+      Hint = "Listening…"
+      & Msg = "Send:"
+      & Toolbar = "{Msg("Open:composer")}{Msg("Open:composer")}"
+      & Tray = ""
+    )
+  )
+    when Page = "composer-mic"
 
-Picked = String
+Page -> Decision
+  Decision = Html(
+    Approval(
+      Title = "Run this command?"
+      & Detail = "git push origin main"
+      & "{Approve(Msg = "Open:agents-yes" & "Allow")}{Deny(Msg = "Open:agents-no" & "Refuse")}"
+    )
+  )
+    when Page != ("agents-no" | "agents-yes")
+  Decision = Html(Approved = "Allowed: the card leaves an <code>Approved</code> line")
+    when Page = "agents-yes"
+  Decision = Html(Denied = "Refused: the card leaves a <code>Denied</code> line")
+    when Page = "agents-no"
 
-Prefix = String
+Page -> Details
+  Details = Html(
+    SidePanel(
+      Title = "Thread details"
+      & Msg = "Open:panel-closed"
+      & "{Tabs("{CurrentTab("Details")}{Tab(Msg = "Open:panel-files" & "Files")}")}{
+          Section(
+            Caption = "Run"
+            & "{Property(Caption = "Status" & Summary = "Running")}{
+                Property(Caption = "Model" & Summary = "Smart")
+              }{Property(Caption = "Started" & Summary = "2 min ago")}"
+          )
+        }{Section(Caption = "Context" & Meter(Caption = "Used" & Portion = 62))}{
+          Section(
+            Caption = "Plan"
+            & Steps = "{StepDone("Read the brief")}{StepActive("Draft the answer")}{
+                StepPending("Check the sources")
+              }"
+          )
+        }"
+    )
+  )
+    when Page != "panel-files"
+  Details = Html(
+    SidePanel(
+      Title = "Thread details"
+      & Msg = "Open:panel-closed"
+      & "{Tabs("{Tab(Msg = "Open:panel" & "Details")}{CurrentTab("Files")}")}{
+          Section(Caption = "Files" & Vacant = "No files yet: this is a <code>Vacant</code>.")
+        }"
+    )
+  )
+    when Page = "panel-files"
 
+Page -> Overlay
+  Overlay = "{Toast("Copied: this is a Toast")}{
+    Launcher(Label = "Open the chat" & Msg = "Open:overlays-popup")
+  }"
+    when Page = "overlays-toast"
+  Overlay = Html(
+    Popup(
+      Title = "Help"
+      & Msg = "Open:overlays"
+      & "{AssistantMessage("<p>A <code>Popup</code> holds a thread and a composer.</p>")}{
+          Composer(Hint = "Ask anything" & Msg = "Noop:")
+        }"
+    )
+  )
+    when Page = "overlays-popup"
+  Overlay = Html(Launcher(Label = "Open the chat" & Msg = "Open:overlays-popup"))
+    when Page != ("overlays-popup" | "overlays-toast" | "overlays-voice" | "overlays-zoom")
+  Overlay = Html(Lightbox(Caption = "Dawn" & Address = "dawn.svg" & Msg = "Open:overlays"))
+    when Page = "overlays-zoom"
+  Overlay = Html(Voice(Label = "Listening…" & Msg = "Open:overlays")) when Page = "overlays-voice"
+
+Page -> Renamed
+  Renamed = Html(
+    ThreadEntry(
+      Title = "Live thread"
+      & Msg = "Open:live"
+      & "{Badge("1")}{Action(Msg = "Open:rename" & "&#9998;")}"
+    )
+  )
+    when Page = "live"
+  Renamed = Html(
+    ThreadEntry(Title = "Live thread" & Msg = "Open:live" & Action(Msg = "Open:rename" & "&#9998;"))
+  )
+    when Page != ("live" | "rename")
+  Renamed = Html(Renaming(Draft = "Live thread" & Msg = "Open:live")) when Page = "rename"
+
+Page -> Sidebar
+  Sidebar = Html(
+    ThreadList = "{NewThread(Msg = "Reset" & "New chat")}{ThreadSearch(Hint = "Search" & Msg = "Find:")}{
+      Label("Try it")
+    }{Renamed(Page)}{Label("Elements")}{Entry(Label = "Long thread" & Page & Target = "long")}{
+      Entry(Label = "Approvals and agents" & Page & Target = "agents")
+    }{Entry(Label = "Terminal, tests, files" & Page & Target = "code")}{
+      Entry(Label = "Composer" & Page & Target = "composer")
+    }{Entry(Label = "Menus, quotes, reactions" & Page & Target = "extras")}{
+      Entry(Label = "Overlays" & Page & Target = "overlays")
+    }{Entry(Label = "Messages" & Page & Target = "messages")}{
+      Entry(Label = "Sources, code, media" & Page & Target = "sources")
+    }{Entry(Label = "Diagrams" & Page & Target = "diagrams")}{
+      Entry(Label = "Questions, steps, artifacts" & Page & Target = "cards")
+    }{Entry(Label = "Side panel" & Page & Target = "panel")}{
+      Entry(Label = "States" & Page & Target = "status")
+    }{Entry(Label = "Tools and reasoning" & Page & Target = "tools")}{
+      Entry(Label = "Waiting and errors" & Page & Target = "states")
+    }"
+  )
+
+Picked = Text
+
+Picked -> Models
+  Models = "{ModelChoice(Label = "Smart" & Slug = "smart")}{ModelChosen(Label = "Fast" & Slug = "fast")}"
+    when Picked = "fast"
+  Models = "{ModelChosen(Label = "Smart" & Slug = "smart")}{ModelChoice(Label = "Fast" & Slug = "fast")}"
+    when Picked != "fast"
+
+Prefix = Text
 Renamed = Html
-
 Shown = Int
-
 Sidebar = Html
-
-Target = String
-
+Target = Text
 Turn = Html
-
 Variant = Int
 
-View = Html
-
-Variant => Answer
-
-Model => Arriving
-
-Page => Composing
-
-Page => Decision
-
-Page => Details
-
-Label * Page * Target => Entry
-
-Model => Html
-
-Unit => Init
-
-Model * Msg => Model
-
-Picked => Models
-
-Page => Overlay
-
-Page => Renamed
-
-Page => Sidebar
-
-Model => Turn
-
-Model => View
-
-Init() = Earlier("") -> Model(Latest("") * Page("live") * Picked("smart") * Shown(0) * Variant(1))
-Label -> Entry(Page * Target)
-    = Page -> startsWith(Target) -> (
-        * False => Entry { Msg(`Open:{Target}`) -> ThreadItem(Label) }
-        * True => Entry { Label -> CurrentThread }
-    )
-Model -> Arriving
-    = Model.Shown -> (
-        * 0 => Arriving { Typing() -> Html -> Arriving }
-        * Int => Arriving {
-            Model.Variant
-                -> Answer
-                -> substring(From(1) * Int -> To)
-                -> Markdown
-                -> Html
-                -> Streaming
-                -> Html
-                -> Arriving
-        }
-    )
-Model -> Html
-    = Shell(`{Theme()}{Stylesheet()}{Palette()}<style>html,body{{height:100%;margin:0}}#app{{height:100dvh}}pre{{position:relative}}.md-copy{{position:absolute;top:.4rem;right:.5rem;padding:.1rem .45rem;border:0;border-radius:.4rem;background:var(--kit-hover);color:var(--kit-muted);font:.7rem ui-monospace,monospace;cursor:pointer;opacity:0}}pre:hover .md-copy{{opacity:1}}</style>{
-        Model.Page -> Sidebar
-    }{Model -> View}`)
-Model -> Msg(Msg)
-    = Msg -> substring(From(1) * To(4)) -> Prefix -> (
-        * "Agai" => Model {
-            Model.Variant -> (
-                * 1 {
-                    Model.Earlier
-                        -> Model(Model.Latest * Model.Page * Model.Picked * Shown(0) * Variant(2))
-                }
-                * 2 {
-                    Model.Earlier
-                        -> Model(Model.Latest * Model.Page * Model.Picked * Shown(0) * Variant(3))
-                }
-                * Int {
-                    Model.Earlier
-                        -> Model(Model.Latest * Model.Page * Model.Picked * Shown(0) * Variant(1))
-                }
-            )
-        }
-        * "Bran" => Model {
-            Msg -> substring(From(8) * Msg -> length -> To) -> Int -> (
-                * Err<MalformedInt> { Model }
-                * Ok<Int> {
-                    Int
-                        -> Variant
-                        -> Model(
-                            Model.Earlier
-                            * Model.Latest
-                            * Model.Page
-                            * Model.Picked
-                            * Shown(100000)
-                        )
-                }
-            )
-        }
-        * "Mode" => Model {
-            Model.Earlier
-                -> Model(
-                    Model.Latest
-                    * Model.Page
-                    * Model.Shown
-                    * Model.Variant
-                    * Msg
-                        -> substring(From(7) * Msg -> length -> To)
-                        -> Picked
-                )
-        }
-        * "Open" => Model {
-            Model.Earlier
-                -> Model(
-                    Model.Latest
-                    * Model.Picked
-                    * Model.Shown
-                    * Model.Variant
-                    * Msg
-                        -> substring(From(6) * Msg -> length -> To)
-                        -> Page
-                )
-        }
-        * "Rese" => Model {
-            Earlier("") -> Model(Latest("") * Model.Picked * Page("live") * Shown(0) * Variant(1))
-        }
-        * "Send" => Model {
-            Msg -> substring(From(6) * Msg -> length -> To) -> (
-                * "" { Model }
-                * String {
-                    Model
-                        -> Turn
-                        -> Earlier
-                        -> Model(
-                            Model.Picked
-                            * Page("live")
-                            * Shown(0)
-                            * String -> Latest
-                            * Variant(1)
-                        )
-                }
-            )
-        }
-        * "Stop" => Model {
-            Model.Earlier
-                -> Model(Model.Latest * Model.Page * Model.Picked * Model.Variant * Shown(100000))
-        }
-        * "Tick" => Model {
-            Model.Earlier
-                -> Model(
-                    Model.Latest
-                    * Model.Page
-                    * Model.Picked
-                    * Model.Shown
-                        -> sum(9)
-                        -> Shown
-                    * Model.Variant
-                )
-        }
-        * Prefix => Model { Model }
-    )
-Model -> Turn
-    = Model.Latest -> (
-        * "" => Turn { Turn("") }
-        * String => Turn {
-            Turn(`{Model.Earlier}{String -> Escaped -> UserMessage}{
-                Model.Variant
-                    -> Answer
-                    -> Markdown
-                    -> Html
-                    -> AssistantMessage
-            }`)
-        }
-    )
-Model -> View
-    = Model.Page -> (
-        * "agents" + "agents-no" + "agents-yes" => View {
-            Thread(`{
-                Breadcrumbs(`{Msg("Open:live") -> Crumb("Demo")}{
-                    Msg("Open:agents") -> Crumb("Agents")
-                }{CurrentCrumb("Release")}`)
-                    -> Header
-            }{
-                Messages(`{UserMessage("Ship the release.")}{
-                    AssistantMessage("<p>Before a tool that changes something, an <code>Approval</code> shows what will run, with an <code>Approve</code> and a <code>Deny</code> button. The path in the header is <code>Breadcrumbs</code>.</p>")
-                }{Model.Page -> Decision}{
-                    Msg("Open:agents") -> Checkpoint("&#9873; Restore this checkpoint")
-                }{
-                    AssistantMessage("<p>The line above is a <code>Checkpoint</code>. Below, two <code>Subagent</code>s: each folds its own work, with an <code>Author</code> naming who speaks.</p>")
-                }{
-                    Name("Reviewer")
-                        -> Subagent(
-                            Detail("done in 12 s")
-                            * `{Name("Reviewer") -> Author(Detail("Fast"))}{
-                                AssistantMessage("<p>The diff is safe to merge.</p>")
-                            }`
-                        )
-                }{Name("Tester") -> Subagent(Detail("running") * Shimmer("Running the suite…"))}{
-                    Note("Under the thread, a <code>Queue</code> of two <code>Queued</code> messages waiting for the run to end.")
-                }`)
-            }{
-                Queue(`{Msg("Open:agents") -> Queued("Then write the release notes")}{
-                    Msg("Open:agents") -> Queued("And post them in the channel")
-                }`)
-            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-        }
-        * "cards" => View {
-            Thread(`{
-                Messages(`{UserMessage("Plan the release.")}{Shimmer("Planning the release…")}{
-                    Steps(`{StepDone("Read the changelog: <code>StepDone</code>")}{
-                        StepActive("Run the checks: <code>StepActive</code>")
-                    }{StepPending("Tag the version: <code>StepPending</code>")}`)
-                }{
-                    Title("Ship today or wait for the review?")
-                        -> Question(
-                            `{
-                                Msg("Open:cards-a")
-                                    -> Recommended("Ship today (a <code>Recommended</code> choice)")
-                            }{
-                                Msg("Open:cards-b")
-                                    -> Choice("Wait for the review (a <code>Choice</code>)")
-                            }`
-                        )
-                }{
-                    Title("Release notes")
-                        -> Artifact(
-                            Detail("An Artifact: press to open its Panel")
-                            * Msg("Open:cards-open")
-                        )
-                }`)
-            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-        }
-        * "cards-a" => View {
-            Thread(`{
-                Messages(`{UserMessage("Plan the release.")}{
-                    Title("Ship today or wait for the review?")
-                        -> Question(
-                            Answered("Ship today: once picked, the question keeps only its <code>Answered</code> choice")
-                        )
-                }{Msg("Open:cards") -> Action("Ask again") -> Actions}`)
-            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-        }
-        * "cards-b" => View {
-            Thread(`{
-                Messages(`{UserMessage("Plan the release.")}{
-                    Title("Ship today or wait for the review?")
-                        -> Question(Answered("Wait for the review"))
-                }{Msg("Open:cards") -> Action("Ask again") -> Actions}`)
-            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-        }
-        * "cards-open" => View {
-            `{
-                Thread(`{
-                    Messages(`{UserMessage("Plan the release.")}{
-                        Title("Release notes")
-                            -> Artifact(Detail("Open beside the thread") * Msg("Open:cards"))
-                    }`)
-                }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-            }{
-                Title("Release notes")
-                    -> Panel(
-                        Msg("Open:cards")
-                        * Link("preview.html") -> Frame(Title("Release notes"))
-                    )
-            }`
-        }
-        * "code" => View {
-            Thread(`{
-                Messages(`{UserMessage("Run the tests and fix what fails.")}{
-                    AssistantMessage("<p>A <code>Terminal</code> shows a command and what it printed; <code>Checks</code> list the results as <code>CheckPassed</code>, <code>CheckFailed</code> and <code>CheckSkipped</code>; a <code>StackTrace</code> folds under its error.</p>")
-                }{
-                    Entered("canon test chat/src")
-                        -> Terminal(
-                            Printout("running 131 test(s) from src/chat_test.can\n[ ok ] ActionSendsItsMsg\n[FAIL] TabKeepsItsSize")
-                        )
-                }{
-                    Caption("129 passed, 1 failed, 1 skipped")
-                        -> Checks(
-                            `{Caption("ActionSendsItsMsg") -> Check(Hue("green") * Summary(""))}{
-                                Caption("TabKeepsItsSize")
-                                    -> Check(Hue("red") * Summary("expected 14px, got 16px"))
-                            }{Caption("SlowNetwork") -> Check(Hue("") * Summary(""))}`
-                        )
-                }{
-                    Caption("Error: unknown type Tag")
-                        -> StackTrace(
-                            Summary("at chat/src/tagged.can:1\nat chat/src/chat_test.can:412")
-                        )
-                }{
-                    AssistantMessage("<p>A <code>FileTree</code> of <code>TreeFolder</code>s and <code>TreeFile</code>s, then a <code>Diff</code> with its <code>DiffKept</code>, <code>DiffRemoved</code> and <code>DiffAdded</code> lines.</p>")
-                }{
-                    Caption("chat")
-                        -> TreeFolder(
-                            `{
-                                Caption("src")
-                                    -> TreeFolder(
-                                        `{Msg("Noop") -> TreeFile(Caption("stylesheet.can"))}{
-                                            Msg("Noop") -> TreeFile(Caption("tab.can"))
-                                        }`
-                                    )
-                            }{Msg("Noop") -> TreeFile(Caption("README.md"))}`
-                        )
-                        -> FileTree
-                }{
-                    Caption("chat/stylesheet.css")
-                        -> Diff(
-                            `{DiffKept(".chat-tab")}{DiffRemoved("    font-size: 16px")}{
-                                DiffAdded("    font-size: .875rem")
-                            }`
-                        )
-                }{
-                    AssistantMessage("<p>And <code>Compare</code> puts two <code>Side</code>s next to each other: before and after, or two agents on the same task.</p>")
-                }{
-                    Compare(`{
-                        Caption("Before")
-                            -> Side(
-                                `{Caption("1 failed") -> Pill(Hue("red"))}<p>The selected tab was drawn smaller than the others.</p>`
-                            )
-                    }{
-                        Caption("After")
-                            -> Side(
-                                `{Caption("131 passed") -> Pill(Hue("green"))}<p>Every tab keeps the same size.</p>`
-                            )
-                    }`)
-                }`)
-            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-        }
-        * "composer" + "composer-mic" => View {
-            Thread(`{Header(`Composer{Msg("Model:") -> ModelPicker(Model.Picked -> Models)}`)}{
-                Messages(`{
-                    AssistantMessage("<p>A <code>PromptBox</code> is the composer with two more slots: a <code>Tray</code> of <code>Attached</code> files, each with its cross, and a <code>Toolbar</code> holding <code>Attach</code> and <code>Dictate</code>. Press the microphone: it becomes <code>Dictating</code>. Above, a <code>Header</code> holds a <code>ModelPicker</code>.</p>")
-                }{Note(`Model picked: {Model.Picked}`)}`)
-            }{Model.Page -> Composing}`)
-        }
-        * "diagrams" => View {
-            Thread(`{
-                Messages(`{UserMessage("How does a pull request ship?")}{
-                    AssistantMessage("<p>A <code>Flowchart</code>, drawn by the package without any script: <code>FlowNode</code>, <code>FlowArrow</code>, <code>FlowDecision</code>, two <code>FlowBranch</code>es, <code>FlowEnd</code>.</p>")
-                }{
-                    Flowchart(`{FlowNode("Open a pull request")}{Caption("") -> FlowArrow}{
-                        FlowDecision("Checks green?")
-                    }{
-                        FlowBranches(`{
-                            FlowBranch(`{Caption("yes") -> FlowArrow}{FlowNode("Squash and merge")}{
-                                Caption("") -> FlowArrow
-                            }{FlowEnd("Deployed")}`)
-                        }{FlowBranch(`{Caption("no") -> FlowArrow}{FlowNode("Fix and push")}`)}`)
-                    }`)
-                }{
-                    AssistantMessage("<p>A <code>Sequence</code> of three lanes: an <code>Actor</code> heads each, a <code>Signal</code> goes from one lane to another and comes back dashed.</p>")
-                }{
-                    Tracks(3)
-                        -> Sequence(
-                            `{Actor("Browser")}{Actor("Server")}{Actor("Model")}{
-                                Sender(1) -> Signal(Receiver(2) * "POST /chat")
-                            }{Sender(2) -> Signal(Receiver(3) * "prompt")}{
-                                Sender(3) -> Signal(Receiver(2) * "tokens")
-                            }{Sender(2) -> Signal(Receiver(1) * "stream")}`
-                        )
-                }{AssistantMessage("<p>And <code>Bars</code>, a chart of <code>Bar</code>s.</p>")}{
-                    Bars(`{Caption("Elements") -> Bar(Portion(96))}{
-                        Caption("Tests") -> Bar(Portion(93))
-                    }{Caption("Scripts") -> Bar(Portion(0))}`)
-                }`)
-            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-        }
-        * "extras" => View {
-            Thread(`{
-                Header(`Menus, quotes, reactions{
-                    Caption("More")
-                        -> More(
-                            `{Msg("Noop") -> Action("Rename")}{Msg("Noop") -> Action("Archive")}`
-                        )
-                }`)
-            }{
-                Messages(`{
-                    Chips(`{Msg("Noop") -> ChipOn("All")}{Msg("Noop") -> Chip("Unread")}{
-                        Msg("Noop") -> Chip("Mine")
-                    }`)
-                }{
-                    UserMessage(`{Quote("One constructor per element.")}Is that still true, {
-                        Mention("@reviewer")
-                    }?`)
-                }{Name("Reviewer") -> Author(Detail("12:04"))}{
-                    AssistantMessage(`<p>Yes {Caption("0.4.0") -> Tag(Hue(""))}. Above: <code>Chips</code> to filter, a <code>Quote</code> and a <code>Mention</code> in the message, an <code>Author</code> over this reply and a <code>Tagged</code> label in it. The dots in the header are a <code>More</code> menu. Under this reply: <code>Speak</code> reads it aloud, then <code>Reactions</code>, <code>Stats</code> and a <code>Feedback</code> field.</p>`)
-                }{
-                    Actions(`{Label("Copy") -> Copy}{Label("Read aloud") -> Speak}{
-                        Caption("More")
-                            -> More(
-                                `{Msg("Noop") -> Action("Share")}{Msg("Noop") -> Action("Report")}`
-                            )
-                    }`)
-                }{
-                    Reactions(`{Msg("Noop") -> Reacted("&#128077; 2")}{
-                        Msg("Noop") -> Reaction("&#127881; 1")
-                    }`)
-                }{
-                    Stats(`{Name("tokens") -> Stat(Detail("1 204"))}{
-                        Name("seconds") -> Stat(Detail("3.2"))
-                    }{Name("tokens a second") -> Stat(Detail("376"))}`)
-                }{Hint("What went wrong?") -> Feedback(Msg("Noop:"))}{
-                    AssistantMessage("<p>A <code>Timeline</code> of <code>Milestone</code>s. In the composer: a <code>Quoted</code> passage with its cross and a <code>Menu</code> of commands, each a <code>MenuItem</code>.</p>")
-                }{
-                    Timeline(`{Caption("Asked") -> Milestone(Summary("12:03"))}{
-                        Caption("Reviewed by a subagent") -> Milestone(Summary("12:04"))
-                    }{Caption("Merged") -> Milestone(Summary("12:06"))}`)
-                }`)
-            }{
-                Hint("Type / for commands")
-                    -> PromptBox(
-                        Msg("Send:")
-                        * Toolbar(`{Msg("Noop") -> Attach}`)
-                        * Tray(`{Msg("Noop") -> Quoted("One constructor per element.")}{
-                            Menu(`{
-                                Caption("/clear")
-                                    -> MenuItem(Summary("Start a new thread") * Msg("Reset"))
-                            }{
-                                Caption("/model")
-                                    -> MenuItem(
-                                        Summary("Pick another model")
-                                        * Msg("Open:composer")
-                                    )
-                            }`)
-                        }`)
-                    )
-            }`)
-        }
-        * "long" => View {
-            Thread(`{
-                Messages(`{UserMessage("Tell me a long story.")}{
-                    AssistantMessage("<p>Scroll this thread: the text fades out above the composer instead of being cut by its edge, and the composer casts a soft shadow.</p><p>Once upon a time a compiler refused every program that could be written two ways. Its authors kept removing choices until only one shape was left for each idea.</p><p>The programs grew dull to write and easy to read, which was the point: most of them would be written by machines and read by people.</p>")
-                }{UserMessage("And then?")}{
-                    AssistantMessage("<p>Then came the packages. Each one was a folder, its tests were its documentation, and its version was a single line in a file.</p><p>One package drew a chat: a thread, a composer, the small buttons under a reply. It had no script of its own; the page it lived in was a pure function of a model.</p><p>People asked for more elements, so it grew: attachments, sources, code, diagrams, a panel on the side.</p>")
-                }{UserMessage("Does it end well?")}{
-                    AssistantMessage("<p>It ends with a demo, which is where you are. Every element is on one of these threads.</p><p>The last lines of a long reply are the ones under the fade right now, unless you have scrolled to the very end.</p><p>That is all. Scroll up and down to watch the edge.</p>")
-                }{Label("Latest messages") -> ToBottom}`)
-            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-        }
-        * "messages" => View {
-            Thread(`{
-                Messages(`{Label("Yesterday") -> Divider}{
-                    Attachments(`{Name("brief.pdf") -> Attachment(Detail("240 kB"))}{
-                        Name("dawn.svg") -> Attachment(Detail("image"))
-                    }`)
-                }{
-                    UserMessage("Summarise the brief. These two files are <code>Attachment</code>s, under a <code>Divider</code>.")
-                }{Msg("Open:messages-edit") -> Action("Edit") -> Actions}{
-                    AssistantMessage("<p>The brief asks for a chat kit. Under this reply: <code>Copy</code> puts it in the clipboard, a <code>Pressed</code> action shows a choice already made, and a <code>Note</code> says which model wrote it.</p>")
-                }{
-                    Actions(`{Label("Copy") -> Copy}{Pressed("&#128077;")}{
-                        Msg("Noop") -> Action("&#128078;")
-                    }{Msg("Noop") -> Action("Again")}`)
-                }{Note("Smart · 3 s")}`)
-            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-        }
-        * "messages-edit" => View {
-            Thread(`{
-                Messages(`{Label("Yesterday") -> Divider}{
-                    Draft("Summarise the brief.")
-                        -> Editing(Msg("Open:messages") * Msg("Open:messages") -> Action("Cancel"))
-                }{
-                    AssistantMessage("<p><code>Editing</code> turns the bubble into a field: Enter or the arrow sends the new text, Cancel is an <code>Action</code>.</p>")
-                }`)
-            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-        }
-        * "overlays" + "overlays-popup" + "overlays-toast" + "overlays-voice" + "overlays-zoom" => View {
-            Thread(`{
-                Messages(`{UserMessage("What can float over the thread?")}{
-                    AssistantMessage("<p>A <code>Thumbnail</code> opens a <code>Lightbox</code>: press the picture, press again to close.</p>")
-                }{Caption("Dawn") -> Thumbnail(Address("dawn.svg") * Msg("Open:overlays-zoom"))}{
-                    AssistantMessage("<p><code>Voice</code> covers the thread while listening, a <code>Toast</code> is a short notice, and the round <code>Launcher</code> at the bottom right opens a <code>Popup</code>: a whole chat over any page.</p>")
-                }{
-                    Actions(`{Msg("Open:overlays-voice") -> Action("Voice mode")}{
-                        Msg("Open:overlays-toast") -> Action("Show a toast")
-                    }`)
-                }`)
-            }{Model.Page -> Overlay}`)
-        }
-        * "panel" + "panel-files" => View {
-            `{
-                Thread(`{Header(`Release plan{Caption("Running") -> Pill(Hue("blue"))}`)}{
-                    Messages(`{UserMessage("Plan the release.")}{
-                        AssistantMessage("<p>A <code>SidePanel</code> sits to the right of the thread (under it on a phone). It holds <code>Tabs</code>, <code>Section</code>s, <code>Property</code> rows, a <code>Meter</code>. Its cross sends the message that closes it.</p>")
-                    }`)
-                }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-            }{Model.Page -> Details}`
-        }
-        * "panel-closed" => View {
-            Thread(`{Header(`Release plan{Msg("Open:panel") -> Action("Details")}`)}{
-                Messages(`{UserMessage("Plan the release.")}{
-                    AssistantMessage("<p>The panel is closed. The <code>Action</code> in the <code>Header</code> opens it again.</p>")
-                }`)
-            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-        }
-        * "sources" => View {
-            Thread(`{
-                Messages(`{UserMessage("What is Canon, with sources?")}{
-                    AssistantMessage(`<p>Canon compiles to WebAssembly components{
-                        Index(1) -> Citation(Link("https://github.com/Almaju/canon"))
-                    } and its packages live in one repository{
-                        Index(2) -> Citation(Link("https://github.com/Almaju/canon-packages"))
-                    }. Those two chips are <code>Citation</code>s.</p>`)
-                }{
-                    Label("2 sources")
-                        -> Sources(
-                            `{
-                                Title("Canon")
-                                    -> Source(
-                                        Detail("github.com")
-                                        * Link("https://github.com/Almaju/canon")
-                                    )
-                            }{
-                                Title("canon-packages")
-                                    -> Source(
-                                        Detail("github.com")
-                                        * Link("https://github.com/Almaju/canon-packages")
-                                    )
-                            }`
-                        )
-                }{
-                    Code("Stdout => Run {\n    \"hello\" -> print(Stdout)\n    Ok()\n}")
-                        -> CodeBlock(Language("canon"))
-                }{
-                    Gallery(`{Alt("Dawn") -> Picture(Link("dawn.svg"))}{
-                        Alt("Dusk") -> Picture(Link("dusk.svg"))
-                    }`)
-                }{Link("clip.mp4") -> Video}{
-                    Note("A CodeBlock with its copy button, a Gallery of two Pictures, a Video.")
-                }`)
-            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-        }
-        * "states" => View {
-            Thread(`{
-                Messages(`{UserMessage("What does a thread look like while it waits?")}{
-                    AssistantMessage("<p><code>Typing</code> stands in for the reply that has not started, and <code>Waiting</code> replaces the composer: its button sends the message that stops the run.</p>")
-                }{Typing()}{UserMessage("And when the run fails?")}{
-                    Failed("The model did not answer. <code>Failed</code> says why; an <code>Action</code> under it retries.")
-                }{Msg("Retry") -> Action("Retry") -> Actions}`)
-            }{Hint("Waiting for the reply…") -> Waiting(Msg("Noop"))}`)
-        }
-        * "status" => View {
-            Thread(`{
-                Hue("yellow")
-                    -> Banner("A yellow <code>Banner</code>: you are offline, replies will be sent when you are back.")
-            }{Hue("") -> Banner("A <code>Banner</code>: this thread is shared, read only.")}{
-                Messages(`{UserMessage("Which states can a run be in?")}{
-                    AssistantMessage(`<p>Four <code>Pill</code>s: {
-                        Caption("Queued") -> Pill(Hue(""))
-                    } {Caption("Running") -> Pill(Hue("blue"))} {
-                        Caption("Done") -> Pill(Hue("green"))
-                    } {Caption("Failed") -> Pill(Hue("red"))}</p><p>A <code>Spinner</code> {
-                        Spinner()
-                    } turns beside a line of text, a <code>Skeleton</code> stands in for text still loading:</p>`)
-                }{Skeleton()}{Note("Progress, at 40 %")}{Portion(40) -> Progress}{
-                    Caption("Context (a Meter)") -> Meter(Portion(62))
-                }{Vacant("A <code>Vacant</code> says nothing is here yet.")}`)
-            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-        }
-        * "tools" => View {
-            Thread(`{
-                Messages(`{UserMessage("What is the weather in Lisbon?")}{
-                    Label("Thought for 2 seconds")
-                        -> Reasoning("The user wants today's weather. <code>Reasoning</code> folds this away under its label.")
-                }{
-                    Tool("weather")
-                        -> ToolCall(
-                            Arguments("{\"city\":\"Lisbon\"}")
-                            * Outcome("{\"sky\":\"clear\",\"celsius\":17}")
-                        )
-                }{
-                    AssistantMessage("<p>Clear sky and 17 °C in Lisbon. The folded line above is a <code>ToolCall</code>: open it to read what was sent and what came back. Below, a <code>ToolRunning</code> has no outcome yet.</p>")
-                }{Tool("forecast") -> ToolRunning(Arguments("{\"city\":\"Lisbon\",\"days\":3}"))}`)
-            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-        }
-        * String => View {
-            Model.Latest -> (
-                * "" {
-                    Thread(`{
-                        Welcome(`<h1>chat</h1><p>Every element of a chat with an assistant, as a Canon package. Write here to see a reply stream in, or pick a thread to see the other elements.</p>{
-                            Suggestions(`{
-                                Msg("Send:Show me a reply that streams")
-                                    -> Suggestion("Show me a reply that streams")
-                            }{
-                                Msg("Send:Show me a reply with branches")
-                                    -> Suggestion("Show me a reply with branches")
-                            }`)
-                        }`)
-                            -> Messages
-                    }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-                }
-                * String {
-                    Model.Shown -> ge(Model.Variant -> Answer -> length) -> (
-                        * False {
-                            Thread(`{
-                                Messages(`{Model.Earlier}{Model.Latest -> Escaped -> UserMessage}{
-                                    Model -> Arriving
-                                }<div data-every="40" data-load="tick.txt" data-fetch-msg="Tick:"></div>`)
-                            }{Hint("Streaming…") -> Waiting(Msg("Stop"))}`)
-                        }
-                        * True {
-                            Thread(`{
-                                Messages(`{Model -> Turn}{
-                                    Actions(`{Label("Copy") -> Copy}{
-                                        Model.Variant
-                                            -> Branch
-                                            -> BranchPicker(
-                                                Branches(3)
-                                                * Next(`Branch:{Model.Variant -> sum(1)}`)
-                                                * Previous(`Branch:{Model.Variant -> difference(1)}`)
-                                            )
-                                    }{Msg("Again") -> Action("Again")}`)
-                                }`)
-                            }{Hint("Ask anything") -> Composer(Msg("Send:"))}`)
-                        }
-                    )
-                }
-            )
-        }
-    )
-Page -> Composing
-    = Page -> (
-        * "composer-mic" => Composing {
-            Hint("Listening…")
-                -> PromptBox(
-                    Msg("Send:")
-                    * Toolbar(`{Msg("Open:composer") -> Attach}{Msg("Open:composer") -> Dictating}`)
-                    * Tray("")
-                )
-                -> Html
-                -> Composing
-        }
-        * String => Composing {
-            Hint("Ask anything")
-                -> PromptBox(
-                    Msg("Send:")
-                    * Toolbar(`{Msg("Open:composer") -> Attach}{Msg("Open:composer-mic") -> Dictate}`)
-                    * Tray(`{Name("brief.pdf") -> Attached(Detail("240 kB") * Msg("Open:composer"))}{
-                        Name("dawn.svg") -> Attached(Detail("image") * Msg("Open:composer"))
-                    }`)
-                )
-                -> Html
-                -> Composing
-        }
-    )
-Page -> Decision
-    = Page -> (
-        * "agents-no" => Decision {
-            Denied("Refused: the card leaves a <code>Denied</code> line")
-                -> Html
-                -> Decision
-        }
-        * "agents-yes" => Decision {
-            Approved("Allowed: the card leaves an <code>Approved</code> line")
-                -> Html
-                -> Decision
-        }
-        * String => Decision {
-            Title("Run this command?")
-                -> Approval(
-                    Detail("git push origin main")
-                    * `{Msg("Open:agents-yes") -> Approve("Allow")}{
-                        Msg("Open:agents-no") -> Deny("Refuse")
-                    }`
-                )
-                -> Html
-                -> Decision
-        }
-    )
-Page -> Details
-    = Page -> (
-        * "panel-files" => Details {
-            Title("Thread details")
-                -> SidePanel(
-                    Msg("Open:panel-closed")
-                    * `{Tabs(`{Msg("Open:panel") -> Tab("Details")}{CurrentTab("Files")}`)}{
-                        Caption("Files")
-                            -> Section(Vacant("No files yet: this is a <code>Vacant</code>."))
-                    }`
-                )
-                -> Html
-                -> Details
-        }
-        * String => Details {
-            Title("Thread details")
-                -> SidePanel(
-                    Msg("Open:panel-closed")
-                    * `{Tabs(`{CurrentTab("Details")}{Msg("Open:panel-files") -> Tab("Files")}`)}{
-                        Caption("Run")
-                            -> Section(
-                                `{Caption("Status") -> Property(Summary("Running"))}{
-                                    Caption("Model") -> Property(Summary("Smart"))
-                                }{Caption("Started") -> Property(Summary("2 min ago"))}`
-                            )
-                    }{Caption("Context") -> Section(Caption("Used") -> Meter(Portion(62)))}{
-                        Caption("Plan")
-                            -> Section(
-                                Steps(`{StepDone("Read the brief")}{StepActive("Draft the answer")}{
-                                    StepPending("Check the sources")
-                                }`)
-                            )
-                    }`
-                )
-                -> Html
-                -> Details
-        }
-    )
-Page -> Overlay
-    = Page -> (
-        * "overlays-popup" => Overlay {
-            Title("Help")
-                -> Popup(
-                    Msg("Open:overlays")
-                    * `{
-                        AssistantMessage("<p>A <code>Popup</code> holds a thread and a composer.</p>")
-                            -> Messages
-                    }{Hint("Ask anything") -> Composer(Msg("Noop:"))}`
-                )
-                -> Html
-                -> Overlay
-        }
-        * "overlays-toast" => Overlay {
-            Overlay(`{Toast("Copied: this is a Toast")}{
-                Label("Open the chat") -> Launcher(Msg("Open:overlays-popup"))
-            }`)
-        }
-        * "overlays-voice" => Overlay {
-            Label("Listening…")
-                -> Voice(Msg("Open:overlays"))
-                -> Html
-                -> Overlay
-        }
-        * "overlays-zoom" => Overlay {
-            Caption("Dawn")
-                -> Lightbox(Address("dawn.svg") * Msg("Open:overlays"))
-                -> Html
-                -> Overlay
-        }
-        * String => Overlay {
-            Label("Open the chat")
-                -> Launcher(Msg("Open:overlays-popup"))
-                -> Html
-                -> Overlay
-        }
-    )
-Page -> Renamed
-    = Page -> (
-        * "live" => Renamed {
-            Title("Live thread")
-                -> ThreadEntry(
-                    Msg("Open:live")
-                    * `{Badge("1")}{Msg("Open:rename") -> Action("&#9998;")}`
-                )
-                -> Html
-                -> Renamed
-        }
-        * "rename" => Renamed {
-            Draft("Live thread")
-                -> Renaming(Msg("Open:live"))
-                -> Html
-                -> Renamed
-        }
-        * String => Renamed {
-            Title("Live thread")
-                -> ThreadEntry(Msg("Open:live") * Msg("Open:rename") -> Action("&#9998;"))
-                -> Html
-                -> Renamed
-        }
-    )
-Page -> Sidebar
-    = ThreadList(`{Msg("Reset") -> NewThread("New chat")}{
-        Hint("Search") -> ThreadSearch(Msg("Find:"))
-    }{Label("Try it") -> ThreadGroup}{Page -> Renamed}{Label("Elements") -> ThreadGroup}{
-        Page -> Entry(Label("Long thread") * Target("long"))
-    }{Page -> Entry(Label("Approvals and agents") * Target("agents"))}{
-        Page -> Entry(Label("Terminal, tests, files") * Target("code"))
-    }{Page -> Entry(Label("Composer") * Target("composer"))}{
-        Page -> Entry(Label("Menus, quotes, reactions") * Target("extras"))
-    }{Page -> Entry(Label("Overlays") * Target("overlays"))}{
-        Page -> Entry(Label("Messages") * Target("messages"))
-    }{Page -> Entry(Label("Sources, code, media") * Target("sources"))}{
-        Page -> Entry(Label("Diagrams") * Target("diagrams"))
-    }{Page -> Entry(Label("Questions, steps, artifacts") * Target("cards"))}{
-        Page -> Entry(Label("Side panel") * Target("panel"))
-    }{Page -> Entry(Label("States") * Target("status"))}{
-        Page -> Entry(Label("Tools and reasoning") * Target("tools"))
-    }{Page -> Entry(Label("Waiting and errors") * Target("states"))}`)
-        -> Html
-        -> Sidebar
-Picked -> Models
-    = Picked -> (
-        * "fast" => Models {
-            Models(`{Label("Smart") -> ModelChoice(Slug("smart"))}{
-                Label("Fast") -> ModelChosen(Slug("fast"))
-            }`)
-        }
-        * String => Models {
-            Models(`{Label("Smart") -> ModelChosen(Slug("smart"))}{
-                Label("Fast") -> ModelChoice(Slug("fast"))
-            }`)
-        }
-    )
 Variant -> Answer
-    = Variant -> (
-        * 1 => Answer {
-            "Nothing answers here: this reply is canned. It arrives a few characters at a time, the way a model streams, as a `Streaming` message with its caret.\n\n- Once whole, it becomes an `AssistantMessage` with its row of `Actions`.\n- The arrows walk the three branches of this reply, and **Again** streams the next one.\n\n> The model of this page is plain values: the turns shown, the latest question, how much of the reply has arrived.\n\n```python\ndef greet(name):\n    return f\"Hello, {name}!\"  # colored by the highlight package\n```"
-        }
-        * 2 => Answer {
-            "A second take, streamed again.\n\n| Element | What it shows |\n|---|---|\n| `Streaming` | a reply still arriving |\n| `Waiting` | the composer with its stop button |\n\nPress the square in the composer to stop a reply and show it whole."
-        }
-        * Int => Answer {
-            "Third and last branch. The `BranchPicker` stops here: its right arrow is disabled."
-        }
-    )
+  Answer = "A second take, streamed again.\n\n| Element | What it shows |\n|---|---|\n| `Streaming` | a reply still arriving |\n| `Waiting` | the composer with its stop button |\n\nPress the square in the composer to stop a reply and show it whole."
+    when Variant = 2
+  Answer = "Nothing answers here: this reply is canned. It arrives a few characters at a time, the way a model streams, as a `Streaming` message with its caret.\n\n- Once whole, it becomes an `AssistantMessage` with its row of `Actions`.\n- The arrows walk the three branches of this reply, and **Again** streams the next one.\n\n> The model of this page is plain values: the turns shown, the latest question, how much of the reply has arrived.\n\n```python\ndef greet(name):\n    return f\"Hello, {{name}}!\"  # colored by the highlight package\n```"
+    when Variant = 1
+  Answer = "Third and last branch. The `BranchPicker` stops here: its right arrow is disabled."
+    when Variant != (1 | 2)
+
+View = Html

@@ -1,1 +1,1 @@
-Objects = List<String>
+Objects = List(Text)

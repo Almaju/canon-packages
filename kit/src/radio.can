@@ -1,12 +1,7 @@
+Html & Msg -> Radio
+  Radio = <button class="kit-radio" role="radio" aria-checked="false" data-msg="{Msg}">{Html}</button>
+
+Html & Named & Typed -> Radio
+  Radio = <button class="kit-radio" role="radio" aria-checked="false" name="{Named}" value="{Typed}">{Html}</button>
+
 Radio = Html
-
-Msg * String => Radio
-
-Named * String * Typed => Radio
-
-Msg -> Radio(String)
-    = Html(`<button class="kit-radio" role="radio" aria-checked="false" data-msg="{Msg -> Escaped}">{String}</button>`)
-Named -> Radio(String * Typed)
-    = Html(`<button class="kit-radio" role="radio" aria-checked="false" name="{Named -> Escaped}" value="{
-        Typed -> Escaped
-    }">{String}</button>`)

@@ -1,14 +1,8 @@
-Flat = String
-
-Line = String
-
-Rpc => Flat
-
-Rpc => Line
+Flat = Text
+Line = Text
 
 Rpc -> Flat
-    = Rpc
-        -> String
-        -> Lines
-        -> folded(Flat("") * (Flat * String) => Flat { Flat -> joined(String) })
-Rpc -> Line = `{Rpc -> Flat}\n`
+  Flat = Folded(Lines(Rpc) & Flat = "" & (Flat & Text -> Flat = "{Flat}{Text}"))
+
+Rpc -> Line
+  Line = "{Flat(Rpc)}\n"

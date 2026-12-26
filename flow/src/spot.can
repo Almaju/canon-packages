@@ -1,11 +1,7 @@
-Spot = X * Y
+Argument -> Spot | MalformedInt
+  Spot = Spot(
+    Left = Int(Before(Separator = "," & Text = Argument))
+    & Top = Int(After(Separator = "," & Text = Argument))
+  )
 
-Coords => Result<Spot, MalformedInt>
-
-Coords -> Spot
-    = Separator(",")
-        -> head(Coords)
-        -> Int?
-        -> X
-        -> Spot(Separator(",") -> tail(Coords) -> Int? -> Y)
-        -> Ok
+Spot = Left & Top

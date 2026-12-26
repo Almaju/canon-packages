@@ -1,10 +1,4 @@
+Caption & Html & Msg -> Commands
+  Commands = <div class="kit-dialog kit-commands" data-msg-escape="{Msg}"><button class="kit-sheet-shade" data-msg="{Msg}" aria-label="Close" tabindex="-1"></button><div role="dialog"><div class="kit-commands-head"><input class="kit-input" placeholder="{Caption}"><button data-msg="{Msg}">esc</button></div><div class="kit-commands-list">{Html}</div></div></div>
+
 Commands = Html
-
-Caption * Msg * String => Commands
-
-Caption -> Commands(Msg * String)
-    = Html(`<div class="kit-dialog kit-commands" data-msg-escape="{Msg -> Escaped}"><button class="kit-sheet-shade" data-msg="{
-        Msg -> Escaped
-    }" aria-label="Close" tabindex="-1"></button><div role="dialog"><div class="kit-commands-head"><input class="kit-input" placeholder="{
-        Caption -> Escaped
-    }"><button data-msg="{Msg -> Escaped}">esc</button></div><div class="kit-commands-list">{String}</div></div></div>`)

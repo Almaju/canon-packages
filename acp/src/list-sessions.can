@@ -1,1 +1,1 @@
-ListSessions = Cursor * Id
+ListSessions = Cursor & Id

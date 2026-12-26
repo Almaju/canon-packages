@@ -1,6 +1,4 @@
 Messages = Html
 
-String => Messages
-
-String -> Messages
-    = Html(`<div class="chat-messages"><div class="chat-column">{String}</div></div>`)
+Text -> Messages
+  Messages = "<div class=\"chat-messages\"><div class=\"chat-column\">{Text}</div></div>"

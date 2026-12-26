@@ -1,15 +1,11 @@
-Refused = String
-
-Parts => Refused
-
 Parts -> Refused
-    = Parts
-        -> folded(
-            Refused("")
-            * (Part * Refused) => Refused {
-                Part.Refusal -> (
-                    * None { Refused }
-                    * Some<String> { Refused -> joined(String) }
-                )
-            }
-        )
+  Refused = Folded(
+    Parts
+    & Refused = ""
+    & (Part & Refused -> Refused
+        Refused = "{Refused}{Text}" when Refusal(Part) = Text
+        Refused = Refused when Refusal(Part) = Nothing
+      )
+  )
+
+Refused = Text

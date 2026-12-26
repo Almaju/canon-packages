@@ -1,5 +1,5 @@
+Option(Byte) -> Tag
+  Tag = 0 when Option = Nothing
+  Tag = Byte when Option = Byte
+
 Tag = Int
-
-(Option<Byte>) => Tag
-
-Option -> Tag = Option -> ( * None => Tag { 0 } * Some<Byte> => Tag { Byte })

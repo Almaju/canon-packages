@@ -1,66 +1,89 @@
-Syntax = String
+Leading = Text
 
-leading = Separator * String => String
+Separator & Text -> Leading
+  Leading = Substring(Text & From = 1 & To = SplitAt(Separator & Text) - 1)
+    when SplitAt(Separator & Text) != 0
+  Leading = Text when SplitAt(Separator & Text) = 0
 
-String => Syntax
+Syntax = Text
 
-Separator -> leading(String)
-    = Separator -> SplitAt(String) -> (
-        * 0 => String { String }
-        * Int => String { String -> substring(From(1) * Int -> difference(1) -> To) }
-    )
-String -> Syntax
-    = String -> lowercased -> leading(Separator(",")) -> leading(Separator(" ")) -> (
-        * "bash" => Syntax { "shell" }
-        * "c" => Syntax { "c" }
-        * "c#" => Syntax { "c" }
-        * "c++" => Syntax { "c" }
-        * "can" => Syntax { "canon" }
-        * "canon" => Syntax { "canon" }
-        * "console" => Syntax { "shell" }
-        * "cpp" => Syntax { "c" }
-        * "cs" => Syntax { "c" }
-        * "csharp" => Syntax { "c" }
-        * "css" => Syntax { "css" }
-        * "diff" => Syntax { "diff" }
-        * "go" => Syntax { "go" }
-        * "golang" => Syntax { "go" }
-        * "h" => Syntax { "c" }
-        * "htm" => Syntax { "html" }
-        * "html" => Syntax { "html" }
-        * "ini" => Syntax { "toml" }
-        * "java" => Syntax { "c" }
-        * "javascript" => Syntax { "javascript" }
-        * "js" => Syntax { "javascript" }
-        * "json" => Syntax { "json" }
-        * "jsonc" => Syntax { "json" }
-        * "jsx" => Syntax { "javascript" }
-        * "kotlin" => Syntax { "c" }
-        * "mjs" => Syntax { "javascript" }
-        * "mysql" => Syntax { "sql" }
-        * "patch" => Syntax { "diff" }
-        * "php" => Syntax { "c" }
-        * "postgres" => Syntax { "sql" }
-        * "postgresql" => Syntax { "sql" }
-        * "py" => Syntax { "python" }
-        * "python" => Syntax { "python" }
-        * "rs" => Syntax { "rust" }
-        * "rust" => Syntax { "rust" }
-        * "scss" => Syntax { "css" }
-        * "sh" => Syntax { "shell" }
-        * "shell" => Syntax { "shell" }
-        * "sql" => Syntax { "sql" }
-        * "sqlite" => Syntax { "sql" }
-        * "svg" => Syntax { "html" }
-        * "swift" => Syntax { "c" }
-        * "toml" => Syntax { "toml" }
-        * "ts" => Syntax { "javascript" }
-        * "tsx" => Syntax { "javascript" }
-        * "typescript" => Syntax { "javascript" }
-        * "wit" => Syntax { "wit" }
-        * "xml" => Syntax { "html" }
-        * "yaml" => Syntax { "yaml" }
-        * "yml" => Syntax { "yaml" }
-        * "zsh" => Syntax { "shell" }
-        * String => Syntax { "plain" }
-    )
+Text -> Syntax
+  Syntax = Syntax(Tongue(Text))
+
+Text -> Tongue
+  Tongue = Leading(Separator = " " & Leading(Separator = "," & Lowercased(Text)))
+
+Tongue = Text
+
+Tongue -> Syntax
+  Syntax = "c"
+    when Tongue
+      = ("c" | "c#" | "c++" | "cpp" | "cs" | "csharp" | "h" | "java" | "kotlin" | "php" | "swift")
+  Syntax = "canon" when Tongue = ("can" | "canon")
+  Syntax = "css" when Tongue = ("css" | "scss")
+  Syntax = "diff" when Tongue = ("diff" | "patch")
+  Syntax = "go" when Tongue = ("go" | "golang")
+  Syntax = "html" when Tongue = ("htm" | "html" | "svg" | "xml")
+  Syntax = "javascript"
+    when Tongue = ("javascript" | "js" | "jsx" | "mjs" | "ts" | "tsx" | "typescript")
+  Syntax = "json" when Tongue = ("json" | "jsonc")
+  Syntax = "plain"
+    when Tongue
+      != ("bash"
+            | "c"
+            | "c#"
+            | "c++"
+            | "can"
+            | "canon"
+            | "console"
+            | "cpp"
+            | "cs"
+            | "csharp"
+            | "css"
+            | "diff"
+            | "go"
+            | "golang"
+            | "h"
+            | "htm"
+            | "html"
+            | "ini"
+            | "java"
+            | "javascript"
+            | "js"
+            | "json"
+            | "jsonc"
+            | "jsx"
+            | "kotlin"
+            | "mjs"
+            | "mysql"
+            | "patch"
+            | "php"
+            | "postgres"
+            | "postgresql"
+            | "py"
+            | "python"
+            | "rs"
+            | "rust"
+            | "scss"
+            | "sh"
+            | "shell"
+            | "sql"
+            | "sqlite"
+            | "svg"
+            | "swift"
+            | "toml"
+            | "ts"
+            | "tsx"
+            | "typescript"
+            | "wit"
+            | "xml"
+            | "yaml"
+            | "yml"
+            | "zsh")
+  Syntax = "python" when Tongue = ("py" | "python")
+  Syntax = "rust" when Tongue = ("rs" | "rust")
+  Syntax = "shell" when Tongue = ("bash" | "console" | "sh" | "shell" | "zsh")
+  Syntax = "sql" when Tongue = ("mysql" | "postgres" | "postgresql" | "sql" | "sqlite")
+  Syntax = "toml" when Tongue = ("ini" | "toml")
+  Syntax = "wit" when Tongue = "wit"
+  Syntax = "yaml" when Tongue = ("yaml" | "yml")

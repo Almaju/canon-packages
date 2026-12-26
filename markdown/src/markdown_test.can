@@ -1,194 +1,63 @@
-ExcerptLeavesADocumentWithoutOneWhole = TestResult
+Excerpt -> Lifted
+  Lifted = "{Code(Excerpt)}|{Info(Excerpt)}|{Rest(Excerpt)}"
 
-Unit => ExcerptLeavesADocumentWithoutOneWhole {
-    Markdown("Just prose.")
-        -> Excerpt(Language("canon"))
-        -> lifted
-        -> eq("||Just prose.")
-        -> TestResult
-}
+Lifted = Text
 
-ExcerptLiftsTheFirstBlockInALanguage = TestResult
+Html(
+  Markdown = "# Grid\n\n| Lang | Trait |\n|------|-------|\n| Canon | `pure` |\n| Rust | **borrow** |\n\nAfter the table."
+)
+  = "<h1>Grid</h1><table><thead><tr><th> Lang </th><th> Trait </th></tr></thead><tbody><tr><td> Canon </td><td> <code>pure</code> </td></tr><tr><td> Rust </td><td> <strong>borrow</strong> </td></tr></tbody></table><p>After the table.</p>"
 
-Unit => ExcerptLiftsTheFirstBlockInALanguage {
-    Markdown("Intro.\n\n```text\nnot this\n```\n\n```canon,run\nUnit => Run {\n}\n```\n\nAfter.")
-        -> Excerpt(Language("canon"))
-        -> lifted
-        -> eq("Unit => Run {\n}\n|canon,run|Intro.\n\n```text\nnot this\n```\n\n\nAfter.")
-        -> TestResult
-}
+Html(Markdown = "# Hello") = <h1>Hello</h1>
 
-lifted = Excerpt => String {
-    `{Excerpt.Code}|{Excerpt.Info}|{Excerpt.Rest}`
-}
+Html(
+  Markdown = "# Title\nA paragraph with a < b & c > d.\n\n## Section\nSecond paragraph.\n\n### Deep\nDone."
+)
+  = "<h1>Title</h1><p>A paragraph with a &lt; b &amp; c &gt; d.</p><h2>Section</h2><p>Second paragraph.</p><h3>Deep</h3><p>Done.</p>"
 
-MarkdownEscapesInline = TestResult
+Html(Markdown = "## Hello") = <h2>Hello</h2>
+Html(Markdown = "### Hello") = <h3>Hello</h3>
+Html(Markdown = "*a **b** c*") = <p><em>a <strong>b</strong> c</em></p>
 
-Unit => MarkdownEscapesInline {
-    Markdown("a < b")
-        -> Html
-        -> eq("<p>a &lt; b</p>")
-        -> TestResult
-}
+Html(Markdown = "- item one\n  - sub item\n- item two")
+  = <ul><li>item one<ul><li>sub item</li></ul></li><li>item two</li></ul>
 
-MarkdownKeepsWrappedSpansWhole = TestResult
+Html(Markdown = "1. first\n2. second") = <ol><li>first</li><li>second</li></ol>
+Html(Markdown = "> quoted text") = <blockquote>quoted text</blockquote>
 
-Unit => MarkdownKeepsWrappedSpansWhole {
-    Markdown("A **bold span** that wraps\nonto the next line stays one span.\n\n- item **wrapping\n  its bold** here\n- plain item that wraps\n  onto a second line\n- with a nested list\n  - sub **wrapping\n    its bold** too\n- last\n\n1. ordered **wrapping\n   its bold** here\n2. second\n\n> quote **wrapping\n> its bold** here\n\nafter")
-        -> Html
-        -> eq("<p>A <strong>bold span</strong> that wraps onto the next line stays one span.</p><ul><li>item <strong>wrapping   its bold</strong> here</li><li>plain item that wraps   onto a second line</li><li>with a nested list<ul><li>sub <strong>wrapping     its bold</strong> too</li></ul></li><li>last</li></ul><ol><li>ordered <strong>wrapping    its bold</strong> here</li><li>second</li></ol><blockquote>quote <strong>wrapping its bold</strong> here</blockquote><p>after</p>")
-        -> TestResult
-}
+Html(
+  Markdown = "A **bold span** that wraps\nonto the next line stays one span.\n\n- item **wrapping\n  its bold** here\n- plain item that wraps\n  onto a second line\n- with a nested list\n  - sub **wrapping\n    its bold** too\n- last\n\n1. ordered **wrapping\n   its bold** here\n2. second\n\n> quote **wrapping\n> its bold** here\n\nafter"
+)
+  = "<p>A <strong>bold span</strong> that wraps onto the next line stays one span.</p><ul><li>item <strong>wrapping   its bold</strong> here</li><li>plain item that wraps   onto a second line</li><li>with a nested list<ul><li>sub <strong>wrapping     its bold</strong> too</li></ul></li><li>last</li></ul><ol><li>ordered <strong>wrapping    its bold</strong> here</li><li>second</li></ol><blockquote>quote <strong>wrapping its bold</strong> here</blockquote><p>after</p>"
 
-MarkdownLinksABareUrl = TestResult
+Html(Markdown = "```\ncode line\n```")
+  = <pre data-info=""><button class="md-copy" type="button" onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText)">copy</button><code>code line
+</code></pre>
 
-Unit => MarkdownLinksABareUrl {
-    Markdown("see https://example.com/a?b=1&c. Then [https://x.y](https://x.y)")
-        -> Html
-        -> eq("<p>see <a href=\"https://example.com/a?b=1&amp;c\">https://example.com/a?b=1&amp;c</a>. Then <a href=\"https://x.y\">https://x.y</a></p>")
-        -> TestResult
-}
+Html(Markdown = "a **bold** word") = <p>a <strong>bold</strong> word</p>
+Html(Markdown = "a < b") = <p>a &lt; b</p>
+Html(Markdown = "an *italic* word") = <p>an <em>italic</em> word</p>
+Html(Markdown = "an `inline` code") = <p>an <code>inline</code> code</p>
+Html(Markdown = "plain text") = <p>plain text</p>
 
-MarkdownRendersBlockquote = TestResult
+Html(Markdown = "see [Canon](https://example.com) here")
+  = <p>see <a href="https://example.com">Canon</a> here</p>
 
-Unit => MarkdownRendersBlockquote {
-    Markdown("> quoted text")
-        -> Html
-        -> eq("<blockquote>quoted text</blockquote>")
-        -> TestResult
-}
+Html(Markdown = "see https://example.com/a?b=1&c. Then [https://x.y](https://x.y)")
+  = <p>see <a href="https://example.com/a?b=1&amp;c">https://example.com/a?b=1&amp;c</a>. Then <a href="https://x.y">https://x.y</a></p>
 
-MarkdownRendersBold = TestResult
+Html(Markdown = "| a | b |\n| --- | --- |\n| 1 | 2 |")
+  = <table><thead><tr><th> a </th><th> b </th></tr></thead><tbody><tr><td> 1 </td><td> 2 </td></tr></tbody></table>
 
-Unit => MarkdownRendersBold {
-    Markdown("a **bold** word")
-        -> Html
-        -> eq("<p>a <strong>bold</strong> word</p>")
-        -> TestResult
-}
+Html(Markdown = "| a | b |\n| --- | --- |\n| `Int \\| Nothing` | 2 |")
+  = <table><thead><tr><th> a </th><th> b </th></tr></thead><tbody><tr><td> <code>Int | Nothing</code> </td><td> 2 </td></tr></tbody></table>
 
-MarkdownRendersFencedCode = TestResult
+Lifted(
+  Excerpt(
+    Language = "canon"
+    & Markdown = "Intro.\n\n```text\nnot this\n```\n\n```canon,run\nUnit => Run {{\n}}\n```\n\nAfter."
+  )
+)
+  = "Unit => Run {{\n}}\n|canon,run|Intro.\n\n```text\nnot this\n```\n\n\nAfter."
 
-Unit => MarkdownRendersFencedCode {
-    Markdown("```\ncode line\n```")
-        -> Html
-        -> eq("<pre data-info=\"\"><button class=\"md-copy\" type=\"button\" onclick=\"navigator.clipboard.writeText(this.nextElementSibling.innerText)\">copy</button><code>code line\n</code></pre>")
-        -> TestResult
-}
-
-MarkdownRendersH2 = TestResult
-
-Unit => MarkdownRendersH2 {
-    Markdown("## Hello")
-        -> Html
-        -> eq("<h2>Hello</h2>")
-        -> TestResult
-}
-
-MarkdownRendersH3 = TestResult
-
-Unit => MarkdownRendersH3 {
-    Markdown("### Hello")
-        -> Html
-        -> eq("<h3>Hello</h3>")
-        -> TestResult
-}
-
-MarkdownRendersHeading = TestResult
-
-Unit => MarkdownRendersHeading {
-    Markdown("# Hello")
-        -> Html
-        -> eq("<h1>Hello</h1>")
-        -> TestResult
-}
-
-MarkdownRendersHeadingsAndEscapesText = TestResult
-
-Unit => MarkdownRendersHeadingsAndEscapesText {
-    Markdown("# Title\nA paragraph with a < b & c > d.\n\n## Section\nSecond paragraph.\n\n### Deep\nDone.")
-        -> Html
-        -> eq("<h1>Title</h1><p>A paragraph with a &lt; b &amp; c &gt; d.</p><h2>Section</h2><p>Second paragraph.</p><h3>Deep</h3><p>Done.</p>")
-        -> TestResult
-}
-
-MarkdownRendersInlineCode = TestResult
-
-Unit => MarkdownRendersInlineCode {
-    Markdown("an `inline` code")
-        -> Html
-        -> eq("<p>an <code>inline</code> code</p>")
-        -> TestResult
-}
-
-MarkdownRendersItalic = TestResult
-
-Unit => MarkdownRendersItalic {
-    Markdown("an *italic* word")
-        -> Html
-        -> eq("<p>an <em>italic</em> word</p>")
-        -> TestResult
-}
-
-MarkdownRendersLink = TestResult
-
-Unit => MarkdownRendersLink {
-    Markdown("see [Canon](https://example.com) here")
-        -> Html
-        -> eq("<p>see <a href=\"https://example.com\">Canon</a> here</p>")
-        -> TestResult
-}
-
-MarkdownRendersNestedBoldInItalic = TestResult
-
-Unit => MarkdownRendersNestedBoldInItalic {
-    Markdown("*a **b** c*")
-        -> Html
-        -> eq("<p><em>a <strong>b</strong> c</em></p>")
-        -> TestResult
-}
-
-MarkdownRendersNestedList = TestResult
-
-Unit => MarkdownRendersNestedList {
-    Markdown("- item one\n  - sub item\n- item two")
-        -> Html
-        -> eq("<ul><li>item one<ul><li>sub item</li></ul></li><li>item two</li></ul>")
-        -> TestResult
-}
-
-MarkdownRendersOrderedList = TestResult
-
-Unit => MarkdownRendersOrderedList {
-    Markdown("1. first\n2. second")
-        -> Html
-        -> eq("<ol><li>first</li><li>second</li></ol>")
-        -> TestResult
-}
-
-MarkdownRendersTable = TestResult
-
-Unit => MarkdownRendersTable {
-    Markdown("| a | b |\n| --- | --- |\n| 1 | 2 |")
-        -> Html
-        -> eq("<table><thead><tr><th> a </th><th> b </th></tr></thead><tbody><tr><td> 1 </td><td> 2 </td></tr></tbody></table>")
-        -> TestResult
-}
-
-MarkdownRendersTables = TestResult
-
-Unit => MarkdownRendersTables {
-    Markdown("# Grid\n\n| Lang | Trait |\n|------|-------|\n| Canon | `pure` |\n| Rust | **borrow** |\n\nAfter the table.")
-        -> Html
-        -> eq("<h1>Grid</h1><table><thead><tr><th> Lang </th><th> Trait </th></tr></thead><tbody><tr><td> Canon </td><td> <code>pure</code> </td></tr><tr><td> Rust </td><td> <strong>borrow</strong> </td></tr></tbody></table><p>After the table.</p>")
-        -> TestResult
-}
-
-MarkdownWrapsParagraph = TestResult
-
-Unit => MarkdownWrapsParagraph {
-    Markdown("plain text")
-        -> Html
-        -> eq("<p>plain text</p>")
-        -> TestResult
-}
+Lifted(Excerpt(Language = "canon" & Markdown = "Just prose.")) = "||Just prose."

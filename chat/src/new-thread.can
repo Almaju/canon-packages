@@ -1,6 +1,4 @@
+Msg & Text -> NewThread
+  NewThread = "<button class=\"chat-new\" data-msg=\"{Escaped(Msg)}\">{Text}</button>"
+
 NewThread = Html
-
-Msg * String => NewThread
-
-Msg -> NewThread(String)
-    = Html(`<button class="chat-new" data-msg="{Msg -> Escaped}">{String}</button>`)

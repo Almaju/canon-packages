@@ -1,0 +1,21 @@
+Slid = Window
+
+Window -> Slid
+  Slid = Window(
+    Int(Window) 2
+    & Int(Window) 3
+    & Int(Window) 4
+    & Int(Window) 5
+    & Int(Window) 6
+    & Int(Window) 7
+    & Int(Window) 8
+    & Int(Window) 9
+    & Int(Window) 10
+    & Int(Window) 11
+    & Int(Window) 12
+    & Int(Window) 13
+    & Int(Window) 14
+    & Int(Window) 15
+    & Int(Window) 16
+    & Expanded(Window)
+  )

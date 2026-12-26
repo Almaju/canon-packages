@@ -1,16 +1,11 @@
+Backend & ServerSignature -> Verified | PostgresError
+  PostgresError = "SCRAM server signature does not match"
+    when Tag(Backend) != 69
+      & Substring(Payload(Backend) & From = 5 & To = Length(Payload(Backend)))
+          != "v={ServerSignature}"
+  PostgresError = Failure(Text = Payload(Backend)) when Tag(Backend) = 69
+  Verified = Ready(Reply(Postgres(Backend)))
+    when Tag(Backend) != 69
+      & Substring(Payload(Backend) & From = 5 & To = Length(Payload(Backend))) = "v={ServerSignature}"
+
 Verified = Postgres
-
-Backend * ServerSignature => Result<Verified, PostgresError>
-
-Backend -> Verified(ServerSignature)
-    = Backend.Tag -> (
-        * 69 => Result<Verified, PostgresError> { Backend.Payload -> String -> Failure -> Err }
-        * Int => Result<Verified, PostgresError> {
-            Backend.Payload
-                -> substring(From(5) * Backend.Payload -> length -> To)
-                -> eq(`v={ServerSignature}`) -> (
-                * False { PostgresError("SCRAM server signature does not match") -> Err }
-                * True { Backend.Postgres -> Reply? -> Ready? -> Verified -> Ok }
-            )
-        }
-    )

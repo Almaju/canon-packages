@@ -1,1 +1,1 @@
-Frame = Elapsed * Held
+Frame = Elapsed & Held

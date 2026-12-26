@@ -1,5 +1,4 @@
-OptionId = String
+OptionId = Text
 
-OptionId => JsonKey
-
-OptionId -> JsonKey = "optionId"
+OptionId -> JsonKey
+  JsonKey = "optionId"

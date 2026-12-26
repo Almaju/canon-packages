@@ -1,18 +1,18 @@
-Integer * Text * Value <- spin.sqlite.sqlite.value
+Integer & Value & Words from spin.sqlite.sqlite.value
+
+Database & Delay & JobId & Reason -> Retried | Text
+  Retried = Nothing
+    when Ran(
+      Database
+      & Parameters = (Delay then Reason then JobId)
+      & Statement = "UPDATE job SET state = 'queued', due = datetime('now', '+' || ?1 || ' seconds'), reason = ?2 WHERE id = ?3"
+    ) = Ran
+  Text = Text
+    when Ran(
+      Database
+      & Parameters = (Delay then Reason then JobId)
+      & Statement = "UPDATE job SET state = 'queued', due = datetime('now', '+' || ?1 || ' seconds'), reason = ?2 WHERE id = ?3"
+    ) = Text
 
 Delay = Int
-
-Retried = Unit
-
-Database * Delay * JobId * Reason => Result<Retried, String>
-
-Database -> Retried(Delay * JobId * Reason)
-    = Database
-        -> Ran(
-            List(Delay -> Integer -> Value * Reason -> Text -> Value * JobId -> Integer -> Value)
-                -> Parameters
-            * Statement("UPDATE job SET state = 'queued', due = datetime('now', '+' || ?1 || ' seconds'), reason = ?2 WHERE id = ?3")
-        ) -> (
-        * Err<String> => Result<Retried, String> { String -> Err }
-        * Ok<Ran> => Result<Retried, String> { Ok() }
-    )
+Retried = Nothing

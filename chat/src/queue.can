@@ -1,5 +1,4 @@
 Queue = Html
 
-String => Queue
-
-String -> Queue = Html(`<div class="chat-queue">{String}</div>`)
+Text -> Queue
+  Queue = "<div class=\"chat-queue\">{Text}</div>"

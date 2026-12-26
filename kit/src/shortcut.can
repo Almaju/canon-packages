@@ -1,5 +1,4 @@
+Html -> Shortcut
+  Shortcut = <kbd class="kit-kbd">{Html}</kbd>
+
 Shortcut = Html
-
-String => Shortcut
-
-String -> Shortcut = Html(`<kbd class="kit-kbd">{String}</kbd>`)

@@ -1,17 +1,7 @@
-Param = String
+Key(Text) & Query -> Param | Nothing
+  Param = Substring(Text & From = Length(Key) + 2 & To = Length(Text))
+    when First(
+      Filtered(Split(Separator = "&" & Query) & Test = (Text -> Bool = StartsWith(Text & "{Key}=")))
+    ) = Text
 
-Query * Key<String> => Option<Param>
-
-Query -> Param(Key)
-    = Query
-        -> Split(Separator("&"))
-        -> filter((String) => Bool { String -> startsWith(`{Key}=`) })
-        -> first -> (
-        * None => Option<Param> { None() }
-        * Some<String> => Option<Param> {
-            String
-                -> substring(Key -> length -> sum(2) -> From * String -> length -> To)
-                -> Param
-                -> Some
-        }
-    )
+Param = Text

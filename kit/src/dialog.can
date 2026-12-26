@@ -1,16 +1,7 @@
+Address & Caption & Html -> Dialog
+  Dialog = <div class="kit-dialog"><a class="kit-sheet-shade" href="{Address}" aria-label="Close"></a><div role="dialog"><div class="kit-dialog-head">{Caption}<a href="{Address}" aria-label="Close">&#215;</a></div>{Html}</div></div>
+
+Caption & Html & Msg -> Dialog
+  Dialog = <div class="kit-dialog" data-msg-escape="{Msg}"><button class="kit-sheet-shade" data-msg="{Msg}" aria-label="Close" tabindex="-1"></button><div role="dialog"><div class="kit-dialog-head">{Caption}<button data-msg="{Msg}">&#215;</button></div>{Html}</div></div>
+
 Dialog = Html
-
-Address * Caption * String => Dialog
-
-Caption * Msg * String => Dialog
-
-Address -> Dialog(Caption * String)
-    = Html(`<div class="kit-dialog"><a class="kit-sheet-shade" href="{Address -> Escaped}" aria-label="Close"></a><div role="dialog"><div class="kit-dialog-head">{
-        Caption -> Escaped
-    }<a href="{Address -> Escaped}" aria-label="Close">&#215;</a></div>{String}</div></div>`)
-Caption -> Dialog(Msg * String)
-    = Html(`<div class="kit-dialog" data-msg-escape="{Msg -> Escaped}"><button class="kit-sheet-shade" data-msg="{
-        Msg -> Escaped
-    }" aria-label="Close" tabindex="-1"></button><div role="dialog"><div class="kit-dialog-head">{
-        Caption -> Escaped
-    }<button data-msg="{Msg -> Escaped}">&#215;</button></div>{String}</div></div>`)

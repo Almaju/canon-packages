@@ -1,10 +1,8 @@
+Answer & Model -> Completion
+  Completion = Response(
+    Body = Completed(Answer & Model)
+    & Headers(Headers() & "content-type" & "application/json")
+    & Status = 200
+  )
+
 Completion = Response
-
-Answer * Model => Completion
-
-Answer -> Completion(Model)
-    = Answer
-        -> Completed(Model)
-        -> String
-        -> Body
-        -> Response(Headers().set("content-type" * "application/json") * Status(200))

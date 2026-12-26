@@ -1,6 +1,5 @@
-Meta = Json
+Json -> Meta
+  Meta = Field when Field(Json & "_meta") = Field
+  Meta = Nothing when Field(Json & "_meta") = MalformedJson
 
-asMeta = Json => Meta
-
-Json -> asMeta
-    = Json -> Field("_meta") -> ( * Err<MalformedJson> => Meta { "" } * Ok<Field> => Meta { Field })
+Meta = Json | Nothing

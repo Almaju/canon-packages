@@ -1,5 +1,4 @@
 Stats = Html
 
-String => Stats
-
-String -> Stats = Html(`<div class="chat-stats">{String}</div>`)
+Text -> Stats
+  Stats = "<div class=\"chat-stats\">{Text}</div>"

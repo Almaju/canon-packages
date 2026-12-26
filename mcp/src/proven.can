@@ -1,17 +1,12 @@
-Condition = Held * Refusal
+Condition = Held & Refusal
+Conditions = List(Condition)
 
-Conditions = List<Condition>
+Conditions -> Proven | Text
+  Proven = Nothing
+    when First(Filtered(Conditions & Test = (Condition -> Bool = Held(Condition) = False))) = Nothing
+  Text = Refusal(Condition)
+    when First(Filtered(Conditions & Test = (Condition -> Bool = Held(Condition) = False))) = Condition
 
 Held = Bool
-
-Proven = Unit
-
-Refusal = String
-
-Conditions => Result<Proven, String>
-
-Conditions -> Proven
-    = Conditions -> filter((Condition) => Bool { Condition.Held -> not }) -> first -> (
-        * None => Result<Proven, String> { Ok() }
-        * Some<Condition> => Result<Proven, String> { Condition.Refusal -> Err }
-    )
+Proven = Nothing
+Refusal = Text

@@ -1,6 +1,4 @@
+Label & Text -> Reasoning
+  Reasoning = "<details class=\"chat-fold\"><summary>{Escaped(Label)}</summary><div class=\"chat-fold-body\">{Text}</div></details>"
+
 Reasoning = Html
-
-Label * String => Reasoning
-
-Label -> Reasoning(String)
-    = Html(`<details class="chat-fold"><summary>{Label -> Escaped}</summary><div class="chat-fold-body">{String}</div></details>`)

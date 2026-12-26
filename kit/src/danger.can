@@ -1,13 +1,10 @@
+Address & Html -> Danger
+  Danger = <a class="kit-button kit-button-danger" href="{Address}">{Html}</a>
+
 Danger = Html
 
-Address * String => Danger
+Html & Msg -> Danger
+  Danger = <button class="kit-button kit-button-danger" data-msg="{Msg}">{Html}</button>
 
-Msg * String => Danger
-
-String => Danger
-
-Address -> Danger(String)
-    = Html(`<a class="kit-button kit-button-danger" href="{Address -> Escaped}">{String}</a>`)
-Msg -> Danger(String)
-    = Html(`<button class="kit-button kit-button-danger" data-msg="{Msg -> Escaped}">{String}</button>`)
-String -> Danger = Html(`<button class="kit-button kit-button-danger" disabled>{String}</button>`)
+Html -> Danger
+  Danger = <button class="kit-button kit-button-danger" disabled>{Html}</button>

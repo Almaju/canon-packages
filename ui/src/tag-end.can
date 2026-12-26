@@ -1,15 +1,6 @@
+Html & Offset -> TagEnd
+  TagEnd = Offset when ByteAt(Html & Offset) = Byte & Byte = (32 | 62)
+  TagEnd = Offset when ByteAt(Html & Offset) = Nothing
+  TagEnd = TagEnd(Html & Offset = Offset + 1) when ByteAt(Html & Offset) = Byte & Byte != (32 | 62)
+
 TagEnd = Int
-
-Html * Offset => TagEnd
-
-Html -> TagEnd(Offset)
-    = Html -> byteAt(Offset) -> (
-        * None => TagEnd { Offset -> TagEnd }
-        * Some<Byte> => TagEnd {
-            Byte -> (
-                * 32 { Offset -> TagEnd }
-                * 62 { Offset -> TagEnd }
-                * Int { Html -> TagEnd(Offset -> sum(1) -> Offset) }
-            )
-        }
-    )

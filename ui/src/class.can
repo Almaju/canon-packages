@@ -1,5 +1,4 @@
-Class = String
+Class = Text
 
-Html * Class => Html
-
-Html -> Class(Class) = Html -> ClassAt(Class * Html -> TagEnd(Offset(1)))
+Class & Html -> Html
+  Html(Class & Html) = Html(ClassAt(Class & TagEnd(Html & Offset = 1)) & Html)

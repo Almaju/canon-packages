@@ -1,5 +1,4 @@
 FileTree = Html
 
-String => FileTree
-
-String -> FileTree = Html(`<div class="kit-tree">{String}</div>`)
+Html -> FileTree
+  FileTree = <div class="kit-tree">{Html}</div>

@@ -1,6 +1,4 @@
 DayLink = Html
 
-Msg * String => DayLink
-
-Msg -> DayLink(String)
-    = Html(`<button class="kit-day" data-msg="{Msg -> Escaped}">{String}</button>`)
+Html & Msg -> DayLink
+  DayLink = <button class="kit-day" data-msg="{Msg}">{Html}</button>

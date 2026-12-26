@@ -1,8 +1,4 @@
+Caption & Html & Summary -> Invalid
+  Invalid = <label class="kit-field kit-field-invalid"><span>{Caption}</span>{Html}<small>{Summary}</small></label>
+
 Invalid = Html
-
-Caption * String * Summary => Invalid
-
-Caption -> Invalid(String * Summary)
-    = Html(`<label class="kit-field kit-field-invalid"><span>{Caption -> Escaped}</span>{String}<small>{
-        Summary -> Escaped
-    }</small></label>`)

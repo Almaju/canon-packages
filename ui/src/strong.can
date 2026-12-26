@@ -1,5 +1,4 @@
 Strong = Html
 
-String => Strong
-
-String -> Strong = Html(`<strong>{String}</strong>`)
+Text -> Strong
+  Strong = "<strong>{Text}</strong>"

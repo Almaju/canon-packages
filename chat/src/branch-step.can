@@ -1,11 +1,7 @@
+Branch & Branches & Msg & Text -> BranchStep
+  BranchStep = "<button class=\"chat-action\" data-msg=\"{Escaped(Msg)}\">{Text}</button>"
+    when Branch >= 1 & Branch <= Branches
+  BranchStep = "<button class=\"chat-action\" disabled>{Text}</button>"
+    when Branch < 1 | Branch > Branches
+
 BranchStep = Html
-
-Branch * Branches * Msg * String => BranchStep
-
-Branch -> BranchStep(Branches * Msg * String)
-    = Branch -> ge(1) -> and(Branch -> le(Branches)) -> (
-        * False => BranchStep { Html(`<button class="chat-action" disabled>{String}</button>`) }
-        * True => BranchStep {
-            Html(`<button class="chat-action" data-msg="{Msg -> Escaped}">{String}</button>`)
-        }
-    )

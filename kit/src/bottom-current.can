@@ -1,6 +1,4 @@
 BottomCurrent = Html
 
-String => BottomCurrent
-
-String -> BottomCurrent
-    = Html(`<button class="kit-bottom-item kit-bottom-current" disabled>{String}</button>`)
+Html -> BottomCurrent
+  BottomCurrent = <button class="kit-bottom-item kit-bottom-current" disabled>{Html}</button>

@@ -1,15 +1,11 @@
-Asked = String
-
-Chat => Asked
+Asked = Text
 
 Chat -> Asked
-    = Chat.Messages
-        -> folded(
-            Asked("")
-            * (Asked * Message) => Asked {
-                Message.Role -> (
-                    * "user" { Message.Content -> Said -> Asked }
-                    * String { Asked }
-                )
-            }
-        )
+  Asked = Folded(
+    Messages(Chat)
+    & Asked = ""
+    & (Asked & Message -> Asked
+        Asked = Asked when Role(Message) != "user"
+        Asked = Said(Content(Message)) when Role(Message) = "user"
+      )
+  )

@@ -1,16 +1,9 @@
-Unsupported = Refusal
-
-Initialize => Unsupported
-
 Initialize -> Unsupported
-    = 0
-        -> difference(32022)
-        -> FaultCode
-        -> Refusal(
-            {"requested":Initialize.Introduction.ProtocolVersion,"supported":[2]}
-                -> Raw
-                -> Some
-                -> Details
-            * Initialize.Id
-            * Reason("Unsupported protocol version")
-        )
+  Unsupported = Refusal(
+    Details = {"requested":ProtocolVersion(Introduction(Initialize)),"supported":[2]}
+    & FaultCode = 0 - 32022
+    & Identified = Id(Initialize)
+    & Reason = "Unsupported protocol version"
+  )
+
+Unsupported = Refusal

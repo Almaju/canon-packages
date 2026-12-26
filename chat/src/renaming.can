@@ -1,8 +1,6 @@
+Draft & Msg -> Renaming
+  Renaming = "<form class=\"chat-renaming\" data-msg-form=\"{Escaped(Msg)}\"><input id=\"chat-rename\" autocomplete=\"off\" value=\"{
+    Escaped(Draft)
+  }\"></form>"
+
 Renaming = Html
-
-Draft * Msg => Renaming
-
-Draft -> Renaming(Msg)
-    = Html(`<form class="chat-renaming" data-msg-form="{Msg -> Escaped}"><input id="chat-rename" autocomplete="off" value="{
-        Draft -> Escaped
-    }"></form>`)

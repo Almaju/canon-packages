@@ -1,18 +1,13 @@
-HexEncoded <- encoding
-
-Percent = String
-
-PercentByte = String
-
-String => Percent
-
-Byte => PercentByte
+HexEncoded from encoding
 
 Byte -> PercentByte
-    = Byte -> String -> Kept -> (
-        * None => PercentByte { `%{Byte -> String -> HexEncoded -> String -> uppercased}` }
-        * Some<Kept> => PercentByte { Kept -> String }
-    )
-Byte -> String -> Percent = Byte -> PercentByte
-Percent("") = ""
-String.1 -> joined(String.2) -> Percent = String.1 -> Percent -> joined(String.2 -> Percent)
+  PercentByte = "%{Uppercased(Text(HexEncoded(Text(Byte))))}" when Kept(Text(Byte)) = Nothing
+  PercentByte = Kept when Kept(Text(Byte)) = Kept
+
+Percent = Text
+PercentByte = Text
+
+Text -> Percent
+  Percent("") = ""
+  Percent("{Text 1}{Text 2}") = "{Percent(Text 1)}{Percent(Text 2)}"
+  Percent(Text(Byte)) = PercentByte(Byte)

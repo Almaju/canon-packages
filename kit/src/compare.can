@@ -1,5 +1,4 @@
 Compare = Html
 
-String => Compare
-
-String -> Compare = Html(`<div class="kit-compare">{String}</div>`)
+Html -> Compare
+  Compare = <div class="kit-compare">{Html}</div>

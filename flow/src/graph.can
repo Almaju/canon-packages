@@ -1,102 +1,39 @@
-Nodes => Graph
+Edit & Graph -> Graph
+  Graph = Added(
+    Graph
+    & Id = "node-{Length(Nodes(Graph)) + 1}"
+    & Label = Argument(Edit)
+    & Spot(Left = 40 - Left(Pan(Graph)) & Top = 40 - Top(Pan(Graph)))
+  )
+    when Gesture(Edit) = "Add"
+  Graph = Connected(Graph(Graph & Pending = Nothing) & Source(Lead) & Target = Argument(Edit))
+    when Gesture(Edit) = "In" & Pending(Graph) = Lead
+  Graph = Graph
+    when Gesture(Edit)
+      != ("Add" | "Cut" | "Drop" | "In" | "Moved" | "Out" | "Panned" | "Wiring" | "Zoom")
+  Graph = Graph when Gesture(Edit) = "In" & Pending(Graph) = Nothing
+  Graph = Graph when Gesture(Edit) = "Panned" & Spot(Argument(Edit)) = MalformedInt
+  Graph = Graph(
+    Graph
+    & Edges = Filtered(
+        Edges(Graph)
+        & Test = (Edge -> Bool = "{Source(Edge)} {Target(Edge)}" != Argument(Edit))
+      )
+  )
+    when Gesture(Edit) = "Cut"
+  Graph = Graph(Graph & Pan(Left(Spot) & Top(Spot)))
+    when Gesture(Edit) = "Panned" & Spot(Argument(Edit)) = Spot
+  Graph = Graph(Graph & Pending = Nothing) when Gesture(Edit) = "Drop"
+  Graph = Graph(Graph & Pending = Pending(Id = Argument(Edit) & Left = 160 & Nodes(Graph) & Top = 22))
+    when Gesture(Edit) = "Out"
+  Graph = Graph(Graph & Zoom = Maximum(Zoom(Graph) - 10 & 30))
+    when Gesture(Edit) = "Zoom" & Argument(Edit) != "in"
+  Graph = Graph(Graph & Zoom = Minimum(Zoom(Graph) + 10 & 200))
+    when Gesture(Edit) = "Zoom" & Argument(Edit) = "in"
+  Graph = Moved(Argument(Edit) & Graph) when Gesture(Edit) = "Moved"
+  Graph = Wired(Argument(Edit) & Graph) when Gesture(Edit) = "Wiring"
 
-Graph = Edges * Nodes * Pan * Pending * Zoom
+Graph = Edges & Nodes & Pan & Pending & Zoom
 
-Edit * Graph => Graph
-
-Graph -> Edit(Edit)
-    = Separator(":") -> head(Edit) -> (
-        * "Add" => Graph {
-            Graph
-                -> add(
-                    Separator(":")
-                        -> tail(Edit)
-                        -> Label
-                    * Id(`node-{Graph.Nodes -> length -> sum(1)}`)
-                    * 40
-                        -> difference(Graph.Pan.X)
-                        -> X
-                        -> Spot(40 -> difference(Graph.Pan.Y) -> Y)
-                )
-        }
-        * "Cut" => Graph {
-            Graph.Edges
-                -> filter(
-                    (Edge) => Bool {
-                        `{Edge.Source} {Edge.Target}`
-                            -> eq(Separator(":") -> tail(Edit))
-                            -> not
-                    }
-                )
-                -> Edges
-                -> Graph(Graph.Nodes * Graph.Pan * Graph.Pending * Graph.Zoom)
-        }
-        * "Drop" => Graph {
-            Graph.Edges -> Graph(Graph.Nodes * Graph.Pan * Graph.Zoom * None() -> Pending)
-        }
-        * "In" => Graph {
-            Graph.Pending -> (
-                * None { Graph }
-                * Some<Lead> {
-                    Graph.Edges
-                        -> append(Lead.Source -> Edge(Separator(":") -> tail(Edit) -> Target))
-                        -> Edges
-                        -> Graph(Graph.Nodes * Graph.Pan * Graph.Zoom * None() -> Pending)
-                }
-            )
-        }
-        * "Moved" => Graph { Separator(":") -> tail(Edit) -> Moved -> placed(Graph) }
-        * "Out" => Graph {
-            Graph.Edges
-                -> Graph(
-                    Graph.Nodes
-                    * Graph.Pan
-                    * Graph.Zoom
-                    * Separator(":")
-                        -> tail(Edit)
-                        -> Id
-                        -> reeled(Graph.Nodes * X(160) * Y(22))
-                        -> Pending
-                )
-        }
-        * "Panned" => Graph {
-            Separator(":") -> tail(Edit) -> Coords -> Spot -> (
-                * Err<MalformedInt> { Graph }
-                * Ok<Spot> {
-                    Graph.Edges
-                        -> Graph(Graph.Nodes * Graph.Pending * Graph.Zoom * Spot.X -> Pan(Spot.Y))
-                }
-            )
-        }
-        * "Wiring" => Graph { Separator(":") -> tail(Edit) -> Wiring -> strung(Graph) }
-        * "Zoom" => Graph {
-            Separator(":") -> tail(Edit) -> eq("in") -> (
-                * False {
-                    Graph.Edges
-                        -> Graph(
-                            Graph.Nodes
-                            * Graph.Pan
-                            * Graph.Pending
-                            * Graph.Zoom
-                                -> difference(10)
-                                -> maximum(30)
-                                -> Zoom
-                        )
-                }
-                * True {
-                    Graph.Edges
-                        -> Graph(
-                            Graph.Nodes
-                            * Graph.Pan
-                            * Graph.Pending
-                            * Graph.Zoom
-                                -> sum(10)
-                                -> minimum(200)
-                                -> Zoom
-                        )
-                }
-            )
-        }
-        * String => Graph { Graph }
-    )
-Nodes -> Graph = List() -> Edges -> Graph(Nodes * None() -> Pending * X(0) -> Pan(Y(0)) * Zoom(100))
+Nodes -> Graph
+  Graph = Graph(Edges = List() & Nodes & Pan(Left = 0 & Top = 0) & Pending = Nothing & Zoom = 100)

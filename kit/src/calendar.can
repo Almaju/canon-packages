@@ -1,6 +1,4 @@
 Calendar = Html
 
-Caption * String => Calendar
-
-Caption -> Calendar(String)
-    = Html(`<div class="kit-calendar"><b>{Caption -> Escaped}</b><div class="kit-days">{String}</div></div>`)
+Caption & Html -> Calendar
+  Calendar = <div class="kit-calendar"><b>{Caption}</b><div class="kit-days">{Html}</div></div>

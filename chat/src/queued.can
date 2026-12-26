@@ -1,8 +1,6 @@
+Msg & Text -> Queued
+  Queued = "<div class=\"chat-queued\"><span>{Text}</span><button class=\"chat-remove\" type=\"button\" data-msg=\"{
+    Escaped(Msg)
+  }\">&#215;</button></div>"
+
 Queued = Html
-
-Msg * String => Queued
-
-Msg -> Queued(String)
-    = Html(`<div class="chat-queued"><span>{String}</span><button class="chat-remove" type="button" data-msg="{
-        Msg -> Escaped
-    }">&#215;</button></div>`)

@@ -1,8 +1,6 @@
+Msg & Text & Title -> ThreadEntry
+  ThreadEntry = "<div class=\"chat-entry\"><button class=\"chat-item\" data-msg=\"{Escaped(Msg)}\">{
+    Escaped(Title)
+  }</button><span class=\"chat-entry-tools\">{Text}</span></div>"
+
 ThreadEntry = Html
-
-Msg * String * Title => ThreadEntry
-
-Msg -> ThreadEntry(String * Title)
-    = Html(`<div class="chat-entry"><button class="chat-item" data-msg="{Msg -> Escaped}">{
-        Title -> Escaped
-    }</button><span class="chat-entry-tools">{String}</span></div>`)

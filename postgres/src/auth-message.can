@@ -1,6 +1,4 @@
-AuthMessage = String
+AuthMessage = Text
 
-Nonce * ServerFirst => AuthMessage
-
-Nonce -> AuthMessage(ServerFirst)
-    = `n=,r={Nonce},{ServerFirst},c=biws,r={ServerFirst -> Attribute(AttributeName("r="))}`
+Nonce & ServerFirst -> AuthMessage
+  AuthMessage = "n=,r={Nonce},{ServerFirst},c=biws,r={Attribute(AttributeName = "r=" & ServerFirst)}"

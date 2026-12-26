@@ -1,8 +1,7 @@
+Address & Html -> Chip
+  Chip = <a class="kit-chip" href="{Address}">{Html}</a>
+
 Chip = Html
 
-Address * String => Chip
-
-Msg * String => Chip
-
-Address -> Chip(String) = Html(`<a class="kit-chip" href="{Address -> Escaped}">{String}</a>`)
-Msg -> Chip(String) = Html(`<button class="kit-chip" data-msg="{Msg -> Escaped}">{String}</button>`)
+Html & Msg -> Chip
+  Chip = <button class="kit-chip" data-msg="{Msg}">{Html}</button>

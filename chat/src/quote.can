@@ -1,5 +1,4 @@
 Quote = Html
 
-String => Quote
-
-String -> Quote = Html(`<blockquote class="chat-quote">{String}</blockquote>`)
+Text -> Quote
+  Quote = "<blockquote class=\"chat-quote\">{Text}</blockquote>"

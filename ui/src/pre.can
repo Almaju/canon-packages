@@ -1,5 +1,4 @@
 Pre = Html
 
-String => Pre
-
-String -> Pre = Html(`<pre>{String}</pre>`)
+Text -> Pre
+  Pre = "<pre>{Text}</pre>"

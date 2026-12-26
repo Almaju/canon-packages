@@ -1,5 +1,4 @@
-Directory = String
+Directory = Text
 
-Directory => JsonKey
-
-Directory -> JsonKey = "cwd"
+Directory -> JsonKey
+  JsonKey = "cwd"

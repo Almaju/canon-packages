@@ -1,6 +1,4 @@
+Html & Tracks -> Sequence
+  Sequence = <div class="kit-sequence" style="--kit-lanes:{Tracks}">{Html}</div>
+
 Sequence = Html
-
-String * Tracks => Sequence
-
-String -> Sequence(Tracks)
-    = Html(`<div class="kit-sequence" style="--kit-lanes:{Tracks}">{String}</div>`)

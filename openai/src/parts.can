@@ -1,10 +1,8 @@
-Parts = List<Part>
-
-Answer => Parts
-
-Item => Parts
-
 Answer -> Parts
-    = Answer.Output
-        -> folded(List() -> Parts * (Item * Parts) => Parts { Parts -> joined(Item -> Parts) })
-Item -> Parts = Item.Content -> ( * None => Parts { List() } * Some<Parts> => Parts { Parts })
+  Parts = Folded(Items(Answer) & Parts = List() & (Item & Parts -> Parts = Parts then Parts(Item)))
+
+Item -> Parts
+  Parts = List() when Content(Item) = Nothing
+  Parts = Parts when Content(Item) = Parts
+
+Parts = List(Part)

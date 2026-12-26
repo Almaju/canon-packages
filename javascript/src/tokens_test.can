@@ -1,66 +1,28 @@
-CommentsAreTheirOwnKind = TestResult
+Sample = Text
 
-DivisionIsNotARegex = TestResult
+Sample -> Shown
+  Shown = Folded(
+    Tokens(Sample)
+    & ""
+    & (Text & Token -> Text = "{Text}[{Label(Kind(Token))} {Lexeme(Token)} {Line(Token)}]")
+  )
 
-Unit => CommentsAreTheirOwnKind {
-    Sample("#!/usr/bin/env node\na // b 'c\n/* d\n*/ e")
-        -> shown
-        -> eq("[comment #!/usr/bin/env node 1][identifier a 2][comment // b 'c 2][comment /* d\n*/ 3][identifier e 4]")
-        -> TestResult
-}
+Shown = Text
 
-OperatorsAreOneToken = TestResult
+Shown(Sample = "#!/usr/bin/env node\na // b 'c\n/* d\n*/ e")
+  = "[comment #!/usr/bin/env node 1][identifier a 2][comment // b 'c 2][comment /* d\n*/ 3][identifier e 4]"
 
-Unit => DivisionIsNotARegex {
-    Sample("a / b / c; f(x) /2/ 1; <a/> </a>")
-        -> shown
-        -> eq("[identifier a 1][punctuation / 1][identifier b 1][punctuation / 1][identifier c 1][punctuation ; 1][identifier f 1][opening ( 1][identifier x 1][closing ) 1][punctuation / 1][literal 2 1][punctuation / 1][literal 1 1][punctuation ; 1][punctuation < 1][identifier a 1][punctuation / 1][punctuation > 1][punctuation < 1][punctuation / 1][identifier a 1][punctuation > 1]")
-        -> TestResult
-}
+Shown(Sample = "'a\\'b' \"c//d\" 0x1F 1_000n .5e-3 $el")
+  = "[literal 'a\\'b' 1][literal \"c//d\" 1][literal 0x1F 1][literal 1_000n 1][literal .5e-3 1][identifier $el 1]"
 
-RegexesAreOneLiteral = TestResult
+Shown(Sample = "`a ${{ {{b: `c${{d}}`}}['}}'] }} e\nf` g")
+  = "[literal `a ${{ {{b: `c${{d}}`}}['}}'] }} e\nf` 1][identifier g 2]"
 
-Unit => OperatorsAreOneToken {
-    Sample("a?.b ?? c === d !== e => ...f >>= g")
-        -> shown
-        -> eq("[identifier a 1][punctuation ?. 1][identifier b 1][punctuation ?? 1][identifier c 1][punctuation === 1][identifier d 1][punctuation !== 1][identifier e 1][punctuation => 1][punctuation ... 1][identifier f 1][punctuation > 1][punctuation >= 1][identifier g 1]")
-        -> TestResult
-}
+Shown(Sample = "a / b / c; f(x) /2/ 1; <a/> </a>")
+  = "[identifier a 1][punctuation / 1][identifier b 1][punctuation / 1][identifier c 1][punctuation ; 1][identifier f 1][opening ( 1][identifier x 1][closing ) 1][punctuation / 1][literal 2 1][punctuation / 1][literal 1 1][punctuation ; 1][punctuation < 1][identifier a 1][punctuation / 1][punctuation > 1][punctuation < 1][punctuation / 1][identifier a 1][punctuation > 1]"
 
-Sample = String
+Shown(Sample = "a?.b ?? c === d !== e => ...f >>= g")
+  = "[identifier a 1][punctuation ?. 1][identifier b 1][punctuation ?? 1][identifier c 1][punctuation === 1][identifier d 1][punctuation !== 1][identifier e 1][punctuation => 1][punctuation ... 1][identifier f 1][punctuation > 1][punctuation >= 1][identifier g 1]"
 
-Unit => RegexesAreOneLiteral {
-    Sample("x = /a[/]b\\/c/gi.test(s); return /'/")
-        -> shown
-        -> eq("[identifier x 1][punctuation = 1][literal /a[/]b\\/c/gi 1][punctuation . 1][identifier test 1][opening ( 1][identifier s 1][closing ) 1][punctuation ; 1][identifier return 1][literal /'/ 1]")
-        -> TestResult
-}
-
-shown = Sample => String {
-    Sample.String
-        -> Tokens
-        -> folded(
-            ""
-            * (String * Token) => String {
-                `{String}[{Token.Kind -> Label} {Token.Lexeme} {Token.Line}]`
-            }
-        )
-}
-
-StringsAndNumbersAreLiterals = TestResult
-
-Unit => StringsAndNumbersAreLiterals {
-    Sample("'a\\'b' \"c//d\" 0x1F 1_000n .5e-3 $el")
-        -> shown
-        -> eq("[literal 'a\\'b' 1][literal \"c//d\" 1][literal 0x1F 1][literal 1_000n 1][literal .5e-3 1][identifier $el 1]")
-        -> TestResult
-}
-
-TemplatesNestCode = TestResult
-
-Unit => TemplatesNestCode {
-    Sample("`a ${ {b: `c${d}`}['}'] } e\nf` g")
-        -> shown
-        -> eq("[literal `a ${ {b: `c${d}`}['}'] } e\nf` 1][identifier g 2]")
-        -> TestResult
-}
+Shown(Sample = "x = /a[/]b\\/c/gi.test(s); return /'/")
+  = "[identifier x 1][punctuation = 1][literal /a[/]b\\/c/gi 1][punctuation . 1][identifier test 1][opening ( 1][identifier s 1][closing ) 1][punctuation ; 1][identifier return 1][literal /'/ 1]"

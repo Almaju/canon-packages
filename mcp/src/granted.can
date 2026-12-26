@@ -1,55 +1,33 @@
-Granted = String
+Authorization & Redirects & Secret & Unix -> Granted | Text
+  Granted = Granted(
+    Code(Challenge = Parameter(Form(Authorization) & Named = "code_challenge") & Secret & Unix)
+    & Form(Authorization)
+  )
+    when Proven(
+      Conditions = (Condition(
+           Held = (Parameter(Form(Authorization) & Named = "response_type") = "code")
+           & Refusal = "response_type must be code"
+         )
+         then Condition(
+                Held = (Parameter(Form(Authorization) & Named = "code_challenge_method") = "S256")
+                & Refusal = "code_challenge_method must be S256"
+              )
+         then Condition(
+                Held = (Length(Parameter(Form(Authorization) & Named = "code_challenge")) > 0)
+                & Refusal = "code_challenge is missing"
+              )
+         then Condition(
+                Held = Allowed(
+                  Callback = Unescaped(Parameter(Form(Authorization) & Named = "redirect_uri"))
+                  & Redirects
+                )
+                & Refusal = "redirect_uri is not allowed"
+              ))
+    ) = Proven
 
-Authorization * Redirects * Secret * Unix => Result<Granted, String>
+Code & Form -> Granted
+  Granted = "{Unescaped(Parameter(Form & Named = "redirect_uri"))}?code={Code}&state={
+    Parameter(Form & Named = "state")
+  }"
 
-Code * Form => Granted
-
-Authorization -> Granted(Redirects * Secret * Unix)
-    = List(
-        Authorization
-            -> Form
-            -> Parameter(Named("response_type"))
-            -> eq("code")
-            -> Held
-            -> Condition(Refusal("response_type must be code"))
-        * Authorization
-            -> Form
-            -> Parameter(Named("code_challenge_method"))
-            -> eq("S256")
-            -> Held
-            -> Condition(Refusal("code_challenge_method must be S256"))
-        * Authorization
-            -> Form
-            -> Parameter(Named("code_challenge"))
-            -> length
-            -> gt(0)
-            -> Held
-            -> Condition(Refusal("code_challenge is missing"))
-        * Authorization
-            -> Form
-            -> Parameter(Named("redirect_uri"))
-            -> unescaped
-            -> String
-            -> Callback
-            -> allowed(Redirects)
-            -> Held
-            -> Condition(Refusal("redirect_uri is not allowed"))
-    )
-        -> Conditions
-        -> Proven -> (
-        * Err<String> => Result<Granted, String> { String -> Err }
-        * Ok<Proven> => Result<Granted, String> {
-            Authorization
-                -> Form
-                -> Parameter(Named("code_challenge"))
-                -> String
-                -> Challenge
-                -> Code(Secret * Unix)
-                -> Granted(Authorization -> Form)
-                -> Ok
-        }
-    )
-Code -> Granted(Form)
-    = `{Form -> Parameter(Named("redirect_uri")) -> unescaped}?code={Code}&state={
-        Form -> Parameter(Named("state"))
-    }`
+Granted = Text

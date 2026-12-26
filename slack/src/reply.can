@@ -1,21 +1,15 @@
+Body & Endpoint -> Reply | Text ! Client & Environment
+  ! Reply = Accepted(
+    Reply = Json(
+      Fetched(
+        Body
+        & Method = "POST"
+        & RequestHeaders = Authorization(
+            Token = Required(EnvironmentVariable("SLACK_TOKEN") & "SLACK_TOKEN is not set")
+          )
+        & Url("https://slack.com/api/{Endpoint}")
+      )
+    )
+  )
+
 Reply = Json
-
-Body * Client * Endpoint * Environment => Result<Reply, String>
-
-Body -> Reply(Client * Endpoint * Environment)
-    = Body
-        -> Fetched(
-            Client
-            * Method("POST")
-            * Environment
-                -> EnvironmentVariable("SLACK_TOKEN")
-                -> Required("SLACK_TOKEN is not set")?
-                -> Token
-                -> Authorization
-                -> RequestHeaders
-            * Url(`https://slack.com/api/{Endpoint}`)?
-        )?
-        -> Reply
-        -> Accepted?
-        -> Reply
-        -> Ok

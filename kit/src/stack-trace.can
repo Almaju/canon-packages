@@ -1,8 +1,4 @@
+Caption & Summary -> StackTrace
+  StackTrace = <details class="kit-fold kit-trace"><summary>{Caption}</summary><pre>{Summary}</pre></details>
+
 StackTrace = Html
-
-Caption * Summary => StackTrace
-
-Caption -> StackTrace(Summary)
-    = Html(`<details class="kit-fold kit-trace"><summary>{Caption -> Escaped}</summary><pre>{
-        Summary -> Escaped
-    }</pre></details>`)

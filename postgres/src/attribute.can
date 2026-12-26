@@ -1,16 +1,12 @@
-Attribute = String
+Attribute = Text
 
-AttributeName * ServerFirst => Attribute
-
-AttributeName -> Attribute(ServerFirst)
-    = ServerFirst
-        -> Split(Separator(","))
-        -> folded(
-            Attribute("")
-            * (Attribute * String) => Attribute {
-                String -> substring(From(1) * To(2)) -> eq(AttributeName) -> (
-                    * False { Attribute }
-                    * True { String -> substring(From(3) * String -> length -> To) -> Attribute }
-                )
-            }
-        )
+AttributeName & ServerFirst -> Attribute
+  Attribute = Folded(
+    Split(Separator = "," & ServerFirst)
+    & Attribute = ""
+    & (Attribute & Text -> Attribute
+        Attribute = Attribute when Substring(Text & From = 1 & To = 2) != AttributeName
+        Attribute = Substring(Text & From = 3 & To = Length(Text))
+          when Substring(Text & From = 1 & To = 2) = AttributeName
+      )
+  )

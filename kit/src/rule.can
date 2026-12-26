@@ -1,5 +1,4 @@
+Nothing -> Rule
+  Rule = <hr class="kit-rule">
+
 Rule = Html
-
-Unit => Rule
-
-Rule() = <hr class="kit-rule">

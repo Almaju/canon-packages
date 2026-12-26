@@ -1,5 +1,4 @@
 CurrentCrumb = Html
 
-String => CurrentCrumb
-
-String -> CurrentCrumb = Html(`<b class="kit-crumb">{String}</b>`)
+Html -> CurrentCrumb
+  CurrentCrumb = <b class="kit-crumb">{Html}</b>

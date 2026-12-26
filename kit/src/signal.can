@@ -1,21 +1,11 @@
+Html & Receiver & Sender -> Signal
+  Signal = <div class="kit-signal kit-signal-back" style="grid-column:{Receiver}/span {
+    Sender - Receiver + 1
+  };--kit-span:{Sender - Receiver + 1}">{Html}</div>
+    when Receiver <= Sender
+  Signal = <div class="kit-signal" style="grid-column:{Sender}/span {Receiver - Sender + 1};--kit-span:{
+    Receiver - Sender + 1
+  }">{Html}</div>
+    when Receiver > Sender
+
 Signal = Html
-
-Receiver * Sender * String => Signal
-
-Receiver -> Signal(Sender * String)
-    = Receiver -> gt(Sender) -> (
-        * False => Signal {
-            Html(`<div class="kit-signal kit-signal-back" style="grid-column:{Receiver}/span {
-                Sender
-                    -> difference(Receiver)
-                    -> sum(1)
-            };--kit-span:{Sender -> difference(Receiver) -> sum(1)}">{String}</div>`)
-        }
-        * True => Signal {
-            Html(`<div class="kit-signal" style="grid-column:{Sender}/span {
-                Receiver
-                    -> difference(Sender)
-                    -> sum(1)
-            };--kit-span:{Receiver -> difference(Sender) -> sum(1)}">{String}</div>`)
-        }
-    )

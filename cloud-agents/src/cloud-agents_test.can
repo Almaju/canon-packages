@@ -1,22 +1,9 @@
-LaunchBodyCarriesTheBrief = TestResult
-
-Unit => LaunchBodyCarriesTheBrief {
-    Brief("Fix the \"export\" button") -> LaunchBody -> Field("text") -> (
-        * Err<MalformedJson> { MalformedJson -> Err }
-        * Ok<Field> { Field -> eq("\"Fix the \\\"export\\\" button\"") -> TestResult }
-    )
-}
-
-SessionReadsTheRoutineAnswer = TestResult
-
-Unit => SessionReadsTheRoutineAnswer {
+ClaudeCodeSessionUrl(
+  Session(
     {"claude_code_session_id":"session_01","claude_code_session_url":"https://claude.ai/code/session_01","type":"routine_fire"}
-        -> Session -> (
-        * Err<String> { String -> Err }
-        * Ok<Session> {
-            Session.ClaudeCodeSessionUrl
-                -> eq("https://claude.ai/code/session_01")
-                -> TestResult
-        }
-    )
-}
+  )
+)
+  = "https://claude.ai/code/session_01"
+
+Field(LaunchBody(Brief = "Fix the \"export\" button") & "text")
+  = "\"Fix the \\\"export\\\" button\""

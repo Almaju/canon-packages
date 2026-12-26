@@ -1,10 +1,7 @@
+Html & Msg -> Picker
+  Picker = <select class="kit-input kit-picker" data-msg-input="{Msg}">{Html}</select>
+
+Html & Named -> Picker
+  Picker = <select class="kit-input kit-picker" name="{Named}" onchange="this.form.requestSubmit()">{Html}</select>
+
 Picker = Html
-
-Msg * String => Picker
-
-Named * String => Picker
-
-Msg -> Picker(String)
-    = Html(`<select class="kit-input kit-picker" data-msg-input="{Msg -> Escaped}">{String}</select>`)
-Named -> Picker(String)
-    = Html(`<select class="kit-input kit-picker" name="{Named -> Escaped}" onchange="this.form.requestSubmit()">{String}</select>`)

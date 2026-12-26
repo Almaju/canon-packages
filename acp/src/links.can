@@ -1,15 +1,11 @@
-Links = List<ResourceLink>
-
-Content => Links
-
 Content -> Links
-    = Content
-        -> folded(
-            List() -> Links
-            * (Block * Links) => Links {
-                Block -> ResourceLink -> (
-                    * Err<MalformedJson> { Links }
-                    * Ok<ResourceLink> { Links -> append(ResourceLink) -> Links }
-                )
-            }
-        )
+  Links = Folded(
+    Content
+    & Links = List()
+    & (Block & Links -> Links
+        Links = Links then ResourceLink when ResourceLink(Block) = ResourceLink
+        Links = Links when ResourceLink(Block) = MalformedJson
+      )
+  )
+
+Links = List(ResourceLink)

@@ -1,18 +1,9 @@
-Said = String
-
-Block => Said
-
-Content => Said
-
 Block -> Said
-    = Block -> Field("text") -> (
-        * Err<MalformedJson> => Said { "" }
-        * Ok<Field> => Said {
-            Field -> Decoded -> (
-                * Err<MalformedJson> { "" }
-                * Ok<Decoded> { Decoded -> Said }
-            )
-        }
-    )
+  Said = "" when Field(Block & "text") = Field & Decoded(Field) = MalformedJson
+  Said = "" when Field(Block & "text") = MalformedJson
+  Said = Decoded when Field(Block & "text") = Field & Decoded(Field) = Decoded
+
 Content -> Said
-    = Content -> folded(Said("") * (Block * Said) => Said { Said -> joined(Block -> Said) })
+  Said = Folded(Content & Said = "" & (Block & Said -> Said = "{Said}{Said(Block)}"))
+
+Said = Text

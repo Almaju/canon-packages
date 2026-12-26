@@ -1,8 +1,5 @@
+Caption & Html & Marks -> MarkedItem
+  MarkedItem = <div class="kit-item"><div><b>{Caption}</b><small>{Marks}</small></div>{Html}</div>
+
 MarkedItem = Html
-
-Marks = String
-
-Caption * Marks * String => MarkedItem
-
-Caption -> MarkedItem(Marks * String)
-    = Html(`<div class="kit-item"><div><b>{Caption -> Escaped}</b><small>{Marks}</small></div>{String}</div>`)
+Marks = Html

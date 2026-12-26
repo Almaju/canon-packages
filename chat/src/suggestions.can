@@ -1,5 +1,4 @@
 Suggestions = Html
 
-String => Suggestions
-
-String -> Suggestions = Html(`<div class="chat-suggestions">{String}</div>`)
+Text -> Suggestions
+  Suggestions = "<div class=\"chat-suggestions\">{Text}</div>"

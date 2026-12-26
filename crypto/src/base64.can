@@ -1,7 +1,6 @@
-Base64Encoded <- encoding
+Base64Encoded from encoding
 
-Base64 = String
+Base64 = Text
 
-Octets => Base64
-
-Octets -> Base64 = Octets -> Text -> String -> Base64Encoded -> String -> Base64
+Octets -> Base64
+  Base64 = Text(Base64Encoded(Text = Utf8(Octets)))

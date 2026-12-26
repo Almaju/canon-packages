@@ -1,39 +1,27 @@
-RowResult <- spin.sqlite.sqlite.row-result
-Integer * Text * Value <- spin.sqlite.sqlite.value
+Integer & Value & Words from spin.sqlite.sqlite.value
+RowResult from spin.sqlite.sqlite.row-result
 
-Claimed = Option<Job>
+Claimed = Job | Nothing
+
+Database & Lease & Queue -> Claimed | Text
+  Claimed = Job(
+    Attempt = Whole(Column = 2 & RowResult)
+    & JobId = Whole(Column = 1 & RowResult)
+    & Payload = Cell(Column = 3 & RowResult)
+  )
+    when Queued(Database) = Queued
+      & Ran(
+          Database
+          & Parameters = (Queue then Lease)
+          & Statement = "UPDATE job SET state = 'claimed', attempt = attempt + 1, due = datetime('now', '+' || ?2 || ' seconds') WHERE id = (SELECT id FROM job WHERE queue = ?1 AND state IN ('queued', 'claimed') AND due <= datetime('now') ORDER BY id LIMIT 1) RETURNING id, attempt, payload"
+        ) = RowResult
+  Claimed = Nothing
+    when Queued(Database) = Queued
+      & Ran(
+          Database
+          & Parameters = (Queue then Lease)
+          & Statement = "UPDATE job SET state = 'claimed', attempt = attempt + 1, due = datetime('now', '+' || ?2 || ' seconds') WHERE id = (SELECT id FROM job WHERE queue = ?1 AND state IN ('queued', 'claimed') AND due <= datetime('now') ORDER BY id LIMIT 1) RETURNING id, attempt, payload"
+        ) = Nothing
+  Text = Text when Queued(Database) = Text
 
 Lease = Int
-
-Database * Lease * Queue => Result<Claimed, String>
-
-Database -> Claimed(Lease * Queue)
-    = Database -> Queued -> (
-        * Err<String> => Result<Claimed, String> { String -> Err }
-        * Ok<Queued> => Result<Claimed, String> {
-            Database
-                -> Ran(
-                    List(Queue -> Text -> Value * Lease -> Integer -> Value) -> Parameters
-                    * Statement("UPDATE job SET state = 'claimed', attempt = attempt + 1, due = datetime('now', '+' || ?2 || ' seconds') WHERE id = (SELECT id FROM job WHERE queue = ?1 AND state IN ('queued', 'claimed') AND due <= datetime('now') ORDER BY id LIMIT 1) RETURNING id, attempt, payload")
-                )?
-                -> first -> (
-                * None { None() -> Claimed -> Ok }
-                * Some<RowResult> {
-                    RowResult
-                        -> Whole(Column(2))
-                        -> Attempt
-                        -> Job(
-                            RowResult
-                                -> Whole(Column(1))
-                                -> JobId
-                            * RowResult
-                                -> Cell(Column(3))
-                                -> Payload
-                        )
-                        -> Some
-                        -> Claimed
-                        -> Ok
-                }
-            )
-        }
-    )

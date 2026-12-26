@@ -1,21 +1,7 @@
-Retried<T> = T
+Attempt(T & E) & Schedule -> Retried(T) | E ! MonotonicClock
+  ! Retried = Retried(Attempt & Schedule(Attempts = Attempts(Schedule) - 1 & Backoff = Backoff(Schedule) * 2))
+    when Attempt() = E & Attempts(Schedule) > 1
+  ! Slept(Duration = Backoff(Schedule) * 1000000) when Attempt() = E & Attempts(Schedule) > 1
+  Retried = T when Attempt() = T
 
-<T, E>(Attempt<T, E> * MonotonicClock * Schedule) => Result<Retried<T>, E>
-
-Attempt -> Retried(MonotonicClock * Schedule)
-    = Unit -> Attempt -> (
-        * Err<E> => Result<Retried<T>, E> {
-            Schedule.Attempts -> gt(1) -> (
-                * False { E -> Err }
-                * True {
-                    MonotonicClock -> Slept(Schedule.Backoff -> product(1000000))
-                    Schedule.Attempts
-                        -> difference(1)
-                        -> Attempts
-                        -> Schedule(Schedule.Backoff -> product(2) -> Backoff)
-                        -> Retried(Attempt * MonotonicClock)
-                }
-            )
-        }
-        * Ok<T> => Result<Retried<T>, E> { T -> Retried -> Ok }
-    )
+Retried(T) = T

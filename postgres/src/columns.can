@@ -1,65 +1,50 @@
-ColumnHead = String
+ColumnHead = Text
 
-ColumnHeads = String
+ColumnHead -> HeadedColumn
+  HeadedColumn(
+    ColumnHead = "{HeadName}\u0000{HeadLong 1}{HeadShort 1}{HeadLong 2}{HeadShort 2}{HeadLong 3}{HeadShort 3}"
+  ) = Column(ColumnName = HeadName & Oid = Decoded32(Offset = 1 & Text = HeadLong 2))
 
-Columns = List<Column>
+ColumnHeads = Text
 
-HeadAny = Byte
+ColumnHeads -> HeadList
+  HeadList(ColumnHeads = "{ColumnHead}") = List(ColumnHead)
+  HeadList(ColumnHeads = "{ColumnHead}{ColumnHeads}") = ColumnHead then HeadList(ColumnHeads)
 
-HeadByte = Byte
-
-HeadList = List<ColumnHead>
-
-HeadLong = String
-
-HeadName = String
-
-String => Option<ColumnHead>
-
-String => Option<ColumnHeads>
-
-Payload => Columns
-
-Int => Option<HeadAny>
-
-Int => Option<HeadByte>
-
-ColumnHeads => HeadList
-
-String => Option<HeadLong>
-
-String => Option<HeadName>
-
-String => Option<HeadShort>
-
-HeadShort = String
-
-ColumnHead => HeadedColumn
-
+Columns = List(Column)
+HeadAny = Byte where 0 <= HeadAny <= 255
+HeadByte = Byte where 1 <= HeadByte <= 255
+HeadList = List(ColumnHead)
+HeadLong = Text
+HeadName = Text
+HeadShort = Text
 HeadedColumn = Column
 
-ColumnHead(`{HeadName}\u0000{HeadLong.1}{HeadShort.1}{HeadLong.2}{HeadShort.2}{HeadLong.3}{HeadShort.3}`) = Some(`{HeadName}\u0000{HeadLong.1}{HeadShort.1}{HeadLong.2}{HeadShort.2}{HeadLong.3}{HeadShort.3}`)
-ColumnHeads(`{ColumnHead}`) = Some(`{ColumnHead}`)
-ColumnHeads(`{ColumnHead}{ColumnHeads}`) = Some(`{ColumnHead}{ColumnHeads}`)
-HeadAny -> ge(0) = True()
-HeadAny -> le(255) = True()
-HeadByte -> ge(1) = True()
-HeadByte -> le(255) = True()
-HeadList(`{ColumnHead}`) = List(ColumnHead)
-HeadList(`{ColumnHead}{ColumnHeads}`) = List(ColumnHead) -> joined(ColumnHeads -> HeadList)
-HeadLong(`{HeadAny.1}{HeadAny.2}{HeadAny.3}{HeadAny.4}`) = Some(`{HeadAny.1}{HeadAny.2}{HeadAny.3}{HeadAny.4}`)
-HeadName("") = Some("")
-HeadName(`{HeadByte}{HeadName}`) = Some(`{HeadByte}{HeadName}`)
-HeadShort(`{HeadAny.1}{HeadAny.2}`) = Some(`{HeadAny.1}{HeadAny.2}`)
-HeadedColumn(`{HeadName}\u0000{HeadLong.1}{HeadShort.1}{HeadLong.2}{HeadShort.2}{HeadLong.3}{HeadShort.3}`) = HeadName
-    -> ColumnName
-    -> Column(Offset(1) -> decoded32(HeadLong.2 -> String) -> Oid)
+Int -> HeadAny | Nothing
+
+Int -> HeadByte | Nothing
+
 Payload -> Columns
-    = Payload -> substring(From(3) * Payload -> length -> To) -> ColumnHeads -> (
-        * None => Columns { List() }
-        * Some<ColumnHeads> => Columns {
-            ColumnHeads
-                -> HeadList
-                -> List((ColumnHead) => Column { ColumnHead -> HeadedColumn })
-        }
-    )
+  Columns = List() when ColumnHeads(Substring(Payload & From = 3 & To = Length(Payload))) = Nothing
+  Columns = List(HeadList(ColumnHeads) & (ColumnHead -> Column = HeadedColumn(ColumnHead)))
+    when ColumnHeads(Substring(Payload & From = 3 & To = Length(Payload))) = ColumnHeads
+
+Text -> ColumnHead | Nothing
+  ColumnHead(
+    "{HeadName}\u0000{HeadLong 1}{HeadShort 1}{HeadLong 2}{HeadShort 2}{HeadLong 3}{HeadShort 3}"
+  )
+    = "{HeadName}\u0000{HeadLong 1}{HeadShort 1}{HeadLong 2}{HeadShort 2}{HeadLong 3}{HeadShort 3}"
+
+Text -> ColumnHeads | Nothing
+  ColumnHeads("{ColumnHead}") = "{ColumnHead}"
+  ColumnHeads("{ColumnHead}{ColumnHeads}") = "{ColumnHead}{ColumnHeads}"
+
+Text -> HeadLong | Nothing
+  HeadLong("{HeadAny 1}{HeadAny 2}{HeadAny 3}{HeadAny 4}") = "{HeadAny 1}{HeadAny 2}{HeadAny 3}{HeadAny 4}"
+
+Text -> HeadName | Nothing
+  HeadName("") = ""
+  HeadName("{HeadByte}{HeadName}") = "{HeadByte}{HeadName}"
+
+Text -> HeadShort | Nothing
+  HeadShort("{HeadAny 1}{HeadAny 2}") = "{HeadAny 1}{HeadAny 2}"

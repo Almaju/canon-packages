@@ -1,5 +1,4 @@
 Ol = Html
 
-String => Ol
-
-String -> Ol = Html(`<ol>{String}</ol>`)
+Text -> Ol
+  Ol = "<ol>{Text}</ol>"

@@ -1,5 +1,4 @@
-SessionId = String
+SessionId = Text
 
-SessionId => JsonKey
-
-SessionId -> JsonKey = "sessionId"
+SessionId -> JsonKey
+  JsonKey = "sessionId"

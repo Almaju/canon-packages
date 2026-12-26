@@ -1,128 +1,82 @@
-Frame * Height * Pressed * Stage * Width <- game
+Frame & Height & Pressed & Stage & Width from game
 
 Basket = Int
 
+Basket & Column & Fall & Lives & Score -> Landed
+  Landed = Model(Basket & Drop(Column & Fall) & Lives & Score) when Fall < 160000
+  Landed = Model(Basket & Drop(Next(Lives & Score) & Fall = 0) & Lives & Score = Score + 1)
+    when Fall >= 160000 & Caught(Basket & Column) = True
+  Landed = Model(Basket & Drop(Next(Lives & Score) & Fall = 0) & Lives = Lives - 1 & Score)
+    when Fall >= 160000 & Caught(Basket & Column) = False
+
+Basket & Column -> Caught
+  Caught = (Column * 1000 + 25000 >= Basket + 20000 & Column * 1000 <= Basket + 45000)
+
+Basket & Frame -> Moved
+  Moved = Minimum(
+    Maximum(
+      (Pull(Pressed(Frame & "ArrowRight")) - Pull(Pressed(Frame & "ArrowLeft"))) * Elapsed(Frame)
+        + Basket
+      & 0
+    )
+    & 280000
+  )
+
+Caught = Bool
 Column = Int
-
-Drop = Column * Fall
-
+Drop = Column & Fall
 Fall = Int
 
-Init = Model
+Frame & Model -> Model
+  Model(Frame & Model) = Init() when Lives(Model) <= 0 & Pressed(Frame & "Space") = True
+  Model(Frame & Model) = Landed(
+    Moved(Frame & Basket(Model))
+    & Column = Column(Drop(Model))
+    & Fall = Fall(Drop(Model)) + Elapsed(Frame) * (Score(Model) * 6 + 70)
+    & Lives(Model)
+    & Score(Model)
+  )
+    when Lives(Model) > 0
+  Model(Frame & Model) = Model when Lives(Model) <= 0 & Pressed(Frame & "Space") = False
 
+Init = Model
+Landed = Model
 Lives = Int
 
-Model = Basket * Drop * Lives * Score
+Lives & Score -> Next
+  Next = Remainder(Score * 97 + Lives * 53 & 300) + 10
 
-caught = Basket * Column => Bool
+Lives -> Over
+  Over = <g></g> when Lives > 0
+  Over = <g><rect width="320" height="180" fill="#10131acc"/><text x="160" y="94" fill="#e8e6df" font-size="14" font-family="system-ui" text-anchor="middle">Game over · space to play again</text></g>
+    when Lives <= 0
 
-Model => Html
+Model = Basket & Drop & Lives & Score
+
+Model -> Html
+  Html = <main><style>{Html = "body{{margin:0;background:#10131a}}"}</style>{
+    Stage(Height = 180 & Scene(Model) & Width = 320)
+  }</main>
+
+Model -> Scene
+  Scene = <g><rect width="320" height="180" fill="#10131a"/><circle cx="{Column(Drop(Model))}" cy="{
+    Quotient(Fall(Drop(Model)) & 1000)
+  }" r="5" fill="#5aa9e6"/><rect x="{Quotient(Basket(Model) & 1000)}" y="162" width="40" height="8" rx="3" fill="#e8a33d"/><text x="8" y="16" fill="#e8e6df" font-size="12" font-family="system-ui">{
+    "{Score(Model)} · {Lives(Model)} ♥"
+  }</text>{Over(Lives(Model))}</g>
+
+Moved = Basket
+Next = Column
+
+Nothing -> Init
+  Init = Model(Basket = 140000 & Drop(Column = 160 & Fall = 0) & Lives = 3 & Score = 0)
 
 Over = Html
 
+Pressed -> Pull
+  Pull = 0 when Pressed = False
+  Pull = 240 when Pressed = True
+
 Pull = Int
-
-Unit => Init
-
-landed = Basket * Column * Fall * Lives * Score => Model
-
-Model * Frame => Model
-
 Scene = Html
-
-moved = Frame * Basket => Basket
-
-next = Lives * Score => Column
-
-Lives => Over
-
-Pressed => Pull
-
 Score = Int
-
-Model => Scene
-
-Basket -> caught(Column)
-    = Column
-        -> product(1000)
-        -> sum(25000)
-        -> ge(Basket -> sum(20000))
-        -> and(Column -> product(1000) -> le(Basket -> sum(45000)))
-Basket -> landed(Column * Fall * Lives * Score)
-    = Fall -> lt(160000) -> (
-        * False => Model {
-            Basket -> caught(Column) -> (
-                * False {
-                    Basket
-                        -> Model(
-                            Fall(0) -> Drop(Lives -> next(Score))
-                            * Lives
-                                -> difference(1)
-                                -> Lives
-                            * Score
-                        )
-                }
-                * True {
-                    Basket
-                        -> Model(
-                            Fall(0) -> Drop(Lives -> next(Score))
-                            * Lives
-                            * Score
-                                -> sum(1)
-                                -> Score
-                        )
-                }
-            )
-        }
-        * True => Model { Basket -> Model(Column -> Drop(Fall) * Lives * Score) }
-    )
-Frame -> moved(Basket)
-    = Frame
-        -> Pressed("ArrowRight")
-        -> Pull
-        -> difference(Frame -> Pressed("ArrowLeft") -> Pull)
-        -> product(Frame.Elapsed)
-        -> sum(Basket)
-        -> maximum(0)
-        -> minimum(280000)
-Init() = Basket(140000) -> Model(Column(160) -> Drop(Fall(0)) * Lives(3) * Score(0))
-Lives -> Over
-    = Lives -> gt(0) -> (
-        * False => Over {
-            <g><rect width="320" height="180" fill="#10131acc"/><text x="160" y="94" fill="#e8e6df" font-size="14" font-family="system-ui" text-anchor="middle">Game over · space to play again</text></g>
-        }
-        * True => Over { <g></g> }
-    )
-Lives -> next(Score)
-    = Score -> product(97) -> sum(Lives -> product(53)) -> remainder(300) -> sum(10)
-Model -> Frame(Frame)
-    = Model.Lives -> gt(0) -> (
-        * False => Model {
-            Frame -> Pressed("Space") -> (
-                * False { Model }
-                * True { Init() }
-            )
-        }
-        * True => Model {
-            Model.Drop.Fall
-                -> sum(Frame.Elapsed -> product(Model.Score -> product(6) -> sum(70)))
-                -> Fall
-                -> landed(
-                    Model.Drop.Column -> Column
-                    * Frame -> moved(Model.Basket)
-                    * Model.Lives
-                    * Model.Score
-                )
-        }
-    )
-Model -> Html
-    = <main><style>{Html("body{margin:0;background:#10131a}")}</style>{
-        Height(180) -> Stage(Model -> Scene * Width(320))
-    }</main>
-Model -> Scene
-    = <g><rect width="320" height="180" fill="#10131a"/><circle cx="{Model.Drop.Column}" cy="{
-        Model.Drop.Fall -> quotient(1000)
-    }" r="5" fill="#5aa9e6"/><rect x="{Model.Basket -> quotient(1000)}" y="162" width="40" height="8" rx="3" fill="#e8a33d"/><text x="8" y="16" fill="#e8e6df" font-size="12" font-family="system-ui">{
-        `{Model.Score} · {Model.Lives} ♥`
-    }</text>{Model.Lives -> Over}</g>
-Pressed -> Pull = Pressed -> ( * False => Pull { 0 } * True => Pull { 240 })

@@ -1,0 +1,4 @@
+Argument = Text
+
+Edit -> Argument
+  Argument = After(Separator = ":" & Text = Edit)

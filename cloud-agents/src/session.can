@@ -1,16 +1,13 @@
-Session = ClaudeCodeSessionId * ClaudeCodeSessionUrl
+Brief & Routine -> Session | Text ! Client
+  ! Session = Session(
+    Json(
+      Fetched(
+        Body = LaunchBody(Brief)
+        & Method = "POST"
+        & RequestHeaders = "authorization: Bearer {RoutineToken(Routine)}\nanthropic-beta: experimental-cc-routine-2026-04-01\nanthropic-version: 2023-06-01\ncontent-type: application/json"
+        & Url(Routine)
+      )
+    )
+  )
 
-Brief * Client * Routine => Result<Session, String>
-
-Brief -> Session(Client * Routine)
-    = Brief
-        -> LaunchBody
-        -> Body
-        -> Fetched(
-            Client
-            * Method("POST")
-            * RequestHeaders(`authorization: Bearer {Routine.RoutineToken}\nanthropic-beta: experimental-cc-routine-2026-04-01\nanthropic-version: 2023-06-01\ncontent-type: application/json`)
-            * Routine.Url
-        )?
-        -> Json?
-        -> Session
+Session = ClaudeCodeSessionId & ClaudeCodeSessionUrl

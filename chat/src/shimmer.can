@@ -1,5 +1,4 @@
 Shimmer = Html
 
-String => Shimmer
-
-String -> Shimmer = Html(`<span class="chat-shimmer">{String}</span>`)
+Text -> Shimmer
+  Shimmer = "<span class=\"chat-shimmer\">{Text}</span>"

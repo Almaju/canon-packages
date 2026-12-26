@@ -1,5 +1,4 @@
 Failed = Html
 
-String => Failed
-
-String -> Failed = Html(`<div class="chat-failed">{String}</div>`)
+Text -> Failed
+  Failed = "<div class=\"chat-failed\">{Text}</div>"

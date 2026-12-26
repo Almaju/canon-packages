@@ -1,26 +1,20 @@
-Octets * Text <- crypto
-Base64Encoded <- encoding
+Base64 & Octets from crypto
 
-Base64Url = String
+Base64Url = Text
 
-UrlByte = String
-
-UrlText = String
-
-Octets => Base64Url
-
-Int => UrlByte
-
-String => UrlText
-
-Byte -> String -> UrlText = Byte -> UrlByte
 Int -> UrlByte
-    = Int -> (
-        * 43 => UrlByte { "-" }
-        * 47 => UrlByte { "_" }
-        * 61 => UrlByte { "" }
-        * Int => UrlByte { Int -> Byte -> String }
-    )
-Octets -> Base64Url = Octets -> Text -> String -> Base64Encoded -> String -> UrlText -> Base64Url
-String.1 -> joined(String.2) -> UrlText = String.1 -> UrlText -> joined(String.2 -> UrlText)
-UrlText("") = ""
+  UrlByte = "" when Int = 61
+  UrlByte = "-" when Int = 43
+  UrlByte = "_" when Int = 47
+  UrlByte = Text(Byte = Int) when Int != (43 | 47 | 61)
+
+Octets -> Base64Url
+  Base64Url = UrlText(Text(Base64(Octets)))
+
+Text -> UrlText
+  UrlText("") = ""
+  UrlText("{Text 1}{Text 2}") = "{UrlText(Text 1)}{UrlText(Text 2)}"
+  UrlText(Text(Byte)) = UrlByte(Byte)
+
+UrlByte = Text
+UrlText = Text

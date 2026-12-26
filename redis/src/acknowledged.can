@@ -1,9 +1,5 @@
-Acknowledged = Unit
+Acknowledged = Nothing
 
-Reply => Result<Acknowledged, RedisError>
-
-Array -> Acknowledged = RedisError("unexpected reply") -> Err
-Bulk -> Acknowledged = RedisError("unexpected reply") -> Err
-Integer -> Acknowledged = Ok()
-Nil() -> Acknowledged = RedisError("unexpected reply") -> Err
-Simple -> Acknowledged = Ok()
+Reply -> Acknowledged | RedisError
+  Acknowledged = Nothing when Reply = (Integer | Simple)
+  RedisError = "unexpected reply" when Reply = (Array | Bulk | Nil)

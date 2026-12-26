@@ -1,17 +1,10 @@
+HmacKey & Pad -> KeyBlock
+  KeyBlock
+    = Folded(HmacKey & Octets = List() & (Int & Octets -> Octets = Octets then BitXor(Int & Pad)))
+        then Folded(
+               Octets(Zeros = 64 - Length(HmacKey))
+               & Octets = List()
+               & (Int & Octets -> Octets = Octets then Pad)
+             )
+
 KeyBlock = Octets
-
-HmacKey * Pad => KeyBlock
-
-HmacKey -> KeyBlock(Pad)
-    = HmacKey
-        -> folded(
-            List() -> Octets
-            * (Int * Octets) => Octets { Octets -> append(Int -> bitXor(Pad)) }
-        )
-        -> joined(
-            64
-                -> difference(HmacKey -> length)
-                -> Zeros
-                -> Octets
-                -> folded(List() -> Octets * (Int * Octets) => Octets { Octets -> append(Pad) })
-        )

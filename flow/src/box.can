@@ -1,0 +1,10 @@
+Box = Html
+
+Node & Pending -> Box
+  Box = <div class="flow-node" data-msg-drag="Moved:{Id(Node)} " style="left:{Left(Spot(Node))}px;top:{
+    Top(Spot(Node))
+  }px"><button class="flow-in" data-msg="In:{Id(Node)}" data-msg-drop="In:{Id(Node)}"></button><span class="flow-label" title="{
+    Label(Node)
+  }">{Label(Node)}</span><button class="{Class(Node & Pending)}" data-msg="Out:{Id(Node)}" data-msg-drag="Wiring:{
+    Id(Node)
+  } "></button></div>

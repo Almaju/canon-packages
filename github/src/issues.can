@@ -1,13 +1,10 @@
-Issues = List<Issue>
+Issues = List(Issue)
 
-Client * Environment * Repository => Result<Issues, String>
-
-Client -> Issues(Environment * Repository)
-    = Body("")
-        -> Answer(
-            Client
-            * Environment
-            * Endpoint(`https://api.github.com/repos/{Repository}/issues`)
-            * Method("GET")
-        )?
-        -> Issues
+Repository -> Issues | Text ! Client & Environment
+  ! Issues = Issues(
+    Answer(
+      Body = ""
+      & Endpoint = "https://api.github.com/repos/{Repository}/issues"
+      & Method = "GET"
+    )
+  )

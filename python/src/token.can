@@ -1,16 +1,9 @@
-Lexeme = String
-
+Lexeme = Text
 Line = Int
 
+Nothing -> Origin
+  Origin = Token(Kind = Comment & Lexeme = "" & Line = 0 & Offset = 0)
+
 Offset = Int
-
 Origin = Token
-
-Token = Kind * Lexeme * Line * Offset
-
-Unit => Origin
-
-Origin() = Comment()
-    -> Kind
-    -> Token(Lexeme("") * Line(0) * Offset(0))
-    -> Origin
+Token = Kind & Lexeme & Line & Offset

@@ -1,6 +1,4 @@
+Detail & Name -> Stat
+  Stat = "<span class=\"chat-stat\"><b>{Escaped(Detail)}</b> {Escaped(Name)}</span>"
+
 Stat = Html
-
-Detail * Name => Stat
-
-Detail -> Stat(Name)
-    = Html(`<span class="chat-stat"><b>{Detail -> Escaped}</b> {Name -> Escaped}</span>`)

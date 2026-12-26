@@ -1,8 +1,4 @@
+Html & Msg -> SwitchOn
+  SwitchOn = <button class="kit-switch kit-switch-on" role="switch" aria-checked="true" data-msg="{Msg}">{Html}</button>
+
 SwitchOn = Html
-
-Msg * String => SwitchOn
-
-Msg -> SwitchOn(String)
-    = Html(`<button class="kit-switch kit-switch-on" role="switch" aria-checked="true" data-msg="{
-        Msg -> Escaped
-    }">{String}</button>`)

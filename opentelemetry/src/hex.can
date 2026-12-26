@@ -1,18 +1,11 @@
-Hex = String
-
-GetRandomBytes => Hex
-
-Int * Random => Hex
-
 GetRandomBytes -> Hex
-    = GetRandomBytes
-        -> folded(
-            Hex("")
-            * (Hex * Int) => Hex {
-                Hex
-                    -> joined(Int -> quotient(16) -> HexDigit)
-                    -> joined(Int -> remainder(16) -> HexDigit)
-                    -> Hex
-            }
-        )
-Int -> Hex(Random) = Random -> GetRandomBytes(Int) -> Hex
+  Hex = Folded(
+    GetRandomBytes
+    & Hex = ""
+    & (Hex & Int -> Hex = "{Hex}{HexDigit(Quotient(Int & 16))}{HexDigit(Remainder(Int & 16))}")
+  )
+
+Hex = Text
+
+Int -> Hex ! Random
+  ! Hex = Hex(GetRandomBytes(Int))

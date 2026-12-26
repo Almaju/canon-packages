@@ -1,14 +1,10 @@
-Issue = Endpoint * Link * State * Title
+Description & Repository & Title -> Issue | Text ! Client & Environment
+  ! Issue = Issue(
+    Answer(
+      Body = {"body":Description,"title":Title}
+      & Endpoint = "https://api.github.com/repos/{Repository}/issues"
+      & Method = "POST"
+    )
+  )
 
-Client * Description * Environment * Repository * Title => Result<Issue, String>
-
-Client -> Issue(Description * Environment * Repository * Title)
-    = {"body":Description,"title":Title}
-        -> Body
-        -> Answer(
-            Client
-            * Environment
-            * Endpoint(`https://api.github.com/repos/{Repository}/issues`)
-            * Method("POST")
-        )?
-        -> Issue
+Issue = Endpoint & Link & State & Title

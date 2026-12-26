@@ -1,5 +1,4 @@
-A = Html
+Alpha = Html
 
-Href * String => A
-
-Href -> A(String) = Html(`<a href="{Href -> Escaped}">{String}</a>`)
+Href & Text -> Alpha
+  Alpha = "<a href=\"{Escaped(Href)}\">{Text}</a>"

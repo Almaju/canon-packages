@@ -1,5 +1,4 @@
 Accepted = Response
 
-Unit => Accepted
-
-Accepted() = Body("") -> Response(Headers() * Status(202))
+Nothing -> Accepted
+  Accepted = Response(Body = "" & Headers() & Status = 202)

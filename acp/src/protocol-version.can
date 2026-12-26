@@ -1,5 +1,4 @@
 ProtocolVersion = Int
 
-ProtocolVersion => JsonKey
-
-ProtocolVersion -> JsonKey = "protocolVersion"
+ProtocolVersion -> JsonKey
+  JsonKey = "protocolVersion"

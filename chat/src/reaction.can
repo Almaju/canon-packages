@@ -1,10 +1,7 @@
+Label & Name & Text -> Reaction
+  Reaction = "<button class=\"chat-reaction\" name=\"{Escaped(Name)}\" value=\"{Escaped(Label)}\">{Text}</button>"
+
+Msg & Text -> Reaction
+  Reaction = "<button class=\"chat-reaction\" data-msg=\"{Escaped(Msg)}\">{Text}</button>"
+
 Reaction = Html
-
-Msg * String => Reaction
-
-Label * Name * String => Reaction
-
-Label -> Reaction(Name * String)
-    = Html(`<button class="chat-reaction" name="{Name -> Escaped}" value="{Label -> Escaped}">{String}</button>`)
-Msg -> Reaction(String)
-    = Html(`<button class="chat-reaction" data-msg="{Msg -> Escaped}">{String}</button>`)

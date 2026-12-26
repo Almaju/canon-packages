@@ -1,3 +1,4 @@
-styled = String * Style => String
+Style & Text -> Styled
+  Styled = "\u001b[{Text(Sgr(Style))}m{Text}\u001b[0m"
 
-String -> styled(Style) = `\u001B[{Style -> Sgr -> String}m{String}\u001B[0m`
+Styled = Text

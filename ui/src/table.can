@@ -1,5 +1,4 @@
 Table = Html
 
-String => Table
-
-String -> Table = Html(`<table>{String}</table>`)
+Text -> Table
+  Table = "<table>{Text}</table>"

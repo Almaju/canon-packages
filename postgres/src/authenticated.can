@@ -1,29 +1,19 @@
 Authenticated = Postgres
 
-Backend * Password * Random => Result<Authenticated, PostgresError>
-
-Backend -> Authenticated(Password * Random)
-    = Backend.Tag -> (
-        * 69 => Result<Authenticated, PostgresError> { Backend.Payload -> String -> Failure -> Err }
-        * 82 => Result<Authenticated, PostgresError> {
-            Offset(1) -> decoded32(Backend.Payload) -> (
-                * 0 { Backend.Postgres -> Reply? -> Ready }
-                * 3 {
-                    Backend.Postgres
-                        -> Frames(Payload(`{Password}{NulByte()}`) -> Frame(Tag(112)) -> Frames)?
-                        -> Reply?
-                        -> Authenticated(Password * Random)
-                }
-                * 10 {
-                    Backend.Postgres
-                        -> Scram(Random -> Nonce * Password)?
-                        -> Authenticated
-                        -> Ok
-                }
-                * Int { PostgresError(`unsupported authentication method {Int}`) -> Err }
-            )
-        }
-        * Int => Result<Authenticated, PostgresError> {
-            PostgresError(`unexpected message {Backend.Tag} during authentication`) -> Err
-        }
+Backend & Password -> Authenticated | PostgresError ! Random
+  ! Authenticated = Authenticated(
+    Reply(
+      Postgres(Frames = Frame(Payload = "{Password}{NulByte()}" & Tag = 112) & Postgres(Backend))
     )
+    & Password
+  )
+    when Tag(Backend) = 82 & Decoded32(Offset = 1 & Payload(Backend)) = 3
+  ! Authenticated = Postgres(Postgres(Backend) & Scram(Nonce(Random) & Password))
+    when Tag(Backend) = 82 & Decoded32(Offset = 1 & Payload(Backend)) = 10
+  Authenticated = Ready(Reply(Postgres(Backend)))
+    when Tag(Backend) = 82 & Decoded32(Offset = 1 & Payload(Backend)) = 0
+  PostgresError = "unexpected message {Tag(Backend)} during authentication"
+    when Tag(Backend) != (69 | 82)
+  PostgresError = "unsupported authentication method {Decoded32(Offset = 1 & Payload(Backend))}"
+    when Tag(Backend) = 82 & Decoded32(Offset = 1 & Payload(Backend)) != (0 | 3 | 10)
+  PostgresError = Failure(Text = Payload(Backend)) when Tag(Backend) = 69

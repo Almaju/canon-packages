@@ -1,11 +1,5 @@
-Keys = String
+Frame & Text -> Pressed
+  Pressed = Contains(Folded(Held(Frame) & Keys = " " & (Keys & Text -> Keys = "{Keys}{Text} ")) & " {Text} ")
 
+Keys = Text
 Pressed = Bool
-
-Frame * String => Pressed
-
-Frame -> Pressed(String)
-    = Frame.Held
-        -> folded(Keys(" ") * (Keys * String) => Keys { `{Keys}{String} ` })
-        -> contains(` {String} `)
-        -> Pressed

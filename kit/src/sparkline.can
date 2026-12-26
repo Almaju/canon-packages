@@ -1,15 +1,15 @@
+Index = Int
+
+Index & Portions -> Points
+  Points = "" when At(Index & Portions) = Nothing
+  Points = "{Index - 1},{Portion} {Points(Index = Index + 1 & Portions)}"
+    when At(Index & Portions) = Portion
+
+Points = Text
+
+Portions -> Sparkline
+  Sparkline = <svg class="kit-sparkline" viewBox="0 0 {Length(Portions) - 1} 100" preserveAspectRatio="none"><polyline transform="matrix(1 0 0 -1 0 100)" vector-effect="non-scaling-stroke" points="{
+    Points(Index = 1 & Portions)
+  }"/></svg>
+
 Sparkline = Html
-
-(List<Portion>) => Sparkline
-
-List -> Sparkline
-    = Html(`<svg class="kit-sparkline" viewBox="0 0 {List -> length -> difference(1)} 100" preserveAspectRatio="none"><polyline transform="matrix(1 0 0 -1 0 100)" vector-effect="non-scaling-stroke" points="{
-        List
-            -> folded(
-                List()
-                * (List<String> * Portion) => List<String> {
-                    List -> append(`{List -> length},{Portion} `)
-                }
-            )
-            -> folded(Html("") * (Html * String) => Html { Html(`{Html}{String}`) })
-    }"/></svg>`)

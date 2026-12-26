@@ -1,1 +1,1 @@
-Call = Id * Params * Procedure
+Call = Id & Params & Procedure

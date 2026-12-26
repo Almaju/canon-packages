@@ -1,12 +1,9 @@
 Hmac = Octets
 
-HmacKey * HmacMessage => Hmac
-
-HmacKey -> Hmac(HmacMessage)
-    = HmacKey
-        -> KeyBlock(Pad(92))
-        -> joined(HmacKey -> KeyBlock(Pad(54)) -> joined(HmacMessage) -> Octets -> Digest -> Sha256)
-        -> Octets
-        -> Digest
-        -> Sha256
-        -> Hmac
+HmacKey & HmacMessage -> Hmac
+  Hmac = Sha256(
+    Digest(
+      Octets = (KeyBlock(HmacKey & Pad = 92)
+         then Sha256(Digest(Octets = (KeyBlock(HmacKey & Pad = 54) then HmacMessage))))
+    )
+  )

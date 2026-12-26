@@ -1,3 +1,5 @@
-separated = Object => String
+Object -> Separated
+  Separated = "" when Length(Object) = 0
+  Separated = "{Object}," when Length(Object) != 0
 
-Object -> separated = Object -> length -> ( * 0 => String { "" } * Int => String { `{Object},` })
+Separated = Text

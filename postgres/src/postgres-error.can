@@ -1,1 +1,1 @@
-PostgresError = String
+PostgresError = Text

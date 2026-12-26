@@ -1,5 +1,4 @@
+Html -> Steps
+  Steps = <ol class="kit-steps">{Html}</ol>
+
 Steps = Html
-
-String => Steps
-
-String -> Steps = Html(`<ol class="kit-steps">{String}</ol>`)

@@ -1,1 +1,1 @@
-Part = Refusal * Text * Type
+Part = Refusal & Type & Words

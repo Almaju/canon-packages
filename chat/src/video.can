@@ -1,6 +1,4 @@
-Video = Html
-
-Link => Video
-
 Link -> Video
-    = Html(`<video class="chat-video" src="{Link -> Escaped}" controls preload="metadata"></video>`)
+  Video = "<video class=\"chat-video\" src=\"{Escaped(Link)}\" controls preload=\"metadata\"></video>"
+
+Video = Html

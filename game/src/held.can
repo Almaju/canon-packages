@@ -1,1 +1,1 @@
-Held = List<String>
+Held = List(Text)

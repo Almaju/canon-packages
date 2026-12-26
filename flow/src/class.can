@@ -1,0 +1,6 @@
+Class = Text
+
+Node & Pending -> Class
+  Class = "flow-out flow-armed" when Pending = Lead & Source(Lead) = Id(Node)
+  Class = "flow-out" when Pending = Lead & Source(Lead) != Id(Node)
+  Class = "flow-out" when Pending = Nothing

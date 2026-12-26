@@ -1,15 +1,8 @@
-Padded = List<Int>
-
-Octets => Padded
-
 Octets -> Padded
+  Padded
     = Octets
-        -> joined(List(128))
-        -> joined(
-            119
-                -> difference(Octets -> length -> remainder(64))
-                -> remainder(64)
-                -> Zeros
-                -> Octets
-        )
-        -> joined(Octets -> length -> product(8) -> Count -> Octets)
+        then 128
+        then Octets(Zeros = Remainder(119 - Remainder(Length(Octets) & 64) & 64))
+        then Octets(Count = Length(Octets) * 8)
+
+Padded = List(Int)

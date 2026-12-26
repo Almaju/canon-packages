@@ -1,5 +1,4 @@
 Em = Html
 
-String => Em
-
-String -> Em = Html(`<em>{String}</em>`)
+Text -> Em
+  Em = "<em>{Text}</em>"

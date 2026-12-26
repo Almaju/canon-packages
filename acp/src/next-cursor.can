@@ -1,5 +1,4 @@
-NextCursor = Option<String>
+NextCursor = Nothing | Text
 
-NextCursor => JsonKey
-
-NextCursor -> JsonKey = "nextCursor"
+NextCursor -> JsonKey
+  JsonKey = "nextCursor"

@@ -1,6 +1,4 @@
-ToBottom = Html
-
-Label => ToBottom
-
 Label -> ToBottom
-    = Html(`<button class="chat-to-bottom" title="{Label -> Escaped}" aria-label="{Label -> Escaped}" onclick="this.closest('.chat-messages').scrollTo({{top:0,behavior:'smooth'}})"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>`)
+  ToBottom = "<button class=\"chat-to-bottom\" title=\"{Escaped(Label)}\" aria-label=\"{Escaped(Label)}\" onclick=\"this.closest('.chat-messages').scrollTo({{top:0,behavior:'smooth'}})\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg></button>"
+
+ToBottom = Html

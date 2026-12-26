@@ -1,319 +1,156 @@
 Commanded = Incoming
 
-Identified = Option<Id>
+Id & Params & Procedure -> Commanded | MalformedJson
+  Commanded = Call(Id & Params & Procedure)
+    when Procedure
+      != ("elicitation/create"
+            | "initialize"
+            | "session/close"
+            | "session/list"
+            | "session/new"
+            | "session/prompt"
+            | "session/request_permission"
+            | "session/resume")
+  Commanded = CloseSession(Id & Params) when Procedure = "session/close"
+  Commanded = Initialize(Id & Params) when Procedure = "initialize"
+  Commanded = ListSessions(Id & Params) when Procedure = "session/list"
+  Commanded = NewSession(Id & Params) when Procedure = "session/new"
+  Commanded = Permission(Id & Params) when Procedure = "session/request_permission"
+  Commanded = Prompt(Id & Params) when Procedure = "session/prompt"
+  Commanded = Question(Id & Params) when Procedure = "elicitation/create"
+  Commanded = ResumeSession(Id & Params) when Procedure = "session/resume"
 
-Incoming = Call
-  + CancelRequest
-  + Failed
-  + FromAgent
-  + FromClient
-  + Notification
-  + Rejected
-  + Resolved
+Id & Params & Submission -> Prompt | MalformedJson
+  Prompt = Prompt(
+    Content(Field(Params & "prompt"))
+    & Id
+    & IdempotencyKey(Submission)
+    & Meta(Params)
+    & SessionId(Submission)
+  )
+
+Id & Params -> CloseSession | MalformedJson
+  CloseSession = CloseSession(Id & SessionId = Decoded(Field(Params & "sessionId")))
+
+Id & Params -> Initialize | MalformedJson
+  Initialize = Initialize(Id & Introduction(Params))
+
+Id & Params -> ListSessions | MalformedJson
+  ListSessions = ListSessions(Cursor = Decoded(Field) & Id)
+    when Field(Params & "cursor") = Field & Field != "null"
+  ListSessions = ListSessions(Cursor = Nothing & Id)
+    when Field(Params & "cursor") = Field & Field = "null"
+  ListSessions = ListSessions(Cursor = Nothing & Id) when Field(Params & "cursor") = MalformedJson
+
+Id & Params -> NewSession | MalformedJson
+  NewSession = NewSession(Directory = Decoded(Field(Params & "cwd")) & Id)
+
+Id & Params -> Permission | MalformedJson
+  Permission = Permission(
+    Choices(Field(Params & "options"))
+    & Id
+    & SessionId = Decoded(Field(Params & "sessionId"))
+    & Subject = Decoded(Field(Params & "title"))
+  )
+
+Id & Params -> Prompt | MalformedJson
+  Prompt = Prompt(Id & Params & Submission(Params))
+
+Id & Params -> Question | MalformedJson
+  Question = Question(
+    Id
+    & Schema = Field(Params & "requestedSchema")
+    & SessionId = Decoded(Field(Params & "sessionId"))
+    & Subject = Decoded(Field(Params & "message"))
+  )
+
+Id & Params -> ResumeSession | MalformedJson
+  ResumeSession = ResumeSession(
+    Directory = Decoded(Field(Params & "cwd"))
+    & Id
+    & Replay(Params)
+    & SessionId = Decoded(Field(Params & "sessionId"))
+  )
+
+Incoming
+  = Call | CancelRequest | Failed | FromAgent | FromClient | Notification | Rejected | Resolved
+
+Json & Procedure -> Requested
+  Requested = Commanded
+    when Identified(Json) = Id & Commanded(Id & Params(Json) & Procedure) = Commanded
+  Requested = Notification(Params(Json) & Procedure)
+    when Identified(Json) = Nothing
+      & Field(Json & "id") = MalformedJson
+      & Signalled(Params(Json) & Procedure) = MalformedJson
+  Requested = Rejected(Invalid()) when Identified(Json) = Nothing & Field(Json & "id") = Field
+  Requested = Rejected(Misfit(Id & MalformedJson))
+    when Identified(Json) = Id & Commanded(Id & Params(Json) & Procedure) = MalformedJson
+  Requested = Signalled
+    when Identified(Json) = Nothing
+      & Field(Json & "id") = MalformedJson
+      & Signalled(Params(Json) & Procedure) = Signalled
+
+Json -> Incoming
+  Incoming = Rejected(Invalid())
+    when Field(Json & "method") = Field & Decoded(Field) = MalformedJson
+  Incoming = Replied(Json) when Field(Json & "method") = MalformedJson
+  Incoming = Requested(Json & Procedure = Decoded)
+    when Field(Json & "method") = Field & Decoded(Field) = Decoded
+
+Json -> Params
+  Params = Field when Field(Json & "params") = Field
+  Params = {} when Field(Json & "params") = MalformedJson
+
+Json -> Replied
+  Replied = Failed(Fault & Identified(Json))
+    when Field(Json & "error") = Field & Fault(Field) = Fault
+  Replied = Rejected(Invalid())
+    when Field(Json & "error") = MalformedJson
+      & Field(Json & "result") = Field
+      & Identified(Json) = Nothing
+  Replied = Rejected(Invalid())
+    when Field(Json & "error") = MalformedJson & Field(Json & "result") = MalformedJson
+  Replied = Rejected(Invalid()) when Field(Json & "error") = Field & Fault(Field) = MalformedJson
+  Replied = Resolved(Id & Outcome(Field))
+    when Field(Json & "error") = MalformedJson & Field(Json & "result") = Field & Identified(Json) = Id
+
+Params & Procedure -> Signalled | MalformedJson
+  Signalled = CancelRequest(Params) when Procedure = "$/cancel_request"
+  Signalled = CancelSession(SessionId(Params)) when Procedure = "session/cancel"
+  Signalled = Notification(Params & Procedure)
+    when Procedure != ("$/cancel_request" | "session/cancel" | "session/update")
+  Signalled = Updated(Params) when Procedure = "session/update"
+
+Params -> CancelRequest | MalformedJson
+  CancelRequest = Field(Params & "requestId")
+
+Params -> Replay | MalformedJson
+  MalformedJson = "unknown replay cursor `{Decoded(Field(Field & "type"))}`"
+    when Field(Params & "replayFrom") = Field
+      & Field != "null"
+      & Decoded(Field(Field & "type")) != "start"
+  Replay = False when Field(Params & "replayFrom") = Field & Field = "null"
+  Replay = False when Field(Params & "replayFrom") = MalformedJson
+  Replay = True
+    when Field(Params & "replayFrom") = Field
+      & Field != "null"
+      & Decoded(Field(Field & "type")) = "start"
+
+Params -> SessionId | MalformedJson
+  SessionId = Decoded(Field(Params & "sessionId"))
+
+Params -> Updated | MalformedJson
+  Updated = Updated(
+    SessionId = Decoded(Field(Params & "sessionId"))
+    & Update(Payload(Field(Params & "update")))
+  )
 
 Replied = Incoming
-
 Requested = Incoming
 
-Signalled = Incoming
-
-asCloseSession = Id * Params => Result<FromClient, MalformedJson>
-
-asInitialize = Id * Params => Result<FromClient, MalformedJson>
-
-asListSessions = Id * Params => Result<FromClient, MalformedJson>
-
-asNewSession = Id * Params => Result<FromClient, MalformedJson>
-
-asParams = Json => Params
-
-asPermission = Id * Params => Result<FromAgent, MalformedJson>
-
-asPrompt = Id * Params => Result<FromClient, MalformedJson>
-
-asQuestion = Id * Params => Result<FromAgent, MalformedJson>
-
-asReplay = Params => Result<Replay, MalformedJson>
-
-Submission = IdempotencyKey * SessionId
-
-asRequestId = Params => Result<Id, MalformedJson>
-
-asResumeSession = Id * Params => Result<FromClient, MalformedJson>
-
-asSessionId = Params => Result<SessionId, MalformedJson>
-
-asSubmitted = Id * Params * Submission => Result<FromClient, MalformedJson>
-
-asUpdated = Params => Result<FromAgent, MalformedJson>
-
-Id * Params * Procedure => Result<Commanded, MalformedJson>
-
-Json => Identified
-
-Json => Incoming
-
-Rpc => Incoming
-
-Json => Replied
-
-Json * Procedure => Requested
-
-Params * Procedure => Result<Signalled, MalformedJson>
-
-Id -> Commanded(Params * Procedure)
-    = Procedure -> (
-        * "elicitation/create" => Result<Commanded, MalformedJson> {
-            Id
-                -> asQuestion(Params)?
-                -> FromAgent
-                -> Ok
-        }
-        * "initialize" => Result<Commanded, MalformedJson> {
-            Id
-                -> asInitialize(Params)?
-                -> FromClient
-                -> Ok
-        }
-        * "session/close" => Result<Commanded, MalformedJson> {
-            Id
-                -> asCloseSession(Params)?
-                -> FromClient
-                -> Ok
-        }
-        * "session/list" => Result<Commanded, MalformedJson> {
-            Id
-                -> asListSessions(Params)?
-                -> FromClient
-                -> Ok
-        }
-        * "session/new" => Result<Commanded, MalformedJson> {
-            Id
-                -> asNewSession(Params)?
-                -> FromClient
-                -> Ok
-        }
-        * "session/prompt" => Result<Commanded, MalformedJson> {
-            Id
-                -> asPrompt(Params)?
-                -> FromClient
-                -> Ok
-        }
-        * "session/request_permission" => Result<Commanded, MalformedJson> {
-            Id
-                -> asPermission(Params)?
-                -> FromAgent
-                -> Ok
-        }
-        * "session/resume" => Result<Commanded, MalformedJson> {
-            Id
-                -> asResumeSession(Params)?
-                -> FromClient
-                -> Ok
-        }
-        * Procedure => Result<Commanded, MalformedJson> { Id -> Call(Params * Procedure) -> Ok }
-    )
-Id -> asCloseSession(Params)
-    = Id -> CloseSession(Params -> Field("sessionId")? -> Decoded? -> SessionId) -> Ok
-Id -> asInitialize(Params) = Id -> Initialize(Params -> Introduction?) -> Ok
-Id -> asListSessions(Params)
-    = Params -> Field("cursor") -> (
-        * Err<MalformedJson> => Result<FromClient, MalformedJson> {
-            None()
-                -> Cursor
-                -> ListSessions(Id)
-                -> Ok
-        }
-        * Ok<Field> => Result<FromClient, MalformedJson> {
-            Field -> eq("null") -> (
-                * False { Field -> Decoded? -> String -> Some -> Cursor -> ListSessions(Id) -> Ok }
-                * True { None() -> Cursor -> ListSessions(Id) -> Ok }
-            )
-        }
-    )
-Id -> asNewSession(Params)
-    = Params -> Field("cwd")? -> Decoded? -> Directory -> NewSession(Id) -> Ok
-Id -> asPermission(Params)
-    = Id
-        -> Permission(
-            Params
-                -> Field("options")?
-                -> Choices?
-            * Params
-                -> Field("sessionId")?
-                -> Decoded?
-                -> SessionId
-            * Params
-                -> Field("title")?
-                -> Decoded?
-                -> Subject
-        )
-        -> Ok
-Id -> asPrompt(Params) = Id -> asSubmitted(Params * Params -> Submission?)
-Id -> asQuestion(Params)
-    = Id
-        -> Question(
-            Params
-                -> Field("requestedSchema")?
-                -> Schema
-            * Params
-                -> Field("sessionId")?
-                -> Decoded?
-                -> SessionId
-            * Params
-                -> Field("message")?
-                -> Decoded?
-                -> Subject
-        )
-        -> Ok
-Id -> asResumeSession(Params)
-    = Params
-        -> Field("cwd")?
-        -> Decoded?
-        -> Directory
-        -> ResumeSession(
-            Id
-            * Params -> asReplay?
-            * Params
-                -> Field("sessionId")?
-                -> Decoded?
-                -> SessionId
-        )
-        -> Ok
-Id -> asSubmitted(Params * Submission)
-    = Params
-        -> Field("prompt")?
-        -> Content?
-        -> Prompt(Id * Submission.IdempotencyKey * Params -> asMeta * Submission.SessionId)
-        -> Ok
-Json -> Identified
-    = Json -> Field("id") -> (
-        * Err<MalformedJson> => Identified { None() }
-        * Ok<Field> => Identified {
-            Field -> Decoded -> (
-                * Err<MalformedJson> {
-                    Field -> Number -> (
-                        * Err<MalformedJson> { None() }
-                        * Ok<Number> { Field.Json -> Id -> Some }
-                    )
-                }
-                * Ok<Decoded> { Field.Json -> Id -> Some }
-            )
-        }
-    )
-Json -> Incoming
-    = Json -> Field("method") -> (
-        * Err<MalformedJson> => Incoming { Json -> Replied }
-        * Ok<Field> => Incoming {
-            Field -> Decoded -> (
-                * Err<MalformedJson> { Invalid() -> Rejected }
-                * Ok<Decoded> { Json -> Requested(Decoded -> Procedure) }
-            )
-        }
-    )
-Json -> Replied
-    = Json -> Field("error") -> (
-        * Err<MalformedJson> => Replied {
-            Json -> Field("result") -> (
-                * Err<MalformedJson> { Invalid() -> Rejected }
-                * Ok<Field> {
-                    Json -> Identified -> (
-                        * None { Invalid() -> Rejected }
-                        * Some<Id> { Id -> Resolved(Field.Json -> Outcome) }
-                    )
-                }
-            )
-        }
-        * Ok<Field> => Replied {
-            Field -> Fault -> (
-                * Err<MalformedJson> { Invalid() -> Rejected }
-                * Ok<Fault> {
-                    Json -> Identified -> (
-                        * None { Fault -> Failed(Id("null")) }
-                        * Some<Id> { Fault -> Failed(Id) }
-                    )
-                }
-            )
-        }
-    )
-Json -> Requested(Procedure)
-    = Json -> Identified -> (
-        * None => Requested {
-            Json -> Field("id") -> (
-                * Err<MalformedJson> {
-                    Json -> asParams -> Signalled(Procedure) -> (
-                        * Err<MalformedJson> { Json -> asParams -> Notification(Procedure) }
-                        * Ok<Signalled> { Signalled }
-                    )
-                }
-                * Ok<Field> { Invalid() -> Rejected }
-            )
-        }
-        * Some<Id> => Requested {
-            Id -> Commanded(Json -> asParams * Procedure) -> (
-                * Err<MalformedJson> { Id -> Misfit(MalformedJson) -> Rejected }
-                * Ok<Commanded> { Commanded }
-            )
-        }
-    )
-Json -> asParams
-    = Json -> Field("params") -> (
-        * Err<MalformedJson> => Params { {} }
-        * Ok<Field> => Params { Field.Json }
-    )
-Params -> Signalled(Procedure)
-    = Procedure -> (
-        * "$/cancel_request" => Result<Signalled, MalformedJson> {
-            Params
-                -> asRequestId?
-                -> CancelRequest
-                -> Ok
-        }
-        * "session/cancel" => Result<Signalled, MalformedJson> {
-            Params
-                -> asSessionId?
-                -> CancelSession
-                -> FromClient
-                -> Ok
-        }
-        * "session/update" => Result<Signalled, MalformedJson> {
-            Params
-                -> asUpdated?
-                -> FromAgent
-                -> Ok
-        }
-        * Procedure => Result<Signalled, MalformedJson> { Params -> Notification(Procedure) -> Ok }
-    )
-Params -> asReplay
-    = Params -> Field("replayFrom") -> (
-        * Err<MalformedJson> => Result<Replay, MalformedJson> { False() -> Ok }
-        * Ok<Field> => Result<Replay, MalformedJson> {
-            Field -> eq("null") -> (
-                * False {
-                    Field -> Field("type")? -> Decoded? -> String -> (
-                        * "start" { True() -> Ok }
-                        * String { MalformedJson(`unknown replay cursor \`{String}\``) -> Err }
-                    )
-                }
-                * True { False() -> Ok }
-            )
-        }
-    )
-Params -> asRequestId
-    = Params -> Field("requestId") -> (
-        * Err<MalformedJson> => Result<Id, MalformedJson> { MalformedJson -> Err }
-        * Ok<Field> => Result<Id, MalformedJson> { Field.Json -> Id -> Ok }
-    )
-Params -> asSessionId = Params -> Field("sessionId")? -> Decoded? -> SessionId -> Ok
-Params -> asUpdated
-    = Params
-        -> Field("sessionId")?
-        -> Decoded?
-        -> SessionId
-        -> Updated(Params -> Field("update")? -> Payload -> Update)
-        -> Ok
 Rpc -> Incoming
-    = Rpc -> String -> Json -> (
-        * Err<MalformedJson> => Incoming { MalformedJson -> ParseError -> Rejected }
-        * Ok<Json> => Incoming { Json -> Incoming }
-    )
+  Incoming = Incoming(Json) when Json(Text = Rpc) = Json
+  Incoming = Rejected(ParseError(MalformedJson)) when Json(Text = Rpc) = MalformedJson
+
+Signalled = Incoming
+Submission = IdempotencyKey & SessionId

@@ -1,7 +1,6 @@
-decoded32 = Offset * String => Int
+Decoded32 = Int
 
-Offset -> decoded32(String)
-    = String -> substring(Offset -> From * Offset -> sum(3) -> To) -> WireDigits -> (
-        * None => Int { 0 }
-        * Some<WireDigits> => Int { WireDigits -> WireNumber }
-    )
+Offset & Text -> Decoded32
+  Decoded32 = 0 when WireDigits(Substring(Text & From = Offset & To = Offset + 3)) = Nothing
+  Decoded32 = WireNumber(WireDigits)
+    when WireDigits(Substring(Text & From = Offset & To = Offset + 3)) = WireDigits

@@ -1,75 +1,31 @@
-BlocksIndentAndDedent = TestResult
+Sample = Text
 
-BracketsJoinLines = TestResult
+Sample -> Shown
+  Shown = Folded(
+    Tokens(Sample)
+    & ""
+    & (Text & Token -> Text = "{Text}[{Label(Kind(Token))} {Lexeme(Token)} {Line(Token)}]")
+  )
 
-Unit => BlocksIndentAndDedent {
-    Sample("def f():\n    return 1\nx")
-        -> shown
-        -> eq("[identifier def 1][identifier f 1][opening ( 1][closing ) 1][punctuation : 1][newline  1][indent  2][identifier return 2][literal 1 2][newline  2][dedent  3][identifier x 3][newline  3]")
-        -> TestResult
-}
+Shown = Text
 
-CommentsAndBlankLinesKeepTheIndent = TestResult
+Shown(Sample = "\"\"\"a \"b\" # c\n'''\"\"\" + '''x\n''' # d")
+  = "[literal \"\"\"a \"b\" # c\n'''\"\"\" 1][punctuation + 2][literal '''x\n''' 2][comment # d 3][newline  3]"
 
-Unit => BracketsJoinLines {
-    Sample("f(a,\n  b) \\\n  + c\n")
-        -> shown
-        -> eq("[identifier f 1][opening ( 1][identifier a 1][punctuation , 1][identifier b 2][closing ) 2][punctuation + 3][identifier c 3][newline  3]")
-        -> TestResult
-}
+Shown(Sample = "class A:\n  def f(self):\n    pass")
+  = "[identifier class 1][identifier A 1][punctuation : 1][newline  1][indent  2][identifier def 2][identifier f 2][opening ( 2][identifier self 2][closing ) 2][punctuation : 2][newline  2][indent  3][identifier pass 3][newline  3][dedent  3][dedent  3]"
 
-NestedBlocksCloseAtTheEnd = TestResult
+Shown(Sample = "def f():\n    return 1\nx")
+  = "[identifier def 1][identifier f 1][opening ( 1][closing ) 1][punctuation : 1][newline  1][indent  2][identifier return 2][literal 1 2][newline  2][dedent  3][identifier x 3][newline  3]"
 
-Unit => CommentsAndBlankLinesKeepTheIndent {
-    Sample("if a:\n    b\n\n# c\n    d\n  # e\n")
-        -> shown
-        -> eq("[identifier if 1][identifier a 1][punctuation : 1][newline  1][indent  2][identifier b 2][newline  2][comment # c 4][identifier d 5][newline  5][comment # e 6][dedent  7]")
-        -> TestResult
-}
+Shown(Sample = "f(a,\n  b) \\\n  + c\n")
+  = "[identifier f 1][opening ( 1][identifier a 1][punctuation , 1][identifier b 2][closing ) 2][punctuation + 3][identifier c 3][newline  3]"
 
-NumbersAndOperators = TestResult
+Shown(Sample = "if a:\n    b\n\n# c\n    d\n  # e\n")
+  = "[identifier if 1][identifier a 1][punctuation : 1][newline  1][indent  2][identifier b 2][newline  2][comment # c 4][identifier d 5][newline  5][comment # e 6][dedent  7]"
 
-Unit => NestedBlocksCloseAtTheEnd {
-    Sample("class A:\n  def f(self):\n    pass")
-        -> shown
-        -> eq("[identifier class 1][identifier A 1][punctuation : 1][newline  1][indent  2][identifier def 2][identifier f 2][opening ( 2][identifier self 2][closing ) 2][punctuation : 2][newline  2][indent  3][identifier pass 3][newline  3][dedent  3][dedent  3]")
-        -> TestResult
-}
+Shown(Sample = "rb'\\\\' f\"{{x}}\" Br\"\\\"\" u'' bar")
+  = "[literal rb'\\\\' 1][literal f\"{{x}}\" 1][literal Br\"\\\"\" 1][literal u'' 1][identifier bar 1][newline  1]"
 
-PrefixedStringsAreOneLiteral = TestResult
-
-Unit => NumbersAndOperators {
-    Sample("x **= 1.5e-3 // .5j; y := a->b != 0x1F")
-        -> shown
-        -> eq("[identifier x 1][punctuation **= 1][literal 1.5e-3 1][punctuation // 1][literal .5j 1][punctuation ; 1][identifier y 1][punctuation := 1][identifier a 1][punctuation -> 1][identifier b 1][punctuation != 1][literal 0x1F 1][newline  1]")
-        -> TestResult
-}
-
-Sample = String
-
-Unit => PrefixedStringsAreOneLiteral {
-    Sample("rb'\\\\' f\"{x}\" Br\"\\\"\" u'' bar")
-        -> shown
-        -> eq("[literal rb'\\\\' 1][literal f\"{x}\" 1][literal Br\"\\\"\" 1][literal u'' 1][identifier bar 1][newline  1]")
-        -> TestResult
-}
-
-shown = Sample => String {
-    Sample.String
-        -> Tokens
-        -> folded(
-            ""
-            * (String * Token) => String {
-                `{String}[{Token.Kind -> Label} {Token.Lexeme} {Token.Line}]`
-            }
-        )
-}
-
-TripleQuotedStringsSpanLines = TestResult
-
-Unit => TripleQuotedStringsSpanLines {
-    Sample("\"\"\"a \"b\" # c\n'''\"\"\" + '''x\n''' # d")
-        -> shown
-        -> eq("[literal \"\"\"a \"b\" # c\n'''\"\"\" 1][punctuation + 2][literal '''x\n''' 2][comment # d 3][newline  3]")
-        -> TestResult
-}
+Shown(Sample = "x **= 1.5e-3 // .5j; y := a->b != 0x1F")
+  = "[identifier x 1][punctuation **= 1][literal 1.5e-3 1][punctuation // 1][literal .5j 1][punctuation ; 1][identifier y 1][punctuation := 1][identifier a 1][punctuation -> 1][identifier b 1][punctuation != 1][literal 0x1F 1][newline  1]"

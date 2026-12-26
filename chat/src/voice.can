@@ -1,8 +1,6 @@
+Label & Msg -> Voice
+  Voice = "<div class=\"chat-voice\"><div class=\"chat-orb\"></div><p>{Escaped(Label)}</p><button class=\"chat-voice-stop\" data-msg=\"{
+    Escaped(Msg)
+  }\">&#215;</button></div>"
+
 Voice = Html
-
-Label * Msg => Voice
-
-Label -> Voice(Msg)
-    = Html(`<div class="chat-voice"><div class="chat-orb"></div><p>{Label -> Escaped}</p><button class="chat-voice-stop" data-msg="{
-        Msg -> Escaped
-    }">&#215;</button></div>`)

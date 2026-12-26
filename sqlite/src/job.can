@@ -1,3 +1,2 @@
 Attempt = Int
-
-Job = Attempt * JobId * Payload
+Job = Attempt & JobId & Payload

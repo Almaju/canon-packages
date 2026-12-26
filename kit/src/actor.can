@@ -1,5 +1,4 @@
 Actor = Html
 
-String => Actor
-
-String -> Actor = Html(`<div class="kit-actor">{String}</div>`)
+Html -> Actor
+  Actor = <div class="kit-actor">{Html}</div>

@@ -1,19 +1,13 @@
-Query = String
+Int -> RouteByte | Nothing
 
-RouteByte = Byte
+Query = Text
+RouteByte = Byte where 0 <= RouteByte <= 255 & RouteByte != 63
+RouteText = Text
 
-RouteText = String
+Text -> Query
+  Query = ""
+  Query("{RouteText}?{Text}") = Text
 
-String => Query
-
-Int => Option<RouteByte>
-
-String => Option<RouteText>
-
-Query(`{RouteText}?{String}`) = String
-RouteByte -> eq(63) = False()
-RouteByte -> ge(0) = True()
-RouteByte -> le(255) = True()
-RouteText("") = Some("")
-RouteText(`{RouteByte}{RouteText}`) = Some(`{RouteByte}{RouteText}`)
-String -> Query = ""
+Text -> RouteText | Nothing
+  RouteText("") = ""
+  RouteText("{RouteByte}{RouteText}") = "{RouteByte}{RouteText}"

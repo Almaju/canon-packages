@@ -1,5 +1,4 @@
-SpanId = String
+Nothing -> SpanId ! Random
+  ! SpanId = Hex(8)
 
-Random => SpanId
-
-Random -> SpanId = Random -> Hex(8) -> SpanId
+SpanId = Text

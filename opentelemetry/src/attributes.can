@@ -1,1 +1,1 @@
-Attributes = List<Attribute>
+Attributes = List(Attribute)

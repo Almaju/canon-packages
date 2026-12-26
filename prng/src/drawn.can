@@ -1,0 +1,4 @@
+Bound & Seed -> Drawn
+  Drawn = Remainder(Quotient(Seed & 65536) & Bound)
+
+Drawn = Int

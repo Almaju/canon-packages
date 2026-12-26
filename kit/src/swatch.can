@@ -1,5 +1,4 @@
+Hue -> Swatch
+  Swatch = <i class="kit-swatch kit-swatch-{Hue}"></i>
+
 Swatch = Html
-
-String => Swatch
-
-String -> Swatch = Html(`<i class="kit-swatch kit-swatch-{String -> Escaped}"></i>`)

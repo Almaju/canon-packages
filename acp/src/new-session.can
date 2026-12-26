@@ -1,1 +1,1 @@
-NewSession = Directory * Id
+NewSession = Directory & Id

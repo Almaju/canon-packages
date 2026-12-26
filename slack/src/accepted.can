@@ -1,17 +1,9 @@
 Accepted = Reply
 
-Outcome * Reply => Result<Accepted, String>
+Outcome & Reply -> Accepted | Text
+  Accepted = Reply when Succeeded(Outcome) = True
+  Text = "Slack refused the call" when Succeeded(Outcome) = False & Problem(Outcome) = Nothing
+  Text = Text when Succeeded(Outcome) = False & Problem(Outcome) = Text
 
-Reply => Result<Accepted, String>
-
-Outcome -> Accepted(Reply)
-    = Outcome.Succeeded -> (
-        * False => Result<Accepted, String> {
-            Outcome.Problem -> (
-                * None { Err("Slack refused the call") }
-                * Some<String> { String -> Err }
-            )
-        }
-        * True => Result<Accepted, String> { Reply -> Ok }
-    )
-Reply -> Accepted = Reply -> Outcome? -> Accepted(Reply)
+Reply -> Accepted | Text
+  Accepted = Accepted(Outcome(Reply) & Reply)

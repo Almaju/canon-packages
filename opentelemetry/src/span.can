@@ -1,15 +1,12 @@
-Span = Attributes * Failure * Name * Parent * SpanId * Start * TraceId
+Span = Attributes & Failure & Name & Parent & SpanId & Start & TraceId
 
-Random * String * SystemClock => Span
-
-Random -> Span(String * SystemClock)
-    = List()
-        -> Attributes
-        -> Span(
-            None() -> Failure
-            * Parent("")
-            * Random -> SpanId
-            * SystemClock -> Start
-            * String -> Name
-            * Random -> TraceId
-        )
+Text -> Span ! Clock & Random
+  ! Span = Span(
+    Attributes = List()
+    & Failure = Nothing
+    & Name = Text
+    & Parent = ""
+    & SpanId()
+    & Start(Clock)
+    & TraceId()
+  )

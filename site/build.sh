@@ -79,7 +79,7 @@ done
 # A package it pins from here is vendored the same way, in place of the
 # pin, so the app holds one version of each.
 vendor() {
-    for dep in $(find "$1" -path "$1/*@*" -prune -o -name '*.can' -exec grep -hoE '<- [a-z0-9-]+' {} + | cut -c4- | sort -u); do
+    for dep in $(find "$1" -path "$1/*@*" -prune -o -name '*.can' -exec sed -nE 's/^[A-Z][A-Za-z0-9 &]* from ([a-z0-9-]+).*$/\1/p' {} + | sort -u); do
         [ -d "$dep/src" ] && [ "$dep" != canon ] || continue
         rm -rf "$1/$dep"@*
         copy="$1/$dep@$(cat "$dep/VERSION")"

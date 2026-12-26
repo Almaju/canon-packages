@@ -1,1 +1,1 @@
-ToolCall = Progress * Title * ToolCallId
+ToolCall = Progress & Title & ToolCallId

@@ -1,16 +1,13 @@
-Answer = Output * Status
+Answer = Items & Status
 
-ApiKey * Client * Gpt * Prompt => Result<Answer, String>
-
-ApiKey -> Answer(Client * Gpt * Prompt)
-    = Gpt
-        -> RequestBody(Prompt)
-        -> Body
-        -> Fetched(
-            Client
-            * Method("POST")
-            * RequestHeaders(`authorization: Bearer {ApiKey}\ncontent-type: application/json`)
-            * Url("https://api.openai.com/v1/responses")?
-        )?
-        -> Json?
-        -> Answer
+ApiKey & Gpt & Prompt -> Answer | Text ! Client
+  ! Answer = Answer(
+    Json(
+      Fetched(
+        Body = RequestBody(Gpt & Prompt)
+        & Method = "POST"
+        & RequestHeaders = "authorization: Bearer {ApiKey}\ncontent-type: application/json"
+        & Url("https://api.openai.com/v1/responses")
+      )
+    )
+  )

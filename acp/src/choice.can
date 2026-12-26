@@ -1,1 +1,1 @@
-Choice = Kind * Name * OptionId
+Choice = Kind & Name & OptionId

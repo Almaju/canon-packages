@@ -1,15 +1,10 @@
-Base64 * Octets <- crypto
+Base64 & Octets from crypto
 
-Nonce = String
-
-Random => Nonce
+Nonce = Text
 
 Random -> Nonce
-    = Random
-        -> GetRandomU64
-        -> Octets
-        -> joined(Random -> GetRandomU64 -> Octets)
-        -> joined(Random -> GetRandomU64 -> Octets)
-        -> Octets
-        -> Base64
-        -> Nonce
+  ! Nonce = Base64(
+    Octets = (Octets(GetRandomU64(Random))
+       then Octets(GetRandomU64(Random))
+       then Octets(GetRandomU64(Random)))
+  )

@@ -1,8 +1,9 @@
 Invalid = Refusal
 
-Unit => Invalid
-
-Invalid() = 0
-    -> difference(32600)
-    -> FaultCode
-    -> Refusal(None() -> Details * Id("null") * Reason("Invalid request"))
+Nothing -> Invalid
+  Invalid = Refusal(
+    Details = Nothing
+    & FaultCode = 0 - 32600
+    & Identified = Nothing
+    & Reason = "Invalid request"
+  )

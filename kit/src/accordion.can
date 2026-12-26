@@ -1,5 +1,4 @@
 Accordion = Html
 
-String => Accordion
-
-String -> Accordion = Html(`<div class="kit-accordion">{String}</div>`)
+Html -> Accordion
+  Accordion = <div class="kit-accordion">{Html}</div>

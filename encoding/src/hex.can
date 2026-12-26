@@ -1,64 +1,50 @@
-Hex = String
+Hex = Text
+
+Hex -> HexDecoded | MalformedHex
+  HexDecoded = HexRead(Hex = Lowercased(Hex))
+
+Hex -> HexRead | MalformedHex
+  HexRead(HexEncoded(Text)) = Text
 
 HexBlock = HexDigits
-
 HexDecoded = HexRead
+HexDigits = Text
 
-HexDigits = String
+HexDigits -> HexNumber
+  HexNumber >= 0
+  HexNumber(HexDigits = "{HexDigits}{HexSymbol}") = HexNumber(HexDigits) * 16 + HexValue(HexSymbol)
+  HexNumber(HexDigits = "{HexSymbol}") = HexValue(HexSymbol)
 
 HexEncoded = Hex
-
-HexLetter = Byte
-
+HexLetter = Byte where 97 <= HexLetter <= 102
 HexNumber = Int
 
-HexRead = String
+HexNumber & HexWidth -> HexBlock
+  HexNumber(HexBlock(HexNumber & HexWidth)) = HexNumber
+  Length(HexBlock(HexNumber & HexWidth)) >= HexWidth
 
-HexSymbol = String
+HexRead = Text
+HexSymbol = Text
+
+HexSymbol -> HexValue
+  HexValue(HexSymbol = "{HexLetter}") = HexLetter - 87
+  HexValue(HexSymbol = "{IntDigit}") = IntDigit - 48
 
 HexValue = Int
-
 HexWidth = Int
 
-MalformedHex = String
+Int -> HexLetter | Nothing
 
-HexNumber * HexWidth => HexBlock
+MalformedHex = Text
 
-Hex => Result<HexDecoded, MalformedHex>
+Text -> HexDigits | Nothing
+  HexDigits("{HexDigits}{HexSymbol}") = "{HexDigits}{HexSymbol}"
+  HexDigits("{HexSymbol}") = "{HexSymbol}"
 
-String => Option<HexDigits>
+Text -> HexEncoded
+  HexEncoded("") = ""
+  HexEncoded("{Byte}{Text}") = "{HexBlock(HexNumber = Byte & HexWidth = 2)}{HexEncoded(Text)}"
 
-String => HexEncoded
-
-Int => Option<HexLetter>
-
-HexDigits => HexNumber
-
-Hex => Result<HexRead, MalformedHex>
-
-String => Option<HexSymbol>
-
-HexSymbol => HexValue
-
-Hex -> HexDecoded = Hex -> lowercased -> Hex -> HexRead? -> Ok
-HexDigits(`{HexDigits}{HexSymbol}`) = Some(`{HexDigits}{HexSymbol}`)
-HexDigits(`{HexSymbol}`) = Some(`{HexSymbol}`)
-HexEncoded("") = ""
-HexEncoded(`{Byte}{String}`) = `{Byte -> HexNumber -> HexBlock(HexWidth(2))}{String -> HexEncoded}`
-HexLetter -> ge(97) = True()
-HexLetter -> le(102) = True()
-HexNumber -> HexBlock(HexWidth) -> HexNumber = HexNumber
-HexNumber -> HexBlock(HexWidth) -> length -> ge(HexWidth) = True()
-HexNumber -> ge(0) = True()
-HexNumber(`{HexDigits}{HexSymbol}`) = HexDigits
-    -> HexNumber
-    -> product(16)
-    -> sum(HexSymbol -> HexValue)
-HexNumber(`{HexSymbol}`) = HexSymbol
-    -> HexValue
-    -> HexNumber
-HexSymbol(`{HexLetter}`) = Some(`{HexLetter}`)
-HexSymbol(`{IntDigit}`) = Some(`{IntDigit}`)
-HexValue(`{HexLetter}`) = HexLetter -> difference(87)
-HexValue(`{IntDigit}`) = IntDigit -> difference(48)
-String -> HexEncoded -> HexRead = String -> Ok
+Text -> HexSymbol | Nothing
+  HexSymbol("{HexLetter}") = "{HexLetter}"
+  HexSymbol("{IntDigit}") = "{IntDigit}"

@@ -1,11 +1,9 @@
+Link & Text -> Reactions
+  Reactions = "<form class=\"chat-reactions\" method=\"post\" action=\"{Escaped(Link)}\" enctype=\"text/plain\" data-fetch=\"{
+    Escaped(Link)
+  }\">{Text}</form>"
+
 Reactions = Html
 
-String => Reactions
-
-Link * String => Reactions
-
-Link -> Reactions(String)
-    = Html(`<form class="chat-reactions" method="post" action="{Link -> Escaped}" enctype="text/plain" data-fetch="{
-        Link -> Escaped
-    }">{String}</form>`)
-String -> Reactions = Html(`<div class="chat-reactions">{String}</div>`)
+Text -> Reactions
+  Reactions = "<div class=\"chat-reactions\">{Text}</div>"

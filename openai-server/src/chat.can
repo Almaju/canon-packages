@@ -1,1 +1,1 @@
-Chat = Messages * Model * Streaming
+Chat = Messages & Model & Streaming

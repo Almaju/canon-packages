@@ -1,6 +1,4 @@
+Href & Msg & Text -> NavLink
+  NavLink = "<a data-nav=\"{Escaped(Msg)}\" href=\"{Escaped(Href)}\">{Text}</a>"
+
 NavLink = Html
-
-Href * Msg * String => NavLink
-
-Href -> NavLink(Msg * String)
-    = Html(`<a data-nav="{Msg -> Escaped}" href="{Href -> Escaped}">{String}</a>`)

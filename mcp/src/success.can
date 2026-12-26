@@ -1,5 +1,4 @@
+Id & Outcome -> Success
+  Success = {"jsonrpc":"2.0","id":Id,"result":Outcome}
+
 Success = Answer
-
-Id * Outcome => Success
-
-Id -> Success(Outcome) = {"jsonrpc":"2.0","id":Id,"result":Outcome}

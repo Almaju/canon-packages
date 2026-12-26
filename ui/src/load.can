@@ -1,10 +1,7 @@
+Endpoint & Msg -> Load
+  Load = "<div data-fetch-msg=\"{Escaped(Msg)}\" data-load=\"{Escaped(Endpoint)}\"></div>"
+
+Every & Load -> Load
+  Load = "<div data-every=\"{Every}\"{Substring(Load & From = 5 & To = Length(Load))}"
+
 Load = Html
-
-Endpoint * Msg => Load
-
-Every * Load => Load
-
-Endpoint -> Load(Msg)
-    = Html(`<div data-fetch-msg="{Msg -> Escaped}" data-load="{Endpoint -> Escaped}"></div>`)
-Load -> Every(Every)
-    = Html(`<div data-every="{Every}"{Load -> substring(From(5) * Load -> length -> To)}`)

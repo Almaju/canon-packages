@@ -1,60 +1,7 @@
-HexDecodesLowercase = TestResult
-
-Unit => HexDecodesLowercase {
-    Hex("666f6f626172") -> HexDecoded -> (
-        * Err<MalformedHex> { MalformedHex -> String -> Err }
-        * Ok<HexDecoded> { HexDecoded -> eq("foobar") -> TestResult }
-    )
-}
-
-HexDecodesUppercase = TestResult
-
-Unit => HexDecodesUppercase {
-    Hex("6A6B") -> HexDecoded -> (
-        * Err<MalformedHex> { MalformedHex -> String -> Err }
-        * Ok<HexDecoded> { HexDecoded -> eq("jk") -> TestResult }
-    )
-}
-
-HexEncodesBytes = TestResult
-
-Unit => HexEncodesBytes {
-    HexEncoded("foobar")
-        -> eq("666f6f626172")
-        -> TestResult
-}
-
-HexEncodesEmpty = TestResult
-
-Unit => HexEncodesEmpty {
-    HexEncoded("")
-        -> eq("")
-        -> TestResult
-}
-
-HexRejectsInvalidDigit = TestResult
-
-Unit => HexRejectsInvalidDigit {
-    Hex("6g") -> HexDecoded -> (
-        * Err<MalformedHex> { Ok() }
-        * Ok<HexDecoded> { Err("accepted invalid digit") }
-    )
-}
-
-HexRejectsOddLength = TestResult
-
-Unit => HexRejectsOddLength {
-    Hex("abc") -> HexDecoded -> (
-        * Err<MalformedHex> { Ok() }
-        * Ok<HexDecoded> { Err("accepted odd length") }
-    )
-}
-
-HexRoundTripsText = TestResult
-
-Unit => HexRoundTripsText {
-    HexEncoded("Canon!") -> HexDecoded -> (
-        * Err<MalformedHex> { MalformedHex -> String -> Err }
-        * Ok<HexDecoded> { HexDecoded -> eq("Canon!") -> TestResult }
-    )
-}
+HexDecoded(Hex = "666f6f626172") = "foobar"
+HexDecoded(Hex = "6A6B") = "jk"
+HexDecoded(Hex = "6g") = MalformedHex
+HexDecoded(Hex = "abc") = MalformedHex
+HexDecoded(HexEncoded("Canon!")) = "Canon!"
+HexEncoded("") = ""
+HexEncoded("foobar") = "666f6f626172"

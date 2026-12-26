@@ -1,5 +1,4 @@
 Inset = Html
 
-String => Inset
-
-String -> Inset = Html(`<div class="chat-shell chat-inset">{String}</div>`)
+Text -> Inset
+  Inset = "<div class=\"chat-shell chat-inset\">{Text}</div>"

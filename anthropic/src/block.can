@@ -1,1 +1,1 @@
-Block = Text * Type
+Block = Type & Words

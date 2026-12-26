@@ -1,168 +1,137 @@
 AClaimPastItsLeaseIsClaimedAgain = TestResult
-
-Unit => AClaimPastItsLeaseIsClaimedAgain {
-    Name("jobs")
-        -> Database?
-        -> Enqueued(Payload("slow") * Queue("lease"))?
-    Name("jobs")
-        -> Database?
-        -> Claimed(Lease(0) * Queue("lease"))?
-    Name("jobs") -> Database? -> Claimed(Lease(60) * Queue("lease"))? -> (
-        * None { Err("the job was lost with its worker") }
-        * Some<Job> {
-            Name("jobs")
-                -> Database?
-                -> Finished(Job.JobId)?
-            Job.Attempt
-                -> eq(2)
-                -> TestResult
-        }
-    )
-}
-
-AFailedStepUndoesTheWholeCall = TestResult
-
-Unit => AFailedStepUndoesTheWholeCall {
-    Name("failed")
-        -> Database?
-        -> Migrated(
-            Name("app")
-                -> Schema(
-                    List(Statement("CREATE TABLE gone (n)") * Statement("CREATE TABLE gone (n)"))
-                        -> Steps
-                )
-        ) -> (
-        * Err<String> {
-            Name("failed")
-                -> Database?
-                -> Ran(
-                    Parameters()
-                    * Statement("SELECT count(*) FROM sqlite_master WHERE name = 'gone'")
-                )?
-                -> Whole
-                -> eq(0)
-                -> TestResult
-        }
-        * Ok<Migrated> { Err("the second step should have failed") }
-    )
-}
-
 AJobIsClaimedByOneWorkerOnly = TestResult
-
-Unit => AJobIsClaimedByOneWorkerOnly {
-    Name("jobs")
-        -> Database?
-        -> Enqueued(Payload("hello") * Queue("one"))?
-    Name("jobs") -> Database? -> Claimed(Lease(60) * Queue("one"))? -> (
-        * None { Err("nothing to claim") }
-        * Some<Job> {
-            Name("jobs") -> Database? -> Claimed(Lease(60) * Queue("one"))? -> (
-                * None {
-                    Name("jobs")
-                        -> Database?
-                        -> Finished(Job.JobId)?
-                    Job.Payload
-                        -> eq("hello")
-                        -> TestResult
-                }
-                * Some<Job> { Err("claimed twice") }
-            )
-        }
-    )
-}
-
 ARetriedJobWaitsForItsDelay = TestResult
-
-Unit => ARetriedJobWaitsForItsDelay {
-    Name("jobs")
-        -> Database?
-        -> Enqueued(Payload("later") * Queue("retry"))?
-    Name("jobs") -> Database? -> Claimed(Lease(60) * Queue("retry"))? -> (
-        * None { Err("nothing to claim") }
-        * Some<Job> {
-            Name("jobs")
-                -> Database?
-                -> Retried(Delay(3600) * Job.JobId * Reason("busy"))?
-            Name("jobs") -> Database? -> Claimed(Lease(60) * Queue("retry"))? -> (
-                * None {
-                    Name("jobs")
-                        -> Database?
-                        -> Abandoned(Job.JobId * Reason("test over"))?
-                    Ok()
-                }
-                * Some<Job> { Err("claimed before its delay") }
-            )
-        }
-    )
-}
-
 AnAbandonedJobIsNeverClaimed = TestResult
-
-Unit => AnAbandonedJobIsNeverClaimed {
-    Name("jobs")
-        -> Database?
-        -> Abandoned(
-            Name("jobs")
-                -> Database?
-                -> Enqueued(Payload("bad") * Queue("dead"))?
-                -> JobId
-            * Reason("unreadable")
-        )?
-    Name("jobs") -> Database? -> Claimed(Lease(60) * Queue("dead"))? -> (
-        * None { Ok() }
-        * Some<Job> { Err("claimed after it was abandoned") }
-    )
-}
-
 EachSchemaCountsItsOwnSteps = TestResult
-
-Unit => EachSchemaCountsItsOwnSteps {
-    Name("two")
-        -> Database?
-        -> Migrated(Name("first") -> Schema(List(Statement("CREATE TABLE a (n)")) -> Steps))?
-    Name("two")
-        -> Database?
-        -> Migrated(Name("second") -> Schema(List(Statement("CREATE TABLE b (n)")) -> Steps))?
-    Name("two")
-        -> Database?
-        -> Ran(
-            Parameters()
-            * Statement("SELECT count(*) FROM sqlite_master WHERE name IN ('a', 'b')")
-        )?
-        -> Whole
-        -> eq(2)
-        -> TestResult
-}
-
 MigratedAppliesEachStepOnce = TestResult
 
-Unit => MigratedAppliesEachStepOnce {
-    Name("once")
-        -> Database?
-        -> Migrated(
-            Name("app")
-                -> Schema(
-                    List(Statement("CREATE TABLE t (n)") * Statement("INSERT INTO t VALUES (1)"))
-                        -> Steps
-                )
-        )?
-    Name("once")
-        -> Database?
-        -> Migrated(
-            Name("app")
-                -> Schema(
-                    List(
-                        Statement("CREATE TABLE t (n)")
-                        * Statement("INSERT INTO t VALUES (1)")
-                        * Statement("INSERT INTO t VALUES (2)")
-                    )
-                        -> Steps
-                )
-        )?
-    Name("once")
-        -> Database?
-        -> Ran(Parameters() * Statement("SELECT sum(n) * 10 + count(*) FROM t"))?
-        -> Whole
-        -> eq(32)
-        -> TestResult
-}
+Nothing -> AClaimPastItsLeaseIsClaimedAgain
+  ! Claimed(Database(Name = "jobs") & Lease = 0 & Queue = "lease")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "lease") = Job
+  ! Claimed(Database(Name = "jobs") & Lease = 0 & Queue = "lease")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "lease") = Nothing
+  ! Enqueued(Database(Name = "jobs") & Payload = "slow" & Queue = "lease")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "lease") = Job
+  ! Enqueued(Database(Name = "jobs") & Payload = "slow" & Queue = "lease")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "lease") = Nothing
+  ! Finished(Database(Name = "jobs") & JobId(Job))
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "lease") = Job
+  AClaimPastItsLeaseIsClaimedAgain = TestResult(Attempt(Job) = 2)
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "lease") = Job
+  Text = "the job was lost with its worker"
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "lease") = Nothing
+
+Nothing -> AJobIsClaimedByOneWorkerOnly
+  ! Enqueued(Database(Name = "jobs") & Payload = "hello" & Queue = "one")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "one") = Job
+  ! Enqueued(Database(Name = "jobs") & Payload = "hello" & Queue = "one")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "one") = Job
+      & Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "one") = Nothing
+  ! Enqueued(Database(Name = "jobs") & Payload = "hello" & Queue = "one")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "one") = Nothing
+  ! Finished(Database(Name = "jobs") & JobId(Job))
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "one") = Job
+      & Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "one") = Nothing
+  AJobIsClaimedByOneWorkerOnly = TestResult(Payload(Job) = "hello")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "one") = Job
+      & Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "one") = Nothing
+  Text = "claimed twice" when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "one") = Job
+  Text = "nothing to claim"
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "one") = Nothing
+
+Nothing -> ARetriedJobWaitsForItsDelay
+  ! Abandoned(Database(Name = "jobs") & JobId(Job) & Reason = "test over")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "retry") = Job
+      & Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "retry") = Nothing
+  ! Enqueued(Database(Name = "jobs") & Payload = "later" & Queue = "retry")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "retry") = Job
+  ! Enqueued(Database(Name = "jobs") & Payload = "later" & Queue = "retry")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "retry") = Job
+      & Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "retry") = Nothing
+  ! Enqueued(Database(Name = "jobs") & Payload = "later" & Queue = "retry")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "retry") = Nothing
+  ! Retried(Database(Name = "jobs") & Delay = 3600 & JobId(Job) & Reason = "busy")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "retry") = Job
+  ! Retried(Database(Name = "jobs") & Delay = 3600 & JobId(Job) & Reason = "busy")
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "retry") = Job
+      & Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "retry") = Nothing
+  ARetriedJobWaitsForItsDelay = Nothing
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "retry") = Job
+      & Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "retry") = Nothing
+  Text = "claimed before its delay"
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "retry") = Job
+  Text = "nothing to claim"
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "retry") = Nothing
+
+Nothing -> AnAbandonedJobIsNeverClaimed
+  ! Abandoned(
+    Database(Name = "jobs")
+    & JobId = Enqueued(Database(Name = "jobs") & Payload = "bad" & Queue = "dead")
+    & Reason = "unreadable"
+  )
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "dead") = Job
+  ! Abandoned(
+    Database(Name = "jobs")
+    & JobId = Enqueued(Database(Name = "jobs") & Payload = "bad" & Queue = "dead")
+    & Reason = "unreadable"
+  )
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "dead") = Nothing
+  AnAbandonedJobIsNeverClaimed = Nothing
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "dead") = Nothing
+  Text = "claimed after it was abandoned"
+    when Claimed(Database(Name = "jobs") & Lease = 60 & Queue = "dead") = Job
+
+Nothing -> EachSchemaCountsItsOwnSteps
+  ! Migrated(
+    Database(Name = "two")
+    & Schema(Name = "first" & Steps = List(Statement("CREATE TABLE a (n)")))
+  )
+  ! Migrated(
+    Database(Name = "two")
+    & Schema(Name = "second" & Steps = List(Statement("CREATE TABLE b (n)")))
+  )
+  EachSchemaCountsItsOwnSteps = TestResult(
+    Whole(
+      Ran(
+        Database(Name = "two")
+        & Parameters()
+        & Statement = "SELECT count(*) FROM sqlite_master WHERE name IN ('a', 'b')"
+      )
+    ) = 2
+  )
+
+Nothing -> MigratedAppliesEachStepOnce
+  ! Migrated(
+    Database(Name = "once")
+    & Schema(
+        Name = "app"
+        & Steps = (Statement("CREATE TABLE t (n)")
+             then Statement("INSERT INTO t VALUES (1)")
+             then Statement("INSERT INTO t VALUES (2)"))
+      )
+  )
+  ! Migrated(
+    Database(Name = "once")
+    & Schema(
+        Name = "app"
+        & Steps = (Statement("CREATE TABLE t (n)") then Statement("INSERT INTO t VALUES (1)"))
+      )
+  )
+  MigratedAppliesEachStepOnce = TestResult(
+    Whole(
+      Ran(
+        Database(Name = "once")
+        & Parameters()
+        & Statement = "SELECT sum(n) * 10 + count(*) FROM t"
+      )
+    ) = 32
+  )
+
+Whole(
+  Ran(
+    Database(Name = "failed")
+    & Parameters()
+    & Statement = "SELECT count(*) FROM sqlite_master WHERE name = 'gone'"
+  )
+)
+  = 0

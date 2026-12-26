@@ -1,5 +1,4 @@
+Html -> Timeline
+  Timeline = <ol class="kit-timeline">{Html}</ol>
+
 Timeline = Html
-
-String => Timeline
-
-String -> Timeline = Html(`<ol class="kit-timeline">{String}</ol>`)

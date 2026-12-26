@@ -6,23 +6,23 @@ Install it with the command and version on [the package index](https://almaju.gi
 
 The package renders Markdown to HTML entirely in
 Canon -- no external parser, no build plugin. The renderer is an
-ordinary Canon program (dispatch on bytes, recursion in place of
-loops), compiled through the same pipeline as everything else -- which
+ordinary Canon program (cases on bytes, no loop), compiled through the
+same pipeline as everything else -- which
 is how the Canon docs site renders itself.
 
 ## Example
 
-`Markdown` is a `String` newtype. Piping it to `Html` runs the renderer:
+`Markdown` is a text, and the package says what its `Html` is:
 
 ```canon,run
-Markdown <- markdown
+Markdown from markdown
 
-Stdout => Run {
-    Markdown("# Canon Docs\nRendered by Canon itself.\n\n## Why\nThe docs compile through the same pipeline as programs.")
-        -> Html
-        -> print(Stdout)
-    Ok()
-}
+Run -> 0 ! Output
+  ! new Output
+    = old Output
+        then Html(
+               Markdown = "# Canon Docs\nRendered by Canon itself.\n\n## Why\nThe docs compile through the same pipeline as programs."
+             )
 ```
 
 Output:
@@ -31,22 +31,13 @@ Output:
 <h1>Canon Docs</h1><p>Rendered by Canon itself.</p><h2>Why</h2><p>The docs compile through the same pipeline as programs.</p>
 ```
 
-Because a file's `Read` stream drains to a `String` (see Using WASI
-Interfaces), a whole file renders at runtime in one pipe:
+A file is read as a `Stream(Text)`, and rendered in one line:
 
 ```canon
-Markdown <- markdown
+Markdown from markdown
 
-Stdout => Run {
-    Path("notes.md")
-        -> File
-        -> Read?
-        -> String
-        -> Markdown
-        -> Html
-        -> print(Stdout)
-    Ok()
-}
+Run -> 0 | 1 ! Files & Output
+  ! new Output = old Output then Html(Markdown = Text(Read(File(Path = "notes.md"))))
 ```
 
 ## Importing markdown files
@@ -60,21 +51,16 @@ baked in at compile time.
 
 Given `intro.md` and `guide.md` beside your source, `Intro` and `Guide`
 name them — here in `examples/markdown-web`'s page picker (a page in
-another folder is imported like any name, `Hello <- tour`):
+another folder is imported like any name, `Hello from tour`):
 
 ```text
-Page => Content {
-    Page -> (
-        * "guide" { Guide() -> Html }
-        * String { Intro() -> Html }
-    )
-}
+Page -> Content
+  Content = Html(Guide()) when Page = "guide"
+  Content = Html(Intro()) when Page != "guide"
 ```
 
-The compiler synthesizes `Intro = Markdown` and a nullary constructor
-carrying the (escaped) file contents, then resolves `Markdown` to the
-stdlib renderer as usual. `Intro()` is the document; `Intro() -> Html`
-renders it. The markdown lives in `intro.md`, never in a string literal,
+The compiler writes `Intro = Markdown` and a passage `Nothing -> Intro`
+holding the file. `Intro()` is the document; `Html(Intro())` renders it. The markdown lives in `intro.md`, never in a string literal,
 and `canon check --fix` leaves `.md` files untouched.
 
 ## In the browser
@@ -85,21 +71,20 @@ imported document client-side, so the page *is* a Canon program compiled
 to WebAssembly:
 
 ```text
-Page => Html {
-    <div class="doc">
+Page -> Html
+  Html = <div class="doc">
         {Styles()}
         <nav>
             <button data-msg="Show:intro">Intro</button>
             <button data-msg="Show:guide">Guide</button>
         </nav>
         <hr>
-        {Page -> Content}
+        {Content(Page)}
     </div>
-}
 ```
 
-The view is written as an HTML literal; `{Page -> Content}` interpolates
-the rendered document (Html passes through the hole unescaped).
+The view is written as an HTML literal; `{Content(Page)}` holds
+the rendered document (`Html` passes through a hole as it is).
 
 See `examples/markdown-web` for the full triple: nav messages switch the
 page held in the model, and each page is its own imported `.md` file,
@@ -107,7 +92,7 @@ rendered to HTML entirely in Canon with no JavaScript and no bundler.
 
 ## Lifting a code block out
 
-`Language * Markdown => Excerpt` finds the first fenced block whose
+`Language & Markdown -> Excerpt` finds the first fenced block whose
 language (the first word of its info string, aliases folded as
 [highlight](https://almaju.github.io/canon-packages/#highlight) folds them) is the one asked, and gives its
 `Code`, its `Info` string and the `Rest` of the document without it,
@@ -115,21 +100,17 @@ so a page can show the code beside its prose. A document without one
 gives empty `Code` and `Info`, and itself as `Rest`.
 
 ```canon,run
-Excerpt * Language * Markdown <- markdown
+Excerpt & Language & Markdown from markdown
 
-Stdout => Run {
-    Markdown("A step.\n\n```canon\nUnit => Run {\n}\n```\n")
-        -> Excerpt(Language("canon"))
-        -> Shown
-        -> print(Stdout)
-    Ok()
-}
+Excerpt -> Shown
+  Shown = "{Code(Excerpt)}{Html(Rest(Excerpt))}"
 
-Shown = String
+Run -> 0 ! Output
+  ! new Output
+    = old Output
+        then Shown(Excerpt(Language = "canon" & Markdown = "A step.\n\n```canon\nFee = Int\n```\n"))
 
-Excerpt => Shown {
-    `{Excerpt.Code}{Excerpt.Rest -> Html}`
-}
+Shown = Text
 ```
 
 ## What it renders
@@ -157,23 +138,11 @@ unmatched `*`, are treated as literal text.
 
 Pipe tables (a header row, a `|---|---|` delimiter, then body rows) render
 to `<table>`; cell text runs through the inline pass, so `**bold**`,
-`` `code` ``, and links work inside cells.
+`` `code` ``, and links work inside cells, and `\|` is a pipe that does
+not end its cell.
 
 Not yet handled: lists nested more than one level, `_underscore_`
 emphasis, setext headings, and images -- each an additive
 extension in the same byte-walking style. The renderer is byte-oriented, so non-ASCII (UTF-8) text in string
 literals is subject to the compiler's existing lexer handling of
 multi-byte characters; ASCII markdown is unaffected.
-
-## Current limits
-
-Two compiler rough edges are worth knowing when writing renderer-style
-code (both are bugs, tracked, not language rules):
-
-- When a piped value and a paren argument could fill each other's
-  fields in a two-field constructor, prefer piping the *earlier* field
-  (`level -> HeadingHtml(content)`, not the reverse) — the other order
-  can miscompile.
-- When a web app's model is a `String` newtype, give the update's
-  message its own newtype too (`Msg = String`, `Page * Msg => Page`),
-  so a bare `String` reference in the body is unambiguous.

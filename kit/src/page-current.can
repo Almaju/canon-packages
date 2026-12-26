@@ -1,6 +1,4 @@
+Html -> PageCurrent
+  PageCurrent = <span class="kit-page kit-page-current" aria-current="page">{Html}</span>
+
 PageCurrent = Html
-
-String => PageCurrent
-
-String -> PageCurrent
-    = Html(`<span class="kit-page kit-page-current" aria-current="page">{String}</span>`)

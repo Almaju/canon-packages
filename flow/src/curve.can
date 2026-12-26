@@ -1,0 +1,6 @@
+Curve = Text
+
+Inlet & Outlet -> Curve
+  Curve = "M{Left(Outlet)} {Top(Outlet)}C{Left(Outlet) + 80} {Top(Outlet)} {Left(Inlet) - 80} {Top(Inlet)} {
+    Left(Inlet)
+  } {Top(Inlet)}"

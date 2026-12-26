@@ -1,24 +1,9 @@
-Text <- crypto
+Words from crypto
 
-Rendered = String
+Oid & Words -> Rendered
+  Rendered = "false" when Oid = 16 & Words != "t"
+  Rendered = "true" when Oid = 16 & Words = "t"
+  Rendered = Encoded(Words) when Oid != (16 | 20 | 21 | 23 | 114 | 700 | 701 | 1700 | 3802)
+  Rendered = Words when Oid = (20 | 21 | 23 | 114 | 700 | 701 | 1700 | 3802)
 
-Oid * Text => Rendered
-
-Oid -> Rendered(Text)
-    = Oid -> (
-        * 16 => Rendered {
-            Text -> eq("t") -> (
-                * False { "false" }
-                * True { "true" }
-            )
-        }
-        * 20 => Rendered { Text }
-        * 21 => Rendered { Text }
-        * 23 => Rendered { Text }
-        * 114 => Rendered { Text }
-        * 700 => Rendered { Text }
-        * 701 => Rendered { Text }
-        * 1700 => Rendered { Text }
-        * 3802 => Rendered { Text }
-        * Int => Rendered { Text -> Encoded -> String }
-    )
+Rendered = Text

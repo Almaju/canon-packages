@@ -1,5 +1,4 @@
-Query => Frames
+Frames = Text
 
-Frames = String
-
-Query -> Frames = `{Query.Sql -> Parse}{Query.Parameters -> Bind}{Describe()}{Execute()}{Sync()}`
+Query -> Frames
+  Frames = "{Parse(Sql(Query))}{Bind(Parameters(Query))}{Describe()}{Execute()}{Sync()}"

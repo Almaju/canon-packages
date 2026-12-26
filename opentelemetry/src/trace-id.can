@@ -1,5 +1,4 @@
-TraceId = String
+Nothing -> TraceId ! Random
+  ! TraceId = Hex(16)
 
-Random => TraceId
-
-Random -> TraceId = Random -> Hex(16) -> TraceId
+TraceId = Text

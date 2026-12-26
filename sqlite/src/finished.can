@@ -1,15 +1,17 @@
-Integer * Value <- spin.sqlite.sqlite.value
+Integer & Value from spin.sqlite.sqlite.value
 
-Finished = Unit
+Database & JobId -> Finished | Text
+  Finished = Nothing
+    when Ran(
+      Database
+      & Parameters = List(JobId)
+      & Statement = "UPDATE job SET state = 'finished' WHERE id = ?"
+    ) = Ran
+  Text = Text
+    when Ran(
+      Database
+      & Parameters = List(JobId)
+      & Statement = "UPDATE job SET state = 'finished' WHERE id = ?"
+    ) = Text
 
-Database * JobId => Result<Finished, String>
-
-Database -> Finished(JobId)
-    = Database
-        -> Ran(
-            List(JobId -> Integer -> Value) -> Parameters
-            * Statement("UPDATE job SET state = 'finished' WHERE id = ?")
-        ) -> (
-        * Err<String> => Result<Finished, String> { String -> Err }
-        * Ok<Ran> => Result<Finished, String> { Ok() }
-    )
+Finished = Nothing

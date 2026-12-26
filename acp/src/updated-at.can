@@ -1,5 +1,4 @@
-UpdatedAt = Option<String>
+UpdatedAt = Nothing | Text
 
-UpdatedAt => JsonKey
-
-UpdatedAt -> JsonKey = "updatedAt"
+UpdatedAt -> JsonKey
+  JsonKey = "updatedAt"

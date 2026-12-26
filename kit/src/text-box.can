@@ -1,8 +1,4 @@
+Caption & Msg & Typed -> TextBox
+  TextBox = <input class="kit-input" placeholder="{Caption}" value="{Typed}" data-msg-input="{Msg}">
+
 TextBox = Html
-
-Caption * Msg * Typed => TextBox
-
-Caption -> TextBox(Msg * Typed)
-    = Html(`<input class="kit-input" placeholder="{Caption -> Escaped}" value="{Typed -> Escaped}" data-msg-input="{
-        Msg -> Escaped
-    }">`)

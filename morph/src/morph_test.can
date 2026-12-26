@@ -1,8 +1,2 @@
-MorphScriptDefinesMorphAndTwin = TestResult
-
-Unit => MorphScriptDefinesMorphAndTwin {
-    MorphScript()
-        -> contains("const twin = ")
-        -> and(MorphScript() -> contains("const morph = "))
-        -> TestResult
-}
+Contains(MorphScript() & "const morph = ") = True
+Contains(MorphScript() & "const twin = ") = True

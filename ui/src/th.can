@@ -1,5 +1,4 @@
+Text -> Th
+  Th = "<th>{Text}</th>"
+
 Th = Html
-
-String => Th
-
-String -> Th = Html(`<th>{String}</th>`)

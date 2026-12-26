@@ -1,0 +1,7 @@
+Nodes & Pending -> Trail
+  Trail = <path class="flow-loose" d="{Curve(Inlet = Spot(Lead) & Outlet)}"/>
+    when Pending = Lead & Outlet(Id = Source(Lead) & Nodes) = Outlet
+  Trail = Html("") when Pending = Lead & Outlet(Id = Source(Lead) & Nodes) = Nothing
+  Trail = Html("") when Pending = Nothing
+
+Trail = Html

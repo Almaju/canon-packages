@@ -1,5 +1,4 @@
-Query = Parameters * Sql
+Query = Parameters & Sql
 
-Sql => Query
-
-Sql -> Query = List() -> Parameters -> Query(Sql)
+Sql -> Query
+  Query = Query(Parameters = List() & Sql)

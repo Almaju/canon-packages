@@ -1,8 +1,4 @@
+Caption & Msg & Typed -> TextArea
+  TextArea = <textarea class="kit-input kit-textarea" placeholder="{Caption}" data-msg-input="{Msg}">{Typed}</textarea>
+
 TextArea = Html
-
-Caption * Msg * Typed => TextArea
-
-Caption -> TextArea(Msg * Typed)
-    = Html(`<textarea class="kit-input kit-textarea" placeholder="{Caption -> Escaped}" data-msg-input="{
-        Msg -> Escaped
-    }">{Typed -> Escaped}</textarea>`)

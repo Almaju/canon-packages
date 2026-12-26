@@ -1,9 +1,10 @@
-temporary = Constant * Rounds => Int
+Constant & Rounds -> Temporary
+  Temporary = BitAnd(
+    Int(Digest(Rounds)) 8 + BigSigma1(Word = Int(Digest(Rounds)) 5)
+      + Choice(Int(Digest(Rounds)) 5 & Int(Digest(Rounds)) 6 & Int(Digest(Rounds)) 7)
+      + Constant
+      + Int(Window(Rounds)) 1
+    & 4294967295
+  )
 
-Constant -> temporary(Rounds)
-    = Rounds.8
-        -> sum(Rounds.5 -> Word -> bigSigma1)
-        -> sum(Rounds.5 -> choice(Rounds.6 * Rounds.7))
-        -> sum(Constant)
-        -> sum(Rounds.9)
-        -> bitAnd(4294967295)
+Temporary = Int

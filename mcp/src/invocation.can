@@ -1,1 +1,1 @@
-Invocation = Arguments * Id * Name
+Invocation = Arguments & Id & Name

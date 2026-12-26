@@ -1,6 +1,4 @@
+Alt & Link -> Picture
+  Picture = "<img class=\"chat-picture\" src=\"{Escaped(Link)}\" alt=\"{Escaped(Alt)}\" loading=\"lazy\">"
+
 Picture = Html
-
-Alt * Link => Picture
-
-Alt -> Picture(Link)
-    = Html(`<img class="chat-picture" src="{Link -> Escaped}" alt="{Alt -> Escaped}" loading="lazy">`)

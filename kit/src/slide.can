@@ -1,5 +1,4 @@
+Html -> Slide
+  Slide = <div class="kit-slide">{Html}</div>
+
 Slide = Html
-
-String => Slide
-
-String -> Slide = Html(`<div class="kit-slide">{String}</div>`)

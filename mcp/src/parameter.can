@@ -1,19 +1,12 @@
-Parameter = String
+Form & Named -> Parameter
+  Parameter = Folded(
+    Split(Separator = "&" & Form)
+    & Parameter = ""
+    & (Parameter & Text -> Parameter
+        Parameter = Parameter when StartsWith(Text & "{Named}=") = False
+        Parameter = Substring(Text & From = Length(Named) + 2 & To = Length(Text))
+          when StartsWith(Text & "{Named}=") = True
+      )
+  )
 
-Form * Named => Parameter
-
-Form -> Parameter(Named)
-    = Form
-        -> Split(Separator("&"))
-        -> folded(
-            Parameter("")
-            * (Parameter * String) => Parameter {
-                String -> startsWith(`{Named}=`) -> (
-                    * False { Parameter }
-                    * True {
-                        String
-                            -> substring(Named -> length -> sum(2) -> From * String -> length -> To)
-                    }
-                )
-            }
-        )
+Parameter = Text

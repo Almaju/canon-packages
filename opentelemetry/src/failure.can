@@ -1,9 +1,5 @@
-Failure = Option<Failed>
-
-Failure => Encoded
+Failure = Failed | Nothing
 
 Failure -> Encoded
-    = Failure -> (
-        * None => Encoded { {"code":0} }
-        * Some<Failed> => Encoded { {"code":2,"message":Failed} }
-    )
+  Encoded = {"code":0} when Failure = Nothing
+  Encoded = {"code":2,"message":Failed} when Failure = Failed

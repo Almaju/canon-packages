@@ -1,9 +1,8 @@
+Chunk & Index -> Word
+  Word = Folded(
+    Taken(Skipped(Chunk & (Index - 1) * 4) & 4)
+    & Word = 0
+    & (Int & Word -> Word = BitOr(ShiftedLeft(Word & 8) & Int))
+  )
+
 Word = Int
-
-Chunk * Index => Word
-
-Chunk -> Word(Index)
-    = Chunk
-        -> skip(Index -> difference(1) -> product(4))
-        -> take(4)
-        -> folded(Word(0) * (Int * Word) => Word { Word -> shiftedLeft(8) -> bitOr(Int) })

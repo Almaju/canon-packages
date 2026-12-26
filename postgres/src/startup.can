@@ -1,5 +1,4 @@
-Startup = String
+Startup = Text
 
-String => Startup
-
-String -> Startup = `{String -> length -> sum(4) -> encoded32}{String}`
+Text -> Startup
+  Startup = "{Encoded32(Length(Text) + 4)}{Text}"

@@ -1,6 +1,0 @@
-Armed = String
-
-Pending => Armed
-
-Pending -> Armed
-    = Pending -> ( * None => Armed { "" } * Some<Lead> => Armed { Lead.Source -> Armed })

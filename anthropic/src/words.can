@@ -1,0 +1,4 @@
+Words = Nothing | Text
+
+Words -> JsonKey
+  JsonKey = "text"

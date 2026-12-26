@@ -1,6 +1,0 @@
-Text = String
-
-Octets => Text
-
-Octets -> Text
-    = Octets -> folded(Text("") * (Int * Text) => Text { Text -> joined(Int -> Byte -> String) })

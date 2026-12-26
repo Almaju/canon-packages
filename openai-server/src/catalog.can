@@ -1,1 +1,1 @@
-Catalog = List<Model>
+Catalog = List(Model)

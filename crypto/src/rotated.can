@@ -1,7 +1,4 @@
-rotated = Shift * Word => Int
+Rotated = Int
 
-Shift -> rotated(Word)
-    = Word
-        -> shiftedRight(Shift)
-        -> bitOr(Word -> shiftedLeft(32 -> difference(Shift)))
-        -> bitAnd(4294967295)
+Shift & Word -> Rotated
+  Rotated = BitAnd(BitOr(ShiftedRight(Word & Shift) & ShiftedLeft(Word & 32 - Shift)) & 4294967295)

@@ -1,5 +1,4 @@
-Endpoint = String
+Endpoint = Text
 
-Endpoint => JsonKey
-
-Endpoint -> JsonKey = "url"
+Endpoint -> JsonKey
+  JsonKey = "url"

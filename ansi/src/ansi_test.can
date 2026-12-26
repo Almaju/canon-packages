@@ -1,18 +1,2 @@
-StyledNestsAttributeAroundColor = TestResult
-
-StyledWrapsTextInEscapes = TestResult
-
-Unit => StyledNestsAttributeAroundColor {
-    "hi"
-        -> styled(Red())
-        -> styled(Bold())
-        -> eq("\u001B[1m\u001B[31mhi\u001B[0m\u001B[0m")
-        -> TestResult
-}
-
-Unit => StyledWrapsTextInEscapes {
-    "ok"
-        -> styled(Green())
-        -> eq("\u001B[32mok\u001B[0m")
-        -> TestResult
-}
+Styled("ok" & Green) = "\u001b[32mok\u001b[0m"
+Styled(Styled("hi" & Red) & Bold) = "\u001b[1m\u001b[31mhi\u001b[0m\u001b[0m"

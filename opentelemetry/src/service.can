@@ -1,9 +1,6 @@
-Service = String
+Nothing -> Service ! Environment
+  ! Service = "unknown_service" when EnvironmentVariable("OTEL_SERVICE_NAME") = Nothing
+  ! Service = EnvironmentVariable
+    when EnvironmentVariable("OTEL_SERVICE_NAME") = EnvironmentVariable
 
-Environment => Service
-
-Environment -> Service
-    = Environment -> EnvironmentVariable("OTEL_SERVICE_NAME") -> (
-        * None => Service { Service("unknown_service") }
-        * Some<String> => Service { String -> Service }
-    )
+Service = Text

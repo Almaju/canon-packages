@@ -1,5 +1,4 @@
 DiffRemoved = Html
 
-String => DiffRemoved
-
-String -> DiffRemoved = Html(`<span class="kit-diff-removed">{String -> Escaped}</span>`)
+Text -> DiffRemoved
+  DiffRemoved = <span class="kit-diff-removed">{Text}</span>

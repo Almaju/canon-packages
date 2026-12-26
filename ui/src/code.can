@@ -1,5 +1,4 @@
 Code = Html
 
-String => Code
-
-String -> Code = Html(`<code>{String}</code>`)
+Text -> Code
+  Code = "<code>{Text}</code>"

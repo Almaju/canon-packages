@@ -1,5 +1,4 @@
 Td = Html
 
-String => Td
-
-String -> Td = Html(`<td>{String}</td>`)
+Text -> Td
+  Td = "<td>{Text}</td>"

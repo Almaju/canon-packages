@@ -1,5 +1,4 @@
-Link = String
+Link = Text
 
-Link => JsonKey
-
-Link -> JsonKey = "html_url"
+Link -> JsonKey
+  JsonKey = "html_url"

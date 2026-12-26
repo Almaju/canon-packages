@@ -1,7 +1,5 @@
-keyed = ApiKey * Request => Bool
+ApiKey & Request -> Keyed
+  Keyed = (Text = "Bearer {ApiKey}") when Header(Request & "authorization") = Text
+  Keyed = False when Header(Request & "authorization") = Nothing
 
-ApiKey -> keyed(Request)
-    = Request.header("authorization") -> (
-        * None => Bool { False() }
-        * Some<String> => Bool { String -> eq(`Bearer {ApiKey}`) }
-    )
+Keyed = Bool
