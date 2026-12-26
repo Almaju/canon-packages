@@ -1,10 +1,10 @@
-Digest & Hmac & HmacMessage & Octets & Sha256 & String from crypto
+Digest & Hmac & HmacMessage & Octets & Sha256 from crypto
 
 Payload & Secret -> Signature
-  Signature = Base64Url(Hmac(HmacKey(Secret) & HmacMessage = Octets(String = Payload)))
+  Signature = Base64Url(Hmac(HmacKey(Secret) & HmacMessage = Octets(Text = Payload)))
 
 Secret -> HmacKey
-  HmacKey = Octets(String = Secret) when Length(Secret) <= 64
-  HmacKey = Sha256(Digest(Octets(String = Secret))) when Length(Secret) > 64
+  HmacKey = Octets(Text = Secret) when Length(Secret) <= 64
+  HmacKey = Sha256(Digest(Octets(Text = Secret))) when Length(Secret) > 64
 
 Signature = Text
