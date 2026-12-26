@@ -1,4 +1,4 @@
-Question = Html
+Html & Title -> Question
+  Question = <div class="chat-question"><b>{Title}</b><div class="chat-choices">{Html}</div></div>
 
-Text & Title -> Question
-  Question = "<div class=\"chat-question\"><b>{Escaped(Title)}</b><div class=\"chat-choices\">{Text}</div></div>"
+Question = Html

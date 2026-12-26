@@ -1,4 +1,4 @@
-Shell = Html
+Html -> Shell
+  Shell = <div class="chat-shell">{Html}</div>
 
-Text -> Shell
-  Shell = "<div class=\"chat-shell\">{Text}</div>"
+Shell = Html

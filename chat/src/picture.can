@@ -1,4 +1,4 @@
 Alt & Link -> Picture
-  Picture = "<img class=\"chat-picture\" src=\"{Escaped(Link)}\" alt=\"{Escaped(Alt)}\" loading=\"lazy\">"
+  Picture = <img class="chat-picture" src="{Link}" alt="{Alt}" loading="lazy">
 
 Picture = Html

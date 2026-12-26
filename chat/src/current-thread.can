@@ -1,4 +1,4 @@
 CurrentThread = Html
 
-Text -> CurrentThread
-  CurrentThread = "<button class=\"chat-item chat-item-current\" disabled>{Text}</button>"
+Html -> CurrentThread
+  CurrentThread = <button class="chat-item chat-item-current" disabled>{Html}</button>

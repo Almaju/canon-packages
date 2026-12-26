@@ -2,4 +2,4 @@ Pressed(Frame(Elapsed = 16 & Held = ("ArrowLeft" then "Space")) & "Space") = Tru
 Pressed(Frame(Elapsed = 16 & Held = List("ArrowLeft")) & "Arrow") = False
 
 Stage(Height = 180 & <circle r="4"/> & Width = 320)
-  = "<svg viewBox=\"0 0 320 180\" data-msg-frame=\"frame\" style=\"display:block;width:100%;height:100vh\"><circle r=\"4\"/></svg>"
+  = <svg viewBox="0 0 320 180" data-msg-frame="frame" style="display:block;width:100%;height:100vh"><circle r="4"/></svg>

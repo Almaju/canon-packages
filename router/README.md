@@ -7,34 +7,26 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-JsonResponse * Location * NotFound * Redirect * Segments <- router
+JsonResponse & Location & NotFound & Redirect & Segments from router
 
-Request => Response {
-    Request.path() -> (
-        * None { NotFound() }
-        * Some<String> {
-            String -> Segments -> first -> (
-                * None { Location("/notes") -> Redirect }
-                * Some<String> {
-                    String -> (
-                        * "notes" { {"notes":[]} -> JsonResponse }
-                        * String { NotFound() }
-                    )
-                }
-            )
-        }
-    )
-}
+Request -> Response
+  Response = JsonResponse({"notes":[]})
+    when Path(Request) = Path & First(Segments(Path)) = Text & Text = "notes"
+  Response = NotFound() when Path(Request) = Nothing
+  Response = NotFound() when Path(Request) = Path & First(Segments(Path)) = Text & Text != "notes"
+  Response = Redirect(Location = "/notes")
+    when Path(Request) = Path & First(Segments(Path)) = Nothing
 ```
 
 Pure Canon over the prelude's handler surface. Reading the request
-target: `-> Segments` is the path's segments as a `List<String>` (the
-query dropped, empty segments skipped), so a route is dispatch on
-`first` and its parameters are `at(2)`, `at(3)`, …; `-> Query` is the
-text after `?`, and `query -> Param(Key("id"))` looks a parameter up
-(`Option<Param>`, no percent-decoding). Building the response:
+target: `Segments(Path)` is the path's segments as a `List(Text)` (the
+query dropped, empty segments skipped), so a route is a case on
+`First` and its parameters are `At(Segments & 2)`, `At(Segments & 3)`, …;
+`Query(Path)` is the text after `?`, and `Param(Key("id") & Query)`
+looks a parameter up (`Param | Nothing`, no percent-decoding).
+Building the response:
 `HtmlResponse`, `JsonResponse`, and `TextResponse` are a 200 with the
-matching `content-type`; `Status(422) -> TextResponse("…")` picks the
-status; `NotFound()` is a 404 and `Location("/x") -> Redirect` a 303.
-Each is `= Response`, so a helper that computes one is an ordinary
-constructor (`RoutePath => Routed`, see `examples/notes-api`).
+matching `content-type`; `TextResponse(Status = 422 & "…")` picks the
+status; `NotFound()` is a 404 and `Redirect(Location = "/x")` a 303.
+Each is a `Response`, so a passage of yours that gives one is an
+ordinary one (`RoutePath -> Routed`, see `examples/notes-api`).

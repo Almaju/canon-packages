@@ -1,4 +1,4 @@
-Span = Html
+Html -> Span
+  Span = <span>{Html}</span>
 
-Text -> Span
-  Span = "<span>{Text}</span>"
+Span = Html

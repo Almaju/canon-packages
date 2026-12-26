@@ -1,6 +1,4 @@
 Hint & Msg & Toolbar & Tray -> PromptBox
-  PromptBox = "<form class=\"chat-prompt\" data-msg-form=\"{Escaped(Msg)}\">{Tray}<textarea id=\"chat-input\" rows=\"1\" autocomplete=\"off\" onkeydown=\"if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){{event.preventDefault();this.form.requestSubmit()}}\" placeholder=\"{
-    Escaped(Hint)
-  }\"></textarea><div class=\"chat-prompt-bar\">{Toolbar}<button class=\"chat-send\" aria-label=\"Send\">&#8593;</button></div></form>"
+  PromptBox = <form class="chat-prompt" data-msg-form="{Msg}">{Tray}<textarea id="chat-input" rows="1" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){{event.preventDefault();this.form.requestSubmit()}}" placeholder="{Hint}"></textarea><div class="chat-prompt-bar">{Toolbar}<button class="chat-send" aria-label="Send">&#8593;</button></div></form>
 
 PromptBox = Html

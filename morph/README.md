@@ -7,13 +7,14 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-MorphScript <- morph
+MorphScript from morph
 
-Request => Response {
-    MorphScript()
-        -> Body
-        -> Response(Headers().set("content-type" * "text/javascript") * Status(200))
-}
+Request -> Response
+  Response = Response(
+    Body = MorphScript()
+    & Headers(Headers() & "content-type" & "text/javascript")
+    & Status = 200
+  )
 ```
 
 `MorphScript()` is JavaScript to serve as a classic script, before the

@@ -1,4 +1,4 @@
-Text -> Th
-  Th = "<th>{Text}</th>"
+Html -> Th
+  Th = <th>{Html}</th>
 
 Th = Html

@@ -1,4 +1,4 @@
 Answered = Html
 
-Text -> Answered
-  Answered = "<div class=\"chat-choice chat-answered\"><span>{Text}</span></div>"
+Html -> Answered
+  Answered = <div class="chat-choice chat-answered"><span>{Html}</span></div>

@@ -1,15 +1,9 @@
 Dictation & Hint & Link & Name -> Postbox
-  Postbox = "<form class=\"chat-composer\" method=\"post\" action=\"{Escaped(Link)}\" enctype=\"text/plain\" data-fetch=\"{
-    Escaped(Link)
-  }\"><textarea id=\"chat-input\" name=\"{Escaped(Name)}\" rows=\"1\" autocomplete=\"off\" placeholder=\"{
-    Escaped(Hint)
-  }\"></textarea>{Dictate(Dictation & Label = "Dictate")}<button class=\"chat-send\">&#8593;</button></form>"
+  Postbox = <form class="chat-composer" method="post" action="{Link}" enctype="text/plain" data-fetch="{Link}"><textarea id="chat-input" name="{Name}" rows="1" autocomplete="off" placeholder="{Hint}"></textarea>{
+    Dictate(Dictation & Label = "Dictate")
+  }<button class="chat-send">&#8593;</button></form>
 
 Hint & Link & Name -> Postbox
-  Postbox = "<form class=\"chat-composer\" method=\"post\" action=\"{Escaped(Link)}\" enctype=\"text/plain\" data-fetch=\"{
-    Escaped(Link)
-  }\"><textarea id=\"chat-input\" name=\"{Escaped(Name)}\" rows=\"1\" autocomplete=\"off\" placeholder=\"{
-    Escaped(Hint)
-  }\"></textarea><button class=\"chat-send\">&#8593;</button></form>"
+  Postbox = <form class="chat-composer" method="post" action="{Link}" enctype="text/plain" data-fetch="{Link}"><textarea id="chat-input" name="{Name}" rows="1" autocomplete="off" placeholder="{Hint}"></textarea><button class="chat-send">&#8593;</button></form>
 
 Postbox = Html

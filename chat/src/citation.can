@@ -1,4 +1,4 @@
 Citation = Html
 
 Index & Link -> Citation
-  Citation = "<a class=\"chat-cite\" href=\"{Escaped(Link)}\" target=\"_blank\" rel=\"noreferrer\">{Index}</a>"
+  Citation = <a class="chat-cite" href="{Link}" target="_blank" rel="noreferrer">{Index}</a>

@@ -1,4 +1,4 @@
 Code = Html
 
-Text -> Code
-  Code = "<code>{Text}</code>"
+Html -> Code
+  Code = <code>{Html}</code>

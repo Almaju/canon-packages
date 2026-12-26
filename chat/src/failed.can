@@ -1,4 +1,4 @@
 Failed = Html
 
-Text -> Failed
-  Failed = "<div class=\"chat-failed\">{Text}</div>"
+Html -> Failed
+  Failed = <div class="chat-failed">{Html}</div>

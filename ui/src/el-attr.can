@@ -1,4 +1,4 @@
-Attr & Tag & Text -> ElAttr
-  ElAttr = "<{Tag} {Attr}>{Text}</{Tag}>"
+Attr & Html & Tag -> ElAttr
+  ElAttr = "<{Tag} {Attr}>{Html}</{Tag}>"
 
 ElAttr = Html

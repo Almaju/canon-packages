@@ -1,6 +1,0 @@
-ClassAt = Class & TagEnd
-
-ClassAt & Html -> Html
-  Html(ClassAt & Html) = "{Substring(Html & From = 1 & To = TagEnd(ClassAt) - 1)} class=\"{Escaped(Class(ClassAt))}\"{
-    Substring(Html & From = TagEnd(ClassAt) & To = Length(Html))
-  }"

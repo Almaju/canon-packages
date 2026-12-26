@@ -2,21 +2,15 @@ Frame & Height & Pressed & Stage & Width from game
 
 Basket = Int
 
-Basket & Column & Fall & Lives & Score -> Landed
-  Landed = Model(Basket & Drop(Column & Fall) & Lives & Score) when Fall < 160000
-  Landed = Model(Basket & Drop(Next(Lives & Score) & Fall = 0) & Lives & Score = Score + 1)
-    when Fall >= 160000 & Caught(Basket & Column) = True
-  Landed = Model(Basket & Drop(Next(Lives & Score) & Fall = 0) & Lives = Lives - 1 & Score)
-    when Fall >= 160000 & Caught(Basket & Column) = False
-
 Basket & Column -> Caught
-  Caught = (Column * 1000 + 25000 >= Basket + 20000 & Column * 1000 <= Basket + 45000)
+  Caught = (Basket - 5000 <= Column * 1000 <= Basket + 45000)
 
 Basket & Frame -> Moved
   Moved = Minimum(
     Maximum(
-      (Pull(Pressed(Frame & "ArrowRight")) - Pull(Pressed(Frame & "ArrowLeft"))) * Elapsed(Frame)
-        + Basket
+      Basket
+        + Elapsed(Frame)
+            * (Pull(Pressed(Frame & "ArrowRight")) - Pull(Pressed(Frame & "ArrowLeft")))
       & 0
     )
     & 280000
@@ -27,24 +21,25 @@ Column = Int
 Drop = Column & Fall
 Fall = Int
 
+Fall & Model -> Landed
+  Landed = Model(Model & Drop(Column = Next(Model) & Fall = 0) & Lives = Lives(Model) - 1)
+    when Fall >= 160000 & Caught(Basket(Model) & Column(Drop(Model))) = False
+  Landed = Model(Model & Drop(Column = Next(Model) & Fall = 0) & Score = Score(Model) + 1)
+    when Fall >= 160000 & Caught(Basket(Model) & Column(Drop(Model))) = True
+  Landed = Model(Model & Drop(Drop(Model) & Fall)) when Fall < 160000
+
 Frame & Model -> Model
-  Model(Frame & Model) = Init() when Lives(Model) <= 0 & Pressed(Frame & "Space") = True
-  Model(Frame & Model) = Landed(
-    Moved(Frame & Basket(Model))
-    & Column = Column(Drop(Model))
+  Model = Init() when Lives(Model) <= 0 & Pressed(Frame & "Space") = True
+  Model = Landed(
+    Model(Model & Basket = Moved(Basket(Model) & Frame))
     & Fall = Fall(Drop(Model)) + Elapsed(Frame) * (Score(Model) * 6 + 70)
-    & Lives(Model)
-    & Score(Model)
   )
     when Lives(Model) > 0
-  Model(Frame & Model) = Model when Lives(Model) <= 0 & Pressed(Frame & "Space") = False
+  Model = Model when Lives(Model) <= 0 & Pressed(Frame & "Space") = False
 
 Init = Model
 Landed = Model
 Lives = Int
-
-Lives & Score -> Next
-  Next = Remainder(Score * 97 + Lives * 53 & 300) + 10
 
 Lives -> Over
   Over = <g></g> when Lives > 0
@@ -54,16 +49,19 @@ Lives -> Over
 Model = Basket & Drop & Lives & Score
 
 Model -> Html
-  Html = <main><style>{Html = "body{{margin:0;background:#10131a}}"}</style>{
+  Html = <main><style>body{{margin:0;background:#10131a}}</style>{
     Stage(Height = 180 & Scene(Model) & Width = 320)
   }</main>
+
+Model -> Next
+  Next = Remainder(Score(Model) * 97 + Lives(Model) * 53 & 300) + 10
 
 Model -> Scene
   Scene = <g><rect width="320" height="180" fill="#10131a"/><circle cx="{Column(Drop(Model))}" cy="{
     Quotient(Fall(Drop(Model)) & 1000)
   }" r="5" fill="#5aa9e6"/><rect x="{Quotient(Basket(Model) & 1000)}" y="162" width="40" height="8" rx="3" fill="#e8a33d"/><text x="8" y="16" fill="#e8e6df" font-size="12" font-family="system-ui">{
-    "{Score(Model)} · {Lives(Model)} ♥"
-  }</text>{Over(Lives(Model))}</g>
+    Score(Model)
+  } · {Lives(Model)} ♥</text>{Over(Lives(Model))}</g>
 
 Moved = Basket
 Next = Column

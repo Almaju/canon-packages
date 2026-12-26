@@ -36,7 +36,7 @@ A file is read as a `Stream(Text)`, and rendered in one line:
 ```canon
 Markdown from markdown
 
-Run -> 0 | 1 ! Files & Output
+Run -> 0 | 1 ! Output
   ! new Output = old Output then Html(Markdown = Text(Read(File(Path = "notes.md"))))
 ```
 

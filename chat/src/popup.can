@@ -1,6 +1,4 @@
-Msg & Text & Title -> Popup
-  Popup = "<div class=\"chat-shell chat-popup\"><div class=\"chat-panel-head\"><b>{Escaped(Title)}</b><button class=\"chat-action\" data-msg=\"{
-    Escaped(Msg)
-  }\">&#215;</button></div>{Text}</div>"
+Html & Msg & Title -> Popup
+  Popup = <div class="chat-shell chat-popup"><div class="chat-panel-head"><b>{Title}</b><button class="chat-action" data-msg="{Msg}">&#215;</button></div>{Html}</div>
 
 Popup = Html

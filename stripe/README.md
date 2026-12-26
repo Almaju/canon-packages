@@ -7,40 +7,37 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Amount * Article * Checkout * Currency * Id * NoPaymentRequired * Paid * Success * Unpaid <- stripe
+Amount & Article & Checkout & Currency & NoPaymentRequired & Paid & Success & Unpaid from stripe
 
-Client * Environment * Stdout => Run {
-    Article("Blue T-shirt")
-        -> Checkout(
-            Amount(2000)
-            * Client
-            * Currency("eur")
-            * Environment
-            * Success("https://shop.example/thanks")
-        )?
-    Id("cs_test_a1b2c3") -> Checkout(Client * Environment) -> (
-        * Err<String> => Unit { String -> print(Stdout) }
-        * Ok<Checkout> => Unit {
-            Checkout.PaymentStatus -> (
-                * NoPaymentRequired { "free" -> print(Stdout) }
-                * Paid { "paid" -> print(Stdout) }
-                * Unpaid { "not paid yet" -> print(Stdout) }
-            )
-        }
-    )
-    Ok()
-}
+Checkout -> Shown
+  Shown = "free" when PaymentStatus(Checkout) = NoPaymentRequired
+  Shown = "not paid yet" when PaymentStatus(Checkout) = Unpaid
+  Shown = "paid" when PaymentStatus(Checkout) = Paid
+
+Run -> 0 | 1 ! Client & Environment & Output
+  ! new Output
+    = old Output
+        then Shown(
+               Checkout(
+                 Amount = 2000
+                 & Article = "Blue T-shirt"
+                 & Currency = "eur"
+                 & Success = "https://shop.example/thanks"
+               )
+             )
+
+Shown = Text
 ```
 
 A client for Stripe Checkout, written in Canon over the prelude's HTTP
 client and JSON reading; it form-encodes its requests itself. Each call
-takes the entry's `Client` and `Environment`, and signs in with the
-secret key in `STRIPE_SECRET_KEY`. `Article(..) -> Checkout(Amount(..)
-* Client * Currency(..) * Environment * Success(..))?`
+touches `Client` and `Environment`, and signs in with the
+secret key in `STRIPE_SECRET_KEY`.
+`Amount & Article & Currency & Success -> Checkout | Text`
 opens a payment page for one article (`Amount` in the currency's
 smallest unit, cents for `"eur"`), and `Success` is where Stripe sends
-the buyer once paid. `Id(..) -> Checkout(Client * Environment)?` reads a session back. A
+the buyer once paid. `Checkout(Id = "cs_test_…")` reads a session back. A
 `Checkout` carries its `Id`, its `Link` (the page to send the buyer to,
-`None` once the session is over) and its `PaymentStatus`:
-`NoPaymentRequired`, `Paid` or `Unpaid`. A status other than 2xx is the
-error, with Stripe's message.
+`Nothing` once the session is over) and its `PaymentStatus`:
+`NoPaymentRequired`, `Paid` or `Unpaid`. A status other than 2xx is
+refused, with Stripe's message.

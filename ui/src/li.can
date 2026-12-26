@@ -1,4 +1,4 @@
-Li = Html
+Html -> Li
+  Li = <li>{Html}</li>
 
-Text -> Li
-  Li = "<li>{Text}</li>"
+Li = Html

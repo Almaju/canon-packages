@@ -1,4 +1,4 @@
 Checkpoint = Html
 
-Msg & Text -> Checkpoint
-  Checkpoint = "<div class=\"chat-checkpoint\"><button class=\"chat-action\" data-msg=\"{Escaped(Msg)}\">{Text}</button></div>"
+Html & Msg -> Checkpoint
+  Checkpoint = <div class="chat-checkpoint"><button class="chat-action" data-msg="{Msg}">{Html}</button></div>

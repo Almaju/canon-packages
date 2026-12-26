@@ -1,4 +1,4 @@
-Text -> Tray
-  Tray = "<div class=\"chat-tray\">{Text}</div>"
+Html -> Tray
+  Tray = <div class="chat-tray">{Html}</div>
 
 Tray = Html

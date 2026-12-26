@@ -1,4 +1,4 @@
 Attachments = Html
 
-Text -> Attachments
-  Attachments = "<div class=\"chat-attachments\">{Text}</div>"
+Html -> Attachments
+  Attachments = <div class="chat-attachments">{Html}</div>

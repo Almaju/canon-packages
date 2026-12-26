@@ -1,6 +1,4 @@
-Msg & Text -> Quoted
-  Quoted = "<div class=\"chat-quoted\"><span>{Text}</span><button class=\"chat-remove\" type=\"button\" data-msg=\"{
-    Escaped(Msg)
-  }\">&#215;</button></div>"
+Html & Msg -> Quoted
+  Quoted = <div class="chat-quoted"><span>{Html}</span><button class="chat-remove" type="button" data-msg="{Msg}">&#215;</button></div>
 
 Quoted = Html

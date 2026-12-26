@@ -1,7 +1,7 @@
-Label & Name & Text -> Reacted
-  Reacted = "<button class=\"chat-reaction chat-reacted\" name=\"{Escaped(Name)}\" value=\"{Escaped(Label)}\">{Text}</button>"
+Html & Label & Name -> Reacted
+  Reacted = <button class="chat-reaction chat-reacted" name="{Name}" value="{Label}">{Html}</button>
 
-Msg & Text -> Reacted
-  Reacted = "<button class=\"chat-reaction chat-reacted\" data-msg=\"{Escaped(Msg)}\">{Text}</button>"
+Html & Msg -> Reacted
+  Reacted = <button class="chat-reaction chat-reacted" data-msg="{Msg}">{Html}</button>
 
 Reacted = Html

@@ -1,4 +1,4 @@
-Msg & Text -> Suggestion
-  Suggestion = "<button class=\"chat-suggestion\" data-msg=\"{Escaped(Msg)}\">{Text}</button>"
+Html & Msg -> Suggestion
+  Suggestion = <button class="chat-suggestion" data-msg="{Msg}">{Html}</button>
 
 Suggestion = Html

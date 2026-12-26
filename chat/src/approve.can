@@ -1,4 +1,4 @@
 Approve = Html
 
-Msg & Text -> Approve
-  Approve = "<button class=\"chat-approve\" data-msg=\"{Escaped(Msg)}\">{Text}</button>"
+Html & Msg -> Approve
+  Approve = <button class="chat-approve" data-msg="{Msg}">{Html}</button>

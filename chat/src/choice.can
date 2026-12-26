@@ -1,7 +1,7 @@
 Choice = Html
 
-Label & Name & Text -> Choice
-  Choice = "<button class=\"chat-choice\" name=\"{Escaped(Name)}\" value=\"{Escaped(Label)}\"><span>{Text}</span></button>"
+Html & Label & Name -> Choice
+  Choice = <button class="chat-choice" name="{Name}" value="{Label}"><span>{Html}</span></button>
 
-Msg & Text -> Choice
-  Choice = "<button class=\"chat-choice\" data-msg=\"{Escaped(Msg)}\"><span>{Text}</span></button>"
+Html & Msg -> Choice
+  Choice = <button class="chat-choice" data-msg="{Msg}"><span>{Html}</span></button>

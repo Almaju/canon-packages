@@ -7,34 +7,34 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Comment * Description * Issue * Issues * Repository * Title <- github
+Comment & Description & Issue & Issues & Repository & Title from github
 
-Client * Environment * Stdout => Run {
-    Repository("acme/app")
-        -> Issue(
-            Client
-            * Description("`canon run` stops on an empty file")
-            * Environment
-            * Title("Crash on an empty file")
-        )?
-        -> Comment(Client * Description("Looking into it") * Environment)?
-    Repository("acme/app")
-        -> Issues(Client * Environment)?
-        -> List((Issue) => String { Issue.Title })
-        -> length
-        -> String
-        -> print(Stdout)
-    Ok()
-}
+Counted = Text
+
+Nothing -> Counted | Text ! Client & Environment
+  ! Counted = "{Length(Issues(Repository = "acme/app"))}"
+
+Nothing -> Opened | Text ! Client & Environment
+  ! Opened = Issue(
+    Description = "`canon run` stops on an empty file"
+    & Repository = "acme/app"
+    & Title = "Crash on an empty file"
+  )
+
+Opened = Issue
+
+Run -> 0 | 1 ! Client & Environment & Output
+  ! new Output
+    = old Output
+        then "{Link(Comment(Description = "Looking into it" & Issue = Opened()))}\n{Counted()} open issues"
 ```
 
 A client for GitHub's REST API, written in Canon over the prelude's
-HTTP client and JSON reading. Each call takes the entry's `Client` and
+HTTP client and JSON reading. Each call touches `Client` and
 `Environment`, and signs in with the token in `GITHUB_TOKEN`.
-`Repository("owner/name") -> Issues(Client * Environment)?` lists the
-open issues, `-> Issue(Client * Description(..) * Environment *
-Title(..))?` opens one, and `issue -> Comment(Client * Description(..) *
-Environment)?` comments on it. An `Issue` carries
+`Issues(Repository = "owner/name")` lists the open issues,
+`Issue(Description & Repository & Title)` opens one, and
+`Comment(Description & Issue)` comments on it. An `Issue` carries
 its `Title`, its `State` (`Closed` or `Open`), its `Link` on github.com
 and its API `Endpoint`; a `Comment` its `Description` and `Link`. A
-status other than 2xx is the error, with GitHub's message.
+status other than 2xx is refused, with GitHub's message as the `Text`.

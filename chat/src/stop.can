@@ -1,6 +1,4 @@
 Label & Msg -> Stop
-  Stop = "<button class=\"chat-send chat-stop\" type=\"button\" title=\"{Escaped(Label)}\" aria-label=\"{
-    Escaped(Label)
-  }\" data-msg=\"{Escaped(Msg)}\"></button>"
+  Stop = <button class="chat-send chat-stop" type="button" title="{Label}" aria-label="{Label}" data-msg="{Msg}"></button>
 
 Stop = Html

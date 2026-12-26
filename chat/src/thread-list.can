@@ -1,4 +1,6 @@
-Text -> ThreadList
-  ThreadList = "<div class=\"chat-drawer\" id=\"chat-drawer\" role=\"button\" tabindex=\"0\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg></div><nav class=\"chat-threads\">{Text}</nav>"
+Html -> ThreadList
+  ThreadList = "{
+    <div class="chat-drawer" id="chat-drawer" role="button" tabindex="0"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div>
+  }{<nav class="chat-threads">{Html}</nav>}"
 
 ThreadList = Html

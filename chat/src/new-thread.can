@@ -1,4 +1,4 @@
-Msg & Text -> NewThread
-  NewThread = "<button class=\"chat-new\" data-msg=\"{Escaped(Msg)}\">{Text}</button>"
+Html & Msg -> NewThread
+  NewThread = <button class="chat-new" data-msg="{Msg}">{Html}</button>
 
 NewThread = Html

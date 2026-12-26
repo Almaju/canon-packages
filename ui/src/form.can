@@ -1,7 +1,7 @@
-Endpoint & Msg & Text -> Form
-  Form = "<form data-fetch=\"{Escaped(Endpoint)}\" data-fetch-msg=\"{Escaped(Msg)}\">{Text}</form>"
+Endpoint & Html & Msg -> Form
+  Form = <form data-fetch="{Endpoint}" data-fetch-msg="{Msg}">{Html}</form>
 
 Form = Html
 
-Msg & Text -> Form
-  Form = "<form data-msg-form=\"{Escaped(Msg)}\">{Text}</form>"
+Html & Msg -> Form
+  Form = <form data-msg-form="{Msg}">{Html}</form>

@@ -1,6 +1,4 @@
 Hint & Msg -> ThreadSearch
-  ThreadSearch = "<input class=\"chat-search\" id=\"chat-search\" type=\"search\" autocomplete=\"off\" data-msg-input=\"{
-    Escaped(Msg)
-  }\" placeholder=\"{Escaped(Hint)}\">"
+  ThreadSearch = <input class="chat-search" id="chat-search" type="search" autocomplete="off" data-msg-input="{Msg}" placeholder="{Hint}">
 
 ThreadSearch = Html

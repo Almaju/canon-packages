@@ -1,4 +1,4 @@
 Divider = Html
 
 Label -> Divider
-  Divider = "<div class=\"chat-divider\"><span>{Escaped(Label)}</span></div>"
+  Divider = <div class="chat-divider"><span>{Label}</span></div>

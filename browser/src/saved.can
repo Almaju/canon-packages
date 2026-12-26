@@ -1,6 +1,6 @@
 Load from ui
 
 Msg & Saved -> Load
-  Load = "<div data-fetch-msg=\"{Escaped(Msg)}\" data-saved=\"{Escaped(Saved)}\"></div>"
+  Load = <div data-fetch-msg="{Msg}" data-saved="{Saved}"></div>
 
 Saved = Key(Text)

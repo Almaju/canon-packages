@@ -3,4 +3,4 @@ Load from ui
 Save = Key(Text) & Value(Text)
 
 Save -> Load
-  Load = "<div data-save=\"{Escaped(Key(Save))}\" data-value=\"{Escaped(Value(Save))}\"></div>"
+  Load = <div data-save="{Key(Save)}" data-value="{Value(Save)}"></div>

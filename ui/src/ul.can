@@ -1,4 +1,4 @@
-Text -> Ul
-  Ul = "<ul>{Text}</ul>"
+Html -> Ul
+  Ul = <ul>{Html}</ul>
 
 Ul = Html

@@ -1,4 +1,4 @@
 Attachment = Html
 
 Detail & Name -> Attachment
-  Attachment = "<span class=\"chat-attachment\"><b>{Escaped(Name)}</b><small>{Escaped(Detail)}</small></span>"
+  Attachment = <span class="chat-attachment"><b>{Name}</b><small>{Detail}</small></span>

@@ -7,24 +7,18 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon,run
-Bound * Seed * below * next <- prng
+Bound & Drawn & Next & Seed from prng
 
-Stdout => Run {
-    Seed("any text")
-        -> next
-        -> below(Bound(6))
-        -> sum(1)
-        -> print(Stdout)
-    Ok()
-}
+Run -> 0 ! Output
+  ! new Output = old Output then "{Drawn(Bound = 6 & Seed = Next(Seed("any text"))) + 1}"
 ```
 
-Randomness without a host: the prelude's `Random -> GetRandomU64` draws from
+Randomness without a host: the prelude's `Random` draws from
 `wasi:random`, which the browser and the HTTP handler world cannot
 import, and a game or a test wants a reply it can replay. `Seed` is
-an `Int`; `String -> Seed` hashes text into one, `seed -> next` is
+an `Int`; `Seed("any text")` hashes a text into one, `Next(Seed)` is
 the next state of a linear congruential generator (31-bit, so the
-arithmetic never overflows), and `seed -> below(Bound(n))` reads a
-number in `0 … n-1` from its high bits. The same seed always gives
+arithmetic never overflows), and `Drawn(Bound = 6 & Seed)` reads a
+number in `0 … 5` from its high bits. The same seed always gives
 the same sequence — `examples/tic-tac-toe` seeds the computer's move
 from the board itself.

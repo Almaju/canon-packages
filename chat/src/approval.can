@@ -1,4 +1,4 @@
 Approval = Html
 
-Detail & Text & Title -> Approval
-  Approval = "<div class=\"chat-approval\"><b>{Escaped(Title)}</b><pre>{Escaped(Detail)}</pre><div class=\"chat-approval-row\">{Text}</div></div>"
+Detail & Html & Title -> Approval
+  Approval = <div class="chat-approval"><b>{Title}</b><pre>{Detail}</pre><div class="chat-approval-row">{Html}</div></div>

@@ -1,7 +1,7 @@
 Button = Html
 
-Endpoint & Msg & Text -> Button
-  Button = "<button data-fetch=\"{Escaped(Endpoint)}\" data-fetch-msg=\"{Escaped(Msg)}\">{Text}</button>"
+Endpoint & Html & Msg -> Button
+  Button = <button data-fetch="{Endpoint}" data-fetch-msg="{Msg}">{Html}</button>
 
-Msg & Text -> Button
-  Button = "<button data-msg=\"{Escaped(Msg)}\">{Text}</button>"
+Html & Msg -> Button
+  Button = <button data-msg="{Msg}">{Html}</button>

@@ -1,6 +1,4 @@
 Attached = Html
 
 Detail & Msg & Name -> Attached
-  Attached = "<span class=\"chat-attachment\"><b>{Escaped(Name)}</b><small>{Escaped(Detail)}</small><button class=\"chat-remove\" type=\"button\" data-msg=\"{
-    Escaped(Msg)
-  }\">&#215;</button></span>"
+  Attached = <span class="chat-attachment"><b>{Name}</b><small>{Detail}</small><button class="chat-remove" type="button" data-msg="{Msg}">&#215;</button></span>

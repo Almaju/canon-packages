@@ -1,4 +1,4 @@
-Mention = Html
+Html -> Mention
+  Mention = <span class="chat-mention">{Html}</span>
 
-Text -> Mention
-  Mention = "<span class=\"chat-mention\">{Text}</span>"
+Mention = Html

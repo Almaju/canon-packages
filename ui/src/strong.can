@@ -1,4 +1,4 @@
-Strong = Html
+Html -> Strong
+  Strong = <strong>{Html}</strong>
 
-Text -> Strong
-  Strong = "<strong>{Text}</strong>"
+Strong = Html

@@ -1,7 +1,7 @@
-Label & Name & Text -> Recommended
-  Recommended = "<button class=\"chat-choice chat-recommended\" name=\"{Escaped(Name)}\" value=\"{Escaped(Label)}\"><span>{Text}</span></button>"
+Html & Label & Name -> Recommended
+  Recommended = <button class="chat-choice chat-recommended" name="{Name}" value="{Label}"><span>{Html}</span></button>
 
-Msg & Text -> Recommended
-  Recommended = "<button class=\"chat-choice chat-recommended\" data-msg=\"{Escaped(Msg)}\"><span>{Text}</span></button>"
+Html & Msg -> Recommended
+  Recommended = <button class="chat-choice chat-recommended" data-msg="{Msg}"><span>{Html}</span></button>
 
 Recommended = Html

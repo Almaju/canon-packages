@@ -1,6 +1,5 @@
 Html & Offset -> TagEnd
-  TagEnd = Offset when ByteAt(Html & Offset) = Byte & Byte = (32 | 62)
-  TagEnd = Offset when ByteAt(Html & Offset) = Nothing
-  TagEnd = TagEnd(Html & Offset = Offset + 1) when ByteAt(Html & Offset) = Byte & Byte != (32 | 62)
+  TagEnd = Offset when ByteAt(Html & Offset) = (32 | 62 | Nothing)
+  TagEnd = TagEnd(Html & Offset = Offset + 1) when ByteAt(Html & Offset) != (32 | 62 | Nothing)
 
 TagEnd = Int

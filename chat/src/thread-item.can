@@ -1,4 +1,4 @@
-Msg & Text -> ThreadItem
-  ThreadItem = "<button class=\"chat-item\" data-msg=\"{Escaped(Msg)}\">{Text}</button>"
+Html & Msg -> ThreadItem
+  ThreadItem = <button class="chat-item" data-msg="{Msg}">{Html}</button>
 
 ThreadItem = Html

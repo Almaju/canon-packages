@@ -1,4 +1,4 @@
-Text -> Welcome
-  Welcome = "<div class=\"chat-welcome\">{Text}</div>"
+Html -> Welcome
+  Welcome = <div class="chat-welcome">{Html}</div>
 
 Welcome = Html
