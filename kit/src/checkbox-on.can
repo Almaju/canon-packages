@@ -1,8 +1,4 @@
 CheckboxOn = Html
 
-Msg * String => CheckboxOn
-
-Msg -> CheckboxOn(String)
-    = Html(`<button class="kit-checkbox kit-checkbox-on" role="checkbox" aria-checked="true" data-msg="{
-        Msg -> Escaped
-    }">{String}</button>`)
+Html & Msg -> CheckboxOn
+  CheckboxOn = <button class="kit-checkbox kit-checkbox-on" role="checkbox" aria-checked="true" data-msg="{Msg}">{Html}</button>

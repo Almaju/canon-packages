@@ -1,5 +1,4 @@
 DayPicked = Html
 
-String => DayPicked
-
-String -> DayPicked = Html(`<span class="kit-day kit-day-picked">{String}</span>`)
+Html -> DayPicked
+  DayPicked = <span class="kit-day kit-day-picked">{Html}</span>

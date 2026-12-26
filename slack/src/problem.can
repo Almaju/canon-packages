@@ -1,5 +1,4 @@
-Problem = Option<String>
+Problem = Nothing | Text
 
-Problem => JsonKey
-
-Problem -> JsonKey = "error"
+Problem -> JsonKey
+  JsonKey = "error"

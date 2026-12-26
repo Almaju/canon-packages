@@ -1,8 +1,4 @@
+Edges & Nodes -> Wires
+  Wires = Folded(Edges & Html = "" & (Edge & Html -> Html = "{Html}{Wire(Edge & Nodes)}"))
+
 Wires = Html
-
-Edges * Nodes => Wires
-
-Edges -> Wires(Nodes)
-    = Edges
-        -> List((Edge) => Piece { Nodes -> Wire(Edge.Source * Edge.Target) -> Piece })
-        -> folded(Html("") * (Html * Piece) => Html { Html(`{Html}{Piece -> Html}`) })

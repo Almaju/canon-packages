@@ -1,6 +1,4 @@
+Html & Msg -> ModelPicker
+  ModelPicker = <select class="chat-model" data-msg-input="{Msg}">{Html}</select>
+
 ModelPicker = Html
-
-Msg * String => ModelPicker
-
-Msg -> ModelPicker(String)
-    = Html(`<select class="chat-model" data-msg-input="{Msg -> Escaped}">{String}</select>`)

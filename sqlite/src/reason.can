@@ -1,14 +1,10 @@
-AccessDenied * DatabaseFull * Error * InvalidConnection * Io * NoSuchDatabase <- spin.sqlite.sqlite.error
-
-Reason = String
-
-Error => Reason
+Error & Io from spin.sqlite.sqlite.error
 
 Error -> Reason
-    = Error -> (
-        * AccessDenied => Reason { "sqlite: access denied" }
-        * DatabaseFull => Reason { "sqlite: database full" }
-        * InvalidConnection => Reason { "sqlite: invalid connection" }
-        * Io => Reason { `sqlite: {Io}` }
-        * NoSuchDatabase => Reason { "sqlite: no such database" }
-    )
+  Reason = "sqlite: access denied" when Error = AccessDenied
+  Reason = "sqlite: database full" when Error = DatabaseFull
+  Reason = "sqlite: invalid connection" when Error = InvalidConnection
+  Reason = "sqlite: no such database" when Error = NoSuchDatabase
+  Reason = "sqlite: {Io}" when Error = Io
+
+Reason = Text

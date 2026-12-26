@@ -1,101 +1,61 @@
-Base64 * Iterations * Octets * Salt * SaltedPassword * Secret * Text <- crypto
+Base64 & Iterations & Octets & Salt & SaltedPassword & Secret & String from crypto
 
-Postgres = Pending * Socket
+Challenge & Postgres -> Postgres | PostgresError
+  Postgres = Postgres(
+    Postgres
+    & Proof(
+        Nonce(Challenge)
+        & SaltedPassword(
+            Iterations = Int
+            & Salt = Octets(Base64 = Attribute(AttributeName = "s=" & ServerFirst(Challenge)))
+            & Secret = Octets(String = Password(Challenge))
+          )
+        & ServerFirst(Challenge)
+      )
+  )
+    when Int(Attribute(AttributeName = "i=" & ServerFirst(Challenge))) = Int
+      & StartsWith(Attribute(AttributeName = "r=" & ServerFirst(Challenge)) & Nonce(Challenge))
+          = True
+  PostgresError = "SCRAM server nonce does not extend ours"
+    when Int(Attribute(AttributeName = "i=" & ServerFirst(Challenge))) = Int
+      & StartsWith(Attribute(AttributeName = "r=" & ServerFirst(Challenge)) & Nonce(Challenge))
+          = False
+  PostgresError = "malformed SCRAM challenge"
+    when Int(Attribute(AttributeName = "i=" & ServerFirst(Challenge))) = MalformedInt
 
-Database * Host * Password * Port * Random * User => Result<Postgres, PostgresError>
+Database & Host & Password & Port & User -> Postgres | PostgresError ! Random
+  ! Postgres = Authenticated(
+    Reply(Postgres(Frames = Startup(Database & User) & Postgres(Pending = "" & Socket)))
+    & Password
+  )
+    when Socket(Host & Port) = Socket
+  PostgresError = SocketError when Socket(Host & Port) = SocketError
 
-Socket => Postgres
+Frames & Postgres -> Postgres | PostgresError
+  Postgres = Postgres when Socket(Bytes = Frames & Socket(Postgres)) = Socket
+  PostgresError = SocketError when Socket(Bytes = Frames & Socket(Postgres)) = SocketError
 
-Scram * Postgres => Result<Postgres, PostgresError>
+Postgres = Pending & Socket
 
-Challenge * Postgres => Result<Postgres, PostgresError>
-
-Proof * Postgres => Result<Postgres, PostgresError>
-
-Frames * Postgres => Result<Postgres, PostgresError>
-
-Database -> Postgres(Host * Password * Port * Random * User)
-    = Host -> Socket(Port) -> (
-        * Err<SocketError> => Result<Postgres, PostgresError> {
-            SocketError
-                -> PostgresError
-                -> Err
-        }
-        * Ok<Socket> => Result<Postgres, PostgresError> {
-            Socket
-                -> Postgres
-                -> Frames(
-                    Startup(`{encoded32(196608)}user{NulByte()}{User}{NulByte()}database{NulByte()}{Database}{
-                        NulByte()
-                    }{NulByte()}`)
-                        -> Frames
-                )?
-                -> Reply?
-                -> Authenticated(Password * Random)
-        }
-    )
-Postgres -> Challenge(Challenge)
-    = Challenge.ServerFirst -> Attribute(AttributeName("i=")) -> Int -> (
-        * Err<MalformedInt> => Result<Postgres, PostgresError> {
-            PostgresError("malformed SCRAM challenge") -> Err
-        }
-        * Ok<Int> => Result<Postgres, PostgresError> {
-            Challenge.ServerFirst
-                -> Attribute(AttributeName("r="))
-                -> substring(From(1) * Challenge.Nonce -> length -> To)
-                -> eq(Challenge.Nonce) -> (
-                * False { PostgresError("SCRAM server nonce does not extend ours") -> Err }
-                * True {
-                    Postgres
-                        -> Proof(
-                            Challenge.Nonce
-                            * Challenge.Password
-                                -> Text
-                                -> Octets
-                                -> Secret
-                                -> SaltedPassword(
-                                    Int -> Iterations
-                                    * Challenge.ServerFirst
-                                        -> Attribute(AttributeName("s="))
-                                        -> Base64
-                                        -> Octets
-                                        -> Salt
-                                )
-                            * Challenge.ServerFirst
-                        )
-                }
-            )
-        }
-    )
-Postgres -> Frames(Frames)
-    = Postgres.Socket -> Bytes(Frames) -> (
-        * Err<SocketError> => Result<Postgres, PostgresError> {
-            SocketError
-                -> PostgresError
-                -> Err
-        }
-        * Ok<Socket> => Result<Postgres, PostgresError> { Postgres -> Ok }
-    )
-Postgres -> Proof(Proof)
-    = Postgres
-        -> Frames(
-            Payload(`c=biws,r={Proof.ServerFirst -> Attribute(AttributeName("r="))},p={
-                Proof.Nonce
-                    -> AuthMessage(Proof.ServerFirst)
-                    -> ClientProof(Proof.SaltedPassword)
-            }`)
-                -> Frame(Tag(112))
-                -> Frames
-        )?
-        -> Reply?
-        -> Verified(
-            Proof.Nonce
-                -> AuthMessage(Proof.ServerFirst)
-                -> ServerSignature(Proof.SaltedPassword)
+Postgres & Proof -> Postgres | PostgresError
+  AuthMessage = AuthMessage(Nonce(Proof) & ServerFirst(Proof))
+  Postgres = Verified(
+    Reply(
+      Postgres(
+        Frames = Frame(
+          Payload = "c=biws,r={Attribute(AttributeName = "r=" & ServerFirst(Proof))},p={
+            ClientProof(AuthMessage & SaltedPassword(Proof))
+          }"
+          & Tag = "p"
         )
-Postgres -> Scram(Scram)
-    = Postgres
-        -> Frames(Scram.Nonce -> InitialResponse -> Payload -> Frame(Tag(112)) -> Frames)?
-        -> Reply?
-        -> Challenged(Scram)
-Socket -> Postgres = Pending("") -> Postgres(Socket)
+        & Postgres
+      )
+    )
+    & ServerSignature(AuthMessage & SaltedPassword(Proof))
+  )
+
+Postgres & Scram -> Postgres | PostgresError
+  Postgres = Challenged(
+    Reply(Postgres(Frames = Frame(Payload = InitialResponse(Nonce(Scram)) & Tag = "p") & Postgres))
+    & Scram
+  )

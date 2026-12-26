@@ -1,15 +1,10 @@
-Integer * Text * Value <- spin.sqlite.sqlite.value
+Integer & String & Value from spin.sqlite.sqlite.value
 
-Abandoned = Unit
+Abandoned = Database
 
-Database * JobId * Reason => Result<Abandoned, String>
-
-Database -> Abandoned(JobId * Reason)
-    = Database
-        -> Ran(
-            List(Reason -> Text -> Value * JobId -> Integer -> Value) -> Parameters
-            * Statement("UPDATE job SET state = 'abandoned', reason = ? WHERE id = ?")
-        ) -> (
-        * Err<String> => Result<Abandoned, String> { String -> Err }
-        * Ok<Ran> => Result<Abandoned, String> { Ok() }
-    )
+Database & JobId & Reason -> Abandoned | Text
+  Abandoned = Executed(
+    Database
+    & Parameters = (String(Reason) then Integer(JobId))
+    & Statement = "UPDATE job SET state = 'abandoned', reason = ? WHERE id = ?"
+  )

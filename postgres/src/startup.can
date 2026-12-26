@@ -1,5 +1,6 @@
-Startup = String
+Database & User -> Startup
+  Settings = "{Encoded32(196608)}user\u0000{User}\u0000database\u0000{Database}\u0000\u0000"
+  Startup = "{Encoded32(Length(Settings) + 4)}{Settings}"
 
-String => Startup
-
-String -> Startup = `{String -> length -> sum(4) -> encoded32}{String}`
+Settings = Text
+Startup = Text

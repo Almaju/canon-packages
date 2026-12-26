@@ -1,0 +1,9 @@
+Identified = Id | Nothing
+
+Json -> Identified
+  Identified = Field
+    when Field(Json & "id") = Field & Decoded(Field) = MalformedJson & Number(Field) = Number
+  Identified = Field when Field(Json & "id") = Field & Decoded(Field) = Decoded
+  Identified = Nothing
+    when Field(Json & "id") = Field & Decoded(Field) = MalformedJson & Number(Field) = MalformedJson
+  Identified = Nothing when Field(Json & "id") = MalformedJson

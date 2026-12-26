@@ -1,39 +1,26 @@
-ReplyJoinsTheOutputText = TestResult
+Field(RequestBody(Gpt = "gpt-6.3-astra" & Prompt = "Hi") & "input") = "\"Hi\""
 
-Unit => ReplyJoinsTheOutputText {
+Refused(
+  Parts(
+    Answer(
+      {"output":[{"content":[{"refusal":"I can't help with that.","type":"refusal"}],"type":"message"}],"status":"completed"}
+    )
+  )
+)
+  = "I can't help with that."
+
+Reply(Answer({"output":[],"status":"incomplete"})) = Unanswered
+
+Reply(
+  Answer(
     {"output":[{"content":[],"type":"reasoning"},{"content":[{"text":"Hello","type":"output_text"},{"text":", world","type":"output_text"}],"type":"message"}],"status":"completed"}
-        -> Answer?
-        -> Reply -> (
-        * Err<String> { String -> Err }
-        * Ok<Reply> { Reply -> eq("Hello, world") -> TestResult }
-    )
-}
+  )
+)
+  = "Hello, world"
 
-ReplyReportsARefusal = TestResult
-
-Unit => ReplyReportsARefusal {
+Reply(
+  Answer(
     {"output":[{"content":[{"refusal":"I can't help with that.","type":"refusal"}],"type":"message"}],"status":"completed"}
-        -> Answer?
-        -> Reply -> (
-        * Err<String> { String -> eq("I can't help with that.") -> TestResult }
-        * Ok<Reply> { Err("a refusal is not a reply") }
-    )
-}
-
-ReplyReportsAnIncompleteResponse = TestResult
-
-Unit => ReplyReportsAnIncompleteResponse {
-    {"output":[],"status":"incomplete"} -> Answer? -> Reply -> (
-        * Err<String> { Ok() }
-        * Ok<Reply> { Err("an incomplete response is not a reply") }
-    )
-}
-
-RequestBodyCarriesModelAndInput = TestResult
-
-Unit => RequestBodyCarriesModelAndInput {
-    Gpt("gpt-6.3-astra") -> RequestBody(Prompt("Hi")) -> Field("input") -> (
-        * Err<MalformedJson> { MalformedJson -> Err }
-        * Ok<Field> { Field -> eq("\"Hi\"") -> TestResult }
-    )
-}
+  )
+)
+  = Unanswered

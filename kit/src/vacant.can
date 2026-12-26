@@ -1,5 +1,4 @@
+Html -> Vacant
+  Vacant = <div class="kit-empty">{Html}</div>
+
 Vacant = Html
-
-String => Vacant
-
-String -> Vacant = Html(`<div class="kit-empty">{String}</div>`)

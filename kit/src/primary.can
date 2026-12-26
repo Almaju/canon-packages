@@ -1,13 +1,10 @@
+Address & Html -> Primary
+  Primary = <a class="kit-button kit-button-primary" href="{Address}">{Html}</a>
+
+Html & Msg -> Primary
+  Primary = <button class="kit-button kit-button-primary" data-msg="{Msg}">{Html}</button>
+
+Html -> Primary
+  Primary = <button class="kit-button kit-button-primary" disabled>{Html}</button>
+
 Primary = Html
-
-Address * String => Primary
-
-Msg * String => Primary
-
-String => Primary
-
-Address -> Primary(String)
-    = Html(`<a class="kit-button kit-button-primary" href="{Address -> Escaped}">{String}</a>`)
-Msg -> Primary(String)
-    = Html(`<button class="kit-button kit-button-primary" data-msg="{Msg -> Escaped}">{String}</button>`)
-String -> Primary = Html(`<button class="kit-button kit-button-primary" disabled>{String}</button>`)

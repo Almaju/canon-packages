@@ -1,5 +1,4 @@
-StopReason = Option<String>
+StopReason = Nothing | Text
 
-StopReason => JsonKey
-
-StopReason -> JsonKey = "stopReason"
+StopReason -> JsonKey
+  JsonKey = "stopReason"

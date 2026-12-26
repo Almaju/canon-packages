@@ -1,8 +1,6 @@
-Hmac * HmacKey * HmacMessage * Octets * SaltedPassword * Text <- crypto
-
-SaltedPassword => ClientKey
+Hmac & HmacKey & HmacMessage & Octets & SaltedPassword & String from crypto
 
 ClientKey = Hmac
 
 SaltedPassword -> ClientKey
-    = SaltedPassword -> HmacKey -> Hmac(Text("Client Key") -> Octets -> HmacMessage) -> ClientKey
+  ClientKey = Hmac(HmacKey = SaltedPassword & HmacMessage = Octets(String = "Client Key"))

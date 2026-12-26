@@ -1,5 +1,4 @@
-Details = Option<Raw>
+Details = Nothing | Raw
 
-Details => JsonKey
-
-Details -> JsonKey = "data"
+Details -> JsonKey
+  JsonKey = "data"

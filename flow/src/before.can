@@ -1,0 +1,4 @@
+Before = Text
+
+Separator & Text -> Before
+  Before = Substring(Text & From = 1 & To = SplitAt(Separator & Text) - 1)

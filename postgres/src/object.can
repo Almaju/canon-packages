@@ -1,16 +1,12 @@
-Object = String
-
-Columns * Payload => Object
-
-Cursor => Object
-
-Columns -> Object(Payload)
-    = `{{{
+Columns & Payload -> Object
+  Object = "{{{
+    Object(
+      Folded(
         Columns
-            -> folded(
-                Payload -> Cursor
-                * (Column * Cursor) => Cursor { Cursor -> Member(Column * Payload) }
-            )
-            -> Object
-    }}}`
-Cursor -> Object = Cursor.Object
+        & Cursor(Payload)
+        & (Column & Cursor -> Cursor = Cursor(Cursor & Member(Column & Payload)))
+      )
+    )
+  }}}"
+
+Object = Text

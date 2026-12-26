@@ -1,5 +1,4 @@
+Html -> Menu
+  Menu = <div class="kit-menu">{Html}</div>
+
 Menu = Html
-
-String => Menu
-
-String -> Menu = Html(`<div class="kit-menu">{String}</div>`)

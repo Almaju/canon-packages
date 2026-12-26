@@ -1,5 +1,4 @@
-HexDigit = String
+HexDigit = Text
 
-Int => HexDigit
-
-Int -> HexDigit = "0123456789abcdef" -> substring(Int -> sum(1) -> From * Int -> sum(1) -> To)
+Int -> HexDigit
+  HexDigit = Substring("0123456789abcdef" & From = Int + 1 & To = Int + 1)

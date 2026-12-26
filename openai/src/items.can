@@ -1,0 +1,4 @@
+Items = List(Item)
+
+Items -> JsonKey
+  JsonKey = "output"

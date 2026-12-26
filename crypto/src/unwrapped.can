@@ -1,9 +1,7 @@
-Base64 * Base64Decoded * MalformedBase64 <- encoding
+Base64 & Base64Decoded & MalformedBase64 from encoding
 
-unwrapped = String => String
+Text -> Unwrapped
+  Unwrapped = "" when Base64Decoded(Base64 = "{Text}") = MalformedBase64
+  Unwrapped = Base64Decoded when Base64Decoded(Base64 = "{Text}") = Base64Decoded
 
-String -> unwrapped
-    = Base64(`{String}`) -> Base64Decoded -> (
-        * Err<MalformedBase64> => String { "" }
-        * Ok<Base64Decoded> => String { Base64Decoded -> String }
-    )
+Unwrapped = Text

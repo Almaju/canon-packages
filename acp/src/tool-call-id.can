@@ -1,5 +1,4 @@
-ToolCallId = String
+ToolCallId = Text
 
-ToolCallId => JsonKey
-
-ToolCallId -> JsonKey = "toolCallId"
+ToolCallId -> JsonKey
+  JsonKey = "toolCallId"

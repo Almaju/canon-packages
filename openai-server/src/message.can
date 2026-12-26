@@ -1,1 +1,1 @@
-Message = Content * Role
+Message = Content & Role

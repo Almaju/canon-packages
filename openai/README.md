@@ -7,18 +7,15 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Gpt * Prompt * Reply <- openai
+Gpt & Prompt & Reply from openai
 
-Client * Environment * Stdout => Run {
-    Gpt("gpt-6.3-astra")
-        -> Reply(Client * Environment * Prompt("Write a haiku about WebAssembly"))?
-        -> print(Stdout)
-    Ok()
-}
+Run -> 0 | 1 ! Client & Environment & Output
+  ! new Output
+    = old Output then Reply(Gpt = "gpt-6.3-astra" & Prompt = "Write a haiku about WebAssembly")
 ```
 
-`Gpt(model) -> Reply(Client * Environment * Prompt(text))?` sends the text to the
+`Gpt & Prompt -> Reply | Text` sends the text to the
 [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses)
 with the key in `OPENAI_API_KEY`, and answers with every `output_text`
-joined. An unset key, a failed request, a refusal (its text is the
-error) and a response that did not complete are errors.
+joined. An unset key, a failed request, a refusal of the model (its own
+words) and a response that did not complete are given as the `Text`.

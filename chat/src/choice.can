@@ -1,10 +1,7 @@
 Choice = Html
 
-Label * Name * String => Choice
+Html & Label & Name -> Choice
+  Choice = <button class="chat-choice" name="{Name}" value="{Label}"><span>{Html}</span></button>
 
-Msg * String => Choice
-
-Label -> Choice(Name * String)
-    = Html(`<button class="chat-choice" name="{Name -> Escaped}" value="{Label -> Escaped}"><span>{String}</span></button>`)
-Msg -> Choice(String)
-    = Html(`<button class="chat-choice" data-msg="{Msg -> Escaped}"><span>{String}</span></button>`)
+Html & Msg -> Choice
+  Choice = <button class="chat-choice" data-msg="{Msg}"><span>{Html}</span></button>

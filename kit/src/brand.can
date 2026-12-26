@@ -1,5 +1,4 @@
 Brand = Html
 
-String => Brand
-
-String -> Brand = Html(`<div class="kit-brand">{String}</div>`)
+Html -> Brand
+  Brand = <div class="kit-brand">{Html}</div>

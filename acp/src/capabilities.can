@@ -1,5 +1,4 @@
-Capabilities = Option<Raw>
+Capabilities = Nothing | Raw
 
-Capabilities => JsonKey
-
-Capabilities -> JsonKey = "capabilities"
+Capabilities -> JsonKey
+  JsonKey = "capabilities"

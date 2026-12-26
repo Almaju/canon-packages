@@ -1,5 +1,4 @@
 FaultCode = Int
 
-FaultCode => JsonKey
-
-FaultCode -> JsonKey = "code"
+FaultCode -> JsonKey
+  JsonKey = "code"

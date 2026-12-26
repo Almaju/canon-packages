@@ -1,8 +1,4 @@
+Html & Msg -> ToggleOn
+  ToggleOn = <button class="kit-button kit-toggle kit-toggle-on" aria-pressed="true" data-msg="{Msg}">{Html}</button>
+
 ToggleOn = Html
-
-Msg * String => ToggleOn
-
-Msg -> ToggleOn(String)
-    = Html(`<button class="kit-button kit-toggle kit-toggle-on" aria-pressed="true" data-msg="{
-        Msg -> Escaped
-    }">{String}</button>`)

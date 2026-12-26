@@ -1,1 +1,1 @@
-Edges = List<Edge>
+Edges = List(Edge)

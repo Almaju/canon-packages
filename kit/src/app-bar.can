@@ -1,5 +1,4 @@
 AppBar = Html
 
-String => AppBar
-
-String -> AppBar = Html(`<header class="kit-appbar">{String}</header>`)
+Html -> AppBar
+  AppBar = <header class="kit-appbar">{Html}</header>

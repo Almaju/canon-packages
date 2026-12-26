@@ -1,5 +1,4 @@
 FlowEnd = Html
 
-String => FlowEnd
-
-String -> FlowEnd = Html(`<div class="kit-flow-node kit-flow-end">{String}</div>`)
+Html -> FlowEnd
+  FlowEnd = <div class="kit-flow-node kit-flow-end">{Html}</div>

@@ -1,9 +1,7 @@
-Endpoint = String
+Endpoint = Text
 
-Environment => Endpoint
-
-Environment -> Endpoint
-    = Environment -> EnvironmentVariable("OTEL_EXPORTER_OTLP_ENDPOINT") -> (
-        * None => Endpoint { Endpoint("http://localhost:4318") }
-        * Some<String> => Endpoint { String -> Endpoint }
-    )
+Nothing -> Endpoint ! Environment
+  ! Endpoint = "http://localhost:4318"
+    when EnvironmentVariable("OTEL_EXPORTER_OTLP_ENDPOINT") = Nothing
+  ! Endpoint = EnvironmentVariable
+    when EnvironmentVariable("OTEL_EXPORTER_OTLP_ENDPOINT") = EnvironmentVariable

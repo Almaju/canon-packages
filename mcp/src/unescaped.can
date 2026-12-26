@@ -1,39 +1,33 @@
-Hex * HexDecoded * MalformedHex <- encoding
+Hex & HexDecoded & MalformedHex from encoding
 
-FormByte = Byte
+FormByte = Byte where 0 <= FormByte <= 255 & FormByte != 37
+FormCharacter = Text
 
-FormCharacter = String
+FormCharacter -> UnescapedCharacter
+  UnescapedCharacter(FormCharacter = "%{FormByte 1}{FormByte 2}") = UnescapedPair(Hex = "{Text(Byte = FormByte 1)}{Text(Byte = FormByte 2)}")
+  UnescapedCharacter(FormCharacter = "{FormByte}") = Text(Byte = FormByte)
 
-FormText = String
+FormText = Text
 
-Int => Option<FormByte>
+Hex -> UnescapedPair
+  UnescapedPair = "%{Hex}" when HexDecoded(Hex) = MalformedHex
+  UnescapedPair = Text(HexDecoded) when HexDecoded(Hex) = HexDecoded
 
-String => Option<FormCharacter>
+Int -> FormByte | Nothing
 
-String => Option<FormText>
+Text -> FormCharacter | Nothing
+  FormCharacter("%{FormByte 1}{FormByte 2}") = "%{FormByte 1}{FormByte 2}"
+  FormCharacter("{FormByte}") = "{FormByte}"
 
-unescaped = String => String
+Text -> FormText | Nothing
+  FormText("") = ""
+  FormText("{FormCharacter}{FormText}") = "{FormCharacter}{FormText}"
 
-unescapedCharacter = FormCharacter => String
+Text -> Unescaped
+  Unescaped = Text
+  Unescaped("") = ""
+  Unescaped("{FormCharacter}{FormText}") = "{UnescapedCharacter(FormCharacter)}{Unescaped(Text = FormText)}"
 
-unescapedPair = Hex => String
-
-FormByte -> eq(37) = False()
-FormByte -> ge(0) = True()
-FormByte -> le(255) = True()
-FormCharacter(`%{FormByte.1}{FormByte.2}`) = Some(`%{FormByte.1}{FormByte.2}`)
-FormCharacter(`{FormByte}`) = Some(`{FormByte}`)
-FormText("") = Some("")
-FormText(`{FormCharacter}{FormText}`) = Some(`{FormCharacter}{FormText}`)
-Hex -> unescapedPair
-    = Hex -> HexDecoded -> (
-        * Err<MalformedHex> => String { `%{Hex}` }
-        * Ok<HexDecoded> => String { HexDecoded -> String }
-    )
-String -> unescaped = String
-unescaped("") = ""
-unescaped(`{FormCharacter}{FormText}`) = `{FormCharacter -> unescapedCharacter}{FormText -> String -> unescaped}`
-unescapedCharacter(`%{FormByte.1}{FormByte.2}`) = Hex(`{FormByte.1 -> Byte -> String}{FormByte.2 -> Byte -> String}`) -> unescapedPair
-unescapedCharacter(`{FormByte}`) = FormByte
-    -> Byte
-    -> String
+Unescaped = Text
+UnescapedCharacter = Text
+UnescapedPair = Text

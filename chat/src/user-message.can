@@ -1,5 +1,4 @@
+Html -> UserMessage
+  UserMessage = <div class="chat-user">{Html}</div>
+
 UserMessage = Html
-
-String => UserMessage
-
-String -> UserMessage = Html(`<div class="chat-user">{String}</div>`)

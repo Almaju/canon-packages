@@ -1,5 +1,4 @@
+Alt & Src -> Img
+  Img = <img src="{Src}" alt="{Alt}">
+
 Img = Html
-
-Alt * Src => Img
-
-Alt -> Img(Src) = Html(`<img src="{Src -> Escaped}" alt="{Alt -> Escaped}">`)

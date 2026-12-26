@@ -1,1 +1,1 @@
-Question = Id * Schema * SessionId * Subject
+Question = Id & Schema & SessionId & Subject

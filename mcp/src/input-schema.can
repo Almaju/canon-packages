@@ -1,1 +1,4 @@
-InputSchema = Raw
+InputSchema = Json
+
+InputSchema -> JsonKey
+  JsonKey = "inputSchema"

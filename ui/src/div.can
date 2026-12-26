@@ -1,5 +1,4 @@
 Div = Html
 
-String => Div
-
-String -> Div = Html(`<div>{String}</div>`)
+Html -> Div
+  Div = <div>{Html}</div>

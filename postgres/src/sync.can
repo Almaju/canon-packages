@@ -1,5 +1,4 @@
+Nothing -> Sync
+  Sync = Frame(Payload = "" & Tag = "S")
+
 Sync = Frame
-
-Unit => Sync
-
-Sync() = Payload("") -> Frame(Tag(83))

@@ -1,10 +1,6 @@
+Backend -> Ready | PostgresError
+  PostgresError = Failure(Payload(Backend)) when Tag(Backend) = "E"
+  Ready = Postgres(Backend) when Tag(Backend) = "Z"
+  Ready = Ready(Reply(Postgres(Backend))) when Tag(Backend) != ("E" | "Z")
+
 Ready = Postgres
-
-Backend => Result<Ready, PostgresError>
-
-Backend -> Ready
-    = Backend.Tag -> (
-        * 69 => Result<Ready, PostgresError> { Backend.Payload -> String -> Failure -> Err }
-        * 90 => Result<Ready, PostgresError> { Backend.Postgres -> Ready -> Ok }
-        * Int => Result<Ready, PostgresError> { Backend.Postgres -> Reply? -> Ready }
-    )

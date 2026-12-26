@@ -1,9 +1,5 @@
-Callback = String
+Allowed = Bool
+Callback = Text
 
-allowed = Callback * Redirects => Bool
-
-Callback -> allowed(Redirects)
-    = Redirects -> filter((String) => Bool { String -> eq(Callback) }) -> length -> gt(0) -> (
-        * False => Bool { False() }
-        * True => Bool { True() }
-    )
+Callback & Redirects -> Allowed
+  Allowed = (First(Filtered(Redirects & Test = (Text -> Bool = Text = Callback))) != Nothing)

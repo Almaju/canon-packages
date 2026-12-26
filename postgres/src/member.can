@@ -1,32 +1,20 @@
-Text <- crypto
+Cursor & Member -> Cursor
+  Cursor = Cursor(
+    Object = "{Separated(Object(Cursor))}{Encoded(ColumnName(Column(Member)))}:null"
+    & Offset = Offset(Cursor) + 4
+  )
+    when Size = 4294967295
+  Cursor = Cursor(
+    Object = "{Separated(Object(Cursor))}{Encoded(ColumnName(Column(Member)))}:{
+      Rendered(
+        Oid(Column(Member))
+        & Substring(Payload(Member) & From = Offset(Cursor) + 4 & To = Offset(Cursor) + 3 + Size)
+      )
+    }"
+    & Offset = Offset(Cursor) + 4 + Size
+  )
+    when Size != 4294967295
+  Size = Decoded32(Offset(Cursor) & Payload(Member))
 
-Member = Column * Payload
-
-Cursor * Member => Cursor
-
-Cursor -> Member(Member)
-    = Cursor.Offset -> decoded32(Member.Payload) -> (
-        * 4294967295 => Cursor {
-            Object(`{Cursor.Object -> separated}{Member.Column.ColumnName -> Encoded}:null`)
-                -> Cursor(Cursor.Offset -> sum(4) -> Offset)
-        }
-        * Int => Cursor {
-            Object(`{Cursor.Object -> separated}{Member.Column.ColumnName -> Encoded}:{
-                Member.Column.Oid
-                    -> Rendered(
-                        Member.Payload
-                            -> substring(
-                                Cursor.Offset
-                                    -> sum(4)
-                                    -> From
-                                * Cursor.Offset
-                                    -> sum(3)
-                                    -> sum(Int)
-                                    -> To
-                            )
-                            -> Text
-                    )
-            }`)
-                -> Cursor(Cursor.Offset -> sum(4) -> sum(Int) -> Offset)
-        }
-    )
+Member = Column & Payload
+Size = Int

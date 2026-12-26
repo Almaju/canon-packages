@@ -1,8 +1,4 @@
+Caption & Hue & Summary -> Check
+  Check = <li class="kit-check kit-hue-{Hue}">{Caption}<pre>{Summary}</pre></li>
+
 Check = Html
-
-Caption * Hue * Summary => Check
-
-Caption -> Check(Hue * Summary)
-    = Html(`<li class="kit-check kit-hue-{Hue -> Escaped}">{Caption -> Escaped}<pre>{
-        Summary -> Escaped
-    }</pre></li>`)

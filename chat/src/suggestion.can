@@ -1,6 +1,4 @@
+Html & Msg -> Suggestion
+  Suggestion = <button class="chat-suggestion" data-msg="{Msg}">{Html}</button>
+
 Suggestion = Html
-
-Msg * String => Suggestion
-
-Msg -> Suggestion(String)
-    = Html(`<button class="chat-suggestion" data-msg="{Msg -> Escaped}">{String}</button>`)

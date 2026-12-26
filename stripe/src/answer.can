@@ -1,19 +1,13 @@
 Answer = Json
 
-Body * Client * Endpoint * Environment * Method => Result<Answer, String>
-
-Body -> Answer(Client * Endpoint * Environment * Method)
-    = Body
-        -> Fetched(
-            Client
-            * Environment
-                -> EnvironmentVariable("STRIPE_SECRET_KEY")
-                -> Required("STRIPE_SECRET_KEY is not set")?
-                -> Token
-                -> Authorization
-                -> RequestHeaders
-            * Method
-            * Url(`https://api.stripe.com/v1/{Endpoint}`)?
-        )?
-        -> Answer
-        -> Ok
+Body & Endpoint & Method -> Answer | Text ! Client & Environment
+  ! Answer = Json(
+    Fetched(
+      Body
+      & Method
+      & RequestHeaders = Authorization(
+          Token = Required(EnvironmentVariable("STRIPE_SECRET_KEY") & "STRIPE_SECRET_KEY is not set")
+        )
+      & Url("https://api.stripe.com/v1/{Endpoint}")
+    )
+  )

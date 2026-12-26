@@ -1,32 +1,11 @@
-Closing = Unit
-
-Comment = Unit
-
-Identifier = Unit
-
-Kind = Closing
-  + Comment
-  + Identifier
-  + Literal
-  + Opening
-  + Punctuation
-
-Label = String
-
-Literal = Unit
-
-Opening = Unit
-
-Punctuation = Unit
-
-Kind => Label
+Kind = Closing | Comment | Identifier | Literal | Opening | Punctuation
 
 Kind -> Label
-    = Kind -> (
-        * Closing => Label { "closing" }
-        * Comment => Label { "comment" }
-        * Identifier => Label { "identifier" }
-        * Literal => Label { "literal" }
-        * Opening => Label { "opening" }
-        * Punctuation => Label { "punctuation" }
-    )
+  Label = "closing" when Kind = Closing
+  Label = "comment" when Kind = Comment
+  Label = "identifier" when Kind = Identifier
+  Label = "literal" when Kind = Literal
+  Label = "opening" when Kind = Opening
+  Label = "punctuation" when Kind = Punctuation
+
+Label = Text

@@ -1,793 +1,292 @@
-ActionSendsItsMsg = TestResult
-
-Unit => ActionSendsItsMsg {
-    Msg("Retry")
-        -> Action("Retry")
-        -> eq("<button class=\"chat-action\" data-msg=\"Retry\">Retry</button>")
-        -> TestResult
-}
-
-ActionsLineUpUnderAMessage = TestResult
-
-Unit => ActionsLineUpUnderAMessage {
-    Msg("Copy")
-        -> Action("Copy")
-        -> Actions
-        -> startsWith("<div class=\"chat-actions\"><button")
-        -> TestResult
-}
-
-AnsweredKeepsTheChosenLetter = TestResult
-
-Unit => AnsweredKeepsTheChosenLetter {
-    Answered("Ship it")
-        -> eq("<div class=\"chat-choice chat-answered\"><span>Ship it</span></div>")
-        -> TestResult
-}
-
-ApprovalAsksBeforeATool = TestResult
-
-Unit => ApprovalAsksBeforeATool {
-    Title("Run this command?")
-        -> Approval(Detail("rm -rf build") * "")
-        -> eq("<div class=\"chat-approval\"><b>Run this command?</b><pre>rm -rf build</pre><div class=\"chat-approval-row\"></div></div>")
-        -> TestResult
-}
-
-ApproveSendsItsMsg = TestResult
-
-Unit => ApproveSendsItsMsg {
-    Msg("Yes")
-        -> Approve("Allow")
-        -> eq("<button class=\"chat-approve\" data-msg=\"Yes\">Allow</button>")
-        -> TestResult
-}
-
-ApprovedKeepsTheAnswer = TestResult
-
-Unit => ApprovedKeepsTheAnswer {
-    Approved("Allowed")
-        -> eq("<div class=\"chat-settled chat-approved\">Allowed</div>")
-        -> TestResult
-}
-
-ArtifactOpensItsPanel = TestResult
-
-Unit => ArtifactOpensItsPanel {
-    Title("Landing page")
-        -> Artifact(Detail("HTML") * Msg("Open:1"))
-        -> eq("<button class=\"chat-artifact\" data-msg=\"Open:1\"><b>Landing page</b><small>HTML</small></button>")
-        -> TestResult
-}
-
-AssistantMessageKeepsRenderedHtml = TestResult
-
-Unit => AssistantMessageKeepsRenderedHtml {
-    AssistantMessage("<p>Hello</p>")
-        -> eq("<div class=\"chat-assistant\"><p>Hello</p></div>")
-        -> TestResult
-}
-
-AttachOpensTheFilePicker = TestResult
-
-Unit => AttachOpensTheFilePicker {
-    Msg("Attach")
-        -> Attach
-        -> startsWith("<button class=\"chat-tool-button\" type=\"button\" data-msg=\"Attach\"><svg")
-        -> TestResult
-}
-
-AttachedCanBeRemovedBeforeSending = TestResult
-
-Unit => AttachedCanBeRemovedBeforeSending {
-    Name("notes.pdf")
-        -> Attached(Detail("240 kB") * Msg("Remove:1"))
-        -> endsWith("<button class=\"chat-remove\" type=\"button\" data-msg=\"Remove:1\">&#215;</button></span>")
-        -> TestResult
-}
-
-AttachmentNamesTheFileAndItsDetail = TestResult
-
-Unit => AttachmentNamesTheFileAndItsDetail {
-    Name("a<b.pdf")
-        -> Attachment(Detail("240 kB"))
-        -> eq("<span class=\"chat-attachment\"><b>a&lt;b.pdf</b><small>240 kB</small></span>")
-        -> TestResult
-}
-
-AttachmentsSitAboveTheirMessage = TestResult
-
-Unit => AttachmentsSitAboveTheirMessage {
-    Attachments("")
-        -> eq("<div class=\"chat-attachments\"></div>")
-        -> TestResult
-}
-
-AuthorNamesWhoWroteAMessage = TestResult
-
-Unit => AuthorNamesWhoWroteAMessage {
-    Name("Reviewer")
-        -> Author(Detail("12:04"))
-        -> eq("<div class=\"chat-author\"><b>Reviewer</b><small>12:04</small></div>")
-        -> TestResult
-}
-
-BranchPickerSendsTheNeighbourBranches = TestResult
-
-Unit => BranchPickerSendsTheNeighbourBranches {
-    Branch(2)
-        -> BranchPicker(Branches(3) * Next("Branch:3") * Previous("Branch:1"))
-        -> eq("<span class=\"chat-branches\"><button class=\"chat-action\" data-msg=\"Branch:1\">&#8249;</button>2 / 3<button class=\"chat-action\" data-msg=\"Branch:3\">&#8250;</button></span>")
-        -> TestResult
-}
-
-BranchPickerStopsAtTheLastBranch = TestResult
-
-Unit => BranchPickerStopsAtTheLastBranch {
-    Branch(3)
-        -> BranchPicker(Branches(3) * Next("Branch:4") * Previous("Branch:2"))
-        -> endsWith("3 / 3<button class=\"chat-action\" disabled>&#8250;</button></span>")
-        -> TestResult
-}
-
-CheckpointRestoresFromItsLine = TestResult
-
-Unit => CheckpointRestoresFromItsLine {
-    Msg("Restore:3")
-        -> Checkpoint("Restore")
-        -> eq("<div class=\"chat-checkpoint\"><button class=\"chat-action\" data-msg=\"Restore:3\">Restore</button></div>")
-        -> TestResult
-}
-
-ChoiceGivenANameAnswersInAForm = TestResult
-
-Unit => ChoiceGivenANameAnswersInAForm {
-    Label("blue")
-        -> Choice(Name("answer") * "Blue")
-        -> eq("<button class=\"chat-choice\" name=\"answer\" value=\"blue\"><span>Blue</span></button>")
-        -> TestResult
-}
-
-ChoiceSendsItsMsg = TestResult
-
-Unit => ChoiceSendsItsMsg {
-    Msg("Answer:a")
-        -> Choice("Ship it")
-        -> eq("<button class=\"chat-choice\" data-msg=\"Answer:a\"><span>Ship it</span></button>")
-        -> TestResult
-}
-
-CitationLinksItsSourceByNumber = TestResult
-
-Unit => CitationLinksItsSourceByNumber {
-    Index(2)
-        -> Citation(Link("https://example.com/?a=1&b=2"))
-        -> eq("<a class=\"chat-cite\" href=\"https://example.com/?a=1&amp;b=2\" target=\"_blank\" rel=\"noreferrer\">2</a>")
-        -> TestResult
-}
-
-CodeBlockEscapesItsCode = TestResult
-
-Unit => CodeBlockEscapesItsCode {
-    Code("a < b")
-        -> CodeBlock(Language("text"))
-        -> endsWith("<pre><code>a &lt; b</code></pre></div>")
-        -> TestResult
-}
-
-CodeBlockNamesItsLanguage = TestResult
-
-Unit => CodeBlockNamesItsLanguage {
-    Code("x")
-        -> CodeBlock(Language("canon"))
-        -> startsWith("<div class=\"chat-code\"><div class=\"chat-code-head\"><span>canon</span>")
-        -> TestResult
-}
-
-ComposerSendsTheTypedText = TestResult
-
-Unit => ComposerSendsTheTypedText {
-    Hint("Ask \"anything\"")
-        -> Composer(Msg("Send:"))
-        -> eq("<form class=\"chat-composer\" data-msg-form=\"Send:\"><textarea id=\"chat-input\" rows=\"1\" autocomplete=\"off\" onkeydown=\"if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();this.form.requestSubmit()}\" placeholder=\"Ask &quot;anything&quot;\"></textarea><button class=\"chat-send\" aria-label=\"Send\">&#8593;</button></form>")
-        -> TestResult
-}
-
-CopyCopiesTheMessageAboveIt = TestResult
-
-Unit => CopyCopiesTheMessageAboveIt {
-    Label("Copy")
-        -> Copy
-        -> contains("previousElementSibling.innerText")
-        -> TestResult
-}
-
-CurrentThreadIsNotAButtonToPress = TestResult
-
-Unit => CurrentThreadIsNotAButtonToPress {
-    CurrentThread("Trip to Lisbon")
-        -> eq("<button class=\"chat-item chat-item-current\" disabled>Trip to Lisbon</button>")
-        -> TestResult
-}
-
-DeniedKeepsTheAnswer = TestResult
-
-Unit => DeniedKeepsTheAnswer {
-    Denied("Refused")
-        -> eq("<div class=\"chat-settled chat-denied\">Refused</div>")
-        -> TestResult
-}
-
-DenySendsItsMsg = TestResult
-
-Unit => DenySendsItsMsg {
-    Msg("No")
-        -> Deny("Refuse")
-        -> eq("<button class=\"chat-deny\" data-msg=\"No\">Refuse</button>")
-        -> TestResult
-}
-
-DictateHearsInTheLanguageItIsGiven = TestResult
-
-Unit => DictateHearsInTheLanguageItIsGiven {
-    Dictation("fr-FR")
-        -> Dictate(Label("Dicter"))
-        -> startsWith("<button class=\"chat-tool-button chat-dictate\" type=\"button\" title=\"Dicter\" aria-label=\"Dicter\" data-lang=\"fr-FR\"")
-        -> TestResult
-}
-
-DictateStartsRecording = TestResult
-
-Unit => DictateStartsRecording {
-    Msg("Mic")
-        -> Dictate
-        -> startsWith("<button class=\"chat-tool-button\" type=\"button\" data-msg=\"Mic\">")
-        -> TestResult
-}
-
-DictatingShowsTheMicIsLive = TestResult
-
-Unit => DictatingShowsTheMicIsLive {
-    Msg("Mic")
-        -> Dictating
-        -> startsWith("<button class=\"chat-tool-button chat-recording\"")
-        -> TestResult
-}
-
-DividerLabelsADay = TestResult
-
-Unit => DividerLabelsADay {
-    Label("Today")
-        -> Divider
-        -> eq("<div class=\"chat-divider\"><span>Today</span></div>")
-        -> TestResult
-}
-
-EditingSendsTheRewrittenMessage = TestResult
-
-Unit => EditingSendsTheRewrittenMessage {
-    Draft("Say \"hi\"")
-        -> Editing(Msg("Save:") * "")
-        -> startsWith("<form class=\"chat-editing\" data-msg-form=\"Save:\"><input id=\"chat-edit\" autocomplete=\"off\" value=\"Say &quot;hi&quot;\">")
-        -> TestResult
-}
-
-FailedShowsWhatWentWrong = TestResult
-
-Unit => FailedShowsWhatWentWrong {
-    Failed("The model did not answer.")
-        -> eq("<div class=\"chat-failed\">The model did not answer.</div>")
-        -> TestResult
-}
-
-FeedbackSendsWhatWasWrong = TestResult
-
-Unit => FeedbackSendsWhatWasWrong {
-    Hint("What went wrong?")
-        -> Feedback(Msg("Feedback:"))
-        -> startsWith("<form class=\"chat-feedback\" data-msg-form=\"Feedback:\"><input id=\"chat-feedback\" autocomplete=\"off\" placeholder=\"What went wrong?\">")
-        -> TestResult
-}
-
-FrameShowsAPageInASandbox = TestResult
-
-Unit => FrameShowsAPageInASandbox {
-    Link("/preview.html")
-        -> Frame(Title("Preview"))
-        -> eq("<iframe class=\"chat-frame\" src=\"/preview.html\" title=\"Preview\" sandbox=\"allow-scripts\"></iframe>")
-        -> TestResult
-}
-
-GalleryLaysPicturesInAGrid = TestResult
-
-Unit => GalleryLaysPicturesInAGrid {
-    Gallery("")
-        -> eq("<div class=\"chat-gallery\"></div>")
-        -> TestResult
-}
-
-HeaderTopsTheThread = TestResult
-
-Unit => HeaderTopsTheThread {
-    Header("Trip to Lisbon")
-        -> eq("<header class=\"chat-header\">Trip to Lisbon</header>")
-        -> TestResult
-}
-
-InsetPutsAChatElementInsideAnotherPage = TestResult
-
-Unit => InsetPutsAChatElementInsideAnotherPage {
-    Inset("x")
-        -> eq("<div class=\"chat-shell chat-inset\">x</div>")
-        -> TestResult
-}
-
-LauncherFloatsOverAnyPage = TestResult
-
-Unit => LauncherFloatsOverAnyPage {
-    Label("Chat")
-        -> Launcher(Msg("Open"))
-        -> startsWith("<button class=\"chat-shell chat-launcher\" title=\"Chat\" data-msg=\"Open\"><svg")
-        -> TestResult
-}
-
-MentionIsAChipInTheText = TestResult
-
-Unit => MentionIsAChipInTheText {
-    Mention("@ada")
-        -> eq("<span class=\"chat-mention\">@ada</span>")
-        -> TestResult
-}
-
-MessagesStayPinnedToTheLatest = TestResult
-
-Unit => MessagesStayPinnedToTheLatest {
-    UserMessage("Hi")
-        -> Messages
-        -> eq("<div class=\"chat-messages\"><div class=\"chat-column\"><div class=\"chat-user\">Hi</div></div></div>")
-        -> TestResult
-}
-
-ModelChoiceIsAnOption = TestResult
-
-Unit => ModelChoiceIsAnOption {
-    Label("Fast")
-        -> ModelChoice(Slug("fast"))
-        -> eq("<option value=\"fast\">Fast</option>")
-        -> TestResult
-}
-
-ModelChosenIsTheSelectedOption = TestResult
-
-Unit => ModelChosenIsTheSelectedOption {
-    Label("Smart")
-        -> ModelChosen(Slug("smart"))
-        -> eq("<option value=\"smart\" selected>Smart</option>")
-        -> TestResult
-}
-
-ModelPickerSendsThePickedSlug = TestResult
-
-Unit => ModelPickerSendsThePickedSlug {
-    Msg("Model:")
-        -> ModelPicker("")
-        -> eq("<select class=\"chat-model\" data-msg-input=\"Model:\"></select>")
-        -> TestResult
-}
-
-NewThreadSendsItsMsg = TestResult
-
-Unit => NewThreadSendsItsMsg {
-    Msg("New")
-        -> NewThread("New chat")
-        -> eq("<button class=\"chat-new\" data-msg=\"New\">New chat</button>")
-        -> TestResult
-}
-
-NoteSitsUnderAMessage = TestResult
-
-Unit => NoteSitsUnderAMessage {
-    Note("Smart, 3 s")
-        -> eq("<div class=\"chat-note\">Smart, 3 s</div>")
-        -> TestResult
-}
-
-PanelClosesWithItsMsg = TestResult
-
-Unit => PanelClosesWithItsMsg {
-    Title("Landing page")
-        -> Panel(Msg("Close") * "")
-        -> eq("<aside class=\"chat-panel\"><div class=\"chat-panel-head\"><b>Landing page</b><button class=\"chat-action\" data-msg=\"Close\">&#215;</button></div><div class=\"chat-panel-body\"></div></aside>")
-        -> TestResult
-}
-
-PictureEscapesItsAlt = TestResult
-
-Unit => PictureEscapesItsAlt {
-    Alt("a \"cat\"")
-        -> Picture(Link("/cat.png"))
-        -> eq("<img class=\"chat-picture\" src=\"/cat.png\" alt=\"a &quot;cat&quot;\" loading=\"lazy\">")
-        -> TestResult
-}
-
-PlainKeepsTheLineBreaksOfAReply = TestResult
-
-Unit => PlainKeepsTheLineBreaksOfAReply {
-    Plain("one")
-        -> eq("<div class=\"chat-assistant chat-plain\">one</div>")
-        -> TestResult
-}
-
-PopupHoldsAThreadOverThePage = TestResult
-
-Unit => PopupHoldsAThreadOverThePage {
-    Title("Help")
-        -> Popup(Msg("Close") * "")
-        -> eq("<div class=\"chat-shell chat-popup\"><div class=\"chat-panel-head\"><b>Help</b><button class=\"chat-action\" data-msg=\"Close\">&#215;</button></div></div>")
-        -> TestResult
-}
-
-PostboxPostsItsTextToAnAddress = TestResult
-
-Unit => PostboxPostsItsTextToAnAddress {
-    Hint("Reply")
-        -> Postbox(Link("/message/3") * Name("t"))
-        -> eq("<form class=\"chat-composer\" method=\"post\" action=\"/message/3\" enctype=\"text/plain\" data-fetch=\"/message/3\"><textarea id=\"chat-input\" name=\"t\" rows=\"1\" autocomplete=\"off\" placeholder=\"Reply\"></textarea><button class=\"chat-send\">&#8593;</button></form>")
-        -> TestResult
-}
-
-PostboxWithADictationHasAMicrophone = TestResult
-
-Unit => PostboxWithADictationHasAMicrophone {
-    Dictation("fr-FR")
-        -> Postbox(Hint("Reply") * Link("/message/3") * Name("t"))
-        -> contains("data-lang=\"fr-FR\" onclick=")
-        -> TestResult
-}
-
-PressedMarksAnActionAlreadyTaken = TestResult
-
-Unit => PressedMarksAnActionAlreadyTaken {
-    Pressed("Liked")
-        -> eq("<span class=\"chat-action chat-pressed\">Liked</span>")
-        -> TestResult
-}
-
-PromptBoxHoldsATrayAndAToolbar = TestResult
-
-Unit => PromptBoxHoldsATrayAndAToolbar {
-    Hint("Ask anything")
-        -> PromptBox(Msg("Send:") * Toolbar("") * Tray(""))
-        -> eq("<form class=\"chat-prompt\" data-msg-form=\"Send:\"><div class=\"chat-tray\"></div><textarea id=\"chat-input\" rows=\"1\" autocomplete=\"off\" onkeydown=\"if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();this.form.requestSubmit()}\" placeholder=\"Ask anything\"></textarea><div class=\"chat-prompt-bar\"><div class=\"chat-toolbar\"></div><button class=\"chat-send\" aria-label=\"Send\">&#8593;</button></div></form>")
-        -> TestResult
-}
-
-QuestionAsksWithLetteredChoices = TestResult
-
-Unit => QuestionAsksWithLetteredChoices {
-    Title("Ship today?")
-        -> Question("")
-        -> eq("<div class=\"chat-question\"><b>Ship today?</b><div class=\"chat-choices\"></div></div>")
-        -> TestResult
-}
-
-QueueHoldsMessagesNotSentYet = TestResult
-
-Unit => QueueHoldsMessagesNotSentYet {
-    Queue("")
-        -> eq("<div class=\"chat-queue\"></div>")
-        -> TestResult
-}
-
-QueuedCanBeRemoved = TestResult
-
-Unit => QueuedCanBeRemoved {
-    Msg("Drop:1")
-        -> Queued("And then deploy")
-        -> startsWith("<div class=\"chat-queued\"><span>And then deploy</span><button class=\"chat-remove\" type=\"button\" data-msg=\"Drop:1\">")
-        -> TestResult
-}
-
-QuoteCitesInAMessage = TestResult
-
-Unit => QuoteCitesInAMessage {
-    Quote("as said")
-        -> eq("<blockquote class=\"chat-quote\">as said</blockquote>")
-        -> TestResult
-}
-
-QuotedWaitsInTheTray = TestResult
-
-Unit => QuotedWaitsInTheTray {
-    Msg("Unquote")
-        -> Quoted("as said")
-        -> startsWith("<div class=\"chat-quoted\"><span>as said</span><button class=\"chat-remove\" type=\"button\" data-msg=\"Unquote\">")
-        -> TestResult
-}
-
-ReactionsCountUnderAMessage = TestResult
-
-Unit => ReactionsCountUnderAMessage {
-    Reactions(`{Msg("Up") -> Reacted("+1 2")}{Msg("Down") -> Reaction("-1")}`)
-        -> eq("<div class=\"chat-reactions\"><button class=\"chat-reaction chat-reacted\" data-msg=\"Up\">+1 2</button><button class=\"chat-reaction\" data-msg=\"Down\">-1</button></div>")
-        -> TestResult
-}
-
-ReactionsGivenALinkPostTheOnePressed = TestResult
-
-Unit => ReactionsGivenALinkPostTheOnePressed {
-    Link("/react/3")
-        -> Reactions(
-            `{Label("up") -> Reacted(Name("t") * "👍")}{
-                Label("down") -> Reaction(Name("t") * "👎")
-            }`
-        )
-        -> eq("<form class=\"chat-reactions\" method=\"post\" action=\"/react/3\" enctype=\"text/plain\" data-fetch=\"/react/3\"><button class=\"chat-reaction chat-reacted\" name=\"t\" value=\"up\">👍</button><button class=\"chat-reaction\" name=\"t\" value=\"down\">👎</button></form>")
-        -> TestResult
-}
-
-ReasoningFoldsUnderItsLabel = TestResult
-
-Unit => ReasoningFoldsUnderItsLabel {
-    Label("Thought for 4 s")
-        -> Reasoning("The user wants a date.")
-        -> eq("<details class=\"chat-fold\"><summary>Thought for 4 s</summary><div class=\"chat-fold-body\">The user wants a date.</div></details>")
-        -> TestResult
-}
-
-RecommendedIsTheChoiceToTake = TestResult
-
-Unit => RecommendedIsTheChoiceToTake {
-    Msg("Answer:a")
-        -> Recommended("Ship it")
-        -> eq("<button class=\"chat-choice chat-recommended\" data-msg=\"Answer:a\"><span>Ship it</span></button>")
-        -> TestResult
-}
-
-RenamingSendsTheNewTitle = TestResult
-
-Unit => RenamingSendsTheNewTitle {
-    Draft("Trip")
-        -> Renaming(Msg("Rename:"))
-        -> eq("<form class=\"chat-renaming\" data-msg-form=\"Rename:\"><input id=\"chat-rename\" autocomplete=\"off\" value=\"Trip\"></form>")
-        -> TestResult
-}
-
-ShellHoldsTheListAndTheThread = TestResult
-
-Unit => ShellHoldsTheListAndTheThread {
-    ThreadList("")
-        -> joined(Thread(""))
-        -> Shell
-        -> startsWith("<div class=\"chat-shell\"><div class=\"chat-drawer\" id=\"chat-drawer\" role=\"button\" tabindex=\"0\"><svg")
-        -> TestResult
-}
-
-ShimmerSaysWorkIsUnderWay = TestResult
-
-Unit => ShimmerSaysWorkIsUnderWay {
-    Shimmer("Searching")
-        -> eq("<span class=\"chat-shimmer\">Searching</span>")
-        -> TestResult
-}
-
-SidePanelClosesWithItsMsg = TestResult
-
-Unit => SidePanelClosesWithItsMsg {
-    Title("Details")
-        -> SidePanel(Msg("Close") * "")
-        -> eq("<aside class=\"chat-side\"><div class=\"chat-panel-head\"><b>Details</b><button class=\"chat-action\" data-msg=\"Close\">&#215;</button></div><div class=\"chat-side-body\"></div></aside>")
-        -> TestResult
-}
-
-SourceLinksATitledPage = TestResult
-
-Unit => SourceLinksATitledPage {
-    Title("Canon")
-        -> Source(Detail("example.com") * Link("https://example.com"))
-        -> eq("<a class=\"chat-source\" href=\"https://example.com\" target=\"_blank\" rel=\"noreferrer\"><b>Canon</b><small>example.com</small></a>")
-        -> TestResult
-}
-
-SourcesFoldUnderTheirLabel = TestResult
-
-Unit => SourcesFoldUnderTheirLabel {
-    Label("2 sources")
-        -> Sources("")
-        -> eq("<details class=\"chat-fold chat-sources\"><summary>2 sources</summary><div class=\"chat-source-list\"></div></details>")
-        -> TestResult
-}
-
-SpeakReadsTheMessageAloud = TestResult
-
-Unit => SpeakReadsTheMessageAloud {
-    Label("Read aloud")
-        -> Speak
-        -> startsWith("<button class=\"chat-action\" title=\"Read aloud\" onclick=\"speechSynthesis.cancel()")
-        -> TestResult
-}
-
-StatsSayWhatAReplyCost = TestResult
-
-Unit => StatsSayWhatAReplyCost {
-    Name("tokens")
-        -> Stat(Detail("1 204"))
-        -> Stats
-        -> eq("<div class=\"chat-stats\"><span class=\"chat-stat\"><b>1 204</b> tokens</span></div>")
-        -> TestResult
-}
-
-StopSendsItsMsg = TestResult
-
-Unit => StopSendsItsMsg {
-    Label("Stop")
-        -> Stop(Msg("Halt"))
-        -> eq("<button class=\"chat-send chat-stop\" type=\"button\" title=\"Stop\" aria-label=\"Stop\" data-msg=\"Halt\"></button>")
-        -> TestResult
-}
-
-StreamingEndsWithACaret = TestResult
-
-Unit => StreamingEndsWithACaret {
-    Streaming("<p>Hel</p>")
-        -> eq("<div class=\"chat-assistant chat-streaming\"><p>Hel</p><span class=\"chat-caret\"></span></div>")
-        -> TestResult
-}
-
-StylesheetIsOneStyleElement = TestResult
-
-Unit => StylesheetIsOneStyleElement {
-    Stylesheet()
-        -> startsWith("<style>.chat-shell{")
-        -> TestResult
-}
-
-SubagentFoldsItsWork = TestResult
-
-Unit => SubagentFoldsItsWork {
-    Name("Reviewer")
-        -> Subagent(Detail("running") * "")
-        -> eq("<details class=\"chat-fold chat-subagent\"><summary><b>Reviewer</b><small>running</small></summary><div class=\"chat-fold-body\"></div></details>")
-        -> TestResult
-}
-
-SuggestionSendsItsMsg = TestResult
-
-Unit => SuggestionSendsItsMsg {
-    Msg("Send:What is Canon?")
-        -> Suggestion("What is Canon?")
-        -> Suggestions
-        -> eq("<div class=\"chat-suggestions\"><button class=\"chat-suggestion\" data-msg=\"Send:What is Canon?\">What is Canon?</button></div>")
-        -> TestResult
-}
-
-ThreadEntryShowsItsToolsOnHover = TestResult
-
-Unit => ThreadEntryShowsItsToolsOnHover {
-    Title("Trip")
-        -> ThreadEntry(Msg("Open:1") * "")
-        -> eq("<div class=\"chat-entry\"><button class=\"chat-item\" data-msg=\"Open:1\">Trip</button><span class=\"chat-entry-tools\"></span></div>")
-        -> TestResult
-}
-
-ThreadGroupNamesAPeriod = TestResult
-
-Unit => ThreadGroupNamesAPeriod {
-    Label("Today")
-        -> ThreadGroup
-        -> eq("<div class=\"chat-group\">Today</div>")
-        -> TestResult
-}
-
-ThreadItemOpensAnotherThread = TestResult
-
-Unit => ThreadItemOpensAnotherThread {
-    Msg("Open:2")
-        -> ThreadItem("Bread recipe")
-        -> eq("<button class=\"chat-item\" data-msg=\"Open:2\">Bread recipe</button>")
-        -> TestResult
-}
-
-ThreadLinkPointsToAThreadAndPreviewsIt = TestResult
-
-Unit => ThreadLinkPointsToAThreadAndPreviewsIt {
-    Link("/r/7")
-        -> ThreadLink(Detail("Waiting for your answer") * Title("Fix the export") * "<i>open</i>")
-        -> eq("<span class=\"chat-thread-link\"><a href=\"/r/7\"><svg viewBox=\"0 0 24 24\"><path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z\"/></svg>Fix the export</a><a class=\"chat-thread-card\" href=\"/r/7\"><span><i>open</i><b>Fix the export</b></span><small>Waiting for your answer</small></a></span>")
-        -> TestResult
-}
-
-ThreadListOpensAsADrawerOnAPhone = TestResult
-
-Unit => ThreadListOpensAsADrawerOnAPhone {
-    ThreadList("")
-        -> startsWith("<div class=\"chat-drawer\" id=\"chat-drawer\" role=\"button\" tabindex=\"0\">")
-        -> TestResult
-}
-
-ThreadSearchSendsWhatIsTyped = TestResult
-
-Unit => ThreadSearchSendsWhatIsTyped {
-    Hint("Search")
-        -> ThreadSearch(Msg("Find:"))
-        -> eq("<input class=\"chat-search\" id=\"chat-search\" type=\"search\" autocomplete=\"off\" data-msg-input=\"Find:\" placeholder=\"Search\">")
-        -> TestResult
-}
-
-ToBottomScrollsToTheLatestMessage = TestResult
-
-Unit => ToBottomScrollsToTheLatestMessage {
-    Label("Latest")
-        -> ToBottom
-        -> startsWith("<button class=\"chat-to-bottom\" title=\"Latest\" aria-label=\"Latest\" onclick=")
-        -> TestResult
-}
-
-ToolCallEscapesWhatTheToolSaid = TestResult
-
-Unit => ToolCallEscapesWhatTheToolSaid {
-    Tool("search")
-        -> ToolCall(Arguments("{\"q\":\"a<b\"}") * Outcome("3 results"))
-        -> eq("<details class=\"chat-fold chat-tool\"><summary>search</summary><pre>{&quot;q&quot;:&quot;a&lt;b&quot;}</pre><pre>3 results</pre></details>")
-        -> TestResult
-}
-
-ToolRunningHasNoOutcomeYet = TestResult
-
-Unit => ToolRunningHasNoOutcomeYet {
-    Tool("search")
-        -> ToolRunning(Arguments("{}"))
-        -> eq("<details class=\"chat-fold chat-tool chat-running\"><summary>search</summary><pre>{}</pre></details>")
-        -> TestResult
-}
-
-TypingIsThreeDots = TestResult
-
-Unit => TypingIsThreeDots {
-    Typing()
-        -> eq("<div class=\"chat-typing\"><i></i><i></i><i></i></div>")
-        -> TestResult
-}
-
-UserMessageIsABubble = TestResult
-
-Unit => UserMessageIsABubble {
-    UserMessage("Hi")
-        -> eq("<div class=\"chat-user\">Hi</div>")
-        -> TestResult
-}
-
-VideoPlaysWithControls = TestResult
-
-Unit => VideoPlaysWithControls {
-    Link("/clip.mp4")
-        -> Video
-        -> eq("<video class=\"chat-video\" src=\"/clip.mp4\" controls preload=\"metadata\"></video>")
-        -> TestResult
-}
-
-VoiceCoversTheThreadWhileListening = TestResult
-
-Unit => VoiceCoversTheThreadWhileListening {
-    Label("Listening")
-        -> Voice(Msg("Stop"))
-        -> eq("<div class=\"chat-voice\"><div class=\"chat-orb\"></div><p>Listening</p><button class=\"chat-voice-stop\" data-msg=\"Stop\">&#215;</button></div>")
-        -> TestResult
-}
-
-WaitingOffersToStop = TestResult
-
-Unit => WaitingOffersToStop {
-    Hint("Ask anything")
-        -> Waiting(Msg("Stop"))
-        -> endsWith("<button class=\"chat-send chat-stop\" type=\"button\" data-msg=\"Stop\"></button></form>")
-        -> TestResult
-}
-
-WelcomeGreetsAnEmptyThread = TestResult
-
-Unit => WelcomeGreetsAnEmptyThread {
-    Welcome("<h1>How can I help?</h1>")
-        -> eq("<div class=\"chat-welcome\"><h1>How can I help?</h1></div>")
-        -> TestResult
-}
+Action(Msg = "Retry" & Html = "Retry") = <button class="chat-action" data-msg="Retry">Retry</button>
+Answered(Html = "Ship it") = <div class="chat-choice chat-answered"><span>Ship it</span></div>
+
+Approval(Detail = "rm -rf build" & Html = "" & Title = "Run this command?")
+  = <div class="chat-approval"><b>Run this command?</b><pre>rm -rf build</pre><div class="chat-approval-row"></div></div>
+
+Approve(Msg = "Yes" & Html = "Allow") = <button class="chat-approve" data-msg="Yes">Allow</button>
+Approved(Html = "Allowed") = <div class="chat-settled chat-approved">Allowed</div>
+
+Artifact(Detail = "HTML" & Msg = "Open:1" & Title = "Landing page")
+  = <button class="chat-artifact" data-msg="Open:1"><b>Landing page</b><small>HTML</small></button>
+
+AssistantMessage(<p>Hello</p>) = <div class="chat-assistant"><p>Hello</p></div>
+
+Attachment(Detail = "240 kB" & Name = "a<b.pdf")
+  = <span class="chat-attachment"><b>a&lt;b.pdf</b><small>240 kB</small></span>
+
+Attachments(Html = "") = <div class="chat-attachments"></div>
+
+Author(Detail = "12:04" & Name = "Reviewer")
+  = <div class="chat-author"><b>Reviewer</b><small>12:04</small></div>
+
+BranchPicker(Branch = 2 & Branches = 3 & Next = "Branch:3" & Previous = "Branch:1")
+  = <span class="chat-branches"><button class="chat-action" data-msg="Branch:1">&#8249;</button>2 / 3<button class="chat-action" data-msg="Branch:3">&#8250;</button></span>
+
+Checkpoint(Msg = "Restore:3" & Html = "Restore")
+  = <div class="chat-checkpoint"><button class="chat-action" data-msg="Restore:3">Restore</button></div>
+
+Choice(Label = "blue" & Name = "answer" & Html = "Blue")
+  = <button class="chat-choice" name="answer" value="blue"><span>Blue</span></button>
+
+Choice(Msg = "Answer:a" & Html = "Ship it")
+  = <button class="chat-choice" data-msg="Answer:a"><span>Ship it</span></button>
+
+Citation(Index = 2 & Link = "https://example.com/?a=1&b=2")
+  = <a class="chat-cite" href="https://example.com/?a=1&amp;b=2" target="_blank" rel="noreferrer">2</a>
+
+Composer(Hint = "Ask \"anything\"" & Msg = "Send:")
+  = <form class="chat-composer" data-msg-form="Send:"><textarea id="chat-input" rows="1" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){{event.preventDefault();this.form.requestSubmit()}}" placeholder="Ask &quot;anything&quot;"></textarea><button class="chat-send" aria-label="Send">&#8593;</button></form>
+
+Contains(Copy(Label = "Copy") & "previousElementSibling.innerText") = True
+
+Contains(
+  Postbox(Dictation = "fr-FR" & Hint = "Reply" & Link = "/message/3" & Name = "t")
+  & "data-lang=\"fr-FR\" onclick="
+)
+  = True
+
+CurrentThread(Html = "Trip to Lisbon")
+  = <button class="chat-item chat-item-current" disabled>Trip to Lisbon</button>
+
+Denied(Html = "Refused") = <div class="chat-settled chat-denied">Refused</div>
+Deny(Msg = "No" & Html = "Refuse") = <button class="chat-deny" data-msg="No">Refuse</button>
+Divider(Label = "Today") = <div class="chat-divider"><span>Today</span></div>
+
+EndsWith(
+  Attached(Detail = "240 kB" & Msg = "Remove:1" & Name = "notes.pdf")
+  & "<button class=\"chat-remove\" type=\"button\" data-msg=\"Remove:1\">&#215;</button></span>"
+)
+  = True
+
+EndsWith(
+  BranchPicker(Branch = 3 & Branches = 3 & Next = "Branch:4" & Previous = "Branch:2")
+  & "3 / 3<button class=\"chat-action\" disabled>&#8250;</button></span>"
+)
+  = True
+
+EndsWith(CodeBlock(Code = "a < b" & Language = "text") & "<pre><code>a &lt; b</code></pre></div>")
+  = True
+
+EndsWith(
+  Waiting(Hint = "Ask anything" & Msg = "Stop")
+  & "<button class=\"chat-send chat-stop\" type=\"button\" data-msg=\"Stop\"></button></form>"
+)
+  = True
+
+Failed(Html = "The model did not answer.")
+  = <div class="chat-failed">The model did not answer.</div>
+
+Frame(Link = "/preview.html" & Title = "Preview")
+  = <iframe class="chat-frame" src="/preview.html" title="Preview" sandbox="allow-scripts"></iframe>
+
+Gallery(Html = "") = <div class="chat-gallery"></div>
+Header(Html = "Trip to Lisbon") = <header class="chat-header">Trip to Lisbon</header>
+Inset(Html = "x") = <div class="chat-shell chat-inset">x</div>
+Mention(Html = "@ada") = <span class="chat-mention">@ada</span>
+
+Messages(UserMessage(Html = "Hi"))
+  = <div class="chat-messages"><div class="chat-column"><div class="chat-user">Hi</div></div></div>
+
+ModelChoice(Label = "Fast" & Slug = "fast") = <option value="fast">Fast</option>
+ModelChosen(Label = "Smart" & Slug = "smart") = <option value="smart" selected>Smart</option>
+
+ModelPicker(Msg = "Model:" & Html = "")
+  = <select class="chat-model" data-msg-input="Model:"></select>
+
+NewThread(Msg = "New" & Html = "New chat")
+  = <button class="chat-new" data-msg="New">New chat</button>
+
+Note(Html = "Smart, 3 s") = <div class="chat-note">Smart, 3 s</div>
+
+Panel(Msg = "Close" & Html = "" & Title = "Landing page")
+  = <aside class="chat-panel"><div class="chat-panel-head"><b>Landing page</b><button class="chat-action" data-msg="Close">&#215;</button></div><div class="chat-panel-body"></div></aside>
+
+Picture(Alt = "a \"cat\"" & Link = "/cat.png")
+  = <img class="chat-picture" src="/cat.png" alt="a &quot;cat&quot;" loading="lazy">
+
+Plain(Html = "one") = <div class="chat-assistant chat-plain">one</div>
+
+Popup(Msg = "Close" & Html = "" & Title = "Help")
+  = <div class="chat-shell chat-popup"><div class="chat-panel-head"><b>Help</b><button class="chat-action" data-msg="Close">&#215;</button></div></div>
+
+Postbox(Hint = "Reply" & Link = "/message/3" & Name = "t")
+  = <form class="chat-composer" method="post" action="/message/3" enctype="text/plain" data-fetch="/message/3"><textarea id="chat-input" name="t" rows="1" autocomplete="off" placeholder="Reply"></textarea><button class="chat-send">&#8593;</button></form>
+
+Pressed(Html = "Liked") = <span class="chat-action chat-pressed">Liked</span>
+
+PromptBox(Hint = "Ask anything" & Msg = "Send:" & Toolbar(Html = "") & Tray(Html = ""))
+  = <form class="chat-prompt" data-msg-form="Send:"><div class="chat-tray"></div><textarea id="chat-input" rows="1" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){{event.preventDefault();this.form.requestSubmit()}}" placeholder="Ask anything"></textarea><div class="chat-prompt-bar"><div class="chat-toolbar"></div><button class="chat-send" aria-label="Send">&#8593;</button></div></form>
+
+Question(Html = "" & Title = "Ship today?")
+  = <div class="chat-question"><b>Ship today?</b><div class="chat-choices"></div></div>
+
+Queue(Html = "") = <div class="chat-queue"></div>
+Quote(Html = "as said") = <blockquote class="chat-quote">as said</blockquote>
+
+Reactions(Html = "{Reacted(Msg = "Up" & Html = "+1 2")}{Reaction(Msg = "Down" & Html = "-1")}")
+  = <div class="chat-reactions"><button class="chat-reaction chat-reacted" data-msg="Up">+1 2</button><button class="chat-reaction" data-msg="Down">-1</button></div>
+
+Reactions(
+  Link = "/react/3"
+  & Html = "{Reacted(Label = "up" & Name = "t" & Html = "👍")}{
+      Reaction(Label = "down" & Name = "t" & Html = "👎")
+    }"
+)
+  = <form class="chat-reactions" method="post" action="/react/3" enctype="text/plain" data-fetch="/react/3"><button class="chat-reaction chat-reacted" name="t" value="up">👍</button><button class="chat-reaction" name="t" value="down">👎</button></form>
+
+Reasoning(Label = "Thought for 4 s" & Html = "The user wants a date.")
+  = <details class="chat-fold"><summary>Thought for 4 s</summary><div class="chat-fold-body">The user wants a date.</div></details>
+
+Recommended(Msg = "Answer:a" & Html = "Ship it")
+  = <button class="chat-choice chat-recommended" data-msg="Answer:a"><span>Ship it</span></button>
+
+Renaming(Draft = "Trip" & Msg = "Rename:")
+  = <form class="chat-renaming" data-msg-form="Rename:"><input id="chat-rename" autocomplete="off" value="Trip"></form>
+
+Shimmer(Html = "Searching") = <span class="chat-shimmer">Searching</span>
+
+SidePanel(Msg = "Close" & Html = "" & Title = "Details")
+  = <aside class="chat-side"><div class="chat-panel-head"><b>Details</b><button class="chat-action" data-msg="Close">&#215;</button></div><div class="chat-side-body"></div></aside>
+
+Source(Detail = "example.com" & Link = "https://example.com" & Title = "Canon")
+  = <a class="chat-source" href="https://example.com" target="_blank" rel="noreferrer"><b>Canon</b><small>example.com</small></a>
+
+Sources(Label = "2 sources" & Html = "")
+  = <details class="chat-fold chat-sources"><summary>2 sources</summary><div class="chat-source-list"></div></details>
+
+StartsWith(Actions(Action(Msg = "Copy" & Html = "Copy")) & "<div class=\"chat-actions\"><button")
+  = True
+
+StartsWith(
+  Attach(Msg = "Attach")
+  & "<button class=\"chat-tool-button\" type=\"button\" data-msg=\"Attach\"><svg"
+)
+  = True
+
+StartsWith(
+  CodeBlock(Code = "x" & Language = "canon")
+  & "<div class=\"chat-code\"><div class=\"chat-code-head\"><span>canon</span>"
+)
+  = True
+
+StartsWith(
+  Dictate(Dictation = "fr-FR" & Label = "Dicter")
+  & "<button class=\"chat-tool-button chat-dictate\" type=\"button\" title=\"Dicter\" aria-label=\"Dicter\" data-lang=\"fr-FR\""
+)
+  = True
+
+StartsWith(
+  Dictate(Msg = "Mic")
+  & "<button class=\"chat-tool-button\" type=\"button\" data-msg=\"Mic\">"
+)
+  = True
+
+StartsWith(Dictating(Msg = "Mic") & "<button class=\"chat-tool-button chat-recording\"") = True
+
+StartsWith(
+  Editing(Draft = "Say \"hi\"" & Msg = "Save:" & Html = "")
+  & "<form class=\"chat-editing\" data-msg-form=\"Save:\"><input id=\"chat-edit\" autocomplete=\"off\" value=\"Say &quot;hi&quot;\">"
+)
+  = True
+
+StartsWith(
+  Feedback(Hint = "What went wrong?" & Msg = "Feedback:")
+  & "<form class=\"chat-feedback\" data-msg-form=\"Feedback:\"><input id=\"chat-feedback\" autocomplete=\"off\" placeholder=\"What went wrong?\">"
+)
+  = True
+
+StartsWith(
+  Launcher(Label = "Chat" & Msg = "Open")
+  & "<button class=\"chat-shell chat-launcher\" title=\"Chat\" data-msg=\"Open\"><svg"
+)
+  = True
+
+StartsWith(
+  Queued(Msg = "Drop:1" & Html = "And then deploy")
+  & "<div class=\"chat-queued\"><span>And then deploy</span><button class=\"chat-remove\" type=\"button\" data-msg=\"Drop:1\">"
+)
+  = True
+
+StartsWith(
+  Quoted(Msg = "Unquote" & Html = "as said")
+  & "<div class=\"chat-quoted\"><span>as said</span><button class=\"chat-remove\" type=\"button\" data-msg=\"Unquote\">"
+)
+  = True
+
+StartsWith(
+  Shell(Html = "{ThreadList(Html = "")}{Thread(Html = "")}")
+  & "<div class=\"chat-shell\"><div class=\"chat-drawer\" id=\"chat-drawer\" role=\"button\" tabindex=\"0\"><svg"
+)
+  = True
+
+StartsWith(
+  Speak(Label = "Read aloud")
+  & "<button class=\"chat-action\" title=\"Read aloud\" onclick=\"speechSynthesis.cancel()"
+)
+  = True
+
+StartsWith(Stylesheet() & "<style>.chat-shell{{") = True
+
+StartsWith(
+  ThreadList(Html = "")
+  & "<div class=\"chat-drawer\" id=\"chat-drawer\" role=\"button\" tabindex=\"0\">"
+)
+  = True
+
+StartsWith(
+  ToBottom(Label = "Latest")
+  & "<button class=\"chat-to-bottom\" title=\"Latest\" aria-label=\"Latest\" onclick="
+)
+  = True
+
+Stats(Stat(Detail = "1 204" & Name = "tokens"))
+  = <div class="chat-stats"><span class="chat-stat"><b>1 204</b> tokens</span></div>
+
+Stop(Label = "Stop" & Msg = "Halt")
+  = <button class="chat-send chat-stop" type="button" title="Stop" aria-label="Stop" data-msg="Halt"></button>
+
+Streaming(<p>Hel</p>)
+  = <div class="chat-assistant chat-streaming"><p>Hel</p><span class="chat-caret"></span></div>
+
+Subagent(Detail = "running" & Name = "Reviewer" & Html = "")
+  = <details class="chat-fold chat-subagent"><summary><b>Reviewer</b><small>running</small></summary><div class="chat-fold-body"></div></details>
+
+Suggestions(Suggestion(Msg = "Send:What is Canon?" & Html = "What is Canon?"))
+  = <div class="chat-suggestions"><button class="chat-suggestion" data-msg="Send:What is Canon?">What is Canon?</button></div>
+
+ThreadEntry(Msg = "Open:1" & Html = "" & Title = "Trip")
+  = <div class="chat-entry"><button class="chat-item" data-msg="Open:1">Trip</button><span class="chat-entry-tools"></span></div>
+
+ThreadGroup(Label = "Today") = <div class="chat-group">Today</div>
+
+ThreadItem(Msg = "Open:2" & Html = "Bread recipe")
+  = <button class="chat-item" data-msg="Open:2">Bread recipe</button>
+
+ThreadLink(
+  Detail = "Waiting for your answer"
+  & Link = "/r/7"
+  & <i>open</i>
+  & Title = "Fix the export"
+)
+  = <span class="chat-thread-link"><a href="/r/7"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Fix the export</a><a class="chat-thread-card" href="/r/7"><span><i>open</i><b>Fix the export</b></span><small>Waiting for your answer</small></a></span>
+
+ThreadSearch(Hint = "Search" & Msg = "Find:")
+  = <input class="chat-search" id="chat-search" type="search" autocomplete="off" data-msg-input="Find:" placeholder="Search">
+
+ToolCall(Arguments = "{{\"q\":\"a<b\"}}" & Outcome = "3 results" & Tool = "search")
+  = <details class="chat-fold chat-tool"><summary>search</summary><pre>{{&quot;q&quot;:&quot;a&lt;b&quot;}}</pre><pre>3 results</pre></details>
+
+ToolRunning(Arguments = "{{}}" & Tool = "search")
+  = <details class="chat-fold chat-tool chat-running"><summary>search</summary><pre>{{}}</pre></details>
+
+Typing() = <div class="chat-typing"><i></i><i></i><i></i></div>
+UserMessage(Html = "Hi") = <div class="chat-user">Hi</div>
+
+Video(Link = "/clip.mp4")
+  = <video class="chat-video" src="/clip.mp4" controls preload="metadata"></video>
+
+Voice(Label = "Listening" & Msg = "Stop")
+  = <div class="chat-voice"><div class="chat-orb"></div><p>Listening</p><button class="chat-voice-stop" data-msg="Stop">&#215;</button></div>
+
+Welcome(<h1>How can I help?</h1>) = <div class="chat-welcome"><h1>How can I help?</h1></div>

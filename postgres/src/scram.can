@@ -1,1 +1,1 @@
-Scram = Nonce * Password
+Scram = Nonce & Password

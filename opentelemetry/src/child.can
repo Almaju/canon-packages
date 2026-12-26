@@ -1,14 +1,12 @@
-Child = Name * SpanId * Start
+Child = Name & SpanId & Start
 
-Child * Span => Span
-
-Span -> Child(Child)
-    = Child.Name
-        -> Span(
-            List() -> Attributes
-            * None() -> Failure
-            * Span.SpanId -> Parent
-            * Child.SpanId
-            * Child.Start
-            * Span.TraceId
-        )
+Child & Span -> Span
+  Span = Span(
+    Attributes = List()
+    & Failure = Nothing
+    & Name(Child)
+    & Parent = SpanId(Span)
+    & SpanId(Child)
+    & Start(Child)
+    & TraceId(Span)
+  )

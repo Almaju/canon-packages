@@ -1,6 +1,4 @@
 Author = Html
 
-Detail * Name => Author
-
-Detail -> Author(Name)
-    = Html(`<div class="chat-author"><b>{Name -> Escaped}</b><small>{Detail -> Escaped}</small></div>`)
+Detail & Name -> Author
+  Author = <div class="chat-author"><b>{Name}</b><small>{Detail}</small></div>

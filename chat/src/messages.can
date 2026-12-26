@@ -1,6 +1,4 @@
+Html -> Messages
+  Messages = <div class="chat-messages"><div class="chat-column">{Html}</div></div>
+
 Messages = Html
-
-String => Messages
-
-String -> Messages
-    = Html(`<div class="chat-messages"><div class="chat-column">{String}</div></div>`)

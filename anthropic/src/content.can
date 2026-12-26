@@ -1,1 +1,1 @@
-Content = List<Block>
+Content = List(Block)

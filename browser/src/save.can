@@ -1,8 +1,6 @@
-Load <- ui
+Load from ui
 
-Save = Key<String> * Value<String>
-
-Save => Load
+Save = Key(Text) & Value(Text)
 
 Save -> Load
-    = Html(`<div data-save="{Save.Key -> Escaped}" data-value="{Save.Value -> Escaped}"></div>`)
+  Load = <div data-save="{Key(Save)}" data-value="{Value(Save)}"></div>

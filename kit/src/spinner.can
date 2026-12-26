@@ -1,5 +1,4 @@
+Nothing -> Spinner
+  Spinner = <span class="kit-spinner"></span>
+
 Spinner = Html
-
-Unit => Spinner
-
-Spinner() = <span class="kit-spinner"></span>

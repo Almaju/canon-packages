@@ -1,5 +1,4 @@
 Succeeded = Bool
 
-Succeeded => JsonKey
-
-Succeeded -> JsonKey = "ok"
+Succeeded -> JsonKey
+  JsonKey = "ok"

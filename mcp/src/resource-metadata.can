@@ -1,7 +1,6 @@
-Endpoint = String
+Endpoint = Text
+
+Endpoint & Issuer -> ResourceMetadata
+  ResourceMetadata = {"resource":Endpoint,"authorization_servers":[Issuer]}
 
 ResourceMetadata = Json
-
-Endpoint * Issuer => ResourceMetadata
-
-Endpoint -> ResourceMetadata(Issuer) = {"resource":Endpoint,"authorization_servers":[Issuer]}

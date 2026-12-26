@@ -1,5 +1,4 @@
-Cursor = Object * Offset
+Cursor = Object & Offset
 
-Payload => Cursor
-
-Payload -> Cursor = Object("") -> Cursor(Offset(3))
+Payload -> Cursor
+  Cursor = Cursor(Object = "" & Offset = 3)

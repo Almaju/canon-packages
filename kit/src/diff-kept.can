@@ -1,5 +1,4 @@
 DiffKept = Html
 
-String => DiffKept
-
-String -> DiffKept = Html(`<span class="kit-diff-kept">{String -> Escaped}</span>`)
+Text -> DiffKept
+  DiffKept = <span class="kit-diff-kept">{Text}</span>

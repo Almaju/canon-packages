@@ -1,39 +1,15 @@
-xored = Accumulated * Hmac => Octets
+Accumulated & Hmac -> Xored
+  Xored = Sha256(
+    Digest(
+      BitXor(Word(Chunk = Accumulated & Index = 1) & Word(Chunk = Hmac & Index = 1))
+      & BitXor(Word(Chunk = Accumulated & Index = 2) & Word(Chunk = Hmac & Index = 2))
+      & BitXor(Word(Chunk = Accumulated & Index = 3) & Word(Chunk = Hmac & Index = 3))
+      & BitXor(Word(Chunk = Accumulated & Index = 4) & Word(Chunk = Hmac & Index = 4))
+      & BitXor(Word(Chunk = Accumulated & Index = 5) & Word(Chunk = Hmac & Index = 5))
+      & BitXor(Word(Chunk = Accumulated & Index = 6) & Word(Chunk = Hmac & Index = 6))
+      & BitXor(Word(Chunk = Accumulated & Index = 7) & Word(Chunk = Hmac & Index = 7))
+      & BitXor(Word(Chunk = Accumulated & Index = 8) & Word(Chunk = Hmac & Index = 8))
+    )
+  )
 
-Accumulated -> xored(Hmac)
-    = Accumulated
-        -> Chunk
-        -> Word(Index(1))
-        -> bitXor(Hmac -> Chunk -> Word(Index(1)))
-        -> Digest(
-            Accumulated
-                -> Chunk
-                -> Word(Index(2))
-                -> bitXor(Hmac -> Chunk -> Word(Index(2)))
-            * Accumulated
-                -> Chunk
-                -> Word(Index(3))
-                -> bitXor(Hmac -> Chunk -> Word(Index(3)))
-            * Accumulated
-                -> Chunk
-                -> Word(Index(4))
-                -> bitXor(Hmac -> Chunk -> Word(Index(4)))
-            * Accumulated
-                -> Chunk
-                -> Word(Index(5))
-                -> bitXor(Hmac -> Chunk -> Word(Index(5)))
-            * Accumulated
-                -> Chunk
-                -> Word(Index(6))
-                -> bitXor(Hmac -> Chunk -> Word(Index(6)))
-            * Accumulated
-                -> Chunk
-                -> Word(Index(7))
-                -> bitXor(Hmac -> Chunk -> Word(Index(7)))
-            * Accumulated
-                -> Chunk
-                -> Word(Index(8))
-                -> bitXor(Hmac -> Chunk -> Word(Index(8)))
-        )
-        -> Sha256
-        -> Octets
+Xored = Octets

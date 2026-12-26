@@ -1,20 +1,13 @@
-Challenged = Postgres
-
-Backend * Scram => Result<Challenged, PostgresError>
-
-Backend -> Challenged(Scram)
-    = Backend.Tag -> (
-        * 69 => Result<Challenged, PostgresError> { Backend.Payload -> String -> Failure -> Err }
-        * Int => Result<Challenged, PostgresError> {
-            Backend.Postgres
-                -> Challenge(
-                    Scram.Nonce
-                    * Scram.Password
-                    * Backend.Payload
-                        -> substring(From(5) * Backend.Payload -> length -> To)
-                        -> ServerFirst
-                )?
-                -> Challenged
-                -> Ok
-        }
+Backend & Scram -> Challenged | PostgresError
+  Challenged = Postgres(
+    Challenge(
+      Nonce(Scram)
+      & Password(Scram)
+      & ServerFirst = Substring(Payload(Backend) & From = 5 & To = Length(Payload(Backend)))
     )
+    & Postgres(Backend)
+  )
+    when Tag(Backend) != "E"
+  PostgresError = Failure(Payload(Backend)) when Tag(Backend) = "E"
+
+Challenged = Postgres

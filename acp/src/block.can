@@ -1,8 +1,7 @@
 Block = Json
 
-ResourceLink => Block
+ResourceLink -> Block
+  Block = {"type":"resource_link","name":Name(ResourceLink),"uri":Uri(ResourceLink)}
 
-Text => Block
-
-ResourceLink -> Block = {"type":"resource_link","name":ResourceLink.Name,"uri":ResourceLink.Uri}
-Text -> Block = {"type":"text","text":Text}
+Text -> Block
+  Block = {"type":"text","text":Text}

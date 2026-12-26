@@ -1,0 +1,4 @@
+After = Text
+
+Separator & Text -> After
+  After = Substring(Text & From = SplitAt(Separator & Text) + Length(Separator) & To = Length(Text))

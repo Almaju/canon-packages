@@ -1,52 +1,50 @@
+Nothing -> RetriedGivesUpWithTheLastError ! MonotonicClock
+  ! RetriedGivesUpWithTheLastError = TestResult((Text = "down"))
+    when Retried(
+      Schedule(Attempts = 3 & Backoff = Milliseconds(1))
+      & (Nothing -> Int | Text
+          Text = "down"
+        )
+    ) = Text
+  ! RetriedGivesUpWithTheLastError = TestResult(False)
+    when Retried(
+      Schedule(Attempts = 3 & Backoff = Milliseconds(1))
+      & (Nothing -> Int | Text
+          Text = "down"
+        )
+    ) = Retried
+
+Nothing -> RetriedReturnsTheFirstSuccess ! MonotonicClock
+  ! RetriedReturnsTheFirstSuccess = TestResult((Retried = 7))
+    when Retried(Schedule(Attempts = 3 & Backoff = Milliseconds(1)) & (Nothing -> Int | Text = 7))
+      = Retried
+  ! RetriedReturnsTheFirstSuccess = TestResult(False)
+    when Retried(Schedule(Attempts = 3 & Backoff = Milliseconds(1)) & (Nothing -> Int | Text = 7)) = Text
+
+Nothing -> RetriedWaitsLongerAfterEachFailure ! MonotonicClock
+  ! RetriedWaitsLongerAfterEachFailure = TestResult(Waited(Started = Mark(MonotonicClock)))
+
 RetriedGivesUpWithTheLastError = TestResult
-
 RetriedReturnsTheFirstSuccess = TestResult
-
-MonotonicClock => RetriedGivesUpWithTheLastError {
-    Attempts(3)
-        -> Schedule(Milliseconds(1) -> Backoff)
-        -> Retried(MonotonicClock * (Unit) => Result<Int, String> { Err("down") }) -> (
-        * Err<String> => Bool { String -> eq("down") }
-        * Ok<Retried<Int>> => Bool { False() }
-    ) -> TestResult
-}
-
 RetriedWaitsLongerAfterEachFailure = TestResult
-
-MonotonicClock => RetriedReturnsTheFirstSuccess {
-    Attempts(3)
-        -> Schedule(Milliseconds(1) -> Backoff)
-        -> Retried(MonotonicClock * (Unit) => Result<Int, String> { Ok(7) }) -> (
-        * Err<String> => Bool { False() }
-        * Ok<Retried<Int>> => Bool { Retried -> eq(7) }
-    ) -> TestResult
-}
-
 Started = Mark
 
-Waited = TestResult
+Started -> Waited ! MonotonicClock
+  ! Waited = (Retried = 3)
+    when Retried(
+      Schedule(Attempts = 4 & Backoff = Milliseconds(10))
+      & (Nothing -> Int | Text
+          ! Int = 3 when Mark(MonotonicClock) - Started >= 25000000
+          ! Text = "too early" when Mark(MonotonicClock) - Started < 25000000
+        )
+    ) = Retried
+  ! Waited = False
+    when Retried(
+      Schedule(Attempts = 4 & Backoff = Milliseconds(10))
+      & (Nothing -> Int | Text
+          ! Int = 3 when Mark(MonotonicClock) - Started >= 25000000
+          ! Text = "too early" when Mark(MonotonicClock) - Started < 25000000
+        )
+    ) = Text
 
-MonotonicClock => RetriedWaitsLongerAfterEachFailure {
-    MonotonicClock
-        -> Mark
-        -> Started
-        -> Waited(MonotonicClock)
-        -> RetriedWaitsLongerAfterEachFailure
-}
-
-MonotonicClock * Started => Waited {
-    Attempts(4)
-        -> Schedule(Milliseconds(10) -> Backoff)
-        -> Retried(
-            MonotonicClock
-            * (Unit) => Result<Int, String> {
-                MonotonicClock -> Mark -> difference(Started) -> ge(25000000) -> (
-                    * False { Err("too early") }
-                    * True { Ok(3) }
-                )
-            }
-        ) -> (
-        * Err<String> => Bool { False() }
-        * Ok<Retried<Int>> => Bool { Retried -> eq(3) }
-    ) -> TestResult
-}
+Waited = Bool

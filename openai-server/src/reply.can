@@ -1,9 +1,5 @@
+Answer & Chat -> Reply
+  Reply = Completion(Answer & Model(Chat)) when Streams(Chat) = False
+  Reply = Streamed(Answer & Model(Chat)) when Streams(Chat) = True
+
 Reply = Response
-
-Answer * Chat => Reply
-
-Answer -> Reply(Chat)
-    = Chat -> streams -> (
-        * False => Reply { Answer -> Completion(Chat.Model) }
-        * True => Reply { Answer -> Streamed(Chat.Model) }
-    )

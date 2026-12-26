@@ -1,1 +1,1 @@
-Nodes = List<Node>
+Nodes = List(Node)

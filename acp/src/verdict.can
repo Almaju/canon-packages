@@ -1,17 +1,6 @@
-Verdict = Chosen + Dismissed
+Outcome -> Verdict | MalformedJson
+  Verdict = Chosen(Decoded(Field(Field(Outcome & "outcome") & "optionId")))
+    when Decoded(Field(Field(Outcome & "outcome") & "outcome")) = "selected"
+  Verdict = Dismissed when Decoded(Field(Field(Outcome & "outcome") & "outcome")) != "selected"
 
-Outcome => Result<Verdict, MalformedJson>
-
-Outcome -> Verdict
-    = Outcome -> Field("outcome")? -> Field("outcome")? -> Decoded? -> String -> (
-        * "selected" => Result<Verdict, MalformedJson> {
-            Outcome
-                -> Field("outcome")?
-                -> Field("optionId")?
-                -> Decoded?
-                -> OptionId
-                -> Chosen
-                -> Ok
-        }
-        * String => Result<Verdict, MalformedJson> { Dismissed() -> Ok }
-    )
+Verdict = Chosen | Dismissed

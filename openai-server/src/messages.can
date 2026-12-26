@@ -1,1 +1,1 @@
-Messages = List<Message>
+Messages = List(Message)

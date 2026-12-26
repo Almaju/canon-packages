@@ -1,107 +1,58 @@
+Closed = Lined
 FenceAt = Int
 
+FenceAt & InfoStop & Past & Shut & Text -> Closed
+  Closed = "{Escaped(Substring(Text & From = Past & To = Tail(FenceAt & Text)))}<pre data-info=\"{
+    Escaped(Substring(Text & From = FenceAt + 3 & To = InfoStop - 1))
+  }\"><code>{
+    Highlighted(
+      Substring(Text & From = InfoStop + 1 & To = Shut - 1)
+      & Syntax(Substring(Text & From = FenceAt + 3 & To = InfoStop - 1))
+    )
+  }</code></pre>{Walked(Past(Shut + 4 & Text) & Text)}"
+    when Shut != 0
+  Closed = Closed(FenceAt & InfoStop & Past & Shut = Length(Text) + 1 & Text) when Shut = 0
+
+FenceAt & InfoStop & Past & Text -> Lined
+  Lined = Closed(
+    FenceAt
+    & InfoStop
+    & Past
+    & Shut = Cut(Separator = "\n```" & Position = InfoStop & Text)
+    & Text
+  )
+    when InfoStop != 0
+  Lined = Escaped(Substring(Text & From = Past & To = Length(Text))) when InfoStop = 0
+
+FenceAt & Past & Text -> Found
+  Found = Escaped(Substring(Text & From = Past & To = Length(Text))) when FenceAt = 0
+  Found = Lined(FenceAt & InfoStop = Cut(Separator = "\n" & Position = FenceAt & Text) & Past & Text)
+    when FenceAt != 0
+
+FenceAt & Text -> Tail
+  Tail = FenceAt - 1 when ByteAt(Text & FenceAt - 1) = Byte & Byte != 10
+  Tail = FenceAt - 1 when ByteAt(Text & FenceAt - 1) = Nothing
+  Tail = FenceAt - 2 when ByteAt(Text & FenceAt - 1) = Byte & Byte = 10
+
 Fenced = Html
-
 Found = Walked
-
 InfoStop = Int
 
-Lined = Found
+Int & Text -> Past
+  Past = Int + 1 when ByteAt(Text & Int) = Byte & Byte = 10
+  Past = Int when ByteAt(Text & Int) = Byte & Byte != 10
+  Past = Int when ByteAt(Text & Int) = Nothing
 
+Lined = Found
 Past = Int
 
+Past & Text -> Walked
+  Walked = Found(FenceAt = Cut(Separator = "```" & Position = Past & Text) & Past & Text)
+
 Shut = Int
+Tail = Int
 
-Walked = String
+Text -> Fenced
+  Fenced = Walked(Past = 1 & Text)
 
-closed = FenceAt * InfoStop * Past * Shut * String => Lined
-
-String => Fenced
-
-FenceAt * Past * String => Found
-
-FenceAt * InfoStop * Past * String => Lined
-
-Int * String => Past
-
-tail = FenceAt * String => Int
-
-Past * String => Walked
-
-FenceAt -> Found(Past * String)
-    = FenceAt -> (
-        * 0 => Found { String -> substring(Past -> From * String -> length -> To) -> Escaped }
-        * FenceAt => Found {
-            FenceAt
-                -> Position
-                -> Cut(Separator("\n") * String)
-                -> InfoStop
-                -> Lined(FenceAt * Past * String)
-        }
-    )
-FenceAt -> Lined(InfoStop * Past * String)
-    = InfoStop -> (
-        * 0 => Lined { String -> substring(Past -> From * String -> length -> To) -> Escaped }
-        * InfoStop => Lined {
-            InfoStop
-                -> Position
-                -> Cut(Separator("\n```") * String)
-                -> Shut
-                -> closed(FenceAt * InfoStop * Past * String)
-        }
-    )
-FenceAt -> closed(InfoStop * Past * Shut * String)
-    = Shut -> (
-        * 0 => Lined {
-            String
-                -> length
-                -> sum(1)
-                -> Shut
-                -> closed(FenceAt * InfoStop * Past * String)
-        }
-        * Shut => Lined {
-            `{String -> substring(Past -> From * FenceAt -> tail(String) -> To) -> Escaped}<pre data-info="{
-                String
-                    -> substring(FenceAt -> sum(3) -> From * InfoStop -> difference(1) -> To)
-                    -> Escaped
-            }"><code>{
-                String
-                    -> substring(InfoStop -> sum(1) -> From * Shut -> difference(1) -> To)
-                    -> Highlighted(
-                        String
-                            -> substring(
-                                FenceAt
-                                    -> sum(3)
-                                    -> From
-                                * InfoStop
-                                    -> difference(1)
-                                    -> To
-                            )
-                            -> Syntax
-                    )
-            }</code></pre>{Shut -> sum(4) -> Past(String) -> Walked(String)}`
-        }
-    )
-FenceAt -> tail(String)
-    = String -> byteAt(FenceAt -> difference(1)) -> (
-        * None => Int { FenceAt -> difference(1) }
-        * Some<Byte> => Int {
-            Byte -> eq(10) -> (
-                * False { FenceAt -> difference(1) }
-                * True { FenceAt -> difference(2) }
-            )
-        }
-    )
-Int -> Past(String)
-    = String -> byteAt(Int) -> (
-        * None => Past { Int }
-        * Some<Byte> => Past {
-            Byte -> eq(10) -> (
-                * False { Int }
-                * True { Int -> sum(1) }
-            )
-        }
-    )
-Past -> Walked(String)
-    = Past -> Position -> Cut(Separator("```") * String) -> FenceAt -> Found(Past * String)
-String -> Fenced = Past(1) -> Walked(String) -> Html
+Walked = Text

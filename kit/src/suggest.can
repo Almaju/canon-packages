@@ -1,10 +1,6 @@
+Caption & Html & Msg & Typed -> Suggest
+  Suggest = "{
+    <input class="kit-input" list="kit-suggest-{Msg}" placeholder="{Caption}" value="{Typed}" data-msg-input="{Msg}">
+  }{<datalist id="kit-suggest-{Msg}">{Html}</datalist>}"
+
 Suggest = Html
-
-Caption * Msg * String * Typed => Suggest
-
-Caption -> Suggest(Msg * String * Typed)
-    = Html(`<input class="kit-input" list="kit-suggest-{Msg -> Escaped}" placeholder="{
-        Caption -> Escaped
-    }" value="{Typed -> Escaped}" data-msg-input="{Msg -> Escaped}"><datalist id="kit-suggest-{
-        Msg -> Escaped
-    }">{String}</datalist>`)

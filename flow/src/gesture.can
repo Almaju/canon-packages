@@ -1,0 +1,4 @@
+Edit -> Gesture
+  Gesture = Before(Separator = ":" & Text = Edit)
+
+Gesture = Text

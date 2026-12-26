@@ -1,5 +1,4 @@
+Nothing -> Typing
+  Typing = <div class="chat-typing"><i></i><i></i><i></i></div>
+
 Typing = Html
-
-Unit => Typing
-
-Typing() = <div class="chat-typing"><i></i><i></i><i></i></div>

@@ -1,1 +1,1 @@
-Fault = Details * FaultCode * Reason
+Fault = Details & FaultCode & Reason

@@ -1,1 +1,1 @@
-Chunk = List<Int>
+Chunk = List(Int)

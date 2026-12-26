@@ -1,5 +1,4 @@
+Html -> Stack
+  Stack = <div class="kit-stack">{Html}</div>
+
 Stack = Html
-
-String => Stack
-
-String -> Stack = Html(`<div class="kit-stack">{String}</div>`)

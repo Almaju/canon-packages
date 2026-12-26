@@ -1,14 +1,7 @@
+Address & Caption & Html -> IconButton
+  IconButton = <a class="kit-button kit-button-icon" href="{Address}" title="{Caption}" aria-label="{Caption}">{Html}</a>
+
+Caption & Html & Msg -> IconButton
+  IconButton = <button class="kit-button kit-button-icon" title="{Caption}" aria-label="{Caption}" data-msg="{Msg}">{Html}</button>
+
 IconButton = Html
-
-Address * Caption * String => IconButton
-
-Caption * Msg * String => IconButton
-
-Address -> IconButton(Caption * String)
-    = Html(`<a class="kit-button kit-button-icon" href="{Address -> Escaped}" title="{
-        Caption -> Escaped
-    }" aria-label="{Caption -> Escaped}">{String}</a>`)
-Caption -> IconButton(Msg * String)
-    = Html(`<button class="kit-button kit-button-icon" title="{Caption -> Escaped}" aria-label="{
-        Caption -> Escaped
-    }" data-msg="{Msg -> Escaped}">{String}</button>`)

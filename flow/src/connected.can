@@ -1,0 +1,4 @@
+Connected = Graph
+
+Graph & Source & Target -> Connected
+  Connected = Graph(Graph & Edges = (Edges(Graph) then Edge(Source & Target)))

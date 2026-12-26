@@ -1,0 +1,14 @@
+Argument & Graph -> Wired
+  Wired = Graph when Spot(Argument = After(Separator = " " & Text = Argument)) = MalformedInt
+  Wired = Graph(
+    Graph
+    & Pending = Pending(
+        Id = Before(Separator = " " & Text = Argument)
+        & Left = Left(Spot) + 7
+        & Nodes(Graph)
+        & Top = Top(Spot) + 7
+      )
+  )
+    when Spot(Argument = After(Separator = " " & Text = Argument)) = Spot
+
+Wired = Graph

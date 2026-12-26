@@ -1,19 +1,9 @@
 Answered = Answer
 
-Frame * Redis => Result<Answered, RedisError>
-
-Redis -> Answered(Frame)
-    = Frame -> Answer -> (
-        * Err<Unread> => Result<Answered, RedisError> {
-            Unread -> (
-                * Broken { RedisError("malformed reply") -> Err }
-                * Unfinished {
-                    Redis -> Received -> (
-                        * Err<SocketError> { SocketError -> RedisError -> Err }
-                        * Ok<Received> { Redis -> Answered(Frame -> joined(Received) -> Frame) }
-                    )
-                }
-            )
-        }
-        * Ok<Answer> => Result<Answered, RedisError> { Answer -> Answered -> Ok }
-    )
+Frame & Redis -> Answered | RedisError
+  Answered = Answer when Answer(Frame) = Answer
+  Answered = Answered(Frame = "{Frame}{Received}" & Redis)
+    when Answer(Frame) = Unread & Unread = Unfinished & Received(Redis) = Received
+  RedisError = "malformed reply" when Answer(Frame) = Unread & Unread = Broken
+  RedisError = SocketError
+    when Answer(Frame) = Unread & Unread = Unfinished & Received(Redis) = SocketError

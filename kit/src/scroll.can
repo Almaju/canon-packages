@@ -1,5 +1,4 @@
+Html -> Scroll
+  Scroll = <div class="kit-scroll">{Html}</div>
+
 Scroll = Html
-
-String => Scroll
-
-String -> Scroll = Html(`<div class="kit-scroll">{String}</div>`)

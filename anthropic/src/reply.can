@@ -1,30 +1,23 @@
-Reply = String
-
-Claude * Client * Environment * Prompt => Result<Reply, String>
-
-Message => Result<Reply, String>
-
-Claude -> Reply(Client * Environment * Prompt)
-    = Environment
-        -> EnvironmentVariable("ANTHROPIC_API_KEY")
-        -> Required("ANTHROPIC_API_KEY is not set")?
-        -> ApiKey
-        -> Message(Claude * Client * Prompt)?
-        -> Reply
-Message -> Reply
-    = Message.StopReason -> eq("refusal") -> (
-        * False => Result<Reply, String> {
-            Message.Content
-                -> folded(
-                    Reply("")
-                    * (Block * Reply) => Reply {
-                        Block.Text -> (
-                            * None { Reply }
-                            * Some<String> { Reply -> joined(String) }
-                        )
-                    }
-                )
-                -> Ok
-        }
-        * True => Result<Reply, String> { Err("Claude declined to answer") }
+Claude & Prompt -> Reply | Text ! Client & Environment
+  ! Reply = Reply(
+    Message(
+      ApiKey = Required(EnvironmentVariable("ANTHROPIC_API_KEY") & "ANTHROPIC_API_KEY is not set")
+      & Claude
+      & Prompt
     )
+  )
+
+Message -> Reply | Unanswered
+  Reply = Folded(
+    Content(Message)
+    & Reply = ""
+    & (Block & Reply -> Reply
+        Reply = "{Reply}{Text}" when Words(Block) = Text
+        Reply = Reply when Words(Block) = Nothing
+      )
+  )
+    when StopReason(Message) != "refusal"
+  Unanswered = "Claude declined to answer" when StopReason(Message) = "refusal"
+
+Reply = Text
+Unanswered = Text

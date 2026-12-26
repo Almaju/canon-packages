@@ -1,5 +1,4 @@
-Event = String
+Event = Text
 
-Rpc => Event
-
-Rpc -> Event = `data: {Rpc -> Line}\n`
+Rpc -> Event
+  Event = "data: {Line(Rpc)}\n"

@@ -1,5 +1,4 @@
+Html -> Pre
+  Pre = <pre>{Html}</pre>
+
 Pre = Html
-
-String => Pre
-
-String -> Pre = Html(`<pre>{String}</pre>`)

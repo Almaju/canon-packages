@@ -1,5 +1,4 @@
 Carousel = Html
 
-String => Carousel
-
-String -> Carousel = Html(`<div class="kit-carousel">{String}</div>`)
+Html -> Carousel
+  Carousel = <div class="kit-carousel">{Html}</div>

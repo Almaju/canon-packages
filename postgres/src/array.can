@@ -1,17 +1,4 @@
-Array = String
-
-Objects => Array
+Array = Text
 
 Objects -> Array
-    = `[{
-        Objects
-            -> folded(
-                Array("")
-                * (Array * String) => Array {
-                    Array -> length -> (
-                        * 0 { String -> Array }
-                        * Int { `{Array},{String}` }
-                    )
-                }
-            )
-    }]`
+  Array = "[{Folded(Objects & Array = "" & (Array & Text -> Array = "{Separated(Array)}{Text}"))}]"

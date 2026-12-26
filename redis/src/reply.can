@@ -1,26 +1,14 @@
-Reply = Array
-  + Bulk
-  + Integer
-  + Nil
-  + Simple
+Answer -> Reply | RedisError
+  RedisError = Failed when Answer = Failed
+  Reply = Array(Answers) when Answer = Answers
+  Reply = Bulk(Blob) when Answer = Blob
+  Reply = Integer(Numeral) when Answer = Numeral
+  Reply = Nil when Answer = (NoAnswers | NoBlob)
+  Reply = Simple(Status) when Answer = Status
 
-Command * Redis => Result<Reply, RedisError>
+Command & Redis -> Reply | RedisError
+  RedisError = SocketError when Socket(Bytes = Frame(Command) & Redis) = SocketError
+  Reply = Reply(Answered(Frame = "" & Redis = Socket))
+    when Socket(Bytes = Frame(Command) & Redis) = Socket
 
-Answer => Result<Reply, RedisError>
-
-Answers -> Reply = Answers -> Array? -> Reply -> Ok
-Blob -> Reply = Blob -> Bulk -> Reply -> Ok
-Failed -> Reply = Failed -> RedisError -> Err
-NoAnswers() -> Reply = Nil()
-    -> Reply
-    -> Ok
-NoBlob() -> Reply = Nil()
-    -> Reply
-    -> Ok
-Numeral -> Reply = Numeral -> Integer -> Reply -> Ok
-Redis -> Reply(Command)
-    = Redis -> Bytes(Command -> Frame) -> (
-        * Err<SocketError> => Result<Reply, RedisError> { SocketError -> RedisError -> Err }
-        * Ok<Socket> => Result<Reply, RedisError> { Redis -> Answered(Frame(""))? -> Reply }
-    )
-Status -> Reply = Status -> Simple -> Reply -> Ok
+Reply = Array | Bulk | Integer | Nil | Simple

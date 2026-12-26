@@ -1,1 +1,1 @@
-Refusal = Option<String>
+Refusal = Nothing | Text

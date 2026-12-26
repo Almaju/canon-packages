@@ -1,5 +1,4 @@
+Html -> Span
+  Span = <span>{Html}</span>
+
 Span = Html
-
-String => Span
-
-String -> Span = Html(`<span>{String}</span>`)

@@ -1,26 +1,14 @@
-Checked = Option<Opened>
+Checked = Opened
+Opened = Text
 
-Opened * Sealed * Secret => Checked
+Opened & Sealed & Secret -> Checked | Nothing
+  Checked = Opened
+    when Signature(Payload = Sealed & Secret) = Signature(Payload = Sealed(Payload = Opened & Secret) & Secret)
+  Nothing
+    when Signature(Payload = Sealed & Secret)
+      != Signature(Payload = Sealed(Payload = Opened & Secret) & Secret)
 
-Opened = String
-
-Sealed * Secret => Option<Opened>
-
-Opened -> Checked(Sealed * Secret)
-    = Sealed
-        -> Payload
-        -> Signature(Secret)
-        -> eq(Opened -> Payload -> Sealed(Secret) -> Payload -> Signature(Secret)) -> (
-        * False => Checked { None() }
-        * True => Checked { Opened -> Some }
-    )
-Sealed -> Opened(Secret)
-    = Sealed -> length -> gt(44) -> (
-        * False => Option<Opened> { None() }
-        * True => Option<Opened> {
-            Sealed
-                -> substring(From(1) * Sealed -> length -> difference(44) -> To)
-                -> Opened
-                -> Checked(Sealed * Secret)
-        }
-    )
+Sealed & Secret -> Opened | Nothing
+  Nothing when Length(Sealed) <= 44
+  Opened = Checked(Opened = Substring(Sealed & From = 1 & To = Length(Sealed) - 44) & Sealed & Secret)
+    when Length(Sealed) > 44

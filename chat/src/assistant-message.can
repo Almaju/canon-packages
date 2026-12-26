@@ -1,5 +1,4 @@
 AssistantMessage = Html
 
-String => AssistantMessage
-
-String -> AssistantMessage = Html(`<div class="chat-assistant">{String}</div>`)
+Html -> AssistantMessage
+  AssistantMessage = <div class="chat-assistant">{Html}</div>

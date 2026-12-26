@@ -1,9 +1,6 @@
-Comment = Description * Link
+Comment = Description & Link
 
-Client * Description * Environment * Issue => Result<Comment, String>
-
-Client -> Comment(Description * Environment * Issue)
-    = {"body":Description}
-        -> Body
-        -> Answer(Client * Environment * Endpoint(`{Issue.Endpoint}/comments`) * Method("POST"))?
-        -> Comment
+Description & Issue -> Comment | Text ! Client & Environment
+  ! Comment = Comment(
+    Answer(Body = {"body":Description} & Endpoint = "{Endpoint(Issue)}/comments" & Method = "POST")
+  )

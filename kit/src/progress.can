@@ -1,5 +1,4 @@
+Portion -> Progress
+  Progress = <div class="kit-progress"><i style="width:{Portion}%"></i></div>
+
 Progress = Html
-
-Portion => Progress
-
-Portion -> Progress = Html(`<div class="kit-progress"><i style="width:{Portion}%"></i></div>`)

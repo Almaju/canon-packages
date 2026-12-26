@@ -1,12 +1,11 @@
-Fault = FaultCode * Reason
+Fault = FaultCode & Reason
+
+Fault & Id -> Rejected
+  Rejected = {"jsonrpc":"2.0","id":Id,"error":{"code":FaultCode(Fault),"message":Reason(Fault)}}
+
+Fault -> Rejected
+  Rejected = {"jsonrpc":"2.0","id":null,"error":{"code":FaultCode(Fault),"message":Reason(Fault)}}
 
 FaultCode = Int
-
-Reason = String
-
+Reason = Text
 Rejected = Answer
-
-Fault * Id => Rejected
-
-Fault -> Rejected(Id)
-    = {"jsonrpc":"2.0","id":Id,"error":{"code":Fault.FaultCode,"message":Fault.Reason}}

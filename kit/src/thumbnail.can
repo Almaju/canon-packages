@@ -1,8 +1,4 @@
+Address & Caption & Msg -> Thumbnail
+  Thumbnail = <button class="kit-thumbnail" data-msg="{Msg}"><img src="{Address}" alt="{Caption}" loading="lazy"></button>
+
 Thumbnail = Html
-
-Address * Caption * Msg => Thumbnail
-
-Address -> Thumbnail(Caption * Msg)
-    = Html(`<button class="kit-thumbnail" data-msg="{Msg -> Escaped}"><img src="{Address -> Escaped}" alt="{
-        Caption -> Escaped
-    }" loading="lazy"></button>`)

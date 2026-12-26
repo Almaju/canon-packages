@@ -1,14 +1,7 @@
-Role = String
-
-Speaker = Agent
-  + Thought
-  + User
-
-Speaker => Role
+Role = Text
+Speaker = Agent | Thought | User
 
 Speaker -> Role
-    = Speaker -> (
-        * Agent => Role { "agent_message" }
-        * Thought => Role { "agent_thought" }
-        * User => Role { "user_message" }
-    )
+  Role = "agent_message" when Speaker = Agent
+  Role = "agent_thought" when Speaker = Thought
+  Role = "user_message" when Speaker = User

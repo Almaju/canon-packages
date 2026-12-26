@@ -1,6 +1,4 @@
-Code = String
+Challenge & Secret & Unix -> Code
+  Code = Sealed(Payload = "code.{Unix + 600}.{Challenge}" & Secret)
 
-Challenge * Secret * Unix => Code
-
-Challenge -> Code(Secret * Unix)
-    = Payload(`code.{Unix -> sum(600)}.{Challenge}`) -> Sealed(Secret) -> String -> Code
+Code = Text

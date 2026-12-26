@@ -1,177 +1,31 @@
-ALinksHref = TestResult
+Anchor(Href = "/x?a=1&b=2" & Html = "go") = <a href="/x?a=1&amp;b=2">go</a>
 
-ButtonFetchesEndpoint = TestResult
+Button(Endpoint = "/todos?a=1&b=2" & Msg = "Load:" & Html = "load")
+  = <button data-fetch="/todos?a=1&amp;b=2" data-fetch-msg="Load:">load</button>
 
-ButtonWiresMsg = TestResult
+Button(Msg = "inc" & Html = "click") = <button data-msg="inc">click</button>
+Div(Html = "hi") = <div>hi</div>
+El(Html = "hi" & Tag = "p") = <p>hi</p>
+ElAttr(Attr = "class=\"x\"" & Html = "hi" & Tag = "p") = <p class="x">hi</p>
 
-ClassInsertsIntoOpeningTag = TestResult
+Form(Endpoint = "/todos" & Msg = "Saved:" & Html = "f")
+  = <form data-fetch="/todos" data-fetch-msg="Saved:">f</form>
 
-ClassKeepsExistingAttributes = TestResult
+Form(Msg = "Add:" & Html = "f") = <form data-msg-form="Add:">f</form>
+H1(Html = "Title") = <h1>Title</h1>
+Html(Class = "card" & Div(Html = "hi")) = <div class="card">hi</div>
+Html(Class = "cta" & Button(Msg = "go" & Html = "x")) = <button class="cta" data-msg="go">x</button>
+Img(Alt = "a<b" & Src = "/p.png") = <img src="/p.png" alt="a&lt;b">
+Input(Msg = "Name:" & Placeholder = "who?") = <input data-msg-input="Name:" placeholder="who?">
+Li(Html = "item") = <li>item</li>
+Load(Endpoint = "/inbox" & Msg = "Inbox:") = <div data-fetch-msg="Inbox:" data-load="/inbox"></div>
 
-DivWrapsContent = TestResult
+Load(Every = 5000 & Load(Endpoint = "/inbox" & Msg = "Inbox:"))
+  = <div data-every="5000" data-fetch-msg="Inbox:" data-load="/inbox"></div>
 
-ElAttrAddsAttribute = TestResult
+NavLink(Href = "/done?a=1&b=2" & Msg = "Path:" & Html = "done")
+  = <a data-nav="Path:" href="/done?a=1&amp;b=2">done</a>
 
-ElWrapsInTag = TestResult
-
-FormPostsToEndpoint = TestResult
-
-FormWiresMsg = TestResult
-
-H1WrapsHeading = TestResult
-
-ImgEscapesAlt = TestResult
-
-InputWiresMsg = TestResult
-
-LiWrapsItem = TestResult
-
-LoadFetchesOnRender = TestResult
-
-LoadRefetchesEveryPeriod = TestResult
-
-NavLinksWithoutReload = TestResult
-
-SpanWrapsContent = TestResult
-
-TableNestsRows = TestResult
-
-UlWrapsList = TestResult
-
-Unit => ALinksHref {
-    Href("/x?a=1&b=2")
-        -> A("go")
-        -> eq("<a href=\"/x?a=1&amp;b=2\">go</a>")
-        -> TestResult
-}
-
-Unit => ButtonFetchesEndpoint {
-    Endpoint("/todos?a=1&b=2")
-        -> Button(Msg("Load:") * "load")
-        -> eq("<button data-fetch=\"/todos?a=1&amp;b=2\" data-fetch-msg=\"Load:\">load</button>")
-        -> TestResult
-}
-
-Unit => ButtonWiresMsg {
-    Msg("inc")
-        -> Button("click")
-        -> eq("<button data-msg=\"inc\">click</button>")
-        -> TestResult
-}
-
-Unit => ClassInsertsIntoOpeningTag {
-    Div("hi")
-        -> Class("card")
-        -> eq("<div class=\"card\">hi</div>")
-        -> TestResult
-}
-
-Unit => ClassKeepsExistingAttributes {
-    Msg("go")
-        -> Button("x")
-        -> Class("cta")
-        -> eq("<button class=\"cta\" data-msg=\"go\">x</button>")
-        -> TestResult
-}
-
-Unit => DivWrapsContent {
-    Div("hi")
-        -> eq("<div>hi</div>")
-        -> TestResult
-}
-
-Unit => ElAttrAddsAttribute {
-    Attr("class=\"x\"")
-        -> ElAttr("hi" * Tag("p"))
-        -> eq("<p class=\"x\">hi</p>")
-        -> TestResult
-}
-
-Unit => ElWrapsInTag {
-    "hi"
-        -> El(Tag("p"))
-        -> eq("<p>hi</p>")
-        -> TestResult
-}
-
-Unit => FormPostsToEndpoint {
-    Endpoint("/todos")
-        -> Form(Msg("Saved:") * "f")
-        -> eq("<form data-fetch=\"/todos\" data-fetch-msg=\"Saved:\">f</form>")
-        -> TestResult
-}
-
-Unit => FormWiresMsg {
-    Msg("Add:")
-        -> Form("f")
-        -> eq("<form data-msg-form=\"Add:\">f</form>")
-        -> TestResult
-}
-
-Unit => H1WrapsHeading {
-    H1("Title")
-        -> eq("<h1>Title</h1>")
-        -> TestResult
-}
-
-Unit => ImgEscapesAlt {
-    Alt("a<b")
-        -> Img(Src("/p.png"))
-        -> eq("<img src=\"/p.png\" alt=\"a&lt;b\">")
-        -> TestResult
-}
-
-Unit => InputWiresMsg {
-    Msg("Name:")
-        -> Input(Placeholder("who?"))
-        -> eq("<input data-msg-input=\"Name:\" placeholder=\"who?\">")
-        -> TestResult
-}
-
-Unit => LiWrapsItem {
-    Li("item")
-        -> eq("<li>item</li>")
-        -> TestResult
-}
-
-Unit => LoadFetchesOnRender {
-    Endpoint("/inbox")
-        -> Load(Msg("Inbox:"))
-        -> eq("<div data-fetch-msg=\"Inbox:\" data-load=\"/inbox\"></div>")
-        -> TestResult
-}
-
-Unit => LoadRefetchesEveryPeriod {
-    Endpoint("/inbox")
-        -> Load(Msg("Inbox:"))
-        -> Every(5000)
-        -> eq("<div data-every=\"5000\" data-fetch-msg=\"Inbox:\" data-load=\"/inbox\"></div>")
-        -> TestResult
-}
-
-Unit => NavLinksWithoutReload {
-    Href("/done?a=1&b=2")
-        -> NavLink(Msg("Path:") * "done")
-        -> eq("<a data-nav=\"Path:\" href=\"/done?a=1&amp;b=2\">done</a>")
-        -> TestResult
-}
-
-Unit => SpanWrapsContent {
-    Span("hi")
-        -> eq("<span>hi</span>")
-        -> TestResult
-}
-
-Unit => TableNestsRows {
-    Td("1")
-        -> Tr
-        -> Table
-        -> eq("<table><tr><td>1</td></tr></table>")
-        -> TestResult
-}
-
-Unit => UlWrapsList {
-    Ul("items")
-        -> eq("<ul>items</ul>")
-        -> TestResult
-}
+Span(Html = "hi") = <span>hi</span>
+Table(Tr(Td(Html = "1"))) = <table><tr><td>1</td></tr></table>
+Ul(Html = "items") = <ul>items</ul>

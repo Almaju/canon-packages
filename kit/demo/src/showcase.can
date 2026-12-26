@@ -1,352 +1,409 @@
-Actions * AppBar * Aside * Avatar * Avatars * Badge * Banner * Bar * Bars * Beside * Brand * Breadcrumbs * Canvas * Caption * Cell * Chart * Crumb * CurrentCrumb * CurrentTab * DataRow * DataTable * Donut * Footer * Ghost * Grid * HeadCell * HeadRow * Hue * Icon * IconButton * ItemList * Layout * Least * ListItem * Main * Meter * Metric * Milestone * Most * NavCurrent * NavGroup * NavItem * NumberBox * Pill * Portion * Presence * Primary * Progress * Property * Prose * Rating * Row * Secondary * Section * Sidebar * Spacer * Sparkline * Step * StepActive * StepDone * StepPending * Stepper * Summary * Switch * Tab * Tabs * Tag * TextArea * TextBox * Tile * Timeline * Trend * Typed <- kit
+Actions & AppBar & Aside & Avatar & Avatars & Badge & Banner & Bar & Bars & Beside & Brand & Breadcrumbs & Canvas & Caption & Cell & Chart & Crumb & CurrentCrumb & CurrentTab & DataRow & DataTable & Donut & Footer & Ghost & Grid & HeadCell & HeadRow & Hue & Icon & IconButton & ItemList & Layout & Least & ListItem & Main & Meter & Metric & Milestone & Most & NavCurrent & NavGroup & NavItem & NumberBox & Pill & Portion & Portions & Presence & Primary & Progress & Property & Prose & Rating & Row & Secondary & Section & Sidebar & Spacer & Sparkline & Step & StepActive & StepDone & StepPending & Stepper & Summary & Switch & Tab & Tabs & Tag & TextArea & TextBox & Tile & Timeline & Trend & Typed from kit
 
 Showcase = Html
 
-Shown => Showcase
-
 Shown -> Showcase
-    = Shown -> (
-        * "dashboard" => Showcase {
-            Html(`<div class="demo-app">{
-                Layout(`{
-                    Sidebar(`{Brand(`{Avatar("O")}Orbit`)}{NavCurrent("Overview")}{
-                        Msg("Noop") -> NavItem("Deployments")
-                    }{Msg("Noop") -> NavItem("Incidents")}{Msg("Noop") -> NavItem("Team")}{
-                        Caption("Projects") -> NavGroup
-                    }{Msg("Noop") -> NavItem("Canon")}{Msg("Noop") -> NavItem("Coulisse")}{
-                        Msg("Noop") -> NavItem("Encore")
-                    }`)
-                }{
-                    Main(`{
-                        AppBar(`{
-                            Breadcrumbs(`{Msg("Noop") -> Crumb("Orbit")}{CurrentCrumb("Overview")}`)
-                        }{Spacer()}{Avatars(`{Avatar("AL")}{Avatar("GH")}{Avatar("LT")}`)}{
-                            Msg("Noop") -> Primary("Deploy")
-                        }`)
-                    }{
-                        Canvas(`{
-                            Hue("yellow")
-                                -> Banner("Maintenance on Sunday at 2 AM: deploys pause for an hour.")
-                        }<h2>Overview</h2>{
-                            Grid(`{
-                                Caption("Requests")
-                                    -> Tile(
-                                        `<b class="demo-big">1.2 M</b>{
-                                            List(40 * 44 * 42 * 50 * 56 * 54 * 63) -> Sparkline
-                                        }{Portion(18) -> Trend}`
-                                    )
-                            }{
-                                Caption("Errors")
-                                    -> Tile(
-                                        `<b class="demo-big">0.3%</b>{
-                                            List(30 * 26 * 28 * 20 * 18 * 14 * 12) -> Sparkline
-                                        }{0 -> difference(40) -> Portion -> Trend}`
-                                    )
-                            }{
-                                Caption("Latency")
-                                    -> Tile(
-                                        `<b class="demo-big">84 ms</b>{
-                                            List(50 * 48 * 52 * 47 * 45 * 46 * 44) -> Sparkline
-                                        }{0 -> difference(6) -> Portion -> Trend}`
-                                    )
-                            }`)
-                        }{
-                            Caption("Deploying canon 0.42")
-                                -> Tile(
-                                    `{
-                                        Stepper(`{StepDone("Build")}{StepDone("Test")}{
-                                            StepActive("Roll out")
-                                        }{StepPending("Verify")}`)
-                                    }{Caption("Rolled out") -> Meter(Portion(64))}`
-                                )
-                        }{
-                            Grid(`{
-                                Caption("Activity")
-                                    -> Tile(
-                                        Actions(`{Msg("Noop") -> Ghost("View all")}`)
-                                        * `{
-                                            Timeline(`{
-                                                Caption("Ada deployed Coulisse")
-                                                    -> Milestone(Summary("2 min ago"))
-                                            }{
-                                                Caption("Incident resolved")
-                                                    -> Milestone(Summary("1 h ago"))
-                                            }{
-                                                Caption("Grace merged #472")
-                                                    -> Milestone(Summary("3 h ago"))
-                                            }`)
-                                        }`
-                                    )
-                            }{
-                                Caption("On call")
-                                    -> Tile(
-                                        `{
-                                            ItemList(`{
-                                                Caption("Ada")
-                                                    -> ListItem(
-                                                        Summary("Primary")
-                                                        * `{Avatar("AL") -> Presence(Hue("green"))}`
-                                                    )
-                                            }{
-                                                Caption("Grace")
-                                                    -> ListItem(
-                                                        Summary("Backup")
-                                                        * `{Avatar("GH") -> Presence(Hue("yellow"))}`
-                                                    )
-                                            }`)
-                                        }`
-                                    )
-                            }{
-                                Caption("Uptime this month")
-                                    -> Tile(
-                                        `<div class="demo-center">{
-                                            Caption("99.9%") -> Donut(Portion(99))
-                                        }</div>`
-                                    )
-                            }`)
-                        }`)
-                    }`)
-                }`)
-            }</div>`)
-        }
-        * "finance" => Showcase {
-            Html(`<div class="demo-app">{
-                Layout(`{
-                    Sidebar(`{Brand(`{Avatar("L")}Ledger`)}{NavCurrent("Overview")}{
-                        Msg("Noop") -> NavItem("Accounts")
-                    }{Msg("Noop") -> NavItem("Cards")}{Msg("Noop") -> NavItem("Transfers")}{
-                        Msg("Noop") -> NavItem("Reports")
-                    }`)
-                }{
-                    Main(`{
-                        AppBar(`<b>December 2026</b>{Spacer()}{Msg("Noop") -> Secondary("Export")}{
-                            Msg("Noop") -> Primary("New transfer")
-                        }`)
-                    }{
-                        Canvas(`<h2>Overview</h2>{
-                            Grid(`{
-                                Caption("Balance")
-                                    -> Metric(Summary("across 3 accounts") * "$24,310")
-                            }{Caption("Income") -> Metric(Summary("+4% on November") * "$8,200")}{
-                                Caption("Spending") -> Metric(Summary("62% of budget") * "$5,140")
-                            }`)
-                        }{
-                            Caption("Cash flow")
-                                -> Chart(
-                                    List(32 * 40 * 36 * 48 * 44 * 58 * 52 * 66 * 61 * 70 * 74 * 82)
-                                )
-                        }{
-                            Grid(`{
-                                Caption("Spending by category")
-                                    -> Tile(
-                                        `{
-                                            Bars(`{Caption("Rent") -> Bar(Portion(80))}{
-                                                Caption("Groceries") -> Bar(Portion(46))
-                                            }{Caption("Transport") -> Bar(Portion(22))}{
-                                                Caption("Leisure") -> Bar(Portion(18))
-                                            }`)
-                                        }`
-                                    )
-                            }{
-                                Caption("Monthly budget")
-                                    -> Tile(
-                                        `<div class="demo-center">{
-                                            Caption("62%") -> Donut(Portion(62))
-                                        }</div>`
-                                    )
-                            }{
-                                Caption("Savings goal")
-                                    -> Tile(
-                                        `<b class="demo-big">$6,400</b><small>of $10,000 for the summer</small>{
-                                            Portion(64) -> Progress
-                                        }`
-                                    )
-                            }`)
-                        }{
-                            DataTable(`{
-                                HeadRow(`{HeadCell("Date")}{HeadCell("Description")}{
-                                    HeadCell("State")
-                                }{HeadCell("Amount")}`)
-                            }{
-                                DataRow(`{Cell("Dec 20")}{Cell("Salary")}{
-                                    Caption("Received")
-                                        -> Pill(Hue("green"))
-                                        -> Cell
-                                }{Cell("+$4,100.00")}`)
-                            }{
-                                DataRow(`{Cell("Dec 19")}{Cell("Market Street Grocer")}{
-                                    Caption("Pending")
-                                        -> Pill(Hue("yellow"))
-                                        -> Cell
-                                }{Cell("−$86.40")}`)
-                            }{
-                                DataRow(`{Cell("Dec 18")}{Cell("City transit pass")}{
-                                    Caption("Paid")
-                                        -> Pill(Hue(""))
-                                        -> Cell
-                                }{Cell("−$94.00")}`)
-                            }{
-                                DataRow(`{Cell("Dec 17")}{Cell("Refund, Studio Lamp")}{
-                                    Caption("Refunded")
-                                        -> Pill(Hue("blue"))
-                                        -> Cell
-                                }{Cell("+$129.00")}`)
-                            }`)
-                        }`)
-                    }`)
-                }`)
-            }</div>`)
-        }
-        * "mail" => Showcase {
-            Html(`<div class="demo-app">{
-                Layout(`{
-                    Sidebar(`{Brand(`{Avatar("P")}Post`)}{
-                        Msg("Noop") -> Primary(`{Icon("edit")}Compose`)
-                    }{NavCurrent(`{Icon("mail")}Inbox<span class="demo-count">128</span>`)}{
-                        Msg("Noop")
-                            -> NavItem(`{Icon("file")}Drafts<span class="demo-count">9</span>`)
-                    }{Msg("Noop") -> NavItem(`{Icon("send")}Sent`)}{
-                        Msg("Noop")
-                            -> NavItem(`{Icon("alert")}Junk<span class="demo-count">23</span>`)
-                    }{Msg("Noop") -> NavItem(`{Icon("trash")}Trash`)}{
-                        Msg("Noop") -> NavItem(`{Icon("folder")}Archive`)
-                    }{Caption("Labels") -> NavGroup}{
-                        Msg("Noop")
-                            -> NavItem(`{Icon("user")}Social<span class="demo-count">972</span>`)
-                    }{
-                        Msg("Noop")
-                            -> NavItem(`{Icon("bell")}Updates<span class="demo-count">342</span>`)
-                    }{
-                        Msg("Noop")
-                            -> NavItem(`{Icon("star")}Promotions<span class="demo-count">21</span>`)
-                    }{Footer(`{Avatar("AL")}Ada Lovelace`)}`)
-                }{
-                    Main(`<div class="demo-mail"><section class="demo-mail-list">{
-                        AppBar(`<b>Inbox</b>{Spacer()}{
-                            Tabs(`{CurrentTab("All mail")}{Msg("Noop") -> Tab("Unread")}`)
-                        }`)
-                    }<div class="demo-mail-search">{
-                        Caption("Search") -> TextBox(Msg("Noop") * Typed(""))
-                    }</div><div class="demo-mail-rows"><button class="demo-mail-row demo-mail-on demo-mail-unread" type="button" data-msg="Noop"><div><b>Grace Hopper</b><i></i><time>9:41 AM</time></div><strong>Notes from the compiler review</strong><p>The review went well. The checker now accepts constructors of different arities, so Tile can take its actions. Two small things are left before the next nightly.</p><span>{
-                        Caption("work") -> Tag(Hue(""))
-                    }{Caption("important") -> Tag(Hue("red"))}</span></button><button class="demo-mail-row demo-mail-unread" type="button" data-msg="Noop"><div><b>Linus</b><i></i><time>8:15 AM</time></div><strong>Re: kit 0.14 showcases</strong><p>Looked at the dashboard on my phone: the sidebar folds away nicely. Could the mail one have a reading pane that closes?</p><span>{
-                        Caption("work") -> Tag(Hue(""))
-                    }</span></button><button class="demo-mail-row" type="button" data-msg="Noop"><div><b>Ada</b><time>Yesterday</time></div><strong>Dinner on Friday?</strong><p>We found a small place near the canal. Eight people, 7:30. Tell me if you can come and if you bring someone.</p><span>{
-                        Caption("family") -> Tag(Hue("pink"))
-                    }</span></button><button class="demo-mail-row" type="button" data-msg="Noop"><div><b>Studio Lamp</b><time>Dec 17</time></div><strong>Your order has shipped</strong><p>Your Studio Lamp is on its way. Track the parcel with the link below; it should arrive within three days.</p><span>{
-                        Caption("orders") -> Tag(Hue("teal"))
-                    }</span></button><button class="demo-mail-row" type="button" data-msg="Noop"><div><b>Margaret</b><time>Dec 15</time></div><strong>Flight plan for the launch</strong><p>Attached are the last numbers for the descent. Please check the second table against your run before Monday.</p><span>{
-                        Caption("work") -> Tag(Hue(""))
-                    }{Caption("important") -> Tag(Hue("red"))}</span></button><button class="demo-mail-row" type="button" data-msg="Noop"><div><b>Katherine</b><time>Dec 12</time></div><strong>Trajectories, take two</strong><p>I redid the hand calculation and it agrees with the machine to the fourth decimal. Coffee next week?</p><span></span></button></div></section><section class="demo-mail-read">{
-                        AppBar(`{Caption("Archive") -> IconButton(Msg("Noop") * `{Icon("folder")}`)}{
-                            Caption("Move to junk") -> IconButton(Msg("Noop") * `{Icon("alert")}`)
-                        }{Caption("Move to trash") -> IconButton(Msg("Noop") * `{Icon("trash")}`)}<span class="demo-sep"></span>{
-                            Caption("Snooze") -> IconButton(Msg("Noop") * `{Icon("clock")}`)
-                        }{Spacer()}{
-                            Caption("Reply") -> IconButton(Msg("Noop") * `{Icon("arrow-left")}`)
-                        }{Caption("Forward") -> IconButton(Msg("Noop") * `{Icon("arrow-right")}`)}<span class="demo-sep"></span>{
-                            Caption("More") -> IconButton(Msg("Noop") * `{Icon("more")}`)
-                        }`)
-                    }<div class="demo-mail-head">{Avatar("GH")}<div><b>Grace Hopper</b><span>Notes from the compiler review</span><small>Reply-To: grace@example.com</small></div><time>Dec 20, 9:41 AM</time></div><div class="demo-mail-body">{
-                        Prose("<p>Hi both,</p><p>The review went well. The checker now accepts constructors of different arities, so <code>Tile</code> can take its actions. Two small things are left before the next nightly:</p><ul><li>the error message when an arity is missing still names the wrong constructor;</li><li>the formatter puts the actions after the caption.</li></ul><p>Neither blocks the release. I can take the first one tomorrow.</p><p>Grace</p>")
-                    }</div><div class="demo-mail-reply">{
-                        Caption("Reply to Grace Hopper…") -> TextArea(Msg("Noop") * Typed(""))
-                    }{
-                        Row(`{Msg("Noop") -> Switch("Mute this thread")}{Spacer()}{
-                            Msg("Noop") -> Primary(`{Icon("send")}Send`)
-                        }`)
-                    }</div></section></div>`)
-                }`)
-            }</div>`)
-        }
-        * "shop" => Showcase {
-            Html(`<div class="demo-app">{
-                Layout(`{
-                    Sidebar(`{Brand(`{Avatar("M")}Maison`)}{Caption("Catalogue") -> NavGroup}{
-                        NavCurrent("Lamps")
-                    }{Msg("Noop") -> NavItem("Chairs")}{Msg("Noop") -> NavItem("Tables")}{
-                        Msg("Noop") -> NavItem("Rugs")
-                    }{Caption("Account") -> NavGroup}{Msg("Noop") -> NavItem("Orders")}{
-                        Msg("Noop") -> NavItem("Wishlist")
-                    }`)
-                }{
-                    Main(`{
-                        AppBar(`{
-                            Breadcrumbs(`{Msg("Noop") -> Crumb("Maison")}{CurrentCrumb("Lamps")}`)
-                        }{Spacer()}{Caption("Search") -> TextBox(Msg("Noop") * Typed(""))}{
-                            Msg("Noop") -> Secondary(`Cart {Badge("2")}`)
-                        }`)
-                    }{
-                        Beside(`{
-                            Canvas(`<h2>Lamps</h2>{
-                                Grid(`{
-                                    Caption("Studio Lamp")
-                                        -> Tile(
-                                            `<div class="demo-shot kit-hue-orange"></div><b>$129</b>{
-                                                Msg("Noop") -> Rating(4)
-                                            }{Footer(`{Msg("Noop") -> Primary("Add to cart")}`)}`
-                                        )
-                                }{
-                                    Caption("Arc Floor Lamp")
-                                        -> Tile(
-                                            `<div class="demo-shot kit-hue-teal"></div><b>$249</b>{
-                                                Msg("Noop") -> Rating(5)
-                                            }{Footer(`{Msg("Noop") -> Primary("Add to cart")}`)}`
-                                        )
-                                }{
-                                    Caption("Paper Pendant")
-                                        -> Tile(
-                                            `<div class="demo-shot kit-hue-yellow"></div><b>$89</b>{
-                                                Msg("Noop") -> Rating(3)
-                                            }{Footer(`{Msg("Noop") -> Secondary("Notify me")}`)}`
-                                        )
-                                }`)
-                            }`)
-                        }{
-                            Aside(`{
-                                Caption("Cart")
-                                    -> Section(
-                                        `{
-                                            ItemList(`{
-                                                Caption("Studio Lamp")
-                                                    -> ListItem(
-                                                        Summary("$129")
-                                                        * `{
-                                                            Msg("Noop")
-                                                                -> NumberBox(
-                                                                    Least(1)
-                                                                    * Most(9)
-                                                                    * Step(1)
-                                                                    * Typed("1")
-                                                                )
-                                                        }`
-                                                    )
-                                            }{
-                                                Caption("Linen Shade")
-                                                    -> ListItem(
-                                                        Summary("$34")
-                                                        * `{
-                                                            Msg("Noop")
-                                                                -> NumberBox(
-                                                                    Least(1)
-                                                                    * Most(9)
-                                                                    * Step(1)
-                                                                    * Typed("2")
-                                                                )
-                                                        }`
-                                                    )
-                                            }`)
-                                        }`
-                                    )
-                            }{Caption("Subtotal") -> Property(Summary("$197"))}{
-                                Caption("Shipping") -> Property(Summary("Free"))
-                            }{Caption("Total") -> Property(Summary("$197"))}{
-                                Msg("Noop") -> Primary("Check out")
-                            }`)
-                        }`)
-                    }`)
-                }`)
-            }</div>`)
-        }
-        * String => Showcase { Html("") }
+  Showcase = "" when Shown != ("dashboard" | "finance" | "mail" | "shop")
+  Showcase = <div class="demo-app">{
+    Layout(
+      Html = "{
+        Sidebar(
+          Html = "{Brand(Html = "{Avatar(Html = "L")}Ledger")}{NavCurrent(Html = "Overview")}{
+            NavItem(Msg = "Noop" & Html = "Accounts")
+          }{NavItem(Msg = "Noop" & Html = "Cards")}{NavItem(Msg = "Noop" & Html = "Transfers")}{
+            NavItem(Msg = "Noop" & Html = "Reports")
+          }"
+        )
+      }{
+        Main(
+          Html = "{
+            AppBar(
+              Html = "<b>December 2026</b>{Spacer()}{Secondary(Msg = "Noop" & Html = "Export")}{
+                Primary(Msg = "Noop" & Html = "New transfer")
+              }"
+            )
+          }{
+            Canvas(
+              Html = "<h2>Overview</h2>{
+                Grid(
+                  Html = "{Metric(Caption = "Balance" & Html = "$24,310" & Summary = "across 3 accounts")}{
+                    Metric(Caption = "Income" & Html = "$8,200" & Summary = "+4% on November")
+                  }{Metric(Caption = "Spending" & Html = "$5,140" & Summary = "62% of budget")}"
+                )
+              }{
+                Chart(
+                  Caption = "Cash flow"
+                  & Portions = (32
+                       then 40
+                       then 36
+                       then 48
+                       then 44
+                       then 58
+                       then 52
+                       then 66
+                       then 61
+                       then 70
+                       then 74
+                       then 82)
+                )
+              }{
+                Grid(
+                  Html = "{
+                    Tile(
+                      Caption = "Spending by category"
+                      & Bars(
+                          Html = "{Bar(Caption = "Rent" & Portion = 80)}{
+                            Bar(Caption = "Groceries" & Portion = 46)
+                          }{Bar(Caption = "Transport" & Portion = 22)}{
+                            Bar(Caption = "Leisure" & Portion = 18)
+                          }"
+                        )
+                    )
+                  }{
+                    Tile(
+                      Caption = "Monthly budget"
+                      & <div class="demo-center">{Donut(Caption = "62%" & Portion = 62)}</div>
+                    )
+                  }{
+                    Tile(
+                      Caption = "Savings goal"
+                      & Html = "<b class=\"demo-big\">$6,400</b><small>of $10,000 for the summer</small>{
+                          Progress(Portion = 64)
+                        }"
+                    )
+                  }"
+                )
+              }{
+                DataTable(
+                  Html = "{
+                    HeadRow(
+                      Html = "{HeadCell(Html = "Date")}{HeadCell(Html = "Description")}{
+                        HeadCell(Html = "State")
+                      }{HeadCell(Html = "Amount")}"
+                    )
+                  }{
+                    DataRow(
+                      Html = "{Cell(Html = "Dec 20")}{Cell(Html = "Salary")}{
+                        Cell(Pill(Caption = "Received" & Hue = "green"))
+                      }{Cell(Html = "+$4,100.00")}"
+                    )
+                  }{
+                    DataRow(
+                      Html = "{Cell(Html = "Dec 19")}{Cell(Html = "Market Street Grocer")}{
+                        Cell(Pill(Caption = "Pending" & Hue = "yellow"))
+                      }{Cell(Html = "−$86.40")}"
+                    )
+                  }{
+                    DataRow(
+                      Html = "{Cell(Html = "Dec 18")}{Cell(Html = "City transit pass")}{
+                        Cell(Pill(Caption = "Paid" & Hue = ""))
+                      }{Cell(Html = "−$94.00")}"
+                    )
+                  }{
+                    DataRow(
+                      Html = "{Cell(Html = "Dec 17")}{Cell(Html = "Refund, Studio Lamp")}{
+                        Cell(Pill(Caption = "Refunded" & Hue = "blue"))
+                      }{Cell(Html = "+$129.00")}"
+                    )
+                  }"
+                )
+              }"
+            )
+          }"
+        )
+      }"
     )
+  }</div>
+    when Shown = "finance"
+  Showcase = <div class="demo-app">{
+    Layout(
+      Html = "{
+        Sidebar(
+          Html = "{Brand(Html = "{Avatar(Html = "M")}Maison")}{NavGroup(Caption = "Catalogue")}{
+            NavCurrent(Html = "Lamps")
+          }{NavItem(Msg = "Noop" & Html = "Chairs")}{NavItem(Msg = "Noop" & Html = "Tables")}{
+            NavItem(Msg = "Noop" & Html = "Rugs")
+          }{NavGroup(Caption = "Account")}{NavItem(Msg = "Noop" & Html = "Orders")}{
+            NavItem(Msg = "Noop" & Html = "Wishlist")
+          }"
+        )
+      }{
+        Main(
+          Html = "{
+            AppBar(
+              Html = "{
+                Breadcrumbs(
+                  Html = "{Crumb(Msg = "Noop" & Html = "Maison")}{CurrentCrumb(Html = "Lamps")}"
+                )
+              }{Spacer()}{TextBox(Caption = "Search" & Msg = "Noop" & Typed = "")}{
+                Secondary(Msg = "Noop" & Html = "Cart {Badge(Html = "2")}")
+              }"
+            )
+          }{
+            Beside(
+              Html = "{
+                Canvas(
+                  Html = "<h2>Lamps</h2>{
+                    Grid(
+                      Html = "{
+                        Tile(
+                          Caption = "Studio Lamp"
+                          & Html = "<div class=\"demo-shot kit-hue-orange\"></div><b>$129</b>{
+                              Rating(4 & Msg = "Noop")
+                            }{Footer(Primary(Msg = "Noop" & Html = "Add to cart"))}"
+                        )
+                      }{
+                        Tile(
+                          Caption = "Arc Floor Lamp"
+                          & Html = "<div class=\"demo-shot kit-hue-teal\"></div><b>$249</b>{
+                              Rating(5 & Msg = "Noop")
+                            }{Footer(Primary(Msg = "Noop" & Html = "Add to cart"))}"
+                        )
+                      }{
+                        Tile(
+                          Caption = "Paper Pendant"
+                          & Html = "<div class=\"demo-shot kit-hue-yellow\"></div><b>$89</b>{
+                              Rating(3 & Msg = "Noop")
+                            }{Footer(Secondary(Msg = "Noop" & Html = "Notify me"))}"
+                        )
+                      }"
+                    )
+                  }"
+                )
+              }{
+                Aside(
+                  Html = "{
+                    Section(
+                      Caption = "Cart"
+                      & ItemList(
+                          Html = "{
+                            ListItem(
+                              Caption = "Studio Lamp"
+                              & NumberBox(
+                                  Least = 1
+                                  & Most = 9
+                                  & Msg = "Noop"
+                                  & Step = 1
+                                  & Typed = "1"
+                                )
+                              & Summary = "$129"
+                            )
+                          }{
+                            ListItem(
+                              Caption = "Linen Shade"
+                              & NumberBox(
+                                  Least = 1
+                                  & Most = 9
+                                  & Msg = "Noop"
+                                  & Step = 1
+                                  & Typed = "2"
+                                )
+                              & Summary = "$34"
+                            )
+                          }"
+                        )
+                    )
+                  }{Property(Caption = "Subtotal" & Summary = "$197")}{
+                    Property(Caption = "Shipping" & Summary = "Free")
+                  }{Property(Caption = "Total" & Summary = "$197")}{
+                    Primary(Msg = "Noop" & Html = "Check out")
+                  }"
+                )
+              }"
+            )
+          }"
+        )
+      }"
+    )
+  }</div>
+    when Shown = "shop"
+  Showcase = <div class="demo-app">{
+    Layout(
+      Html = "{
+        Sidebar(
+          Html = "{Brand(Html = "{Avatar(Html = "O")}Orbit")}{NavCurrent(Html = "Overview")}{
+            NavItem(Msg = "Noop" & Html = "Deployments")
+          }{NavItem(Msg = "Noop" & Html = "Incidents")}{NavItem(Msg = "Noop" & Html = "Team")}{
+            NavGroup(Caption = "Projects")
+          }{NavItem(Msg = "Noop" & Html = "Canon")}{NavItem(Msg = "Noop" & Html = "Coulisse")}{
+            NavItem(Msg = "Noop" & Html = "Encore")
+          }"
+        )
+      }{
+        Main(
+          Html = "{
+            AppBar(
+              Html = "{
+                Breadcrumbs(
+                  Html = "{Crumb(Msg = "Noop" & Html = "Orbit")}{CurrentCrumb(Html = "Overview")}"
+                )
+              }{Spacer()}{
+                Avatars(Html = "{Avatar(Html = "AL")}{Avatar(Html = "GH")}{Avatar(Html = "LT")}")
+              }{Primary(Msg = "Noop" & Html = "Deploy")}"
+            )
+          }{
+            Canvas(
+              Html = "{
+                Banner(
+                  Hue = "yellow"
+                  & Html = "Maintenance on Sunday at 2 AM: deploys pause for an hour."
+                )
+              }<h2>Overview</h2>{
+                Grid(
+                  Html = "{
+                    Tile(
+                      Caption = "Requests"
+                      & Html = "<b class=\"demo-big\">1.2 M</b>{
+                          Sparkline(Portions = (40 then 44 then 42 then 50 then 56 then 54 then 63))
+                        }{Trend(Portion = 18)}"
+                    )
+                  }{
+                    Tile(
+                      Caption = "Errors"
+                      & Html = "<b class=\"demo-big\">0.3%</b>{
+                          Sparkline(Portions = (30 then 26 then 28 then 20 then 18 then 14 then 12))
+                        }{Trend(Portion = 0 - 40)}"
+                    )
+                  }{
+                    Tile(
+                      Caption = "Latency"
+                      & Html = "<b class=\"demo-big\">84 ms</b>{
+                          Sparkline(Portions = (50 then 48 then 52 then 47 then 45 then 46 then 44))
+                        }{Trend(Portion = 0 - 6)}"
+                    )
+                  }"
+                )
+              }{
+                Tile(
+                  Caption = "Deploying canon 0.42"
+                  & Html = "{
+                      Stepper(
+                        Html = "{StepDone(Html = "Build")}{StepDone(Html = "Test")}{
+                          StepActive(Html = "Roll out")
+                        }{StepPending(Html = "Verify")}"
+                      )
+                    }{Meter(Caption = "Rolled out" & Portion = 64)}"
+                )
+              }{
+                Grid(
+                  Html = "{
+                    Tile(
+                      Actions = Ghost(Msg = "Noop" & Html = "View all")
+                      & Caption = "Activity"
+                      & Timeline(
+                          Html = "{Milestone(Caption = "Ada deployed Coulisse" & Summary = "2 min ago")}{
+                            Milestone(Caption = "Incident resolved" & Summary = "1 h ago")
+                          }{Milestone(Caption = "Grace merged #472" & Summary = "3 h ago")}"
+                        )
+                    )
+                  }{
+                    Tile(
+                      Caption = "On call"
+                      & ItemList(
+                          Html = "{
+                            ListItem(
+                              Caption = "Ada"
+                              & Presence(Avatar(Html = "AL") & Hue = "green")
+                              & Summary = "Primary"
+                            )
+                          }{
+                            ListItem(
+                              Caption = "Grace"
+                              & Presence(Avatar(Html = "GH") & Hue = "yellow")
+                              & Summary = "Backup"
+                            )
+                          }"
+                        )
+                    )
+                  }{
+                    Tile(
+                      Caption = "Uptime this month"
+                      & <div class="demo-center">{Donut(Caption = "99.9%" & Portion = 99)}</div>
+                    )
+                  }"
+                )
+              }"
+            )
+          }"
+        )
+      }"
+    )
+  }</div>
+    when Shown = "dashboard"
+  Showcase = <div class="demo-app">{
+    Layout(
+      Html = "{
+        Sidebar(
+          Html = "{Brand(Html = "{Avatar(Html = "P")}Post")}{
+            Primary(Msg = "Noop" & Html = "{Icon("edit")}Compose")
+          }{NavCurrent(Html = "{Icon("mail")}Inbox<span class=\"demo-count\">128</span>")}{
+            NavItem(Msg = "Noop" & Html = "{Icon("file")}Drafts<span class=\"demo-count\">9</span>")
+          }{NavItem(Msg = "Noop" & Html = "{Icon("send")}Sent")}{
+            NavItem(Msg = "Noop" & Html = "{Icon("alert")}Junk<span class=\"demo-count\">23</span>")
+          }{NavItem(Msg = "Noop" & Html = "{Icon("trash")}Trash")}{
+            NavItem(Msg = "Noop" & Html = "{Icon("folder")}Archive")
+          }{NavGroup(Caption = "Labels")}{
+            NavItem(
+              Msg = "Noop"
+              & Html = "{Icon("user")}Social<span class=\"demo-count\">972</span>"
+            )
+          }{
+            NavItem(
+              Msg = "Noop"
+              & Html = "{Icon("bell")}Updates<span class=\"demo-count\">342</span>"
+            )
+          }{
+            NavItem(
+              Msg = "Noop"
+              & Html = "{Icon("star")}Promotions<span class=\"demo-count\">21</span>"
+            )
+          }{Footer(Html = "{Avatar(Html = "AL")}Ada Lovelace")}"
+        )
+      }{
+        Main(
+          <div class="demo-mail"><section class="demo-mail-list">{
+            AppBar(
+              Html = "<b>Inbox</b>{Spacer()}{
+                Tabs(Html = "{CurrentTab(Html = "All mail")}{Tab(Msg = "Noop" & Html = "Unread")}")
+              }"
+            )
+          }<div class="demo-mail-search">{TextBox(Caption = "Search" & Msg = "Noop" & Typed = "")}</div><div class="demo-mail-rows"><button class="demo-mail-row demo-mail-on demo-mail-unread" type="button" data-msg="Noop"><div><b>Grace Hopper</b><i></i><time>9:41 AM</time></div><strong>Notes from the compiler review</strong><p>The review went well. The checker now accepts constructors of different arities, so Tile can take its actions. Two small things are left before the next nightly.</p><span>{
+            Tag(Caption = "work" & Hue = "")
+          }{Tag(Caption = "important" & Hue = "red")}</span></button><button class="demo-mail-row demo-mail-unread" type="button" data-msg="Noop"><div><b>Linus</b><i></i><time>8:15 AM</time></div><strong>Re: kit 0.14 showcases</strong><p>Looked at the dashboard on my phone: the sidebar folds away nicely. Could the mail one have a reading pane that closes?</p><span>{
+            Tag(Caption = "work" & Hue = "")
+          }</span></button><button class="demo-mail-row" type="button" data-msg="Noop"><div><b>Ada</b><time>Yesterday</time></div><strong>Dinner on Friday?</strong><p>We found a small place near the canal. Eight people, 7:30. Tell me if you can come and if you bring someone.</p><span>{
+            Tag(Caption = "family" & Hue = "pink")
+          }</span></button><button class="demo-mail-row" type="button" data-msg="Noop"><div><b>Studio Lamp</b><time>Dec 17</time></div><strong>Your order has shipped</strong><p>Your Studio Lamp is on its way. Track the parcel with the link below; it should arrive within three days.</p><span>{
+            Tag(Caption = "orders" & Hue = "teal")
+          }</span></button><button class="demo-mail-row" type="button" data-msg="Noop"><div><b>Margaret</b><time>Dec 15</time></div><strong>Flight plan for the launch</strong><p>Attached are the last numbers for the descent. Please check the second table against your run before Monday.</p><span>{
+            Tag(Caption = "work" & Hue = "")
+          }{Tag(Caption = "important" & Hue = "red")}</span></button><button class="demo-mail-row" type="button" data-msg="Noop"><div><b>Katherine</b><time>Dec 12</time></div><strong>Trajectories, take two</strong><p>I redid the hand calculation and it agrees with the machine to the fourth decimal. Coffee next week?</p><span></span></button></div></section><section class="demo-mail-read">{
+            AppBar(
+              Html = "{IconButton(Caption = "Archive" & Msg = "Noop" & Icon("folder"))}{
+                IconButton(Caption = "Move to junk" & Msg = "Noop" & Icon("alert"))
+              }{IconButton(Caption = "Move to trash" & Msg = "Noop" & Icon("trash"))}<span class=\"demo-sep\"></span>{
+                IconButton(Caption = "Snooze" & Msg = "Noop" & Icon("clock"))
+              }{Spacer()}{IconButton(Caption = "Reply" & Msg = "Noop" & Icon("arrow-left"))}{
+                IconButton(Caption = "Forward" & Msg = "Noop" & Icon("arrow-right"))
+              }<span class=\"demo-sep\"></span>{
+                IconButton(Caption = "More" & Msg = "Noop" & Icon("more"))
+              }"
+            )
+          }<div class="demo-mail-head">{Avatar(Html = "GH")}<div><b>Grace Hopper</b><span>Notes from the compiler review</span><small>Reply-To: grace@example.com</small></div><time>Dec 20, 9:41 AM</time></div><div class="demo-mail-body">{
+            Prose(
+              Html = "<p>Hi both,</p><p>The review went well. The checker now accepts constructors of different arities, so <code>Tile</code> can take its actions. Two small things are left before the next nightly:</p><ul><li>the error message when an arity is missing still names the wrong constructor;</li><li>the formatter puts the actions after the caption.</li></ul><p>Neither blocks the release. I can take the first one tomorrow.</p><p>Grace</p>"
+            )
+          }</div><div class="demo-mail-reply">{
+            TextArea(Caption = "Reply to Grace Hopper…" & Msg = "Noop" & Typed = "")
+          }{
+            Row(
+              Html = "{Switch(Msg = "Noop" & Html = "Mute this thread")}{Spacer()}{
+                Primary(Msg = "Noop" & Html = "{Icon("send")}Send")
+              }"
+            )
+          }</div></section></div>
+        )
+      }"
+    )
+  }</div>
+    when Shown = "mail"

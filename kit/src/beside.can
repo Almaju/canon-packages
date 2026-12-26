@@ -1,5 +1,4 @@
 Beside = Html
 
-String => Beside
-
-String -> Beside = Html(`<div class="kit-beside">{String}</div>`)
+Html -> Beside
+  Beside = <div class="kit-beside">{Html}</div>

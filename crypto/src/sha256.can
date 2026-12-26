@@ -1,26 +1,21 @@
-Sha256 = List<Int>
-
-Digest => Sha256
-
 Digest -> Sha256
-    = List(Digest.1 * Digest.2 * Digest.3 * Digest.4 * Digest.5 * Digest.6 * Digest.7 * Digest.8)
-        -> folded(
-            List() -> Sha256
-            * (Sha256 * Word) => Sha256 {
-                Sha256
-                    -> joined(
-                        List(
-                            Word
-                                -> shiftedRight(24)
-                                -> bitAnd(255)
-                            * Word
-                                -> shiftedRight(16)
-                                -> bitAnd(255)
-                            * Word
-                                -> shiftedRight(8)
-                                -> bitAnd(255)
-                            * Word -> bitAnd(255)
-                        )
-                    )
-            }
-        )
+  Sha256 = Folded(
+    (Int(Digest) 1
+       then Int(Digest) 2
+       then Int(Digest) 3
+       then Int(Digest) 4
+       then Int(Digest) 5
+       then Int(Digest) 6
+       then Int(Digest) 7
+       then Int(Digest) 8)
+    & Sha256 = List()
+    & (Sha256 & Word -> Sha256
+        = Sha256
+            then BitAnd(ShiftedRight(Word & 24) & 255)
+            then BitAnd(ShiftedRight(Word & 16) & 255)
+            then BitAnd(ShiftedRight(Word & 8) & 255)
+            then BitAnd(Word & 255)
+      )
+  )
+
+Sha256 = List(Int)

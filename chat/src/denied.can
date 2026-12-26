@@ -1,5 +1,4 @@
 Denied = Html
 
-String => Denied
-
-String -> Denied = Html(`<div class="chat-settled chat-denied">{String}</div>`)
+Html -> Denied
+  Denied = <div class="chat-settled chat-denied">{Html}</div>

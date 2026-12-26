@@ -1,8 +1,0 @@
-ClassAt = Class * TagEnd
-
-Html * ClassAt => Html
-
-Html -> ClassAt(ClassAt)
-    = Html(`{Html -> substring(From(1) * ClassAt.TagEnd -> difference(1) -> To)} class="{
-        ClassAt.Class -> Escaped
-    }"{Html -> substring(ClassAt.TagEnd -> From * Html -> length -> To)}`)

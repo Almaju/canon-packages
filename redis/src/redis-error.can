@@ -1,1 +1,1 @@
-RedisError = String
+RedisError = Text

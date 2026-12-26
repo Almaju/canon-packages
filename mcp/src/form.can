@@ -1,11 +1,10 @@
-Form = String
-
-Authorization => Form
-
 Authorization -> Form
-    = Authorization -> SplitAt(Separator("?")) -> (
-        * 0 => Form { "" }
-        * Int => Form {
-            Authorization -> substring(Int -> sum(1) -> From * Authorization -> length -> To)
-        }
-    )
+  Form = "" when SplitAt(Separator = "?" & Authorization) = 0
+  Form = Substring(
+    Authorization
+    & From = SplitAt(Separator = "?" & Authorization) + 1
+    & To = Length(Authorization)
+  )
+    when SplitAt(Separator = "?" & Authorization) != 0
+
+Form = Text

@@ -1,80 +1,45 @@
-AChildSharesItsParentsTrace = TestResult
-
-AFailedSpanCarriesAnErrorStatus = TestResult
-
-AnAttributeIsAStringKeyValue = TestResult
-
 Checkout = Span
-
 ChildAndParent = Bool
-
 ChildOfItsParent = Bool
 
-HexWritesTwoDigitsPerByte = TestResult
+Nothing -> Checkout
+  Checkout = Span(
+    Attributes = List()
+    & Failure = Nothing
+    & Name = "checkout"
+    & Parent = ""
+    & SpanId = "00f067aa0ba902b7"
+    & Start = 1
+    & TraceId = "4bf92f3577b34da6a3ce929d0e0e4736"
+  )
 
-PayloadNamesTheService = TestResult
+Span -> ChildAndParent
+  ChildAndParent = ChildOfItsParent(
+    Span(Child(Name = "charge" & SpanId = "b7ad6b7169203331" & Start = 2) & Span)
+    & Span
+  )
 
-Unit => AChildSharesItsParentsTrace {
-    Checkout()
-        -> ChildAndParent
-        -> TestResult
-}
+Span 1 & Span 2 -> ChildOfItsParent
+  ChildOfItsParent = (Parent(Span 1) = SpanId(Span 2) & TraceId(Span 1) = TraceId(Span 2))
 
-Unit => AFailedSpanCarriesAnErrorStatus {
-    Checkout()
-        -> Failed("card declined")
-        -> Payload(End(0) * Service("shop"))
-        -> contains("\"status\":{\"code\":2,\"message\":\"card declined\"}")
-        -> TestResult
-}
+ChildAndParent(Checkout()) = True
 
-Unit => AnAttributeIsAStringKeyValue {
-    Checkout()
-        -> Attribute("cart.items" * "3")
-        -> Payload(End(0) * Service("shop"))
-        -> contains("\"attributes\":[{\"key\":\"cart.items\",\"value\":{\"stringValue\":\"3\"}}]")
-        -> TestResult
-}
+Contains(
+  Payload(End = 0 & Service = "shop" & Checkout())
+  & "{{\"key\":\"service.name\",\"value\":{{\"stringValue\":\"shop\"}}}}"
+)
+  = True
 
-Unit => Checkout {
-    List()
-        -> Attributes
-        -> Span(
-            None() -> Failure
-            * Name("checkout")
-            * Parent("")
-            * SpanId("00f067aa0ba902b7")
-            * Start(1)
-            * TraceId("4bf92f3577b34da6a3ce929d0e0e4736")
-        )
-        -> Checkout
-}
+Contains(
+  Payload(End = 0 & Service = "shop" & Span(Attribute("cart.items" & "3") & Checkout()))
+  & "\"attributes\":[{{\"key\":\"cart.items\",\"value\":{{\"stringValue\":\"3\"}}}}]"
+)
+  = True
 
-Span => ChildAndParent {
-    Span
-        -> Child(Name("charge") * SpanId("b7ad6b7169203331") * Start(2))
-        -> ChildOfItsParent(Span)
-        -> ChildAndParent
-}
+Contains(
+  Payload(End = 0 & Service = "shop" & Span(Failed = "card declined" & Checkout()))
+  & "\"status\":{{\"code\":2,\"message\":\"card declined\"}}"
+)
+  = True
 
-Span^2 => ChildOfItsParent {
-    Span.1.Parent
-        -> eq(Span.2.SpanId)
-        -> and(Span.1.TraceId -> eq(Span.2.TraceId))
-        -> ChildOfItsParent
-}
-
-Unit => HexWritesTwoDigitsPerByte {
-    List(0 * 255 * 16)
-        -> GetRandomBytes
-        -> Hex
-        -> eq("00ff10")
-        -> TestResult
-}
-
-Unit => PayloadNamesTheService {
-    Checkout()
-        -> Payload(End(0) * Service("shop"))
-        -> contains("{\"key\":\"service.name\",\"value\":{\"stringValue\":\"shop\"}}")
-        -> TestResult
-}
+Hex(GetRandomBytes = (0 then 255 then 16)) = "00ff10"

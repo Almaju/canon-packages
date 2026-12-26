@@ -1,6 +1,4 @@
 Chosen = Html
 
-String * Typed => Chosen
-
-String -> Chosen(Typed)
-    = Html(`<option value="{Typed -> Escaped}" selected>{String -> Escaped}</option>`)
+Text & Typed -> Chosen
+  Chosen = <option value="{Typed}" selected>{Text}</option>

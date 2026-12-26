@@ -1,9 +1,7 @@
 Button = Html
 
-Msg * String => Button
+Endpoint & Html & Msg -> Button
+  Button = <button data-fetch="{Endpoint}" data-fetch-msg="{Msg}">{Html}</button>
 
-Endpoint * Msg * String => Button
-
-Endpoint -> Button(Msg * String)
-    = Html(`<button data-fetch="{Endpoint -> Escaped}" data-fetch-msg="{Msg -> Escaped}">{String}</button>`)
-Msg -> Button(String) = Html(`<button data-msg="{Msg -> Escaped}">{String}</button>`)
+Html & Msg -> Button
+  Button = <button data-msg="{Msg}">{Html}</button>

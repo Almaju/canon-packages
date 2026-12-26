@@ -1,5 +1,4 @@
 El = Html
 
-String * Tag => El
-
-String -> El(Tag) = Html(`<{Tag}>{String}</{Tag}>`)
+Html & Tag -> El
+  El = "<{Tag}>{Html}</{Tag}>"

@@ -1,6 +1,4 @@
+Claude & Prompt -> MessageBody
+  MessageBody = {"max_tokens":16000,"messages":[{"content":Prompt,"role":"user"}],"model":Claude}
+
 MessageBody = Json
-
-Claude * Prompt => MessageBody
-
-Claude -> MessageBody(Prompt)
-    = {"max_tokens":16000,"messages":[{"content":Prompt,"role":"user"}],"model":Claude}

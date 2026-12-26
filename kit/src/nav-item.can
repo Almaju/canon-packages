@@ -1,10 +1,7 @@
+Address & Html -> NavItem
+  NavItem = <a class="kit-nav-item" href="{Address}">{Html}</a>
+
+Html & Msg -> NavItem
+  NavItem = <button class="kit-nav-item" data-msg="{Msg}">{Html}</button>
+
 NavItem = Html
-
-Address * String => NavItem
-
-Msg * String => NavItem
-
-Address -> NavItem(String)
-    = Html(`<a class="kit-nav-item" href="{Address -> Escaped}">{String}</a>`)
-Msg -> NavItem(String)
-    = Html(`<button class="kit-nav-item" data-msg="{Msg -> Escaped}">{String}</button>`)

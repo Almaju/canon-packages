@@ -1,11 +1,6 @@
-Blocks = List<Chunk>
-
-Padded => Blocks
+Blocks = List(Chunk)
 
 Padded -> Blocks
-    = Padded -> length -> (
-        * 0 => Blocks { List() }
-        * Int => Blocks {
-            List(Padded -> take(64)) -> joined(Padded -> skip(64) -> Padded -> Blocks)
-        }
-    )
+  Blocks = List() when Length(Padded) = 0
+  Blocks = List(Taken(Padded & 64)) then Blocks(Padded = Skipped(Padded & 64))
+    when Length(Padded) != 0

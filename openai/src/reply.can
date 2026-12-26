@@ -1,36 +1,27 @@
-Reply = String
+Answer -> Reply | Unanswered
+  Reply = Reply(Parts(Answer)) when Status(Answer) = "completed" & Refused(Parts(Answer)) = ""
+  Unanswered = "the response is {Status(Answer)}" when Status(Answer) != "completed"
+  Unanswered = Refused(Parts(Answer))
+    when Status(Answer) = "completed" & Refused(Parts(Answer)) != ""
 
-Answer => Result<Reply, String>
-
-Client * Environment * Gpt * Prompt => Result<Reply, String>
-
-Parts => Reply
-
-Answer -> Reply
-    = Answer.Status -> eq("completed") -> (
-        * False => Result<Reply, String> { Err(`the response is {Answer.Status}`) }
-        * True => Result<Reply, String> {
-            Answer -> Parts -> Refused -> eq("") -> (
-                * False { Answer -> Parts -> Refused -> Err }
-                * True { Answer -> Parts -> Reply -> Ok }
-            )
-        }
+Gpt & Prompt -> Reply | Text ! Client & Environment
+  ! Reply = Reply(
+    Answer(
+      ApiKey = Required(EnvironmentVariable("OPENAI_API_KEY") & "OPENAI_API_KEY is not set")
+      & Gpt
+      & Prompt
     )
-Client -> Reply(Environment * Gpt * Prompt)
-    = Environment
-        -> EnvironmentVariable("OPENAI_API_KEY")
-        -> Required("OPENAI_API_KEY is not set")?
-        -> ApiKey
-        -> Answer(Client * Gpt * Prompt)?
-        -> Reply
+  )
+
 Parts -> Reply
-    = Parts
-        -> folded(
-            Reply("")
-            * (Part * Reply) => Reply {
-                Part.Text -> (
-                    * None { Reply }
-                    * Some<String> { Reply -> joined(String) }
-                )
-            }
-        )
+  Reply = Folded(
+    Parts
+    & Reply = ""
+    & (Part & Reply -> Reply
+        Reply = "{Reply}{Text}" when Words(Part) = Text
+        Reply = Reply when Words(Part) = Nothing
+      )
+  )
+
+Reply = Text
+Unanswered = Text

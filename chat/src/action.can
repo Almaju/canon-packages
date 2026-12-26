@@ -1,6 +1,4 @@
 Action = Html
 
-Msg * String => Action
-
-Msg -> Action(String)
-    = Html(`<button class="chat-action" data-msg="{Msg -> Escaped}">{String}</button>`)
+Html & Msg -> Action
+  Action = <button class="chat-action" data-msg="{Msg}">{Html}</button>

@@ -1,5 +1,4 @@
+Html -> Radios
+  Radios = <div class="kit-radios" role="radiogroup">{Html}</div>
+
 Radios = Html
-
-String => Radios
-
-String -> Radios = Html(`<div class="kit-radios" role="radiogroup">{String}</div>`)

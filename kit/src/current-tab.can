@@ -1,5 +1,4 @@
 CurrentTab = Html
 
-String => CurrentTab
-
-String -> CurrentTab = Html(`<span class="kit-tab kit-tab-current">{String}</span>`)
+Html -> CurrentTab
+  CurrentTab = <span class="kit-tab kit-tab-current">{Html}</span>

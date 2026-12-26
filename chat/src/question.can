@@ -1,6 +1,4 @@
+Html & Title -> Question
+  Question = <div class="chat-question"><b>{Title}</b><div class="chat-choices">{Html}</div></div>
+
 Question = Html
-
-String * Title => Question
-
-String -> Question(Title)
-    = Html(`<div class="chat-question"><b>{Title -> Escaped}</b><div class="chat-choices">{String}</div></div>`)

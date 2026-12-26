@@ -1,7 +1,4 @@
-smallSigma0 = Word => Int
+SmallSigma0 = Int
 
-Word -> smallSigma0
-    = Word
-        -> rotated(Shift(7))
-        -> bitXor(Word -> rotated(Shift(18)))
-        -> bitXor(Word -> shiftedRight(3))
+Word -> SmallSigma0
+  SmallSigma0 = BitXor(BitXor(Rotated(Shift = 7 & Word) & Rotated(Shift = 18 & Word)) & ShiftedRight(Word & 3))

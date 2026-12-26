@@ -1,14 +1,8 @@
 Least = Int
 
+Least & Most & Msg & Step & Typed -> NumberBox
+  NumberBox = <input class="kit-input kit-number" type="number" min="{Least}" max="{Most}" step="{Step}" value="{Typed}" data-msg-input="{Msg}">
+
 Most = Int
-
 NumberBox = Html
-
 Step = Int
-
-Least * Most * Msg * Step * Typed => NumberBox
-
-Least -> NumberBox(Most * Msg * Step * Typed)
-    = Html(`<input class="kit-input kit-number" type="number" min="{Least}" max="{Most}" step="{Step}" value="{
-        Typed -> Escaped
-    }" data-msg-input="{Msg -> Escaped}">`)

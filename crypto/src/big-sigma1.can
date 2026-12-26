@@ -1,7 +1,7 @@
-bigSigma1 = Word => Int
+BigSigma1 = Int
 
-Word -> bigSigma1
-    = Word
-        -> rotated(Shift(6))
-        -> bitXor(Word -> rotated(Shift(11)))
-        -> bitXor(Word -> rotated(Shift(25)))
+Word -> BigSigma1
+  BigSigma1 = BitXor(
+    BitXor(Rotated(Shift = 6 & Word) & Rotated(Shift = 11 & Word))
+    & Rotated(Shift = 25 & Word)
+  )

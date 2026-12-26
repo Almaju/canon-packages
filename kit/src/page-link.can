@@ -1,6 +1,4 @@
+Html & Msg -> PageLink
+  PageLink = <button class="kit-page" data-msg="{Msg}">{Html}</button>
+
 PageLink = Html
-
-Msg * String => PageLink
-
-Msg -> PageLink(String)
-    = Html(`<button class="kit-page" data-msg="{Msg -> Escaped}">{String}</button>`)

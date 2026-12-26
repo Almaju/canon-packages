@@ -1,6 +1,4 @@
+Details & FaultCode & Identified & Reason -> Refusal
+  Refusal = {"jsonrpc":"2.0","id":Identified,"error":{"code":FaultCode,"message":Reason,"data":Details}}
+
 Refusal = Rpc
-
-Details * FaultCode * Id * Reason => Refusal
-
-FaultCode -> Refusal(Details * Id * Reason)
-    = {"jsonrpc":"2.0","id":Id,"error":{"code":FaultCode,"message":Reason,"data":Details}} -> String

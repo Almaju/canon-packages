@@ -1,5 +1,4 @@
-Timestamp = String
+Timestamp = Text
 
-Timestamp => JsonKey
-
-Timestamp -> JsonKey = "ts"
+Timestamp -> JsonKey
+  JsonKey = "ts"

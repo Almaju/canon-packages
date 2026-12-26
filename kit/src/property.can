@@ -1,6 +1,4 @@
+Caption & Summary -> Property
+  Property = <div class="kit-property"><span>{Caption}</span><b>{Summary}</b></div>
+
 Property = Html
-
-Caption * Summary => Property
-
-Caption -> Property(Summary)
-    = Html(`<div class="kit-property"><span>{Caption -> Escaped}</span><b>{Summary -> Escaped}</b></div>`)

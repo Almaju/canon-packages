@@ -1,5 +1,1 @@
-Closed = Unit
-
-Open = Unit
-
-State = Closed + Open
+State = Closed | Open

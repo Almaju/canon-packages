@@ -1,27 +1,13 @@
-RowResult <- spin.sqlite.sqlite.row-result
-Blob * Integer * Null * Real * Text * Value <- spin.sqlite.sqlite.value
+Blob & Integer & Real & String & Value from spin.sqlite.sqlite.value
+RowResult from spin.sqlite.sqlite.row-result
+
+Column & RowResult -> Whole
+  Whole = 0 when At(RowResult & Column) = Nothing
+  Whole = 0 when At(RowResult & Column) = Value & Value = (Blob | Null | Real | String)
+  Whole = Integer when At(RowResult & Column) = Value & Value = Integer
+
+Ran -> Whole
+  Whole = 0 when First(Ran) = Nothing
+  Whole = Whole(Column = 1 & RowResult) when First(Ran) = RowResult
 
 Whole = Int
-
-Column * RowResult => Whole
-
-Ran => Whole
-
-Column -> Whole(RowResult)
-    = RowResult -> at(Column) -> (
-        * None => Whole { 0 }
-        * Some<Value> => Whole {
-            Value -> (
-                * Blob { 0 }
-                * Integer { Integer }
-                * Null { 0 }
-                * Real { 0 }
-                * Text { 0 }
-            )
-        }
-    )
-Ran -> Whole
-    = Ran -> first -> (
-        * None => Whole { 0 }
-        * Some<RowResult> => Whole { RowResult -> Whole(Column(1)) }
-    )

@@ -1,12 +1,6 @@
-fresh = Opened * Unix => Bool
+Fresh = Bool
 
-Opened -> fresh(Unix)
-    = Opened -> Split(Separator(".")) -> at(2) -> (
-        * None => Bool { False() }
-        * Some<String> => Bool {
-            String -> Int -> (
-                * Err<MalformedInt> { False() }
-                * Ok<Int> { Int -> gt(Unix) }
-            )
-        }
-    )
+Opened & Unix -> Fresh
+  Fresh = (Int > Unix) when At(Split(Separator = "." & Opened) & 2) = Text & Int(Text) = Int
+  Fresh = False when At(Split(Separator = "." & Opened) & 2) = Nothing
+  Fresh = False when At(Split(Separator = "." & Opened) & 2) = Text & Int(Text) = MalformedInt

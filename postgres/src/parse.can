@@ -1,5 +1,4 @@
 Parse = Frame
 
-Sql => Parse
-
-Sql -> Parse = Payload(`{NulByte()}{Sql}{NulByte()}{encoded16(0)}`) -> Frame(Tag(80))
+Sql -> Parse
+  Parse = Frame(Payload = "\u0000{Sql}\u0000{Encoded16(0)}" & Tag = "P")

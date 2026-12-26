@@ -1,8 +1,4 @@
 Composer = Html
 
-Hint * Msg => Composer
-
-Hint -> Composer(Msg)
-    = Html(`<form class="chat-composer" data-msg-form="{Msg -> Escaped}"><textarea id="chat-input" rows="1" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){{event.preventDefault();this.form.requestSubmit()}}" placeholder="{
-        Hint -> Escaped
-    }"></textarea><button class="chat-send" aria-label="Send">&#8593;</button></form>`)
+Hint & Msg -> Composer
+  Composer = <form class="chat-composer" data-msg-form="{Msg}"><textarea id="chat-input" rows="1" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){{event.preventDefault();this.form.requestSubmit()}}" placeholder="{Hint}"></textarea><button class="chat-send" aria-label="Send">&#8593;</button></form>

@@ -1,9 +1,7 @@
+Address & Html -> Crumb
+  Crumb = <a class="kit-crumb" href="{Address}">{Html}</a>
+
 Crumb = Html
 
-Address * String => Crumb
-
-Msg * String => Crumb
-
-Address -> Crumb(String) = Html(`<a class="kit-crumb" href="{Address -> Escaped}">{String}</a>`)
-Msg -> Crumb(String)
-    = Html(`<button class="kit-crumb" data-msg="{Msg -> Escaped}">{String}</button>`)
+Html & Msg -> Crumb
+  Crumb = <button class="kit-crumb" data-msg="{Msg}">{Html}</button>

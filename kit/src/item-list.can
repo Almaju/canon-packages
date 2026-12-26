@@ -1,5 +1,4 @@
+Html -> ItemList
+  ItemList = <div class="kit-items">{Html}</div>
+
 ItemList = Html
-
-String => ItemList
-
-String -> ItemList = Html(`<div class="kit-items">{String}</div>`)

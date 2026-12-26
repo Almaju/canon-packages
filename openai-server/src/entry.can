@@ -1,11 +1,6 @@
-Entry = String
+Entries & Model -> Entry
+  Entry = "{Entries},{Entry(Entries = "" & Model)}" when Entries != ""
+  Entry = "{{\"id\":{Encoded(Model)},\"object\":\"model\",\"created\":0,\"owned_by\":{Encoded(Model)}}}"
+    when Entries = ""
 
-Entries * Model => Entry
-
-Entries -> Entry(Model)
-    = Entries -> (
-        * "" => Entry {
-            `{{"id":{Model -> Encoded},"object":"model","created":0,"owned_by":{Model -> Encoded}}}`
-        }
-        * String => Entry { `{Entries},{Entries("") -> Entry(Model)}` }
-    )
+Entry = Text

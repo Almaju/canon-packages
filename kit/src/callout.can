@@ -1,6 +1,4 @@
 Callout = Html
 
-Caption * Hue * String => Callout
-
-Caption -> Callout(Hue * String)
-    = Html(`<div class="kit-callout kit-hue-{Hue -> Escaped}"><b>{Caption -> Escaped}</b><div>{String}</div></div>`)
+Caption & Html & Hue -> Callout
+  Callout = <div class="kit-callout kit-hue-{Hue}"><b>{Caption}</b><div>{Html}</div></div>

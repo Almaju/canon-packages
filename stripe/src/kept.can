@@ -1,23 +1,17 @@
-Capital = Byte
+Capital = Byte where 65 <= Capital <= 90
 
-Kept = String
+Int -> Capital | Nothing
 
-Small = Byte
+Int -> Small | Nothing
 
-Int => Option<Capital>
+Kept = Text
+Small = Byte where 97 <= Small <= 122
 
-String => Option<Kept>
-
-Int => Option<Small>
-
-Capital -> ge(65) = True()
-Capital -> le(90) = True()
-Kept("-") = Some("-")
-Kept(".") = Some(".")
-Kept("_") = Some("_")
-Kept("~") = Some("~")
-Kept(`{Capital}`) = Some(`{Capital}`)
-Kept(`{IntDigit}`) = Some(`{IntDigit}`)
-Kept(`{Small}`) = Some(`{Small}`)
-Small -> ge(97) = True()
-Small -> le(122) = True()
+Text -> Kept | Nothing
+  Kept("-") = "-"
+  Kept(".") = "."
+  Kept("_") = "_"
+  Kept("{Capital}") = "{Capital}"
+  Kept("{IntDigit}") = "{IntDigit}"
+  Kept("{Small}") = "{Small}"
+  Kept("~") = "~"

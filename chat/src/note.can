@@ -1,5 +1,4 @@
+Html -> Note
+  Note = <div class="chat-note">{Html}</div>
+
 Note = Html
-
-String => Note
-
-String -> Note = Html(`<div class="chat-note">{String}</div>`)

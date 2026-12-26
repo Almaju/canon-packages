@@ -1,12 +1,10 @@
-authorized = Bearer * Secret * Unix => Bool
+Authorized = Bool
 
-Bearer -> authorized(Secret * Unix)
-    = Bearer -> startsWith("Bearer ") -> (
-        * False => Bool { False() }
-        * True => Bool {
-            Bearer -> substring(From(8) * Bearer -> length -> To) -> Sealed -> Opened(Secret) -> (
-                * None { False() }
-                * Some<Opened> { Opened -> startsWith("token.") -> and(Opened -> fresh(Unix)) }
-            )
-        }
-    )
+Bearer & Secret & Unix -> Authorized
+  Authorized = (StartsWith(Opened & "token.") = True & Fresh(Opened & Unix) = True)
+    when StartsWith(Bearer & "Bearer ") = True
+      & Opened(Sealed = Substring(Bearer & From = 8 & To = Length(Bearer)) & Secret) = Opened
+  Authorized = False
+    when StartsWith(Bearer & "Bearer ") = True
+      & Opened(Sealed = Substring(Bearer & From = 8 & To = Length(Bearer)) & Secret) = Nothing
+  Authorized = False when StartsWith(Bearer & "Bearer ") = False

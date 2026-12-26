@@ -1,5 +1,4 @@
-KeptAlive = String
+KeptAlive = Text
 
-Unit => KeptAlive
-
-KeptAlive() = ": keep-alive\n\n"
+Nothing -> KeptAlive
+  KeptAlive = ": keep-alive\n\n"

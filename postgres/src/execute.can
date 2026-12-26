@@ -1,5 +1,4 @@
 Execute = Frame
 
-Unit => Execute
-
-Execute() = Payload(`{NulByte()}{encoded32(0)}`) -> Frame(Tag(69))
+Nothing -> Execute
+  Execute = Frame(Payload = "\u0000{Encoded32(0)}" & Tag = "E")

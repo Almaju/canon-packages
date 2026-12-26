@@ -1,5 +1,4 @@
 Id = Json
 
-Id => JsonKey
-
-Id -> JsonKey = "id"
+Id -> JsonKey
+  JsonKey = "id"

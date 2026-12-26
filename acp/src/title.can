@@ -1,1 +1,1 @@
-Title = Option<String>
+Title = Nothing | Text

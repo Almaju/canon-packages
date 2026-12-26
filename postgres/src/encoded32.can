@@ -1,3 +1,4 @@
-encoded32 = Int => String
+Encoded32 = Text
 
-Int -> encoded32 = Int -> WireNumber -> WireBlock(WireWidth(4)) -> String
+Int -> Encoded32
+  Encoded32 = WireBlock(WireNumber = Int & WireWidth = 4)

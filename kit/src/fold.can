@@ -1,6 +1,4 @@
+Caption & Html -> Fold
+  Fold = <details class="kit-fold"><summary>{Caption}</summary><div class="kit-fold-body">{Html}</div></details>
+
 Fold = Html
-
-Caption * String => Fold
-
-Caption -> Fold(String)
-    = Html(`<details class="kit-fold"><summary>{Caption -> Escaped}</summary><div class="kit-fold-body">{String}</div></details>`)

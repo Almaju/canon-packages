@@ -1,5 +1,4 @@
+Html -> Shell
+  Shell = <div class="chat-shell">{Html}</div>
+
 Shell = Html
-
-String => Shell
-
-String -> Shell = Html(`<div class="chat-shell">{String}</div>`)

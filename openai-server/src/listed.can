@@ -1,12 +1,6 @@
-Listed = String
-
-Catalog => Listed
-
 Catalog -> Listed
-    = `{{"object":"list","data":[{
-        Catalog
-            -> folded(
-                Entries("")
-                * (Entries * Model) => Entries { Entries -> Entry(Model) -> Entries }
-            )
-    }]}}`
+  Listed = "{{\"object\":\"list\",\"data\":[{
+    Folded(Catalog & Entries = "" & (Entries & Model -> Entries = Entry(Entries & Model)))
+  }]}}"
+
+Listed = Text

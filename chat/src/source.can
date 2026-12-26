@@ -1,8 +1,4 @@
+Detail & Link & Title -> Source
+  Source = <a class="chat-source" href="{Link}" target="_blank" rel="noreferrer"><b>{Title}</b><small>{Detail}</small></a>
+
 Source = Html
-
-Detail * Link * Title => Source
-
-Detail -> Source(Link * Title)
-    = Html(`<a class="chat-source" href="{Link -> Escaped}" target="_blank" rel="noreferrer"><b>{
-        Title -> Escaped
-    }</b><small>{Detail -> Escaped}</small></a>`)

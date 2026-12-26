@@ -1,46 +1,32 @@
-Base64 => Octets
+Base64 -> Octets
+  Octets = Octets(Text = Unwrapped(Text = Base64))
 
-Octets = List<Int>
-
-TextOctets = List<Int>
-
-Count => Octets
-
-Zeros => Octets
-
-Text => Octets
-
-GetRandomU64 => Octets
-
-Position * Text => TextOctets
-
-Base64 -> Octets = Base64 -> String -> unwrapped -> String -> Text -> Octets
 Count -> Octets
-    = List(56 * 48 * 40 * 32 * 24 * 16 * 8 * 0)
-        -> folded(
-            List() -> Octets
-            * (Int * Octets) => Octets { Octets -> append(Count -> shiftedRight(Int) -> bitAnd(255)) }
-        )
+  Octets = Folded(
+    (56 then 48 then 40 then 32 then 24 then 16 then 8 then 0)
+    & Octets = List()
+    & (Int & Octets -> Octets = Octets then BitAnd(ShiftedRight(Count & Int) & 255))
+  )
+
 GetRandomU64 -> Octets
-    = List(40 * 32 * 24 * 16 * 8 * 0)
-        -> folded(
-            List() -> Octets
-            * (Octets * Shift) => Octets {
-                Octets -> append(GetRandomU64 -> shiftedRight(Shift) -> bitAnd(255))
-            }
-        )
-Position -> TextOctets(Text)
-    = Text -> byteAt(Position) -> (
-        * None => TextOctets { List() }
-        * Some<Byte> => TextOctets {
-            List(Byte)
-                -> joined(Position -> sum(1) -> Position -> TextOctets(Text))
-                -> TextOctets
-        }
-    )
-Text -> Octets = Position(1) -> TextOctets(Text) -> Octets
+  Octets = Folded(
+    (40 then 32 then 24 then 16 then 8 then 0)
+    & Octets = List()
+    & (Octets & Shift -> Octets = Octets then BitAnd(ShiftedRight(GetRandomU64 & Shift) & 255))
+  )
+
+Octets = List(Int)
+
+Position & Text -> TextOctets
+  TextOctets = Byte then TextOctets(Position = Position + 1 & Text)
+    when ByteAt(Text & Position) = Byte
+  TextOctets = List() when ByteAt(Text & Position) = Nothing
+
+Text -> Octets
+  Octets = TextOctets(Position = 1 & Text)
+
+TextOctets = List(Int)
+
 Zeros -> Octets
-    = Zeros -> (
-        * 0 => Octets { List() }
-        * Int => Octets { List(0) -> joined(Zeros -> difference(1) -> Zeros -> Octets) }
-    )
+  Octets = 0 then Octets(Zeros = Zeros - 1) when Zeros != 0
+  Octets = List() when Zeros = 0

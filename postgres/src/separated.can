@@ -1,3 +1,5 @@
-separated = Object => String
+Separated = Text
 
-Object -> separated = Object -> length -> ( * 0 => String { "" } * Int => String { `{Object},` })
+Text -> Separated
+  Separated = "" when Text = ""
+  Separated = "{Text}," when Text != ""

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Write src/examples.can: every kit test of the shape `… -> Eq("…")` as an
+# Write src/examples.can: every kit test that shows a component as an
 # example on its page of the demo, its code above what it draws. The tests
 # are the one source: the demo shows them, `canon doc` shows them, CI runs
 # them. Also kit's VERSION, as the demo's Release. Run before building the
@@ -20,46 +20,39 @@ themes: Skin Swatch Theme
 code: Check Checks Diff FileTree StackTrace Terminal
 diagrams: Actor FlowArrow FlowBranch FlowBranches FlowDecision FlowEnd FlowNode Flowchart Sequence Signal
 '
-awk -v pages="$pages" -v version="$(cat ../VERSION)" '
-    BEGIN {
-        n = split(pages, rows, "\n")
-        for (i = 1; i <= n; i++) {
-            if (rows[i] == "") continue
-            split(rows[i], kv, ": ")
-            order[++pagecount] = kv[1]
-            m = split(kv[2], names, " ")
-            for (j = 1; j <= m; j++) page[names[j]] = kv[1]
-        }
-    }
-    /^Unit => [A-Za-z]+ \{$/ { name = $3; count = 0; inside = 1; next }
-    inside && /^\}$/ {
-        inside = 0
-        if (count < 3 || body[count] != "        -> TestResult" || body[count - 1] !~ /^        -> Eq\(/) next
-        comp = ""
-        for (c in page) if (index(name, c) == 1 && length(c) > length(comp)) comp = c
-        if (comp == "") next
-        code = ""
-        for (k = 1; k <= count - 2; k++) {
-            line = substr(body[k], 5)
-            esc = line; gsub(/\\/, "\\\\", esc); gsub(/"/, "\\\"", esc)
-            code = code (k > 1 ? "\\n" : "") esc
-            expr = expr "\n" line
-        }
-        rest = substr(name, length(comp) + 1)
-        gsub(/[A-Z]/, " &", rest)
-        caption = comp tolower(rest)
-        out[page[comp]] = out[page[comp]] "{Caption(\"" caption "\") -> Example(Code(\"" code "\") * Html(`{" expr "\n}`))}"
-        expr = ""
-        next
-    }
-    inside { body[++count] = $0 }
-    END {
-        print "Typed <- kit\n\nCode = String\n\nExamples = Html\n\nString => Examples {\n    String -> ("
-        for (i = 1; i <= pagecount; i++) {
-            p = order[i]
-            if (out[p] == "") continue
-            print "        * \"" p "\" { Html(`<h3>Examples</h3>" out[p] "`) }"
-        }
-        print "        * String { Html(\"\") }\n    )\n}\n\nRelease = String\n\nUnit => Release { \"" version "\" }"
-    }
-' ../src/kit_test.can > src/examples.can
+python3 - "$pages" "$(cat ../VERSION)" <<'PY' > src/examples.can
+import glob, re, sys
+pages = [row.split(': ') for row in sys.argv[1].strip().split('\n')]
+page = {name: title for title, names in pages for name in names.split()}
+out = {title: '' for title, _ in pages}
+
+
+def shown(example):
+    """What stands left of the `=` of an example."""
+    depth = 0
+    for i, c in enumerate(example):
+        depth += (c in '([{') - (c in ')]}')
+        if depth == 0 and re.match(r'\s=\s', example[i:]):
+            return example[:i]
+
+
+test = open('../src/kit_test.can', encoding='utf-8').read()
+for example in re.split(r'\n+(?=[A-Z])', test.strip()):
+    name = re.match(r'[A-Za-z]+(?=\()', example)
+    if name and name[0] in page:
+        code = shown(example).strip()
+        text = code.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n')
+        text = text.replace('{', '{{').replace('}', '}}')
+        out[page[name[0]]] += f'{{Example(Caption = "{name[0]}" & Code = "{text}" & {code})}}'
+
+declared = {name for path in glob.glob('../src/*.can')
+            for name in re.findall(r'^(\w+) = ', open(path, encoding='utf-8').read(), re.M)}
+used = set(re.findall(r'\w+', ' '.join(out.values()))) & declared
+print(' & '.join(sorted(used)) + ' from kit\n\nCode = Text\n\nExamples = Html\n\nText -> Examples')
+for title, examples in out.items():
+    if examples:
+        print(f'  Examples = "{{<h3>Examples</h3>}}{examples}" when Text = "{title}"')
+rest = ' | '.join(f'"{title}"' for title, examples in out.items() if examples)
+print(f'  Examples = "" when Text = (Text without ({rest}))')
+print(f'\nNothing -> Release\n  Release = "{sys.argv[2]}"\n\nRelease = Text')
+PY

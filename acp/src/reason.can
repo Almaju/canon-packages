@@ -1,5 +1,4 @@
-Reason = String
+Reason = Text
 
-Reason => JsonKey
-
-Reason -> JsonKey = "message"
+Reason -> JsonKey
+  JsonKey = "message"

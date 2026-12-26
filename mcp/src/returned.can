@@ -1,6 +1,4 @@
+Content & Invocation -> Returned
+  Returned = {"jsonrpc":"2.0","id":Id(Invocation),"result":{"content":[{"type":"text","text":Content}],"isError":false}}
+
 Returned = Answer
-
-Invocation * Output => Returned
-
-Invocation -> Returned(Output)
-    = {"jsonrpc":"2.0","id":Invocation.Id,"result":{"content":[{"type":"text","text":Output}],"isError":false}}

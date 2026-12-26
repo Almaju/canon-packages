@@ -1,6 +1,4 @@
+Html -> RadioOn
+  RadioOn = <span class="kit-radio kit-radio-on" role="radio" aria-checked="true">{Html}</span>
+
 RadioOn = Html
-
-String => RadioOn
-
-String -> RadioOn
-    = Html(`<span class="kit-radio kit-radio-on" role="radio" aria-checked="true">{String}</span>`)

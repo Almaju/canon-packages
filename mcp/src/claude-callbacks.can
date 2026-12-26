@@ -1,5 +1,5 @@
 ClaudeCallbacks = Redirects
 
-Unit => ClaudeCallbacks
-
-ClaudeCallbacks() = List("https://claude.ai/api/mcp/auth_callback" * "https://claude.com/api/mcp/auth_callback")
+Nothing -> ClaudeCallbacks
+  ClaudeCallbacks
+    = "https://claude.ai/api/mcp/auth_callback" then "https://claude.com/api/mcp/auth_callback"

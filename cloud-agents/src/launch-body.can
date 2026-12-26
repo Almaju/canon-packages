@@ -1,5 +1,4 @@
+Brief -> LaunchBody
+  LaunchBody = {"text":Brief}
+
 LaunchBody = Json
-
-Brief => LaunchBody
-
-Brief -> LaunchBody = {"text":Brief}

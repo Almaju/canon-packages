@@ -1,8 +1,4 @@
+Msg & Portion -> Slider
+  Slider = <input class="kit-slider" type="range" min="0" max="100" value="{Portion}" data-msg-input="{Msg}">
+
 Slider = Html
-
-Msg * Portion => Slider
-
-Msg -> Slider(Portion)
-    = Html(`<input class="kit-slider" type="range" min="0" max="100" value="{Portion}" data-msg-input="{
-        Msg -> Escaped
-    }">`)

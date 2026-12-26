@@ -1,5 +1,4 @@
-Link = Option<String>
+Link = Nothing | Text
 
-Link => JsonKey
-
-Link -> JsonKey = "url"
+Link -> JsonKey
+  JsonKey = "url"

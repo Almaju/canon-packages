@@ -1,1 +1,1 @@
-Part = Text * Type
+Part = Type & Words

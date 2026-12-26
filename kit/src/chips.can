@@ -1,5 +1,4 @@
 Chips = Html
 
-String => Chips
-
-String -> Chips = Html(`<div class="kit-chips">{String}</div>`)
+Html -> Chips
+  Chips = <div class="kit-chips">{Html}</div>

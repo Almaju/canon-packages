@@ -1,6 +1,4 @@
 ChipOn = Html
 
-Msg * String => ChipOn
-
-Msg -> ChipOn(String)
-    = Html(`<button class="kit-chip kit-chip-on" data-msg="{Msg -> Escaped}">{String}</button>`)
+Html & Msg -> ChipOn
+  ChipOn = <button class="kit-chip kit-chip-on" data-msg="{Msg}">{Html}</button>

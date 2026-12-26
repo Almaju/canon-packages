@@ -1,8 +1,6 @@
-Load <- ui
+Load from ui
 
-Saved = Key<String>
+Msg & Saved -> Load
+  Load = <div data-fetch-msg="{Msg}" data-saved="{Saved}"></div>
 
-Saved * Msg => Load
-
-Saved -> Load(Msg)
-    = Html(`<div data-fetch-msg="{Msg -> Escaped}" data-saved="{Saved -> Escaped}"></div>`)
+Saved = Key(Text)

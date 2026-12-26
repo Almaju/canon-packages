@@ -1,5 +1,4 @@
-MessageId = String
+MessageId = Text
 
-MessageId => JsonKey
-
-MessageId -> JsonKey = "messageId"
+MessageId -> JsonKey
+  JsonKey = "messageId"

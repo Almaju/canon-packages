@@ -1,5 +1,4 @@
-Content = List<Block>
+Content = List(Block)
 
-Content => JsonKey
-
-Content -> JsonKey = "content"
+Content -> JsonKey
+  JsonKey = "content"

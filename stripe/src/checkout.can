@@ -1,22 +1,17 @@
-Checkout = Id * Link * PaymentStatus
+Amount & Article & Currency & Success -> Checkout | Text ! Client & Environment
+  ! Checkout = Checkout(
+    Answer(
+      Body = "line_items[0][price_data][currency]={Percent(Text = Currency)}&line_items[0][price_data][product_data][name]={
+        Percent(Text = Article)
+      }&line_items[0][price_data][unit_amount]={Amount}&line_items[0][quantity]=1&mode=payment&success_url={
+        Percent(Text = Success)
+      }"
+      & Endpoint = "checkout/sessions"
+      & Method = "POST"
+    )
+  )
 
-Amount * Article * Client * Currency * Environment * Success => Result<Checkout, String>
+Checkout = Id & Link & PaymentStatus
 
-Client * Environment * Id => Result<Checkout, String>
-
-Amount -> Checkout(Article * Client * Currency * Environment * Success)
-    = Body(`line_items[0][price_data][currency]={Currency -> String -> Percent}&line_items[0][price_data][product_data][name]={
-        Article
-            -> String
-            -> Percent
-    }&line_items[0][price_data][unit_amount]={Amount}&line_items[0][quantity]=1&mode=payment&success_url={
-        Success
-            -> String
-            -> Percent
-    }`)
-        -> Answer(Client * Endpoint("checkout/sessions") * Environment * Method("POST"))?
-        -> Checkout
-Id -> Checkout(Client * Environment)
-    = Body("")
-        -> Answer(Client * Endpoint(`checkout/sessions/{Id}`) * Environment * Method("GET"))?
-        -> Checkout
+Id -> Checkout | Text ! Client & Environment
+  ! Checkout = Checkout(Answer(Body = "" & Endpoint = "checkout/sessions/{Id}" & Method = "GET"))

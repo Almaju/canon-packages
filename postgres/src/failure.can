@@ -1,26 +1,17 @@
 Failure = PostgresError
+FieldByte = Byte where 1 <= FieldByte <= 255
+FieldCode = Byte where 1 <= FieldCode <= 255 & FieldCode != 77
+FieldText = Text
 
-FieldByte = Byte
+Int -> FieldByte | Nothing
 
-FieldCode = Byte
+Int -> FieldCode | Nothing
 
-FieldText = String
+Text -> Failure
+  Failure = "unknown error"
+  Failure("M{FieldText}\u0000{Text}") = "{FieldText}"
+  Failure("{FieldCode}{FieldText}\u0000{Text}") = Failure(Text)
 
-String => Failure
-
-Int => Option<FieldByte>
-
-Int => Option<FieldCode>
-
-String => Option<FieldText>
-
-Failure(`M{FieldText}\u0000{String}`) = `{FieldText}`
-Failure(`{FieldCode}{FieldText}\u0000{String}`) = String -> Failure
-FieldByte -> ge(1) = True()
-FieldByte -> le(255) = True()
-FieldCode -> eq(77) = False()
-FieldCode -> ge(1) = True()
-FieldCode -> le(255) = True()
-FieldText("") = Some("")
-FieldText(`{FieldByte}{FieldText}`) = Some(`{FieldByte}{FieldText}`)
-String -> Failure = "unknown error"
+Text -> FieldText | Nothing
+  FieldText("") = ""
+  FieldText("{FieldByte}{FieldText}") = "{FieldByte}{FieldText}"

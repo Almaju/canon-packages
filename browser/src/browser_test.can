@@ -1,21 +1,6 @@
-Load <- ui
+Load from ui
 
-SaveWritesValue = TestResult
+Load(Save(Key = "theme" & Value = "dark & light"))
+  = <div data-save="theme" data-value="dark &amp; light"></div>
 
-SavedReadsKey = TestResult
-
-Unit => SaveWritesValue {
-    Key("theme")
-        -> Save(Value("dark & light"))
-        -> Load
-        -> eq("<div data-save=\"theme\" data-value=\"dark &amp; light\"></div>")
-        -> TestResult
-}
-
-Unit => SavedReadsKey {
-    Key("theme")
-        -> Saved
-        -> Load(Msg("theme"))
-        -> eq("<div data-fetch-msg=\"theme\" data-saved=\"theme\"></div>")
-        -> TestResult
-}
+Load(Saved = Key("theme") & Msg = "theme") = <div data-fetch-msg="theme" data-saved="theme"></div>

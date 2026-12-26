@@ -1,5 +1,4 @@
 Gallery = Html
 
-String => Gallery
-
-String -> Gallery = Html(`<div class="chat-gallery">{String}</div>`)
+Html -> Gallery
+  Gallery = <div class="chat-gallery">{Html}</div>

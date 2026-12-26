@@ -1,47 +1,9 @@
-AnswersCutShortAreUnfinished = TestResult
+Answer(Frame = "*2\r\n:-7\r\n$5\r\nab") = Unfinished
 
-Unit => AnswersCutShortAreUnfinished {
-    Frame("*2\r\n:-7\r\n$5\r\nab") -> Answer -> (
-        * Err<Unread> {
-            Unread -> (
-                * Broken { Err("broken") }
-                * Unfinished { Ok() }
-            )
-        }
-        * Ok<Answer> { Err("read") }
-    )
-}
+Frame(Answer(Frame = "*2\r\n:-7\r\n*2\r\n$-1\r\n$2\r\nà\r\n"))
+  = "*2\r\n:-7\r\n*2\r\n$-1\r\n$2\r\nà\r\n"
 
-AnswersOfAnyDepthAreRead = TestResult
+Frame(Command = ("SET" then "greeting" then "hi"))
+  = "*3\r\n$3\r\nSET\r\n$8\r\ngreeting\r\n$2\r\nhi\r\n"
 
-Unit => AnswersOfAnyDepthAreRead {
-    Frame("*2\r\n:-7\r\n*2\r\n$-1\r\n$2\r\nà\r\n") -> Answer -> (
-        * Err<Unread> { Err("not read") }
-        * Ok<Answer> {
-            Answer
-                -> Frame
-                -> eq("*2\r\n:-7\r\n*2\r\n$-1\r\n$2\r\nà\r\n")
-                -> TestResult
-        }
-    )
-}
-
-FrameCountsBytesNotCharacters = TestResult
-
-Unit => FrameCountsBytesNotCharacters {
-    List("à")
-        -> Command
-        -> Frame
-        -> eq("*1\r\n$2\r\nà\r\n")
-        -> TestResult
-}
-
-FrameSpellsACommandInResp = TestResult
-
-Unit => FrameSpellsACommandInResp {
-    List("SET" * "greeting" * "hi")
-        -> Command
-        -> Frame
-        -> eq("*3\r\n$3\r\nSET\r\n$8\r\ngreeting\r\n$2\r\nhi\r\n")
-        -> TestResult
-}
+Frame(Command = List("à")) = "*1\r\n$2\r\nà\r\n"

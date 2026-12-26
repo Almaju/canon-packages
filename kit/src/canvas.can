@@ -1,6 +1,4 @@
 Canvas = Html
 
-String => Canvas
-
-String -> Canvas
-    = Html(`<div class="kit-canvas"><div class="kit-canvas-column">{String}</div></div>`)
+Html -> Canvas
+  Canvas = <div class="kit-canvas"><div class="kit-canvas-column">{Html}</div></div>

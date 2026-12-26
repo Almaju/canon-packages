@@ -1,3 +1,2 @@
-Schema = Name * Steps
-
-Steps = List<Statement>
+Schema = Name & Steps
+Steps = List(Statement)

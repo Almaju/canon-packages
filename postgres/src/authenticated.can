@@ -1,29 +1,19 @@
 Authenticated = Postgres
 
-Backend * Password * Random => Result<Authenticated, PostgresError>
+Backend & Password -> Authenticated | PostgresError ! Random
+  ! Authenticated = Authenticated(
+    Reply(Postgres(Frames = Frame(Payload = "{Password}\u0000" & Tag = "p") & Postgres(Backend)))
+    & Password
+  )
+    when Tag(Backend) = "R" & Method = 3
+  ! Authenticated = Postgres(Postgres(Backend) & Scram(Nonce(Random) & Password))
+    when Tag(Backend) = "R" & Method = 10
+  Authenticated = Ready(Reply(Postgres(Backend))) when Tag(Backend) = "R" & Method = 0
+  Method = Decoded32(Offset = 1 & Payload(Backend))
+  PostgresError = "unexpected message {Tag(Backend)} during authentication"
+    when Tag(Backend) != ("E" | "R")
+  PostgresError = "unsupported authentication method {Method}"
+    when Tag(Backend) = "R" & Method != (0 | 3 | 10)
+  PostgresError = Failure(Payload(Backend)) when Tag(Backend) = "E"
 
-Backend -> Authenticated(Password * Random)
-    = Backend.Tag -> (
-        * 69 => Result<Authenticated, PostgresError> { Backend.Payload -> String -> Failure -> Err }
-        * 82 => Result<Authenticated, PostgresError> {
-            Offset(1) -> decoded32(Backend.Payload) -> (
-                * 0 { Backend.Postgres -> Reply? -> Ready }
-                * 3 {
-                    Backend.Postgres
-                        -> Frames(Payload(`{Password}{NulByte()}`) -> Frame(Tag(112)) -> Frames)?
-                        -> Reply?
-                        -> Authenticated(Password * Random)
-                }
-                * 10 {
-                    Backend.Postgres
-                        -> Scram(Random -> Nonce * Password)?
-                        -> Authenticated
-                        -> Ok
-                }
-                * Int { PostgresError(`unsupported authentication method {Int}`) -> Err }
-            )
-        }
-        * Int => Result<Authenticated, PostgresError> {
-            PostgresError(`unexpected message {Backend.Tag} during authentication`) -> Err
-        }
-    )
+Method = Int

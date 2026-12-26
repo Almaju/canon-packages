@@ -1,8 +1,4 @@
 Artifact = Html
 
-Detail * Msg * Title => Artifact
-
-Detail -> Artifact(Msg * Title)
-    = Html(`<button class="chat-artifact" data-msg="{Msg -> Escaped}"><b>{Title -> Escaped}</b><small>{
-        Detail -> Escaped
-    }</small></button>`)
+Detail & Msg & Title -> Artifact
+  Artifact = <button class="chat-artifact" data-msg="{Msg}"><b>{Title}</b><small>{Detail}</small></button>

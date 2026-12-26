@@ -1,8 +1,6 @@
+Caption & Portions -> Chart
+  Chart = <figure class="kit-chart"><figcaption>{Caption}</figcaption><div><span>100</span><span>50</span><span>0</span>{
+    Sparkline(Portions)
+  }</div></figure>
+
 Chart = Html
-
-Caption * List<Portion> => Chart
-
-Caption -> Chart(List)
-    = Html(`<figure class="kit-chart"><figcaption>{Caption -> Escaped}</figcaption><div><span>100</span><span>50</span><span>0</span>{
-        List -> Sparkline
-    }</div></figure>`)

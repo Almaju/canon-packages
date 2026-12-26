@@ -1,5 +1,7 @@
-Class = String
+Class = Text
 
-Html * Class => Html
-
-Html -> Class(Class) = Html -> ClassAt(Class * Html -> TagEnd(Offset(1)))
+Class & Html -> Html
+  Html = "{Substring(Html & From = 1 & To = TagEnd - 1)} class=\"{Escaped(Class)}\"{
+    Substring(Html & From = TagEnd & To = Length(Html))
+  }"
+  TagEnd = TagEnd(Html & Offset = 1)

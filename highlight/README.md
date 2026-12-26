@@ -9,37 +9,33 @@ Every language, colored live: [the demo](https://almaju.github.io/canon-packages
 ## Example
 
 ```canon,run
-Highlighted * Syntax <- highlight
+Highlighted & Syntax from highlight
 
-Stdout => Run {
-    "let total = price * 2; // doubled"
-        -> Highlighted(Syntax("rust"))
-        -> print(Stdout)
-    Ok()
-}
+Run -> 0 ! Output
+  ! new Output = old Output then Highlighted("let total = price * 2; // doubled" & Syntax("rust"))
 ```
 
-`code -> Highlighted(syntax)` escapes the code and wraps each comment,
+`Highlighted(code & Syntax("…"))` escapes the code and wraps each comment,
 keyword, string, number, type, function and property in a
 `<span class="hl-…">`; put the result in a `<pre><code>`. `Palette()`
 is the `<style>` that colors those classes, light and dark; a page
 overrides a color by setting its variable (`--hl-keyword`,
 `--hl-string`, …).
 
-In Canon the case of a name says what it is, and so does its color: a
-function is lowercase (`sum(1)`, `-> print(Stdout)`, `ord<T> = …`), a
-type is capitalised, also where it builds a value (`List(1 * 2)`,
-`-> Json`). A field read (`User.Name`) is a property after its
-variable; the code in a `{…}` hole of a backtick string is colored as
-code.
+In Canon, a type is capitalised, and the few words of the language
+(`new`, `old`, `then`, `when`, …) have the color of a keyword; what
+stands in a `{…}` hole of a text is colored as code.
 
 ```canon
-Highlighted * Palette * Syntax <- highlight
+Highlighted & Palette & Syntax from highlight
 
-Stdout => Run {
-    `{Palette()}<pre><code>{"SELECT 1" -> Highlighted(Syntax("sql"))}</code></pre>` -> print(Stdout)
-    Ok()
-}
+Nothing -> Page
+  Page = "{Palette()}<pre><code>{Highlighted("SELECT 1" & Syntax("sql"))}</code></pre>"
+
+Page = Html
+
+Run -> 0 ! Output
+  ! new Output = old Output then Page()
 ```
 
 Plain text that carries fenced blocks, as an agent or a model writes
@@ -48,12 +44,10 @@ each ` ``` ` block becomes a `<pre data-info="language"><code>` with
 its code colored, even while its closing fence has not arrived.
 
 ```canon
-Fenced <- highlight
+Fenced from highlight
 
-Stdout => Run {
-    Fenced("Run it:\n```sh\necho \"hi\" # greet\n```") -> print(Stdout)
-    Ok()
-}
+Run -> 0 ! Output
+  ! new Output = old Output then Fenced("Run it:\n```sh\necho \"hi\" # greet\n```")
 ```
 
 The `markdown` package colors its fenced blocks with this package, and

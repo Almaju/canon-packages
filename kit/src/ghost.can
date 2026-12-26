@@ -1,13 +1,10 @@
+Address & Html -> Ghost
+  Ghost = <a class="kit-button kit-button-ghost" href="{Address}">{Html}</a>
+
 Ghost = Html
 
-Address * String => Ghost
+Html & Msg -> Ghost
+  Ghost = <button class="kit-button kit-button-ghost" data-msg="{Msg}">{Html}</button>
 
-Msg * String => Ghost
-
-String => Ghost
-
-Address -> Ghost(String)
-    = Html(`<a class="kit-button kit-button-ghost" href="{Address -> Escaped}">{String}</a>`)
-Msg -> Ghost(String)
-    = Html(`<button class="kit-button kit-button-ghost" data-msg="{Msg -> Escaped}">{String}</button>`)
-String -> Ghost = Html(`<button class="kit-button kit-button-ghost" disabled>{String}</button>`)
+Html -> Ghost
+  Ghost = <button class="kit-button kit-button-ghost" disabled>{Html}</button>

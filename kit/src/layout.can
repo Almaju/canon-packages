@@ -1,5 +1,4 @@
+Html -> Layout
+  Layout = <div class="kit-layout">{Html}</div>
+
 Layout = Html
-
-String => Layout
-
-String -> Layout = Html(`<div class="kit-layout">{String}</div>`)

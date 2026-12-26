@@ -1,8 +1,4 @@
+Detail & Html & Name -> Subagent
+  Subagent = <details class="chat-fold chat-subagent"><summary><b>{Name}</b><small>{Detail}</small></summary><div class="chat-fold-body">{Html}</div></details>
+
 Subagent = Html
-
-Detail * Name * String => Subagent
-
-Detail -> Subagent(Name * String)
-    = Html(`<details class="chat-fold chat-subagent"><summary><b>{Name -> Escaped}</b><small>{
-        Detail -> Escaped
-    }</small></summary><div class="chat-fold-body">{String}</div></details>`)

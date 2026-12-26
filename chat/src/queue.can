@@ -1,5 +1,4 @@
+Html -> Queue
+  Queue = <div class="chat-queue">{Html}</div>
+
 Queue = Html
-
-String => Queue
-
-String -> Queue = Html(`<div class="chat-queue">{String}</div>`)

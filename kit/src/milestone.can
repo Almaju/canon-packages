@@ -1,6 +1,4 @@
+Caption & Summary -> Milestone
+  Milestone = <li class="kit-milestone"><b>{Caption}</b><small>{Summary}</small></li>
+
 Milestone = Html
-
-Caption * Summary => Milestone
-
-Caption -> Milestone(Summary)
-    = Html(`<li class="kit-milestone"><b>{Caption -> Escaped}</b><small>{Summary -> Escaped}</small></li>`)

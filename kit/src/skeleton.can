@@ -1,5 +1,4 @@
+Nothing -> Skeleton
+  Skeleton = <div class="kit-skeleton"><i></i><i></i><i></i></div>
+
 Skeleton = Html
-
-Unit => Skeleton
-
-Skeleton() = <div class="kit-skeleton"><i></i><i></i><i></i></div>

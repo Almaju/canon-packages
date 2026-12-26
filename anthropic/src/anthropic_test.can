@@ -1,28 +1,9 @@
-MessageBodyCarriesModelAndPrompt = TestResult
+Field(MessageBody(Claude = "claude-opus-5-5" & Prompt = "Hi") & "model") = "\"claude-opus-5-5\""
+Reply(Message({"content":[],"stop_reason":"refusal"})) = Unanswered
 
-Unit => MessageBodyCarriesModelAndPrompt {
-    Claude("claude-opus-5-5") -> MessageBody(Prompt("Hi")) -> Field("model") -> (
-        * Err<MalformedJson> { MalformedJson -> Err }
-        * Ok<Field> { Field -> eq("\"claude-opus-5-5\"") -> TestResult }
-    )
-}
-
-ReplyJoinsTheTextBlocks = TestResult
-
-Unit => ReplyJoinsTheTextBlocks {
+Reply(
+  Message(
     {"content":[{"thinking":"","type":"thinking"},{"text":"Hello","type":"text"},{"text":", world","type":"text"}],"stop_reason":"end_turn"}
-        -> Message?
-        -> Reply -> (
-        * Err<String> { String -> Err }
-        * Ok<Reply> { Reply -> eq("Hello, world") -> TestResult }
-    )
-}
-
-ReplyReportsARefusal = TestResult
-
-Unit => ReplyReportsARefusal {
-    {"content":[],"stop_reason":"refusal"} -> Message? -> Reply -> (
-        * Err<String> { Ok() }
-        * Ok<Reply> { Err("a refusal is not a reply") }
-    )
-}
+  )
+)
+  = "Hello, world"

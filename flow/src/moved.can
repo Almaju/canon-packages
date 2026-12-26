@@ -1,33 +1,15 @@
-Moved = String
+Argument & Graph -> Moved
+  Moved = Graph when Spot(Argument = After(Separator = " " & Text = Argument)) = MalformedInt
+  Moved = Graph(
+    Graph
+    & Nodes = List(
+        Nodes(Graph)
+        & (Node -> Node
+            Node = Node when Id(Node) != Before(Separator = " " & Text = Argument)
+            Node = Node(Node & Spot) when Id(Node) = Before(Separator = " " & Text = Argument)
+          )
+      )
+  )
+    when Spot(Argument = After(Separator = " " & Text = Argument)) = Spot
 
-placed = Moved * Graph => Graph
-
-shifted = Id * Nodes * X * Y => Nodes
-
-Id -> shifted(Nodes * X * Y)
-    = Nodes
-        -> List(
-            (Node) => Node {
-                Node.Id -> eq(Id) -> (
-                    * False { Node }
-                    * True { Node.Label -> Node(Node.Id * X -> Spot(Y)) }
-                )
-            }
-        )
-Moved -> placed(Graph)
-    = Separator(" ") -> tail(Moved) -> Coords -> Spot -> (
-        * Err<MalformedInt> => Graph { Graph }
-        * Ok<Spot> => Graph {
-            Graph.Edges
-                -> Graph(
-                    Separator(" ")
-                        -> head(Moved)
-                        -> Id
-                        -> shifted(Graph.Nodes * Spot.X * Spot.Y)
-                        -> Nodes
-                    * Graph.Pan
-                    * Graph.Pending
-                    * Graph.Zoom
-                )
-        }
-    )
+Moved = Graph

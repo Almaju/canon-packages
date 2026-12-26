@@ -1,949 +1,514 @@
-Back = Int
-
+Apostrophe = Painted
+Atted = Painted
+BlockStop = Int
+Capital = Bool
+CommentStop = Int
+Commented = Painted
+Constant = Bool
+Dashed = Painted
 Depth = Int
 
+Depth & Int & Snippet -> HoleStop
+  HoleStop = HoleStop(Depth & Int + 1 & Snippet) when Peek(Int & Snippet) != (0 | 123 | 125)
+  HoleStop = HoleStop(Depth = Depth + 1 & Int + 1 & Snippet) when Peek(Int & Snippet) = 123
+  HoleStop = HoleStop(Depth = Depth - 1 & Int + 1 & Snippet)
+    when Peek(Int & Snippet) = 125 & Depth > 1
+  HoleStop = Int when Peek(Int & Snippet) = 0
+  HoleStop = Int when Peek(Int & Snippet) = 125 & Depth <= 1
+
+DiffLine = Painted
+DiffPainted = Painted
+Dollared = Painted
+Dull = Bool
 Fence = Int
 
+Fence & Int & Snippet -> UntilStop
+  UntilStop = Int + 1 when Peek(Int & Snippet) != 0 & Peek(Int & Snippet) = Fence
+  UntilStop = Int when Peek(Int & Snippet) = 0
+  UntilStop = UntilStop(Fence & Int + 1 & Snippet)
+    when Peek(Int & Snippet) != 0 & Peek(Int & Snippet) != Fence
+
+Gap = Bool
+Hashed = Painted
 Highlighted = Html
+HoleStop = Int
+Holed = Painted
+Hyphened = Bool
 
+Int & NameAt & Snippet -> Tagged
+  Tagged = "{Token(Int & Shade = "" & Snippet & Stop = NameAt)}{
+    TagSpanned(
+      NameAt + 0
+      & Shade = "keyword"
+      & Snippet
+      & Stop = WordStop(NameAt & Snippet & Syntax("html"))
+    )
+  }"
+
+Int & Peek & Snippet & Syntax -> Commented
+  Commented = Spanned(Int & Shade = "" & Snippet & Stop = PlainStop(Int & Snippet) & Syntax)
+    when Peek != (42 | 47)
+  Commented = Spanned(Int & Shade = "comment" & Snippet & Stop = BlockStop(Int + 2 & Snippet) & Syntax)
+    when Peek = 42
+  Commented = Spanned(Int & Shade = "comment" & Snippet & Stop = LineStop(Int & Snippet) & Syntax)
+    when Peek = 47
+
+Int & Peek & Snippet & Syntax -> Lexed
+  Lexed = "" when Peek = 0
+  Lexed = Apostrophe(Int & Snippet & Syntax) when Peek = 39
+  Lexed = Atted(Int & Snippet & Syntax) when Peek = 64
+  Lexed = Dashed(Int & Snippet & Syntax) when Peek = 45
+  Lexed = Dollared(Int & Snippet & Syntax) when Peek = 36
+  Lexed = Hashed(Int & Snippet & Syntax) when Peek = 35
+  Lexed = Holed(Int & Snippet & Syntax) when Peek = 34 & Syntax = "canon"
+  Lexed = Quoted(Int & Quote = 34 & Snippet & Syntax) when Peek = 34 & Syntax != "canon"
+  Lexed = Slashed(Int & Snippet & Syntax) when Peek = 47
+  Lexed = Spanned(Int & Shade = "" & Snippet & Stop = PlainStop(Int & Snippet) & Syntax)
+    when Peek != (0 | 34 | 35 | 36 | 39 | 45 | 47 | 64 | 96)
+      & Numeral(Peek) = False
+      & Lettered(Peek) = False
+  Lexed = Spanned(Int & Shade = "number" & Snippet & Stop = NumeralStop(Int & Snippet) & Syntax)
+    when Peek != (0 | 34 | 35 | 36 | 39 | 45 | 47 | 64 | 96) & Numeral(Peek) = True
+  Lexed = Ticked(Int & Snippet & Syntax) when Peek = 96
+  Lexed = Worded(Int & Snippet & Stop = WordStop(Int & Snippet & Syntax) & Syntax)
+    when Peek != (0 | 34 | 35 | 36 | 39 | 45 | 47 | 64 | 96)
+      & Numeral(Peek) = False
+      & Lettered(Peek) = True
+
+Int & Peek & Snippet -> MarkupLexed
+  MarkupLexed = "" when Peek = 0
+  MarkupLexed = MarkupSpanned(Int & Shade = "" & Snippet & Stop = TextStop(Int + 1 & Snippet))
+    when Peek != (0 | 60)
+  MarkupLexed = TagOpened(Int & Peek(Int + 1 & Snippet) & Snippet) when Peek = 60
+
+Int & Peek & Snippet -> TagOpened
+  TagOpened = MarkupSpanned(Int & Shade = "" & Snippet & Stop = Int + 1)
+    when Peek != (33 | 47) & Lettered(Peek) = False
+  TagOpened = MarkupSpanned(Int & Shade = "comment" & Snippet & Stop = CommentStop(Int & Snippet))
+    when Peek = 33 & Peek(Int + 2 & Snippet) = 45
+  TagOpened = Tagged(Int & NameAt = Int + 1 & Snippet)
+    when Peek != (33 | 47) & Lettered(Peek) = True
+  TagOpened = Tagged(Int & NameAt = Int + 2 & Snippet)
+    when Peek = 33 & Peek(Int + 2 & Snippet) != 45
+  TagOpened = Tagged(Int & NameAt = Int + 2 & Snippet) when Peek = 47
+
+Int & Quote & Snippet & Syntax -> Quoted
+  Quoted = Spanned(
+    Int
+    & Shade = QuoteShade(Solid(QuoteStop(Int + 1 & Quote & Snippet) & Snippet) & Syntax)
+    & Snippet
+    & Stop = QuoteStop(Int + 1 & Quote & Snippet)
+    & Syntax
+  )
+    when Tripled(Syntax) = False | Peek(Int + 1 & Snippet) != Quote | Peek(Int + 2 & Snippet) != Quote
+  Quoted = Spanned(Int & Shade = "string" & Snippet & Stop = TripleStop(Int + 3 & Quote & Snippet) & Syntax)
+    when Tripled(Syntax) = True & Peek(Int + 1 & Snippet) = Quote & Peek(Int + 2 & Snippet) = Quote
+
+Int & Quote & Snippet -> QuoteStop
+  QuoteStop = Int + 1 when Peek(Int & Snippet) != (0 | 10 | 92) & Peek(Int & Snippet) = Quote
+  QuoteStop = Int when Peek(Int & Snippet) = 0
+  QuoteStop = Int when Peek(Int & Snippet) = 10 & Quote = 39
+  QuoteStop = QuoteStop(Int + 1 & Quote & Snippet)
+    when Peek(Int & Snippet) != (0 | 10 | 92) & Peek(Int & Snippet) != Quote
+  QuoteStop = QuoteStop(Int + 1 & Quote & Snippet) when Peek(Int & Snippet) = 10 & Quote != 39
+  QuoteStop = QuoteStop(Int + 2 & Quote & Snippet) when Peek(Int & Snippet) = 92
+
+Int & Quote & Snippet -> TripleStop
+  TripleStop = Int + 3
+    when Peek(Int & Snippet) != 0
+      & Peek(Int & Snippet) = Quote
+      & Peek(Int + 1 & Snippet) = Quote
+      & Peek(Int + 2 & Snippet) = Quote
+  TripleStop = Int when Peek(Int & Snippet) = 0
+  TripleStop = TripleStop(Int + 1 & Quote & Snippet)
+    when Peek(Int & Snippet) != 0
+      & (Peek(Int & Snippet) != Quote
+           | Peek(Int + 1 & Snippet) != Quote
+           | Peek(Int + 2 & Snippet) != Quote)
+
+Int & Shade & Snippet & Stop & Syntax -> Spanned
+  Spanned = "{Token(Int & Shade & Snippet & Stop)}{Painted(Stop & Snippet & Syntax)}"
+
+Int & Shade & Snippet & Stop -> MarkupSpanned
+  MarkupSpanned = "{Token(Int & Shade & Snippet & Stop)}{MarkupPainted(Stop & Snippet)}"
+
+Int & Shade & Snippet & Stop -> TagSpanned
+  TagSpanned = "{Token(Int & Shade & Snippet & Stop)}{TagPainted(Stop & Snippet)}"
+
+Int & Shade & Snippet & Stop -> Token
+  Token = "" when Stop <= Int
+  Token = "<span class=\"hl-{Shade}\">{Escaped(Substring(Snippet & From = Int & To = Stop - 1))}</span>"
+    when Stop > Int & Shade != ""
+  Token = Escaped(Substring(Snippet & From = Int & To = Stop - 1)) when Stop > Int & Shade = ""
+
+Int & Shade & Snippet -> DiffLine
+  DiffLine = "{Token(Int & Shade & Snippet & Stop = LineStop(Int & Snippet))}{
+    DiffPainted(LineStop(Int & Snippet) & Snippet)
+  }"
+
+Int & Snippet & Stop & Syntax -> Pieced
+  Pieced = "{Token(Int & Shade = "string" & Snippet & Stop)}<span class=\"hl-string\">{{</span>{
+    Rendered(
+      Snippet = Substring(Snippet & From = Stop + 1 & To = HoleStop(Depth = 0 & Stop & Snippet) - 1)
+      & Syntax
+    )
+  }{Holed(HoleStop(Depth = 0 & Stop & Snippet) & Snippet & Syntax)}"
+    when Peek(Stop & Snippet) = 123
+  Pieced = "{Token(Int & Shade = "string" & Snippet & Stop)}{Painted(Stop & Snippet & Syntax)}"
+    when Peek(Stop & Snippet) != 123
+
+Int & Snippet & Stop & Syntax -> Worded
+  Worded = Spanned(
+    Int
+    & Shade = WordShade(
+        Peek(Int & Snippet)
+        & Solid(Stop & Snippet)
+        & Syntax
+        & Word = Substring(Snippet & From = Int & To = Stop - 1)
+      )
+    & Snippet
+    & Stop
+    & Syntax
+  )
+
+Int & Snippet & Syntax -> Apostrophe
+  Apostrophe = Quoted(Int & Quote = 39 & Snippet & Syntax) when Syntax != ("canon" | "rust")
+  Apostrophe = Spanned(
+    Int
+    & Shade = "string"
+    & Snippet
+    & Stop = QuoteStop(Int + 1 & Quote = 39 & Snippet)
+    & Syntax
+  )
+    when Syntax = "rust" & (Peek(Int + 1 & Snippet) = 92 | Peek(Int + 2 & Snippet) = 39)
+  Apostrophe = Spanned(Int & Shade = "" & Snippet & Stop = Int + 1 & Syntax)
+    when Syntax = "rust" & Peek(Int + 1 & Snippet) != 92 & Peek(Int + 2 & Snippet) != 39
+  Apostrophe = Spanned(Int & Shade = "" & Snippet & Stop = Int + 1 & Syntax) when Syntax = "canon"
+
+Int & Snippet & Syntax -> Atted
+  Atted = Spanned(Int & Shade = "" & Snippet & Stop = PlainStop(Int & Snippet) & Syntax)
+    when Syntax != "css"
+  Atted = Spanned(Int & Shade = "keyword" & Snippet & Stop = WordStop(Int + 1 & Snippet & Syntax) & Syntax)
+    when Syntax = "css"
+
+Int & Snippet & Syntax -> Dashed
+  Dashed = Spanned(Int & Shade = "" & Snippet & Stop = PlainStop(Int & Snippet) & Syntax)
+    when Syntax != ("canon" | "sql")
+  Dashed = Spanned(Int & Shade = "" & Snippet & Stop = PlainStop(Int & Snippet) & Syntax)
+    when Syntax = "canon" & Peek(Int + 1 & Snippet) != 62
+  Dashed = Spanned(Int & Shade = "" & Snippet & Stop = PlainStop(Int & Snippet) & Syntax)
+    when Syntax = "sql" & Peek(Int + 1 & Snippet) != 45
+  Dashed = Spanned(Int & Shade = "comment" & Snippet & Stop = LineStop(Int & Snippet) & Syntax)
+    when Syntax = "sql" & Peek(Int + 1 & Snippet) = 45
+  Dashed = Spanned(Int & Shade = "keyword" & Snippet & Stop = Int + 2 & Syntax)
+    when Syntax = "canon" & Peek(Int + 1 & Snippet) = 62
+
+Int & Snippet & Syntax -> Dollared
+  Dollared = Spanned(
+    Int
+    & Shade = "variable"
+    & Snippet
+    & Stop = UntilStop(Fence = 125 & Int & Snippet)
+    & Syntax
+  )
+    when Syntax = "shell" & Peek(Int + 1 & Snippet) = 123
+  Dollared = Spanned(
+    Int
+    & Shade = "variable"
+    & Snippet
+    & Stop = WordStop(Int + 1 & Snippet & Syntax("c"))
+    & Syntax
+  )
+    when Syntax = "shell" & Peek(Int + 1 & Snippet) != 123
+  Dollared = Worded(Int & Snippet & Stop = WordStop(Int + 1 & Snippet & Syntax) & Syntax)
+    when Syntax != "shell"
+
+Int & Snippet & Syntax -> Hashed
+  Hashed = Spanned(
+    Int
+    & Shade = "number"
+    & Snippet
+    & Stop = WordStop(Int + 1 & Snippet & Syntax("c"))
+    & Syntax
+  )
+    when Syntax = "css"
+  Hashed = Spanned(Int & Shade = "" & Snippet & Stop = PlainStop(Int & Snippet) & Syntax)
+    when Syntax != ("css" | "python" | "shell" | "toml" | "yaml")
+  Hashed = Spanned(Int & Shade = "" & Snippet & Stop = PlainStop(Int & Snippet) & Syntax)
+    when Syntax = "shell" & Gap(Peek(Int - 1 & Snippet)) = False
+  Hashed = Spanned(Int & Shade = "comment" & Snippet & Stop = LineStop(Int & Snippet) & Syntax)
+    when Syntax = "shell" & Gap(Peek(Int - 1 & Snippet)) = True
+  Hashed = Spanned(Int & Shade = "comment" & Snippet & Stop = LineStop(Int & Snippet) & Syntax)
+    when Syntax = ("python" | "toml" | "yaml")
+
+Int & Snippet & Syntax -> Holed
+  Holed = Pieced(Int & Snippet & Stop = PieceStop(Int & Snippet) & Syntax)
+
+Int & Snippet & Syntax -> Painted
+  Painted = Lexed(Int & Peek(Int & Snippet) & Snippet & Syntax)
+
+Int & Snippet & Syntax -> Slashed
+  Slashed = Commented(Int & Peek(Int + 1 & Snippet) & Snippet & Syntax)
+    when Syntax = "css" & Peek(Int + 1 & Snippet) = 42
+  Slashed = Commented(Int & Peek(Int + 1 & Snippet) & Snippet & Syntax)
+    when Syntax = ("c" | "go" | "javascript" | "json" | "rust" | "sql" | "wit")
+  Slashed = Spanned(Int & Shade = "" & Snippet & Stop = PlainStop(Int & Snippet) & Syntax)
+    when Syntax != ("c" | "css" | "go" | "javascript" | "json" | "rust" | "sql" | "wit")
+  Slashed = Spanned(Int & Shade = "" & Snippet & Stop = PlainStop(Int & Snippet) & Syntax)
+    when Syntax = "css" & Peek(Int + 1 & Snippet) != 42
+
+Int & Snippet & Syntax -> Ticked
+  Ticked = Quoted(Int & Quote = 96 & Snippet & Syntax)
+    when Syntax = ("go" | "javascript" | "shell" | "sql")
+  Ticked = Spanned(Int & Shade = "" & Snippet & Stop = PlainStop(Int & Snippet) & Syntax)
+    when Syntax != ("go" | "javascript" | "shell" | "sql")
+
+Int & Snippet & Syntax -> WordStop
+  WordStop = Int
+    when Peek(Int & Snippet) != (36 | 45)
+      & Lettered(Peek(Int & Snippet)) = False
+      & Numeral(Peek(Int & Snippet)) = False
+  WordStop = Int when Peek(Int & Snippet) = 45 & Hyphened(Syntax) = False
+  WordStop = WordStop(Int + 1 & Snippet & Syntax)
+    when Peek(Int & Snippet) != (36 | 45)
+      & (Lettered(Peek(Int & Snippet)) = True | Numeral(Peek(Int & Snippet)) = True)
+  WordStop = WordStop(Int + 1 & Snippet & Syntax)
+    when Peek(Int & Snippet) = 45 & Hyphened(Syntax) = True
+  WordStop = WordStop(Int + 1 & Snippet & Syntax) when Peek(Int & Snippet) = 36
+
+Int & Snippet -> BlockStop
+  BlockStop = BlockStop(Int + 1 & Snippet)
+    when Peek(Int & Snippet) = 42 & Peek(Int + 1 & Snippet) != 47
+  BlockStop = BlockStop(Int + 1 & Snippet) when Peek(Int & Snippet) != (0 | 42)
+  BlockStop = Int + 2 when Peek(Int & Snippet) = 42 & Peek(Int + 1 & Snippet) = 47
+  BlockStop = Int when Peek(Int & Snippet) = 0
+
+Int & Snippet -> CommentStop
+  CommentStop = CommentStop(Int + 1 & Snippet)
+    when Peek(Int & Snippet) = 45 & (Peek(Int + 1 & Snippet) != 45 | Peek(Int + 2 & Snippet) != 62)
+  CommentStop = CommentStop(Int + 1 & Snippet) when Peek(Int & Snippet) != (0 | 45)
+  CommentStop = Int + 3
+    when Peek(Int & Snippet) = 45 & Peek(Int + 1 & Snippet) = 45 & Peek(Int + 2 & Snippet) = 62
+  CommentStop = Int when Peek(Int & Snippet) = 0
+
+Int & Snippet -> DiffPainted
+  DiffPainted = "" when Peek(Int & Snippet) = 0
+  DiffPainted = "\n{DiffPainted(Int + 1 & Snippet)}" when Peek(Int & Snippet) = 10
+  DiffPainted = DiffLine(Int & Shade = "" & Snippet)
+    when Peek(Int & Snippet) != (0 | 10 | 43 | 45 | 64)
+  DiffPainted = DiffLine(Int & Shade = "deleted" & Snippet) when Peek(Int & Snippet) = 45
+  DiffPainted = DiffLine(Int & Shade = "inserted" & Snippet) when Peek(Int & Snippet) = 43
+  DiffPainted = DiffLine(Int & Shade = "keyword" & Snippet) when Peek(Int & Snippet) = 64
+
+Int & Snippet -> LineStop
+  LineStop = Int when Peek(Int & Snippet) = (0 | 10)
+  LineStop = LineStop(Int + 1 & Snippet) when Peek(Int & Snippet) != (0 | 10)
+
+Int & Snippet -> MarkupPainted
+  MarkupPainted = MarkupLexed(Int & Peek(Int & Snippet) & Snippet)
+
+Int & Snippet -> NumeralStop
+  NumeralStop = Int
+    when Peek(Int & Snippet) != 46
+      & Numeral(Peek(Int & Snippet)) = False
+      & Lettered(Peek(Int & Snippet)) = False
+  NumeralStop = Int when Peek(Int & Snippet) = 46 & Numeral(Peek(Int + 1 & Snippet)) = False
+  NumeralStop = NumeralStop(Int + 1 & Snippet)
+    when Peek(Int & Snippet) != 46
+      & (Numeral(Peek(Int & Snippet)) = True | Lettered(Peek(Int & Snippet)) = True)
+  NumeralStop = NumeralStop(Int + 1 & Snippet)
+    when Peek(Int & Snippet) = 46 & Numeral(Peek(Int + 1 & Snippet)) = True
+
+Int & Snippet -> Peek
+  Peek = 0 when ByteAt(Snippet & Int) = Nothing
+  Peek = Byte when ByteAt(Snippet & Int) = Byte
+
+Int & Snippet -> PieceStop
+  PieceStop = Int + 1 when Peek(Int + 1 & Snippet) = 0
+  PieceStop = Int + 1 when Peek(Int + 1 & Snippet) = 123 & Peek(Int + 2 & Snippet) != 123
+  PieceStop = Int + 2 when Peek(Int + 1 & Snippet) = 34
+  PieceStop = PieceStop(Int + 1 & Snippet) when Peek(Int + 1 & Snippet) != (0 | 34 | 92 | 123)
+  PieceStop = PieceStop(Int + 2 & Snippet)
+    when Peek(Int + 1 & Snippet) = 123 & Peek(Int + 2 & Snippet) = 123
+  PieceStop = PieceStop(Int + 2 & Snippet) when Peek(Int + 1 & Snippet) = 92
+
+Int & Snippet -> PlainStop
+  PlainStop = Int + 1 when Dull(Peek(Int + 1 & Snippet)) = False
+  PlainStop = PlainStop(Int + 1 & Snippet) when Dull(Peek(Int + 1 & Snippet)) = True
+
+Int & Snippet -> Solid
+  Solid = Peek(Int & Snippet) when Peek(Int & Snippet) != 32
+  Solid = Solid(Int + 1 & Snippet) when Peek(Int & Snippet) = 32
+
+Int & Snippet -> TagPainted
+  TagPainted = "" when Peek(Int & Snippet) = 0
+  TagPainted = "&gt;{MarkupPainted(Int + 1 & Snippet)}" when Peek(Int & Snippet) = 62
+  TagPainted = TagSpanned(Int & Shade = "" & Snippet & Stop = Int + 1)
+    when Peek(Int & Snippet) != (0 | 34 | 39 | 62) & Lettered(Peek(Int & Snippet)) = False
+  TagPainted = TagSpanned(Int & Shade = "property" & Snippet & Stop = WordStop(Int & Snippet & Syntax("html")))
+    when Peek(Int & Snippet) != (0 | 34 | 39 | 62) & Lettered(Peek(Int & Snippet)) = True
+  TagPainted = TagSpanned(Int & Shade = "string" & Snippet & Stop = QuoteStop(Int + 1 & Quote = 34 & Snippet))
+    when Peek(Int & Snippet) = 34
+  TagPainted = TagSpanned(Int & Shade = "string" & Snippet & Stop = QuoteStop(Int + 1 & Quote = 39 & Snippet))
+    when Peek(Int & Snippet) = 39
+
+Int & Snippet -> TextStop
+  TextStop = Int when Peek(Int & Snippet) = (0 | 60)
+  TextStop = TextStop(Int + 1 & Snippet) when Peek(Int & Snippet) != (0 | 60)
+
+Int -> Capital
+  Capital = (Int >= 65 & Int <= 90)
+
+Int -> Dull
+  Dull = (Lettered(Int) = False & Numeral(Int) = False)
+    when Int != (0 | 34 | 35 | 36 | 39 | 45 | 47 | 64 | 96)
+  Dull = False when Int = (0 | 34 | 35 | 36 | 39 | 45 | 47 | 64 | 96)
+
+Int -> Gap
+  Gap = False when Int != (0 | 9 | 10 | 32)
+  Gap = True when Int = (0 | 9 | 10 | 32)
+
+Int -> Lettered
+  Lettered = ((Int >= 97 & Int <= 122) | Capital(Int) = True | Int = 95 | Int >= 128)
+
+Int -> Numeral
+  Numeral = (Int >= 48 & Int <= 57)
+
+Keyed = Text
+Keyword = Bool
+Lettered = Bool
+Lexed = Painted
+LineStop = Int
+MarkupLexed = MarkupPainted
 MarkupPainted = Painted
-
+MarkupSpanned = Painted
 NameAt = Int
-
-Painted = String
-
+Numeral = Bool
+NumeralStop = Int
+Painted = Text
 Peek = Int
 
+Peek & Solid & Syntax & Word -> WordShade
+  WordShade = "function"
+    when Keyword(Syntax & Word) = False
+      & Constant(Word) = False
+      & (Capital(Peek) = False | Typed(Syntax) = False)
+      & Primitive(Syntax & Word) = False
+      & Solid = 40
+  WordShade = "keyword" when Keyword(Syntax & Word) = True
+  WordShade = "number" when Keyword(Syntax & Word) = False & Constant(Word) = True
+  WordShade = "type"
+    when Keyword(Syntax & Word) = False
+      & Constant(Word) = False
+      & ((Capital(Peek) = True & Typed(Syntax) = True) | Primitive(Syntax & Word) = True)
+  WordShade = Keyed(Solid & Syntax)
+    when Keyword(Syntax & Word) = False
+      & Constant(Word) = False
+      & (Capital(Peek) = False | Typed(Syntax) = False)
+      & Primitive(Syntax & Word) = False
+      & Solid != 40
+
+PieceStop = Int
+Pieced = Painted
+PlainStop = Int
+Primitive = Bool
 Quote = Int
-
+QuoteShade = Shade
+QuoteStop = Int
+Quoted = Painted
 Rendered = Html
+Reserved = Text
+Shade = Text
+Slashed = Painted
+Snippet = Text
 
-Reserved = String
-
-Shade = String
-
-Snippet = String
-
-apostrophe = Int * Snippet * Syntax => Painted
-
-applying = Back * Snippet => Bool
-
-arrowed = Int * Peek * Snippet * Syntax => Painted
-
-atted = Int * Snippet * Syntax => Painted
-
-Int * Snippet => Back
-
-blockStop = Int * Snippet => Int
-
-called = Int * Snippet * Solid => Bool
-
-capital = Int => Bool
-
-commentStop = Int * Snippet => Int
-
-commented = Int * Peek * Snippet * Syntax => Painted
-
-constant = Word => Bool
-
-dashed = Int * Snippet * Syntax => Painted
-
-diffLine = Int * Shade * Snippet => Painted
-
-diffPainted = Int * Snippet => Painted
-
-dollared = Int * Snippet * Syntax => Painted
-
-dull = Int => Bool
-
-gap = Int => Bool
-
-hashed = Int * Snippet * Syntax => Painted
-
-String * Syntax => Highlighted
-
-holeStop = Depth * Int * Snippet => Int
-
-holed = Int * Snippet * Syntax => Painted
-
-hyphened = Syntax => Bool
-
-keyed = Fence * Syntax => String
-
-keyed = Bool => String
-
-keyword = Syntax * Word => Bool
-
-lettered = Int => Bool
-
-lexed = Int * Peek * Snippet * Syntax => Painted
-
-lineStop = Int * Snippet => Int
-
-margin = Int => Bool
-
-markupLexed = Int * Peek * Snippet => MarkupPainted
-
-Int * Snippet => MarkupPainted
-
-markupSpanned = Int * Shade * Snippet * Stop => Painted
-
-numeral = Int => Bool
-
-numeralStop = Int * Snippet => Int
-
-Int * Snippet * Syntax => Painted
-
-Int * Snippet => Peek
-
-pieced = Int * Snippet * Stop * Syntax => Painted
-
-placed = Back * Peek * Snippet * Solid => Shade
-
-plainStop = Int * Snippet => Int
-
-primitive = Syntax * Word => Bool
-
-quoteShade = Solid * Syntax => Shade
-
-quoteStop = Int * Quote * Snippet => Int
-
-quoted = Int * Quote * Snippet * Syntax => Painted
-
-Snippet * Syntax => Rendered
-
-Syntax => Reserved
-
-role = Int * Peek * Snippet * Solid * Word => Shade
+Snippet & Syntax -> Rendered
+  Rendered = DiffPainted(1 & Snippet) when Syntax = "diff"
+  Rendered = Escaped(Snippet) when Syntax = "plain"
+  Rendered = MarkupPainted(1 & Snippet) when Syntax = "html"
+  Rendered = Painted(1 & Snippet & Syntax) when Syntax != ("diff" | "html" | "plain")
 
 Solid = Int
 
+Solid & Syntax -> Keyed
+  Keyed = "" when Solid != (58 | 61)
+  Keyed = "" when Solid = 58 & Syntax != ("css" | "wit" | "yaml")
+  Keyed = "" when Solid = 61 & Syntax != "toml"
+  Keyed = "property" when Solid = 58 & Syntax = ("css" | "wit" | "yaml")
+  Keyed = "property" when Solid = 61 & Syntax = "toml"
+
+Solid & Syntax -> QuoteShade
+  QuoteShade = "property" when Syntax = "json" & Solid = 58
+  QuoteShade = "string" when Syntax != "json" | Solid != 58
+
+Spanned = Painted
 Stop = Int
 
-slashed = Int * Snippet * Syntax => Painted
+Syntax & Text -> Highlighted
+  Highlighted = Escaped(Text) when Length(Text) > 50000
+  Highlighted = Rendered(Snippet = Text & Syntax) when Length(Text) <= 50000
 
-Int * Snippet => Solid
+Syntax & Word -> Keyword
+  Keyword = Contains(Reserved(Syntax) & " {Lowercased(Word)} ") when Syntax = "sql"
+  Keyword = Contains(Reserved(Syntax) & " {Word} ") when Syntax != "sql"
 
-spanned = Int * Shade * Snippet * Stop * Syntax => Painted
+Syntax & Word -> Primitive
+  Primitive
+    = (Syntax = "wit"
+         & Contains(
+             " bool char f32 f64 list option result s16 s32 s64 s8 string tuple u16 u32 u64 u8 "
+             & " {Word} "
+           ) = True)
 
-tagOpened = Int * Peek * Snippet => Painted
+Syntax -> Hyphened
+  Hyphened = False when Syntax != ("css" | "html" | "shell" | "toml" | "wit" | "yaml")
+  Hyphened = True when Syntax = ("css" | "html" | "shell" | "toml" | "wit" | "yaml")
 
-tagPainted = Int * Snippet => Painted
-
-tagSpanned = Int * Shade * Snippet * Stop => Painted
-
-tagged = Int * NameAt * Snippet => Painted
-
-textStop = Int * Snippet => Int
-
-tickStop = Int * Snippet => Int
-
-ticked = Int * Snippet * Syntax => Painted
-
-Token = String
-
-Word = String
-
-Int * Shade * Snippet * Stop => Token
-
-tripleStop = Int * Quote * Snippet => Int
-
-tripled = Syntax => Bool
-
-typed = Syntax => Bool
-
-untilStop = Fence * Int * Snippet => Int
-
-wordShade = Peek * Solid * Syntax * Word => Shade
-
-wordStop = Int * Snippet * Syntax => Int
-
-worded = Int * Snippet * Stop * Syntax => Painted
-
-Back -> applying(Snippet)
-    = Back -> Peek(Snippet) -> (
-        * 42 => Bool { True() }
-        * 58 => Bool { Back -> difference(1) -> Peek(Snippet) -> capital }
-        * 62 => Bool { Back -> difference(1) -> Peek(Snippet) -> eq(45) }
-        * Peek => Bool { False() }
-    )
-Back -> placed(Peek * Snippet * Solid)
-    = Back -> Peek(Snippet) -> eq(46) -> (
-        * False => Shade {
-            Solid -> eq(46) -> (
-                * False {
-                    Peek -> capital -> (
-                        * False { "" }
-                        * True { "type" }
-                    )
-                }
-                * True { "variable" }
-            )
-        }
-        * True => Shade { "property" }
-    )
-Bool -> keyed = Bool -> ( * False => String { "" } * True => String { "property" })
-Depth -> holeStop(Int * Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => Int { Int }
-        * 123 => Int { Int -> sum(1) -> holeStop(Depth -> sum(1) -> Depth * Snippet) }
-        * 125 => Int {
-            Depth -> le(1) -> (
-                * False { Int -> sum(1) -> holeStop(Depth -> difference(1) -> Depth * Snippet) }
-                * True { Int }
-            )
-        }
-        * Peek => Int { Int -> sum(1) -> holeStop(Depth * Snippet) }
-    )
-Fence -> keyed(Syntax)
-    = Syntax -> (
-        * "css" => String { Fence -> eq(58) -> keyed }
-        * "toml" => String { Fence -> eq(61) -> keyed }
-        * "wit" => String { Fence -> eq(58) -> keyed }
-        * "yaml" => String { Fence -> eq(58) -> keyed }
-        * String => String { "" }
-    )
-Fence -> untilStop(Int * Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => Int { Int }
-        * Peek => Int {
-            Peek -> eq(Fence) -> (
-                * False { Int -> sum(1) -> untilStop(Fence * Snippet) }
-                * True { Int -> sum(1) }
-            )
-        }
-    )
-Int -> Back(Snippet)
-    = Int -> difference(1) -> Peek(Snippet) -> (
-        * 10 => Back { Int -> difference(1) -> Back(Snippet) }
-        * 32 => Back { Int -> difference(1) -> Back(Snippet) }
-        * Peek => Back { Int -> difference(1) }
-    )
-Int -> MarkupPainted(Snippet) = Int -> Peek(Snippet) -> markupLexed(Int * Snippet)
-Int -> Painted(Snippet * Syntax) = Int -> Peek(Snippet) -> lexed(Int * Snippet * Syntax)
-Int -> Peek(Snippet)
-    = Snippet -> byteAt(Int) -> ( * None => Peek { 0 } * Some<Byte> => Peek { Byte })
-Int -> Solid(Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 32 => Solid { Int -> sum(1) -> Solid(Snippet) }
-        * Peek => Solid { Peek }
-    )
-Int -> Token(Shade * Snippet * Stop)
-    = Stop -> gt(Int) -> (
-        * False => Token { "" }
-        * True => Token {
-            Shade -> (
-                * "" { Snippet -> substring(Int -> From * Stop -> difference(1) -> To) -> Escaped }
-                * String {
-                    `<span class="hl-{Shade}">{
-                        Snippet
-                            -> substring(Int -> From * Stop -> difference(1) -> To)
-                            -> Escaped
-                    }</span>`
-                }
-            )
-        }
-    )
-Int -> apostrophe(Snippet * Syntax)
-    = Syntax -> (
-        * "canon" => Painted {
-            Int
-                -> sum(1)
-                -> Stop
-                -> spanned(Int * Shade("") * Snippet * Syntax)
-        }
-        * "rust" => Painted {
-            Int
-                -> sum(1)
-                -> Peek(Snippet)
-                -> eq(92)
-                -> or(Int -> sum(2) -> Peek(Snippet) -> eq(39)) -> (
-                * False { Int -> sum(1) -> Stop -> spanned(Int * Shade("") * Snippet * Syntax) }
-                * True {
-                    Int
-                        -> sum(1)
-                        -> quoteStop(Quote(39) * Snippet)
-                        -> Stop
-                        -> spanned(Int * Shade("string") * Snippet * Syntax)
-                }
-            )
-        }
-        * String => Painted { Int -> quoted(Quote(39) * Snippet * Syntax) }
-    )
-Int -> arrowed(Peek * Snippet * Syntax)
-    = Syntax -> eq("canon") -> and(Peek -> eq(Int -> sum(1) -> Peek(Snippet))) -> (
-        * False => Painted {
-            Int
-                -> plainStop(Snippet)
-                -> Stop
-                -> spanned(Int * Shade("") * Snippet * Syntax)
-        }
-        * True => Painted {
-            Int
-                -> sum(2)
-                -> Stop
-                -> spanned(Int * Shade("keyword") * Snippet * Syntax)
-        }
-    )
-Int -> atted(Snippet * Syntax)
-    = Syntax -> (
-        * "css" => Painted {
-            Int
-                -> sum(1)
-                -> wordStop(Snippet * Syntax)
-                -> Stop
-                -> spanned(Int * Shade("keyword") * Snippet * Syntax)
-        }
-        * String => Painted {
-            Int
-                -> plainStop(Snippet)
-                -> Stop
-                -> spanned(Int * Shade("") * Snippet * Syntax)
-        }
-    )
-Int -> blockStop(Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => Int { Int }
-        * 42 => Int {
-            Int -> sum(1) -> Peek(Snippet) -> eq(47) -> (
-                * False { Int -> sum(1) -> blockStop(Snippet) }
-                * True { Int -> sum(2) }
-            )
-        }
-        * Peek => Int { Int -> sum(1) -> blockStop(Snippet) }
-    )
-Int -> called(Snippet * Solid)
-    = Int
-        -> difference(1)
-        -> Peek(Snippet)
-        -> margin
-        -> or(Int -> Back(Snippet) -> applying(Snippet))
-        -> or(Solid -> eq(40))
-Int -> capital = Int -> ge(65) -> and(Int -> le(90))
-Int -> commentStop(Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => Int { Int }
-        * 45 => Int {
-            Int
-                -> sum(1)
-                -> Peek(Snippet)
-                -> eq(45)
-                -> and(Int -> sum(2) -> Peek(Snippet) -> eq(62)) -> (
-                * False { Int -> sum(1) -> commentStop(Snippet) }
-                * True { Int -> sum(3) }
-            )
-        }
-        * Peek => Int { Int -> sum(1) -> commentStop(Snippet) }
-    )
-Int -> commented(Peek * Snippet * Syntax)
-    = Peek -> (
-        * 42 => Painted {
-            Int
-                -> sum(2)
-                -> blockStop(Snippet)
-                -> Stop
-                -> spanned(Int * Shade("comment") * Snippet * Syntax)
-        }
-        * 47 => Painted {
-            Int
-                -> lineStop(Snippet)
-                -> Stop
-                -> spanned(Int * Shade("comment") * Snippet * Syntax)
-        }
-        * Peek => Painted {
-            Int
-                -> plainStop(Snippet)
-                -> Stop
-                -> spanned(Int * Shade("") * Snippet * Syntax)
-        }
-    )
-Int -> dashed(Snippet * Syntax)
-    = Syntax -> eq("sql") -> and(Int -> sum(1) -> Peek(Snippet) -> eq(45)) -> (
-        * False => Painted { Int -> arrowed(Peek(62) * Snippet * Syntax) }
-        * True => Painted {
-            Int
-                -> lineStop(Snippet)
-                -> Stop
-                -> spanned(Int * Shade("comment") * Snippet * Syntax)
-        }
-    )
-Int -> diffLine(Shade * Snippet)
-    = `{Int -> Token(Shade * Snippet * Int -> lineStop(Snippet) -> Stop)}{
-        Int
-            -> lineStop(Snippet)
-            -> diffPainted(Snippet)
-    }`
-Int -> diffPainted(Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => Painted { "" }
-        * 10 => Painted { `\n{Int -> sum(1) -> diffPainted(Snippet)}` }
-        * 43 => Painted { Int -> diffLine(Shade("inserted") * Snippet) }
-        * 45 => Painted { Int -> diffLine(Shade("deleted") * Snippet) }
-        * 64 => Painted { Int -> diffLine(Shade("keyword") * Snippet) }
-        * Peek => Painted { Int -> diffLine(Shade("") * Snippet) }
-    )
-Int -> dollared(Snippet * Syntax)
-    = Syntax -> (
-        * "shell" => Painted {
-            Int -> sum(1) -> Peek(Snippet) -> (
-                * 123 {
-                    Int
-                        -> untilStop(Fence(125) * Snippet)
-                        -> Stop
-                        -> spanned(Int * Shade("variable") * Snippet * Syntax)
-                }
-                * Peek {
-                    Int
-                        -> sum(1)
-                        -> wordStop(Snippet * Syntax("c"))
-                        -> Stop
-                        -> spanned(Int * Shade("variable") * Snippet * Syntax)
-                }
-            )
-        }
-        * String => Painted {
-            Int
-                -> sum(1)
-                -> wordStop(Snippet * Syntax)
-                -> Stop
-                -> worded(Int * Snippet * Syntax)
-        }
-    )
-Int -> dull
-    = Int -> (
-        * 0 => Bool { False() }
-        * 34 => Bool { False() }
-        * 35 => Bool { False() }
-        * 36 => Bool { False() }
-        * 39 => Bool { False() }
-        * 45 => Bool { False() }
-        * 47 => Bool { False() }
-        * 60 => Bool { False() }
-        * 61 => Bool { False() }
-        * 64 => Bool { False() }
-        * 96 => Bool { False() }
-        * Int => Bool { Int -> lettered -> or(Int -> numeral) -> not }
-    )
-Int -> gap
-    = Int -> (
-        * 0 => Bool { True() }
-        * 9 => Bool { True() }
-        * 10 => Bool { True() }
-        * 32 => Bool { True() }
-        * Int => Bool { False() }
-    )
-Int -> hashed(Snippet * Syntax)
-    = Syntax -> (
-        * "css" => Painted {
-            Int
-                -> sum(1)
-                -> wordStop(Snippet * Syntax("c"))
-                -> Stop
-                -> spanned(Int * Shade("number") * Snippet * Syntax)
-        }
-        * "python" => Painted {
-            Int
-                -> lineStop(Snippet)
-                -> Stop
-                -> spanned(Int * Shade("comment") * Snippet * Syntax)
-        }
-        * "shell" => Painted {
-            Int -> difference(1) -> Peek(Snippet) -> gap -> (
-                * False {
-                    Int
-                        -> plainStop(Snippet)
-                        -> Stop
-                        -> spanned(Int * Shade("") * Snippet * Syntax)
-                }
-                * True {
-                    Int
-                        -> lineStop(Snippet)
-                        -> Stop
-                        -> spanned(Int * Shade("comment") * Snippet * Syntax)
-                }
-            )
-        }
-        * "toml" => Painted {
-            Int
-                -> lineStop(Snippet)
-                -> Stop
-                -> spanned(Int * Shade("comment") * Snippet * Syntax)
-        }
-        * "yaml" => Painted {
-            Int
-                -> lineStop(Snippet)
-                -> Stop
-                -> spanned(Int * Shade("comment") * Snippet * Syntax)
-        }
-        * String => Painted {
-            Int
-                -> plainStop(Snippet)
-                -> Stop
-                -> spanned(Int * Shade("") * Snippet * Syntax)
-        }
-    )
-Int -> holed(Snippet * Syntax) = Int -> tickStop(Snippet) -> Stop -> pieced(Int * Snippet * Syntax)
-Int -> lettered
-    = Int
-        -> ge(97)
-        -> and(Int -> le(122))
-        -> or(Int -> capital)
-        -> or(Int -> eq(95))
-        -> or(Int -> ge(128))
-Int -> lexed(Peek * Snippet * Syntax)
-    = Peek -> (
-        * 0 => Painted { "" }
-        * 34 => Painted { Int -> quoted(Quote(34) * Snippet * Syntax) }
-        * 35 => Painted { Int -> hashed(Snippet * Syntax) }
-        * 36 => Painted { Int -> dollared(Snippet * Syntax) }
-        * 39 => Painted { Int -> apostrophe(Snippet * Syntax) }
-        * 45 => Painted { Int -> dashed(Snippet * Syntax) }
-        * 47 => Painted { Int -> slashed(Snippet * Syntax) }
-        * 60 => Painted { Int -> arrowed(Peek(45) * Snippet * Syntax) }
-        * 61 => Painted { Int -> arrowed(Peek(62) * Snippet * Syntax) }
-        * 64 => Painted { Int -> atted(Snippet * Syntax) }
-        * 96 => Painted { Int -> ticked(Snippet * Syntax) }
-        * Peek => Painted {
-            Peek -> numeral -> (
-                * False {
-                    Peek -> lettered -> (
-                        * False {
-                            Int
-                                -> plainStop(Snippet)
-                                -> Stop
-                                -> spanned(Int * Shade("") * Snippet * Syntax)
-                        }
-                        * True {
-                            Int
-                                -> wordStop(Snippet * Syntax)
-                                -> Stop
-                                -> worded(Int * Snippet * Syntax)
-                        }
-                    )
-                }
-                * True {
-                    Int
-                        -> numeralStop(Snippet)
-                        -> Stop
-                        -> spanned(Int * Shade("number") * Snippet * Syntax)
-                }
-            )
-        }
-    )
-Int -> lineStop(Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => Int { Int }
-        * 10 => Int { Int }
-        * Peek => Int { Int -> sum(1) -> lineStop(Snippet) }
-    )
-Int -> margin = Int -> eq(0) -> or(Int -> eq(10))
-Int -> markupLexed(Peek * Snippet)
-    = Peek -> (
-        * 0 => MarkupPainted { "" }
-        * 60 => MarkupPainted { Int -> sum(1) -> Peek(Snippet) -> tagOpened(Int * Snippet) }
-        * Peek => MarkupPainted {
-            Int
-                -> sum(1)
-                -> textStop(Snippet)
-                -> Stop
-                -> markupSpanned(Int * Shade("") * Snippet)
-        }
-    )
-Int -> markupSpanned(Shade * Snippet * Stop)
-    = `{Int -> Token(Shade * Snippet * Stop)}{Stop -> MarkupPainted(Snippet)}`
-Int -> numeral = Int -> ge(48) -> and(Int -> le(57))
-Int -> numeralStop(Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 46 => Int {
-            Int -> sum(1) -> Peek(Snippet) -> numeral -> (
-                * False { Int }
-                * True { Int -> sum(1) -> numeralStop(Snippet) }
-            )
-        }
-        * Peek => Int {
-            Peek -> numeral -> or(Peek -> lettered) -> (
-                * False { Int }
-                * True { Int -> sum(1) -> numeralStop(Snippet) }
-            )
-        }
-    )
-Int -> pieced(Snippet * Stop * Syntax)
-    = `{Int -> Token(Shade("string") * Snippet * Stop)}{
-        Stop -> Peek(Snippet) -> (
-            * 123 => Painted {
-                `<span class="hl-string">{{</span>{
-                    Snippet
-                        -> substring(
-                            Stop
-                                -> sum(1)
-                                -> From
-                            * Stop
-                                -> holeStop(Depth(0) * Snippet)
-                                -> difference(1)
-                                -> To
-                        )
-                        -> Snippet
-                        -> Rendered(Syntax)
-                }{Stop -> holeStop(Depth(0) * Snippet) -> holed(Snippet * Syntax)}`
-            }
-            * Peek => Painted { Stop -> Painted(Snippet * Syntax) }
-        )
-    }`
-Int -> plainStop(Snippet)
-    = Int -> sum(1) -> Peek(Snippet) -> dull -> (
-        * False => Int { Int -> sum(1) }
-        * True => Int { Int -> sum(1) -> plainStop(Snippet) }
-    )
-Int -> quoteStop(Quote * Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => Int { Int }
-        * 10 => Int {
-            Quote -> eq(39) -> (
-                * False { Int -> sum(1) -> quoteStop(Quote * Snippet) }
-                * True { Int }
-            )
-        }
-        * 92 => Int { Int -> sum(2) -> quoteStop(Quote * Snippet) }
-        * Peek => Int {
-            Peek -> eq(Quote) -> (
-                * False { Int -> sum(1) -> quoteStop(Quote * Snippet) }
-                * True { Int -> sum(1) }
-            )
-        }
-    )
-Int -> quoted(Quote * Snippet * Syntax)
-    = Syntax
-        -> tripled
-        -> and(Int -> sum(1) -> Peek(Snippet) -> eq(Quote))
-        -> and(Int -> sum(2) -> Peek(Snippet) -> eq(Quote)) -> (
-        * False => Painted {
-            Int
-                -> sum(1)
-                -> quoteStop(Quote * Snippet)
-                -> Stop
-                -> spanned(
-                    Int
-                    * Int
-                        -> sum(1)
-                        -> quoteStop(Quote * Snippet)
-                        -> Solid(Snippet)
-                        -> quoteShade(Syntax)
-                        -> Shade
-                    * Snippet
-                    * Syntax
-                )
-        }
-        * True => Painted {
-            Int
-                -> sum(3)
-                -> tripleStop(Quote * Snippet)
-                -> Stop
-                -> spanned(Int * Shade("string") * Snippet * Syntax)
-        }
-    )
-Int -> role(Peek * Snippet * Solid * Word)
-    = Word -> constant -> (
-        * False => Shade {
-            Peek -> capital -> not -> and(Int -> called(Snippet * Solid)) -> (
-                * False { Int -> Back(Snippet) -> placed(Peek * Snippet * Solid) }
-                * True { "function" }
-            )
-        }
-        * True => Shade { "number" }
-    )
-Int -> slashed(Snippet * Syntax)
-    = Syntax -> (
-        * "c" => Painted { Int -> sum(1) -> Peek(Snippet) -> commented(Int * Snippet * Syntax) }
-        * "css" => Painted {
-            Int -> sum(1) -> Peek(Snippet) -> eq(42) -> (
-                * False {
-                    Int
-                        -> plainStop(Snippet)
-                        -> Stop
-                        -> spanned(Int * Shade("") * Snippet * Syntax)
-                }
-                * True { Int -> sum(1) -> Peek(Snippet) -> commented(Int * Snippet * Syntax) }
-            )
-        }
-        * "go" => Painted { Int -> sum(1) -> Peek(Snippet) -> commented(Int * Snippet * Syntax) }
-        * "javascript" => Painted {
-            Int
-                -> sum(1)
-                -> Peek(Snippet)
-                -> commented(Int * Snippet * Syntax)
-        }
-        * "json" => Painted { Int -> sum(1) -> Peek(Snippet) -> commented(Int * Snippet * Syntax) }
-        * "rust" => Painted { Int -> sum(1) -> Peek(Snippet) -> commented(Int * Snippet * Syntax) }
-        * "sql" => Painted { Int -> sum(1) -> Peek(Snippet) -> commented(Int * Snippet * Syntax) }
-        * "wit" => Painted { Int -> sum(1) -> Peek(Snippet) -> commented(Int * Snippet * Syntax) }
-        * String => Painted {
-            Int
-                -> plainStop(Snippet)
-                -> Stop
-                -> spanned(Int * Shade("") * Snippet * Syntax)
-        }
-    )
-Int -> spanned(Shade * Snippet * Stop * Syntax)
-    = `{Int -> Token(Shade * Snippet * Stop)}{Stop -> Painted(Snippet * Syntax)}`
-Int -> tagOpened(Peek * Snippet)
-    = Peek -> (
-        * 33 => Painted {
-            Int -> sum(2) -> Peek(Snippet) -> eq(45) -> (
-                * False { Int -> sum(2) -> NameAt -> tagged(Int * Snippet) }
-                * True {
-                    Int
-                        -> commentStop(Snippet)
-                        -> Stop
-                        -> markupSpanned(Int * Shade("comment") * Snippet)
-                }
-            )
-        }
-        * 47 => Painted { Int -> sum(2) -> NameAt -> tagged(Int * Snippet) }
-        * Peek => Painted {
-            Peek -> lettered -> (
-                * False { Int -> sum(1) -> Stop -> markupSpanned(Int * Shade("") * Snippet) }
-                * True { Int -> sum(1) -> NameAt -> tagged(Int * Snippet) }
-            )
-        }
-    )
-Int -> tagPainted(Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => Painted { "" }
-        * 34 => Painted {
-            Int
-                -> sum(1)
-                -> quoteStop(Quote(34) * Snippet)
-                -> Stop
-                -> tagSpanned(Int * Shade("string") * Snippet)
-        }
-        * 39 => Painted {
-            Int
-                -> sum(1)
-                -> quoteStop(Quote(39) * Snippet)
-                -> Stop
-                -> tagSpanned(Int * Shade("string") * Snippet)
-        }
-        * 62 => Painted { `&gt;{Int -> sum(1) -> MarkupPainted(Snippet)}` }
-        * Peek => Painted {
-            Peek -> lettered -> (
-                * False { Int -> sum(1) -> Stop -> tagSpanned(Int * Shade("") * Snippet) }
-                * True {
-                    Int
-                        -> wordStop(Snippet * Syntax("html"))
-                        -> Stop
-                        -> tagSpanned(Int * Shade("property") * Snippet)
-                }
-            )
-        }
-    )
-Int -> tagSpanned(Shade * Snippet * Stop)
-    = `{Int -> Token(Shade * Snippet * Stop)}{Stop -> tagPainted(Snippet)}`
-Int -> tagged(NameAt * Snippet)
-    = `{Int -> Token(Shade("") * Snippet * NameAt -> Stop)}{
-        NameAt
-            -> wordStop(Snippet * Syntax("html"))
-            -> Stop
-            -> tagSpanned(NameAt -> sum(0) * Shade("keyword") * Snippet)
-    }`
-Int -> textStop(Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => Int { Int }
-        * 60 => Int { Int }
-        * Peek => Int { Int -> sum(1) -> textStop(Snippet) }
-    )
-Int -> tickStop(Snippet)
-    = Int -> sum(1) -> Peek(Snippet) -> (
-        * 0 => Int { Int -> sum(1) }
-        * 92 => Int { Int -> sum(2) -> tickStop(Snippet) }
-        * 96 => Int { Int -> sum(2) }
-        * 123 => Int {
-            Int -> sum(2) -> Peek(Snippet) -> eq(123) -> (
-                * False { Int -> sum(1) }
-                * True { Int -> sum(2) -> tickStop(Snippet) }
-            )
-        }
-        * Peek => Int { Int -> sum(1) -> tickStop(Snippet) }
-    )
-Int -> ticked(Snippet * Syntax)
-    = Syntax -> (
-        * "canon" => Painted { Int -> holed(Snippet * Syntax) }
-        * "go" => Painted { Int -> quoted(Quote(96) * Snippet * Syntax) }
-        * "javascript" => Painted { Int -> quoted(Quote(96) * Snippet * Syntax) }
-        * "shell" => Painted { Int -> quoted(Quote(96) * Snippet * Syntax) }
-        * "sql" => Painted { Int -> quoted(Quote(96) * Snippet * Syntax) }
-        * String => Painted {
-            Int
-                -> plainStop(Snippet)
-                -> Stop
-                -> spanned(Int * Shade("") * Snippet * Syntax)
-        }
-    )
-Int -> tripleStop(Quote * Snippet)
-    = Int -> Peek(Snippet) -> (
-        * 0 => Int { Int }
-        * Peek => Int {
-            Peek
-                -> eq(Quote)
-                -> and(Int -> sum(1) -> Peek(Snippet) -> eq(Quote))
-                -> and(Int -> sum(2) -> Peek(Snippet) -> eq(Quote)) -> (
-                * False { Int -> sum(1) -> tripleStop(Quote * Snippet) }
-                * True { Int -> sum(3) }
-            )
-        }
-    )
-Int -> wordStop(Snippet * Syntax)
-    = Int -> Peek(Snippet) -> (
-        * 36 => Int { Int -> sum(1) -> wordStop(Snippet * Syntax) }
-        * 45 => Int {
-            Syntax -> hyphened -> (
-                * False { Int }
-                * True { Int -> sum(1) -> wordStop(Snippet * Syntax) }
-            )
-        }
-        * Peek => Int {
-            Peek -> lettered -> or(Peek -> numeral) -> (
-                * False { Int }
-                * True { Int -> sum(1) -> wordStop(Snippet * Syntax) }
-            )
-        }
-    )
-Int -> worded(Snippet * Stop * Syntax)
-    = Stop
-        -> spanned(
-            Int
-            * Syntax -> eq("canon") -> (
-                * False => Shade {
-                    Int
-                        -> Peek(Snippet)
-                        -> wordShade(
-                            Stop -> Solid(Snippet)
-                            * Syntax
-                            * Snippet
-                                -> substring(Int -> From * Stop -> difference(1) -> To)
-                                -> Word
-                        )
-                        -> Shade
-                }
-                * True => Shade {
-                    Int
-                        -> role(
-                            Int -> Peek(Snippet)
-                            * Stop -> Solid(Snippet)
-                            * Snippet
-                            * Snippet
-                                -> substring(Int -> From * Stop -> difference(1) -> To)
-                                -> Word
-                        )
-                        -> Shade
-                }
-            )
-            * Snippet
-            * Syntax
-        )
-Peek -> wordShade(Solid * Syntax * Word)
-    = Syntax -> keyword(Word) -> (
-        * False => Shade {
-            Word -> constant -> (
-                * False {
-                    Peek -> capital -> and(Syntax -> typed) -> or(Syntax -> primitive(Word)) -> (
-                        * False {
-                            Solid -> (
-                                * 40 { "function" }
-                                * 58 { Syntax -> keyed(Fence(58)) }
-                                * 61 { Syntax -> keyed(Fence(61)) }
-                                * Solid { "" }
-                            )
-                        }
-                        * True { "type" }
-                    )
-                }
-                * True { "number" }
-            )
-        }
-        * True => Shade { "keyword" }
-    )
-Snippet -> Rendered(Syntax)
-    = Syntax -> (
-        * "diff" => Rendered { 1 -> diffPainted(Snippet) -> Html }
-        * "html" => Rendered { 1 -> MarkupPainted(Snippet) -> Html }
-        * "plain" => Rendered { Snippet -> Escaped }
-        * String => Rendered { 1 -> Painted(Snippet * Syntax) -> Html }
-    )
-Solid -> quoteShade(Syntax)
-    = Syntax -> eq("json") -> and(Solid -> eq(58)) -> (
-        * False => Shade { "string" }
-        * True => Shade { "property" }
-    )
-String -> Highlighted(Syntax)
-    = String -> length -> gt(50000) -> (
-        * False => Highlighted { String -> Snippet -> Rendered(Syntax) -> Highlighted }
-        * True => Highlighted { String -> Escaped }
-    )
 Syntax -> Reserved
-    = Syntax -> (
-        * "c" => Reserved {
-            " abstract auto bool boolean break byte case catch char class const constexpr continue default delete do double else enum explicit export extends extern final finally float for friend fun func function goto guard if implements import in inline instanceof int interface internal let long namespace new operator override package private protected public register return short signed sizeof static struct super switch template this throw throws try typedef typename union unsigned using val var virtual void volatile when while "
-        }
-        * "go" => Reserved {
-            " break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var "
-        }
-        * "javascript" => Reserved {
-            " abstract any as async await boolean break case catch class const continue debugger declare default delete do else enum export extends finally for from function get if implements import in instanceof interface keyof let namespace never new number of private protected public readonly return set static string super switch this throw try type typeof unknown var void while with yield "
-        }
-        * "python" => Reserved {
-            " and as assert async await break class continue def del elif else except finally for from global if import in is lambda match nonlocal not or pass raise return try while with yield "
-        }
-        * "rust" => Reserved {
-            " as async await break const continue crate dyn else enum extern fn for if impl in let loop match mod move mut pub ref return self static struct super trait type unsafe use where while "
-        }
-        * "shell" => Reserved {
-            " case cd do done echo elif else esac exit export fi for function if in local read return set source then unset until while "
-        }
-        * "sql" => Reserved {
-            " add all alter and as asc begin between by case check column commit constraint create cross database default delete desc distinct drop else end exists foreign from full group having if in index inner insert into is join key left like limit not offset on or order outer primary references returning right rollback select set table then transaction trigger union unique update values view when where with "
-        }
-        * "wit" => Reserved {
-            " as borrow constructor enum export flags from func import include interface own package record resource static type use variant with world "
-        }
-        * String => Reserved { "" }
-    )
-Syntax -> hyphened
-    = Syntax -> (
-        * "css" => Bool { True() }
-        * "html" => Bool { True() }
-        * "shell" => Bool { True() }
-        * "toml" => Bool { True() }
-        * "wit" => Bool { True() }
-        * "yaml" => Bool { True() }
-        * String => Bool { False() }
-    )
-Syntax -> keyword(Word)
-    = Syntax -> (
-        * "sql" => Bool { Syntax -> Reserved -> contains(` {Word -> lowercased} `) }
-        * String => Bool { Syntax -> Reserved -> contains(` {Word} `) }
-    )
-Syntax -> primitive(Word)
-    = Syntax
-        -> eq("wit")
-        -> and(
-            " bool char f32 f64 list option result s16 s32 s64 s8 string tuple u16 u32 u64 u8 "
-                -> contains(` {Word} `)
-        )
-Syntax -> tripled
-    = Syntax -> (
-        * "python" => Bool { True() }
-        * "toml" => Bool { True() }
-        * String => Bool { False() }
-    )
-Syntax -> typed
-    = Syntax -> (
-        * "c" => Bool { True() }
-        * "canon" => Bool { True() }
-        * "go" => Bool { True() }
-        * "javascript" => Bool { True() }
-        * "python" => Bool { True() }
-        * "rust" => Bool { True() }
-        * String => Bool { False() }
-    )
-Word -> constant
-    = " False NULL None True false nil none null true undefined " -> contains(` {Word} `)
+  Reserved = " abstract any as async await boolean break case catch class const continue debugger declare default delete do else enum export extends finally for from function get if implements import in instanceof interface keyof let namespace never new number of private protected public readonly return set static string super switch this throw try type typeof unknown var void while with yield "
+    when Syntax = "javascript"
+  Reserved = " abstract auto bool boolean break byte case catch char class const constexpr continue default delete do double else enum explicit export extends extern final finally float for friend fun func function goto guard if implements import in inline instanceof int interface internal let long namespace new operator override package private protected public register return short signed sizeof static struct super switch template this throw throws try typedef typename union unsigned using val var virtual void volatile when while "
+    when Syntax = "c"
+  Reserved = " add all alter and as asc begin between by case check column commit constraint create cross database default delete desc distinct drop else end exists foreign from full group having if in index inner insert into is join key left like limit not offset on or order outer primary references returning right rollback select set table then transaction trigger union unique update values view when where with "
+    when Syntax = "sql"
+  Reserved = " and as assert async await break class continue def del elif else except finally for from global if import in is lambda match nonlocal not or pass raise return try while with yield "
+    when Syntax = "python"
+  Reserved = " as async await break const continue crate dyn else enum extern fn for if impl in let loop match mod move mut pub ref return self static struct super trait type unsafe use where while "
+    when Syntax = "rust"
+  Reserved = " as borrow constructor enum export flags from func import include interface own package record resource static type use variant with world "
+    when Syntax = "wit"
+  Reserved = " break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var "
+    when Syntax = "go"
+  Reserved = " case cd do done echo elif else esac exit export fi for function if in local read return set source then unset until while "
+    when Syntax = "shell"
+  Reserved = " from new old then when where with without " when Syntax = "canon"
+  Reserved = ""
+    when Syntax != ("c" | "canon" | "go" | "javascript" | "python" | "rust" | "shell" | "sql" | "wit")
+
+Syntax -> Tripled
+  Tripled = False when Syntax != ("python" | "toml")
+  Tripled = True when Syntax = ("python" | "toml")
+
+Syntax -> Typed
+  Typed = False when Syntax != ("c" | "canon" | "go" | "javascript" | "python" | "rust")
+  Typed = True when Syntax = ("c" | "canon" | "go" | "javascript" | "python" | "rust")
+
+TagOpened = Painted
+TagPainted = Painted
+TagSpanned = Painted
+Tagged = Painted
+TextStop = Int
+Ticked = Painted
+Token = Text
+TripleStop = Int
+Tripled = Bool
+Typed = Bool
+UntilStop = Int
+Word = Text
+
+Word -> Constant
+  Constant = Contains(" False NULL None True false nil none null true undefined " & " {Word} ")
+
+WordShade = Shade
+WordStop = Int
+Worded = Painted
