@@ -7,40 +7,35 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Brief * Routine * RoutineToken * Session <- cloud-agents
+Brief & Routine & RoutineToken & Session from cloud-agents
 
-Client * Environment * Stdout => Run {
-    Brief("Find why the export button does nothing on Safari, and open a pull request")
-        -> Session(
-            Client
-            * Environment
-                -> EnvironmentVariable("CLAUDE_ROUTINE_TOKEN")
-                -> Required("CLAUDE_ROUTINE_TOKEN is not set")?
-                -> RoutineToken
-                -> Routine(
-                    Environment
-                        -> EnvironmentVariable("CLAUDE_ROUTINE_URL")
-                        -> Required("CLAUDE_ROUTINE_URL is not set")?
-                        -> Url?
-                )
-        )?
-        -> Launched
-        -> print(Stdout)
-    Ok()
-}
+Launched = Text
 
-Launched = String
+Nothing -> Routine | InvalidUrl | Text ! Environment
+  ! Routine = Routine(
+    RoutineToken = Required(EnvironmentVariable("CLAUDE_ROUTINE_TOKEN") & "CLAUDE_ROUTINE_TOKEN is not set")
+    & Url(Required(EnvironmentVariable("CLAUDE_ROUTINE_URL") & "CLAUDE_ROUTINE_URL is not set"))
+  )
 
-Session => Launched {
-    `{Session.ClaudeCodeSessionId} {Session.ClaudeCodeSessionUrl}`
-}
+Run -> 0 | 1 ! Client & Environment & Output
+  ! new Output
+    = old Output
+        then Launched(
+               Session(
+                 Brief = "Find why the export button does nothing on Safari, and open a pull request"
+                 & Routine()
+               )
+             )
+
+Session -> Launched
+  Launched = "{ClaudeCodeSessionId(Session)} {ClaudeCodeSessionUrl(Session)}"
 ```
 
-`Brief(text) -> Session(Client * Routine)?` fires a
+`Brief & Routine -> Session | Text` fires a
 [Claude Code routine](https://code.claude.com/docs/en/routines) with the
 brief as its message and answers with the session it opened: its id, to
-write to it later, and its address, the proof that it runs. A refusal is
-the error `HTTP 400: …` with the API's own words; any other error means
+write to it later, and its address, the proof that it runs. A refusal of the
+API is the text `HTTP 400: …` with its own words; any other text means
 the launch may or may not have happened.
 
 ## The contract, per provider
@@ -50,7 +45,7 @@ things, and each of them reports to the host program:
 
 | | Claude | Codex |
 |---|---|---|
-| Launch a brief | `Brief -> Session(Client * Routine)`, from Canon | `codex exec --cloud`, by the bridge |
+| Launch a brief | `Session(Brief & Routine)`, from Canon | `codex exec --cloud`, by the bridge |
 | Write to a session | `claude -p --cloud`, by the bridge | `codex exec resume --cloud`, by the bridge |
 | Result | the session reports by itself, as its brief tells it to; its answer to a message is relayed by the bridge | the final answer, relayed by the bridge |
 | Proof | the session's address | the session's id |

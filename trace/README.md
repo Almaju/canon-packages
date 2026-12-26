@@ -7,16 +7,13 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon,run
-TraceInsert * TraceTable <- trace
+TraceInsert & TraceTable from trace
 
-Stdout => Run {
-    TraceTable() -> print(Stdout)
-    TraceInsert() -> print(Stdout)
-    Ok()
-}
+Run -> 0 ! Output
+  ! new Output = old Output then "{TraceTable()}\n{TraceInsert()}"
 ```
 
-Three strings, for the three places a trace passes through.
+Three texts, for the three places a trace passes through.
 
 `TraceScript()` is JavaScript to serve as a classic script. The page
 starts it with `trace()`; from then on it records, and posts as a JSON
@@ -51,8 +48,8 @@ each text to 80 characters and stops at 200 events. With the `sqlite`
 package, behind whatever decides who may post:
 
 ```text
-Open -> Execute(List() * TraceTable())
-Open -> Execute(List(Request.body() -> String -> Text -> Value) * TraceInsert())
+Ran(Database & Parameters() & Statement = TraceTable())
+Ran(Database & Parameters = List(Value(Text(Chunks(Request)))) & Statement = TraceInsert())
 ```
 
 The time spent per page over a week is then one query:

@@ -7,24 +7,19 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon,run
-Save * Saved <- browser
-Load <- ui
+Load from ui
+Save & Saved from browser
 
-Stdout => Run {
-    Key("theme")
-        -> Saved
-        -> Load(Msg("theme"))
-        -> print(Stdout)
-    Key("theme")
-        -> Save(Value("dark"))
-        -> Load
-        -> print(Stdout)
-    Ok()
-}
+Run -> 0 ! Output
+  ! new Output
+    = old Output
+        then "{Load(Msg = "theme" & Saved = Key("theme"))}\n{
+               Load(Save(Key = "theme" & Value = "dark"))
+             }"
 ```
 
-A web app's `update` stays a pure fold over its messages, so it never
-calls the browser: the view asks, and the answer comes back as a
+What a web app makes of a message (`Model & Msg -> Model`) touches
+nothing, so it never calls the browser: the view asks, and the answer comes back as a
 message. Each request is a [`ui`](https://almaju.github.io/canon-packages/ui/)
 `Load`, run by the
 [web target](https://github.com/Almaju/canon/blob/main/docs/src/reference/web-target.md#events)'s

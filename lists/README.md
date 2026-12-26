@@ -7,29 +7,31 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon,run
-removedAt * replacedAt <- lists
+RemovedAt & ReplacedAt from lists
 
-Shopping = String
+Run -> 0 ! Output
+  ! new Output
+    = old Output
+        then "{
+               Folded(
+                 RemovedAt(
+                   ReplacedAt(("milk" then "eggs" then "bread") & Position = 2 & "butter")
+                   & Position = 1
+                 )
+                 & Shopping = ""
+                 & (Shopping & Text -> Shopping = "{Shopping}{Text} ")
+               )
+             }"
 
-Stdout => Run {
-    List("milk" * "eggs" * "bread")
-        -> replacedAt(Position(2) * "butter")
-        -> removedAt(Position(1))
-        -> folded(
-            Shopping("")
-            * (Shopping * String) => Shopping { Shopping(`{Shopping}{String} `) }
-        )
-        -> print(Stdout)
-    Ok()
-}
+Shopping = Text
 ```
 
-The prelude reads a list by position (`at(2)`, `take`, `skip`) but
-builds a new one only at its ends (`append`, `joined`); changing the
-middle meant a recursion that walks the list and counts down.
-`list -> removedAt(Position(n))` is the list without its `n`th
-element, `list -> replacedAt(Position(n) * value)` the list with
-`value` in its place. Positions count from 1, like `at`; a position
-outside the list leaves it whole. Both are generic over the element,
-so an update in place reads the element with `at` and writes it back
+The prelude reads a list by position (`At`, `Taken`, `Skipped`) but
+builds a new one only at its ends (`then`); changing the
+middle meant a passage that walks the list and counts down.
+`RemovedAt(List & Position = 2)` is the list without its second
+element, `ReplacedAt(List & Position = 2 & Value)` the list with
+the value in its place. Positions count from 1, like `At`; a position
+outside the list leaves it whole. Both take a list of anything,
+so an update in place reads the element with `At` and writes it back
 (`examples/todo-fullstack`, toggling a todo).
