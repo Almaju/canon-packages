@@ -1,5 +1,5 @@
-Object -> Separated
-  Separated = "" when Length(Object) = 0
-  Separated = "{Object}," when Length(Object) != 0
-
 Separated = Text
+
+Text -> Separated
+  Separated = "" when Text = ""
+  Separated = "{Text}," when Text != ""

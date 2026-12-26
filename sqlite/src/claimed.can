@@ -1,4 +1,4 @@
-Integer & Value & Words from spin.sqlite.sqlite.value
+Integer & String & Value from spin.sqlite.sqlite.value
 RowResult from spin.sqlite.sqlite.row-result
 
 Claimed = Job | Nothing
@@ -9,19 +9,12 @@ Database & Lease & Queue -> Claimed | Text
     & JobId = Whole(Column = 1 & RowResult)
     & Payload = Cell(Column = 3 & RowResult)
   )
-    when Queued(Database) = Queued
-      & Ran(
-          Database
-          & Parameters = (Queue then Lease)
-          & Statement = "UPDATE job SET state = 'claimed', attempt = attempt + 1, due = datetime('now', '+' || ?2 || ' seconds') WHERE id = (SELECT id FROM job WHERE queue = ?1 AND state IN ('queued', 'claimed') AND due <= datetime('now') ORDER BY id LIMIT 1) RETURNING id, attempt, payload"
-        ) = RowResult
-  Claimed = Nothing
-    when Queued(Database) = Queued
-      & Ran(
-          Database
-          & Parameters = (Queue then Lease)
-          & Statement = "UPDATE job SET state = 'claimed', attempt = attempt + 1, due = datetime('now', '+' || ?2 || ' seconds') WHERE id = (SELECT id FROM job WHERE queue = ?1 AND state IN ('queued', 'claimed') AND due <= datetime('now') ORDER BY id LIMIT 1) RETURNING id, attempt, payload"
-        ) = Nothing
-  Text = Text when Queued(Database) = Text
+    when First(Ran) = RowResult
+  Claimed = Nothing when First(Ran) = Nothing
+  Ran = Ran(
+    Database = Queued(Database)
+    & Parameters = (String(Queue) then Integer(Lease))
+    & Statement = "UPDATE job SET state = 'claimed', attempt = attempt + 1, due = datetime('now', '+' || ?2 || ' seconds') WHERE id = (SELECT id FROM job WHERE queue = ?1 AND state IN ('queued', 'claimed') AND due <= datetime('now') ORDER BY id LIMIT 1) RETURNING id, attempt, payload"
+  )
 
 Lease = Int

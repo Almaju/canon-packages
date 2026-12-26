@@ -1,18 +1,11 @@
-Integer & Value & Words from spin.sqlite.sqlite.value
+Integer & String & Value from spin.sqlite.sqlite.value
 
 Database & Delay & JobId & Reason -> Retried | Text
-  Retried = Nothing
-    when Ran(
-      Database
-      & Parameters = (Delay then Reason then JobId)
-      & Statement = "UPDATE job SET state = 'queued', due = datetime('now', '+' || ?1 || ' seconds'), reason = ?2 WHERE id = ?3"
-    ) = Ran
-  Text = Text
-    when Ran(
-      Database
-      & Parameters = (Delay then Reason then JobId)
-      & Statement = "UPDATE job SET state = 'queued', due = datetime('now', '+' || ?1 || ' seconds'), reason = ?2 WHERE id = ?3"
-    ) = Text
+  Retried = Executed(
+    Database
+    & Parameters = (Integer(Delay) then String(Reason) then Integer(JobId))
+    & Statement = "UPDATE job SET state = 'queued', due = datetime('now', '+' || ?1 || ' seconds'), reason = ?2 WHERE id = ?3"
+  )
 
 Delay = Int
-Retried = Nothing
+Retried = Database

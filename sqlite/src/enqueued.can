@@ -1,14 +1,12 @@
-Value & Words from spin.sqlite.sqlite.value
+String & Value from spin.sqlite.sqlite.value
 
 Database & Payload & Queue -> Enqueued | Text
   Enqueued = Whole(
     Ran(
-      Database
-      & Parameters = (Queue then Payload)
+      Database = Queued(Database)
+      & Parameters = (String(Queue) then String(Payload))
       & Statement = "INSERT INTO job (queue, payload) VALUES (?, ?) RETURNING id"
     )
   )
-    when Queued(Database) = Queued
-  Text = Text when Queued(Database) = Text
 
 Enqueued = JobId

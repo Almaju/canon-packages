@@ -1,6 +1,6 @@
-Hmac & HmacKey & HmacMessage & Octets & SaltedPassword & Text from crypto
+Hmac & HmacKey & HmacMessage & Octets & SaltedPassword & String from crypto
 
 ClientKey = Hmac
 
 SaltedPassword -> ClientKey
-  ClientKey = Hmac(HmacKey = SaltedPassword & HmacMessage = Text("Client Key"))
+  ClientKey = Hmac(HmacKey = SaltedPassword & HmacMessage = Octets(String = "Client Key"))

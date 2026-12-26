@@ -1,17 +1,10 @@
-Integer & Value & Words from spin.sqlite.sqlite.value
+Integer & String & Value from spin.sqlite.sqlite.value
 
-Abandoned = Nothing
+Abandoned = Database
 
 Database & JobId & Reason -> Abandoned | Text
-  Abandoned = Nothing
-    when Ran(
-      Database
-      & Parameters = (Reason then JobId)
-      & Statement = "UPDATE job SET state = 'abandoned', reason = ? WHERE id = ?"
-    ) = Ran
-  Text = Text
-    when Ran(
-      Database
-      & Parameters = (Reason then JobId)
-      & Statement = "UPDATE job SET state = 'abandoned', reason = ? WHERE id = ?"
-    ) = Text
+  Abandoned = Executed(
+    Database
+    & Parameters = (String(Reason) then Integer(JobId))
+    & Statement = "UPDATE job SET state = 'abandoned', reason = ? WHERE id = ?"
+  )

@@ -1,17 +1,10 @@
 Integer & Value from spin.sqlite.sqlite.value
 
 Database & JobId -> Finished | Text
-  Finished = Nothing
-    when Ran(
-      Database
-      & Parameters = List(JobId)
-      & Statement = "UPDATE job SET state = 'finished' WHERE id = ?"
-    ) = Ran
-  Text = Text
-    when Ran(
-      Database
-      & Parameters = List(JobId)
-      & Statement = "UPDATE job SET state = 'finished' WHERE id = ?"
-    ) = Text
+  Finished = Executed(
+    Database
+    & Parameters = List(Integer(JobId))
+    & Statement = "UPDATE job SET state = 'finished' WHERE id = ?"
+  )
 
-Finished = Nothing
+Finished = Database

@@ -1,4 +1,4 @@
-Accumulated & Base64 & Digest & Hmac & HmacKey & HmacMessage & Octets & SaltedPassword & Sha256 & Words & Xored from crypto
+Accumulated & Base64 & Digest & Hmac & HmacKey & HmacMessage & Octets & SaltedPassword & Sha256 & String & Xored from crypto
 
 AuthMessage & SaltedPassword -> ClientProof
   ClientProof = Base64(
@@ -6,7 +6,7 @@ AuthMessage & SaltedPassword -> ClientProof
       Accumulated = ClientKey(SaltedPassword)
       & Hmac(
           HmacKey = Sha256(Digest(ClientKey(SaltedPassword)))
-          & HmacMessage = Octets(Words = AuthMessage)
+          & HmacMessage = Octets(String = AuthMessage)
         )
     )
   )

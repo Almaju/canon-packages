@@ -1,6 +1,6 @@
 Backend -> Ready | PostgresError
-  PostgresError = Failure(Text = Payload(Backend)) when Tag(Backend) = 69
-  Ready = Postgres(Backend) when Tag(Backend) = 90
-  Ready = Ready(Reply(Postgres(Backend))) when Tag(Backend) != (69 | 90)
+  PostgresError = Failure(Payload(Backend)) when Tag(Backend) = "E"
+  Ready = Postgres(Backend) when Tag(Backend) = "Z"
+  Ready = Ready(Reply(Postgres(Backend))) when Tag(Backend) != ("E" | "Z")
 
 Ready = Postgres

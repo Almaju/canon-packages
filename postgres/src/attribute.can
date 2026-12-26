@@ -5,8 +5,8 @@ AttributeName & ServerFirst -> Attribute
     Split(Separator = "," & ServerFirst)
     & Attribute = ""
     & (Attribute & Text -> Attribute
-        Attribute = Attribute when Substring(Text & From = 1 & To = 2) != AttributeName
+        Attribute = Attribute when StartsWith(Text & AttributeName) = False
         Attribute = Substring(Text & From = 3 & To = Length(Text))
-          when Substring(Text & From = 1 & To = 2) = AttributeName
+          when StartsWith(Text & AttributeName) = True
       )
   )

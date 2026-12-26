@@ -1,4 +1,4 @@
-Base64 & Iterations & Octets & Salt & SaltedPassword & Secret & Text from crypto
+Base64 & Iterations & Octets & Salt & SaltedPassword & Secret & String from crypto
 
 Challenge & Postgres -> Postgres | PostgresError
   Postgres = Postgres(
@@ -8,71 +8,54 @@ Challenge & Postgres -> Postgres | PostgresError
         & SaltedPassword(
             Iterations = Int
             & Salt = Octets(Base64 = Attribute(AttributeName = "s=" & ServerFirst(Challenge)))
-            & Secret = Octets(Text = Password(Challenge))
+            & Secret = Octets(String = Password(Challenge))
           )
         & ServerFirst(Challenge)
       )
   )
     when Int(Attribute(AttributeName = "i=" & ServerFirst(Challenge))) = Int
-      & Substring(
-          Attribute(AttributeName = "r=" & ServerFirst(Challenge))
-          & From = 1
-          & To = Length(Nonce(Challenge))
-        ) = Nonce(Challenge)
+      & StartsWith(Attribute(AttributeName = "r=" & ServerFirst(Challenge)) & Nonce(Challenge))
+          = True
   PostgresError = "SCRAM server nonce does not extend ours"
     when Int(Attribute(AttributeName = "i=" & ServerFirst(Challenge))) = Int
-      & Substring(
-          Attribute(AttributeName = "r=" & ServerFirst(Challenge))
-          & From = 1
-          & To = Length(Nonce(Challenge))
-        ) != Nonce(Challenge)
+      & StartsWith(Attribute(AttributeName = "r=" & ServerFirst(Challenge)) & Nonce(Challenge))
+          = False
   PostgresError = "malformed SCRAM challenge"
     when Int(Attribute(AttributeName = "i=" & ServerFirst(Challenge))) = MalformedInt
 
 Database & Host & Password & Port & User -> Postgres | PostgresError ! Random
   ! Postgres = Authenticated(
-    Reply(
-      Postgres(
-        Frames = Startup(
-          "{Encoded32(196608)}user{NulByte()}{User}{NulByte()}database{NulByte()}{Database}{
-            NulByte()
-          }{NulByte()}"
-        )
-        & Postgres(Socket)
-      )
-    )
+    Reply(Postgres(Frames = Startup(Database & User) & Postgres(Pending = "" & Socket)))
     & Password
   )
     when Socket(Host & Port) = Socket
-  Postgres(Postgres & Proof) = Verified(
-    Reply(
-      Postgres(
-        Frames = Frame(
-          Payload = "c=biws,r={Attribute(AttributeName = "r=" & ServerFirst(Proof))},p={
-            ClientProof(AuthMessage(Nonce(Proof) & ServerFirst(Proof)) & SaltedPassword(Proof))
-          }"
-          & Tag = 112
-        )
-        & Postgres
-      )
-    )
-    & ServerSignature(AuthMessage(Nonce(Proof) & ServerFirst(Proof)) & SaltedPassword(Proof))
-  )
-  Postgres(Postgres & Scram) = Challenged(
-    Reply(Postgres(Frames = Frame(Payload = InitialResponse(Nonce(Scram)) & Tag = 112) & Postgres))
-    & Scram
-  )
   PostgresError = SocketError when Socket(Host & Port) = SocketError
 
 Frames & Postgres -> Postgres | PostgresError
-  Postgres = Postgres when Bytes(Socket(Postgres) & Frames) = Socket
-  PostgresError = SocketError when Bytes(Socket(Postgres) & Frames) = SocketError
+  Postgres = Postgres when Socket(Bytes = Frames & Socket(Postgres)) = Socket
+  PostgresError = SocketError when Socket(Bytes = Frames & Socket(Postgres)) = SocketError
 
 Postgres = Pending & Socket
 
 Postgres & Proof -> Postgres | PostgresError
+  AuthMessage = AuthMessage(Nonce(Proof) & ServerFirst(Proof))
+  Postgres = Verified(
+    Reply(
+      Postgres(
+        Frames = Frame(
+          Payload = "c=biws,r={Attribute(AttributeName = "r=" & ServerFirst(Proof))},p={
+            ClientProof(AuthMessage & SaltedPassword(Proof))
+          }"
+          & Tag = "p"
+        )
+        & Postgres
+      )
+    )
+    & ServerSignature(AuthMessage & SaltedPassword(Proof))
+  )
 
 Postgres & Scram -> Postgres | PostgresError
-
-Socket -> Postgres
-  Postgres = Postgres(Pending = "" & Socket)
+  Postgres = Challenged(
+    Reply(Postgres(Frames = Frame(Payload = InitialResponse(Nonce(Scram)) & Tag = "p") & Postgres))
+    & Scram
+  )

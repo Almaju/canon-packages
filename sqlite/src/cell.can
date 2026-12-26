@@ -1,12 +1,11 @@
-Blob & Integer & Null & Real & Text & Value from spin.sqlite.sqlite.value
+Blob & Integer & Real & String & Value from spin.sqlite.sqlite.value
 RowResult from spin.sqlite.sqlite.row-result
 
 Cell = Text
 
 Column & RowResult -> Cell
   Cell = "" when At(RowResult & Column) = Nothing
-  Cell = "" when At(RowResult & Column) = Value & Value = Blob
-  Cell = "" when At(RowResult & Column) = Value & Value = Null
+  Cell = "" when At(RowResult & Column) = Value & Value = (Blob | Null)
   Cell = "{Integer}" when At(RowResult & Column) = Value & Value = Integer
   Cell = "{Real}" when At(RowResult & Column) = Value & Value = Real
-  Cell = Text when At(RowResult & Column) = Value & Value = Text
+  Cell = String when At(RowResult & Column) = Value & Value = String

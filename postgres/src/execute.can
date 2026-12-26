@@ -1,4 +1,4 @@
 Execute = Frame
 
 Nothing -> Execute
-  Execute = Frame(Payload = "{NulByte()}{Encoded32(0)}" & Tag = 69)
+  Execute = Frame(Payload = "\u0000{Encoded32(0)}" & Tag = "E")

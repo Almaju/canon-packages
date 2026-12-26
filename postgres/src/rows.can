@@ -1,15 +1,18 @@
 Backend & Columns & Objects -> Rows | PostgresError
-  ! Ready(Reply(Postgres(Backend))) when Tag(Backend) = 69
-  PostgresError = Failure(Payload(Backend)) when Tag(Backend) = 69
-  Rows = Array(Objects) when Tag(Backend) = 90
+  ! Ready(Reply(Postgres(Backend))) when Tag(Backend) = "E"
+  PostgresError = Failure(Payload(Backend)) when Tag(Backend) = "E"
+  PostgresError = MalformedJson when Tag(Backend) = "Z" & Json(Array(Objects)) = MalformedJson
+  Rows = Json when Tag(Backend) = "Z" & Json(Array(Objects)) = Json
   Rows = Rows(
     Reply(Postgres(Backend))
     & Columns
     & Objects = (Objects then Object(Columns & Payload(Backend)))
   )
-    when Tag(Backend) = 68
-  Rows = Rows(Reply(Postgres(Backend)) & Columns & Objects) when Tag(Backend) != (68 | 69 | 84 | 90)
-  Rows = Rows(Reply(Postgres(Backend)) & Columns(Payload(Backend)) & Objects) when Tag(Backend) = 84
+    when Tag(Backend) = "D"
+  Rows = Rows(Reply(Postgres(Backend)) & Columns & Objects)
+    when Tag(Backend) != ("D" | "E" | "T" | "Z")
+  Rows = Rows(Reply(Postgres(Backend)) & Columns(Payload(Backend)) & Objects)
+    when Tag(Backend) = "T"
 
 Postgres & Query -> Rows | PostgresError
   Rows = Rows(Reply(Postgres(Frames(Query) & Postgres)) & Columns = List() & Objects = List())

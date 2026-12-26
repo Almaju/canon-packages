@@ -1,9 +1,12 @@
-Words from crypto
+NotFinite = Bool
 
-Oid & Words -> Rendered
-  Rendered = "false" when Oid = 16 & Words != "t"
-  Rendered = "true" when Oid = 16 & Words = "t"
-  Rendered = Encoded(Words) when Oid != (16 | 20 | 21 | 23 | 114 | 700 | 701 | 1700 | 3802)
-  Rendered = Words when Oid = (20 | 21 | 23 | 114 | 700 | 701 | 1700 | 3802)
+Oid & Text -> Rendered
+  NotFinite = (Text = ("-Infinity" | "Infinity" | "NaN"))
+  Rendered = "false" when Oid = 16 & Text != "t"
+  Rendered = "true" when Oid = 16 & Text = "t"
+  Rendered = Encoded(Text) when Oid != (16 | 20 | 21 | 23 | 114 | 700 | 701 | 1700 | 3802)
+  Rendered = Encoded(Text) when Oid = (700 | 701 | 1700) & NotFinite = True
+  Rendered = Text when Oid = (20 | 21 | 23 | 114 | 3802)
+  Rendered = Text when Oid = (700 | 701 | 1700) & NotFinite = False
 
 Rendered = Text

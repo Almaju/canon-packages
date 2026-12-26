@@ -1,4 +1,4 @@
 Nothing -> Sync
-  Sync = Frame(Payload = "" & Tag = 83)
+  Sync = Frame(Payload = "" & Tag = "S")
 
 Sync = Frame

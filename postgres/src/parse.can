@@ -1,4 +1,4 @@
 Parse = Frame
 
 Sql -> Parse
-  Parse = Frame(Payload = "{NulByte()}{Sql}{NulByte()}{Encoded16(0)}" & Tag = 80)
+  Parse = Frame(Payload = "\u0000{Sql}\u0000{Encoded16(0)}" & Tag = "P")

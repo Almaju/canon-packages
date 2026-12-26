@@ -7,7 +7,7 @@ Backend & Scram -> Challenged | PostgresError
     )
     & Postgres(Backend)
   )
-    when Tag(Backend) != 69
-  PostgresError = Failure(Text = Payload(Backend)) when Tag(Backend) = 69
+    when Tag(Backend) != "E"
+  PostgresError = Failure(Payload(Backend)) when Tag(Backend) = "E"
 
 Challenged = Postgres

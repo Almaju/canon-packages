@@ -4,5 +4,5 @@ Open from spin.sqlite.sqlite
 Database = Open
 
 Name -> Database | Text
-  Database = Open when Name = Open
-  Text = Reason(Error) when Name = Error
+  Database = Open when Open(Name) = Open
+  Text = Reason(Error) when Open(Name) = Error
