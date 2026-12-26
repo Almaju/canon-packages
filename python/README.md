@@ -7,25 +7,20 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon,run
-Label * Token * Tokens <- python
+Token & Tokens from python
 
-Stdout => Run {
-    Tokens("def f():\n    return 1  # one\n")
-        -> folded(
-            0
-            * (Int * Token) => Int {
-                Token.Kind -> Label -> eq("comment") -> (
-                    * False { Int }
-                    * True { Int -> sum(1) }
-                )
-            }
-        )
-        -> print(Stdout)
-    Ok()
-}
+Run -> 0 ! Output
+  ! new Output
+    = old Output
+        then Length(
+               Filtered(
+                 Tokens("def f():\n    return 1  # one\n")
+                 & Test = (Token -> Bool = Kind(Token) = Comment)
+               )
+             )
 ```
 
-`String -> Tokens` lexes the text; each `Token` is a `Kind`, its
+`Tokens(Text)` lexes the text; each `Token` is a `Kind`, its
 `Lexeme`, its `Line` and its `Offset`. Comments and strings (with any
 prefix, triple-quoted or not) are their own tokens, so a rule matching
 identifiers or punctuation never matches inside them by accident.

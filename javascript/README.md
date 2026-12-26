@@ -7,25 +7,20 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon,run
-Label * Token * Tokens <- javascript
+Token & Tokens from javascript
 
-Stdout => Run {
-    Tokens("const a = b / 2; // half\nconst r = /\\/\\//g;")
-        -> folded(
-            0
-            * (Int * Token) => Int {
-                Token.Kind -> Label -> eq("comment") -> (
-                    * False { Int }
-                    * True { Int -> sum(1) }
-                )
-            }
-        )
-        -> print(Stdout)
-    Ok()
-}
+Run -> 0 ! Output
+  ! new Output
+    = old Output
+        then Length(
+               Filtered(
+                 Tokens("const a = b / 2; // half\nconst r = /\\/\\//g;")
+                 & Test = (Token -> Bool = Kind(Token) = Comment)
+               )
+             )
 ```
 
-`String -> Tokens` lexes the text; each `Token` is a `Kind`, its
+`Tokens(Text)` lexes the text; each `Token` is a `Kind`, its
 `Lexeme`, its `Line` and its `Offset`. Comments (a `#!` first line
 included), strings, template literals (with the code inside `${…}`
 kept in the one literal) and regular expressions are their own tokens,
