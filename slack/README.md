@@ -7,17 +7,21 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Channel & Posted from slack
+Channel & Posted & Token from slack
+
+Nothing -> Token | Text ! Environment
+  ! Token = Required(EnvironmentVariable("SLACK_TOKEN") & "SLACK_TOKEN is not set")
 
 Run -> 0 | 1 ! Client & Environment & Output
   ! new Output
-    = old Output then "posted at {Timestamp(Posted(Channel = "C0123456789" & "Deployment done"))}"
+    = old Output
+        then "posted at {Timestamp(Posted(Channel = "C0123456789" & "Deployment done" & Token()))}"
 ```
 
 A client for Slack's Web API, written in Canon over the prelude's HTTP
-client and JSON reading. It touches `Client` and
-`Environment`, and signs in with the bot token in `SLACK_TOKEN`.
-`Channel & Text -> Posted | Text` posts a message
+client and JSON reading. It touches `Client` and signs in with the
+bot `Token` it is given, here read from `SLACK_TOKEN`.
+`Channel & Text & Token -> Posted | Text` posts a message
 (`chat.postMessage`) and answers the `Posted` message's `Channel` and
 `Timestamp`, Slack's id for it. Slack answers a refused call with
 `"ok": false`; its error code (`channel_not_found`, `not_in_channel`,

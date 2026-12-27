@@ -1,4 +1,4 @@
-Channel & Text -> Posted | Text ! Client & Environment
-  ! Posted = Posted(Reply(Body = {"channel":Channel,"text":Text} & Endpoint = "chat.postMessage"))
+Channel & Text & Token -> Posted | Text ! Client
+  ! Posted = Posted(Reply(Body = {"channel":Channel,"text":Text} & Endpoint = "chat.postMessage" & Token))
 
 Posted = Channel & Timestamp

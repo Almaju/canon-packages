@@ -1,13 +1,4 @@
 Answer = Json
 
-Body & Endpoint & Method -> Answer | Text ! Client & Environment
-  ! Answer = Json(
-    Fetched(
-      Body
-      & Method
-      & RequestHeaders = Authorization(
-          Token = Required(EnvironmentVariable("GITHUB_TOKEN") & "GITHUB_TOKEN is not set")
-        )
-      & Url(Endpoint)
-    )
-  )
+Body & Endpoint & Method & Token -> Answer | Text ! Client
+  ! Answer = Json(Fetched(Body & Method & RequestHeaders = Authorization(Token) & Url(Endpoint)))

@@ -1,11 +1,5 @@
-Claude & Prompt -> Reply | Text ! Client & Environment
-  ! Reply = Reply(
-    Message(
-      ApiKey = Required(EnvironmentVariable("ANTHROPIC_API_KEY") & "ANTHROPIC_API_KEY is not set")
-      & Claude
-      & Prompt
-    )
-  )
+ApiKey & Claude & Prompt -> Reply | Text ! Client
+  ! Reply = Reply(Message(ApiKey & Claude & Prompt))
 
 Message -> Reply | Unanswered
   Reply = Folded(
