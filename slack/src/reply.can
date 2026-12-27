@@ -1,12 +1,10 @@
-Body & Endpoint -> Reply | Text ! Client & Environment
+Body & Endpoint & Token -> Reply | Text ! Client
   ! Reply = Accepted(
     Reply = Json(
       Fetched(
         Body
         & Method = "POST"
-        & RequestHeaders = Authorization(
-            Token = Required(EnvironmentVariable("SLACK_TOKEN") & "SLACK_TOKEN is not set")
-          )
+        & RequestHeaders = Authorization(Token)
         & Url("https://slack.com/api/{Endpoint}")
       )
     )

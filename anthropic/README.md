@@ -7,16 +7,24 @@ Install it with the command and version on [the package index](https://almaju.gi
 ## Example
 
 ```canon
-Claude & Prompt & Reply from anthropic
+ApiKey & Claude & Prompt & Reply from anthropic
+
+Nothing -> ApiKey | Text ! Environment
+  ! ApiKey = Required(EnvironmentVariable("ANTHROPIC_API_KEY") & "ANTHROPIC_API_KEY is not set")
 
 Run -> 0 | 1 ! Client & Environment & Output
   ! new Output
-    = old Output then Reply(Claude = "claude-opus-5-5" & Prompt = "Write a haiku about WebAssembly")
+    = old Output
+        then Reply(
+               ApiKey()
+               & Claude = "claude-opus-5-5"
+               & Prompt = "Write a haiku about WebAssembly"
+             )
 ```
 
-`Claude & Prompt -> Reply | Text` sends one user message to the
+`ApiKey & Claude & Prompt -> Reply | Text` sends one user message to the
 [Messages API](https://platform.claude.com/docs/en/api/messages) with
-the key in `ANTHROPIC_API_KEY`, and answers with the text of the reply,
+the key it is given, here read from `ANTHROPIC_API_KEY`, and answers with the text of the reply,
 every text block joined. An unset key, a failed request (the
 `HttpError` text, `HTTP 401: …` with the API's error body) and a
 refused answer are refusals, each a `Text` that says why.

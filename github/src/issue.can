@@ -1,9 +1,10 @@
-Description & Repository & Title -> Issue | Text ! Client & Environment
+Description & Repository & Title & Token -> Issue | Text ! Client
   ! Issue = Issue(
     Answer(
       Body = {"body":Description,"title":Title}
       & Endpoint = "https://api.github.com/repos/{Repository}/issues"
       & Method = "POST"
+      & Token
     )
   )
 

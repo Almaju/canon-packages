@@ -1,6 +1,11 @@
 Comment = Description & Link
 
-Description & Issue -> Comment | Text ! Client & Environment
+Description & Issue & Token -> Comment | Text ! Client
   ! Comment = Comment(
-    Answer(Body = {"body":Description} & Endpoint = "{Endpoint(Issue)}/comments" & Method = "POST")
+    Answer(
+      Body = {"body":Description}
+      & Endpoint = "{Endpoint(Issue)}/comments"
+      & Method = "POST"
+      & Token
+    )
   )
