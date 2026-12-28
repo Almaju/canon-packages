@@ -44,10 +44,8 @@ for dir in */; do
         [ "$pkg" = canon ] || cp "$pkg/build/$pkg.wasm" "_site/$pkg/$pkg.wasm"
         rm -rf "$pkg/build"
         # The site wraps each reference page in its own shell (site/src):
-        # the pages it wraps, the modules its sidebar lists, and the
-        # install line this repository gives.
+        # the pages it wraps, and the install line this repository gives.
         (cd "_site/$pkg" && find api -name '*.html' | sort) > "_site/$pkg/pages.txt"
-        (cd "_site/$pkg/api/module" && find . -name '*.html' | sed 's|^\./||; s|\.html$||' | sort) > "_site/$pkg/modules.txt"
         rm "_site/$pkg/api/style.css"
         [ "$pkg" = canon ] || sed -i "s|canon add $pkg<|canon add https://github.com/Almaju/canon-packages//$pkg@v$(cat "$pkg/VERSION")<|" "_site/$pkg/api/index.html"
         ls "_site/$pkg/api/type" | sed 's/\.html$//' | tr '\n' ' ' > "_site/$pkg/types.txt"
