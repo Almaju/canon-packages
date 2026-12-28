@@ -13,7 +13,7 @@ Id = Int
 Note = Id & Title
 Notes = List(Note)
 
-Run -> 0 | 1 ! Output & Random
+Run -> 0 | 1 ! Network & Output & Random
   ! Postgres = Postgres(Database = "app" & Host = "localhost" & Password = "secret" & Port = 5432 & User = "app")
   ! new Output = old Output then Encoded(Notes(Rows))
   Rows = Rows(
@@ -28,7 +28,8 @@ A client for the PostgreSQL wire protocol, written in Canon over the
 prelude's [TCP sockets](https://github.com/Almaju/canon/blob/main/docs/src/reference/stdlib.md#tcp-host-port-socket): no driver,
 no component. `Postgres(Database & Host & Password & Port & User)`
 connects and signs in (SCRAM-SHA-256, the server default, or a
-cleartext password); it touches `Random`, which draws the SCRAM nonce.
+cleartext password); it touches the `Network`, and `Random`, which draws
+the SCRAM nonce.
 `Rows(Postgres & Query)` runs one statement and answers its rows as a
 JSON array of objects keyed by column name, so `Notes(Rows)` reads them
 into your own types ([Reading and Writing

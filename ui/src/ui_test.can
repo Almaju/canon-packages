@@ -1,3 +1,5 @@
+Input from ui
+
 Anchor(Href = "/x?a=1&b=2" & Html = "go") = <a href="/x?a=1&amp;b=2">go</a>
 
 Button(Endpoint = "/todos?a=1&b=2" & Msg = "Load:" & Html = "load")

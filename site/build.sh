@@ -81,6 +81,8 @@ done
 vendor() {
     for dep in $(find "$1" -path "$1/*@*" -prune -o -name '*.can' -exec sed -nE 's/^[A-Z][A-Za-z0-9 &]* from ([a-z0-9-]+).*$/\1/p' {} + | sort -u); do
         [ -d "$dep/src" ] && [ "$dep" != canon ] || continue
+        # The package itself, where it takes a name from the library.
+        case "${1##*/}" in "$dep"@*) continue ;; esac
         rm -rf "$1/$dep"@*
         copy="$1/$dep@$(cat "$dep/VERSION")"
         cp -R "$dep/src" "$copy"

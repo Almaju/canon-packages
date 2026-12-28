@@ -15,8 +15,8 @@ Lookup -> Greeting
   Greeting = "nothing yet" when Lookup = Missing
   Greeting = Found when Lookup = Found
 
-Nothing -> Stored | Text
-  Stored = Redis(
+Nothing -> Stored | Text ! Network
+  ! Stored = Redis(
     Expiration(Key = "greeting" & TimeToLive = 60)
     & Redis = Redis(
         Assignment(Key = "greeting" & "bonjour")
@@ -24,7 +24,7 @@ Nothing -> Stored | Text
       )
   )
 
-Run -> 0 | 1 ! Output
+Run -> 0 | 1 ! Network & Output
   ! new Output = old Output then Greeting(Lookup(Key = "greeting" & Redis = Stored()))
 
 Stored = Redis
@@ -32,8 +32,8 @@ Stored = Redis
 
 A client for Redis's RESP protocol, written in Canon over the
 prelude's [TCP sockets](https://github.com/Almaju/canon/blob/main/docs/src/reference/stdlib.md#tcp-host-port-socket).
-`Redis(Host & Port)` connects; `Redis(Password & Redis)` signs in
-(`AUTH`). Each command that changes the store is given with the
+`Redis(Host & Port)` connects, which touches the `Network`;
+`Redis(Password & Redis)` signs in (`AUTH`). Each command that changes the store is given with the
 connection, which comes back for the next one: `Assignment` sets a
 key (`SET`), `Deletion` removes it (`DEL`), `Expiration` gives it a
 `TimeToLive` in seconds (`EXPIRE`). `Lookup` reads a key (`GET`) as

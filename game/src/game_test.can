@@ -1,3 +1,5 @@
+Height from game
+
 Pressed(Frame(Elapsed = 16 & Held = ("ArrowLeft" then "Space")) & "Space") = True
 Pressed(Frame(Elapsed = 16 & Held = List("ArrowLeft")) & "Arrow") = False
 

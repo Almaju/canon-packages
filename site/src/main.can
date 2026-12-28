@@ -58,9 +58,9 @@ Demo = Html
 Description = Text
 Entries = Html
 
-File -> Held
-  Held = "" when Read(File) = IoError
-  Held = Text(Read) when Read(File) = Read
+File -> Held ! Disk
+  ! Held = "" when Read(File) = IoError
+  ! Held = Text(Read) when Read(File) = Read
 
 Filled = List(Text)
 Find = Text
@@ -69,8 +69,8 @@ Find & Put & Text -> Swapped
   Pieces = Split(Separator = Find & Text)
   Swapped = Folded(Skipped(Pieces & 1) & Kept = Lead(Pieces) & (Kept & Text -> Kept = "{Kept}{Put}{Text}"))
 
-Folder & Tags -> Package
-  Package = Package(
+Folder & Tags -> Package ! Disk
+  ! Package = Package(
     Api(Folder)
     & Modules = Filled(Held(File = "_site/{Folder}/modules.txt"))
     & Name(Folder)
@@ -81,15 +81,15 @@ Folder & Tags -> Package
     & Wit = Held(File = "_site/{Folder}/interface.wit")
   )
 
-Folder -> Api
-  Api = False when Listed(Folder = "{Folder}/src") = IoError
-  Api = True when Listed(Folder = "{Folder}/src") = Listed
+Folder -> Api ! Disk
+  ! Api = False when Listed(Folder = "{Folder}/src") = IoError
+  ! Api = True when Listed(Folder = "{Folder}/src") = Listed
 
 Folder -> Name
   Name = Substring(Folder & From = 3 & To = Length(Folder))
 
-Folder -> Readme
-  Readme = Held(File = "{Folder}/README.md")
+Folder -> Readme ! Disk
+  ! Readme = Held(File = "{Folder}/README.md")
 
 Following = Html
 Heading = Text
@@ -102,11 +102,9 @@ Label = Text
 Lead = Text
 Leaf = Text
 
-Leaf & Package -> Wrapped | IoError
-  File = "_site/{Name(Package)}/{Leaf}"
-  Root = Root(Leaf)
-  Text = Text(Read(File))
-  Wrapped = Written(
+Leaf & Package -> Wrapped | IoError ! Disk
+  ! Text = Text(Read(File))
+  ! Wrapped = Written(
     Contents = Page(
       Bar(Package & Root)
       & Content = <div class="doc">{
@@ -122,6 +120,8 @@ Leaf & Package -> Wrapped | IoError
     )
     & Path = File
   )
+  File = "_site/{Name(Package)}/{Leaf}"
+  Root = Root(Leaf)
 
 Leaf -> Root
   Root = "./" when Contains(Leaf & "/") = False
@@ -136,14 +136,14 @@ Link = Html
 Linked = Text
 Links = Html
 
-Listed & Tags -> Packages
-  Packages = List(
+Listed & Tags -> Packages ! Disk
+  ! Packages = List(
     Filtered(Folders(Listed) & Test = (Folder -> Bool = Readme(Folder) != ""))
     & (Folder -> Package = Package(Folder & Tags))
   )
 
-Listed & Tags -> Page | IoError
-  Page = Page(Cards = Card(Packages(Listed & Tags)) & Side(Listed))
+Listed & Tags -> Page | IoError ! Disk
+  ! Page = Page(Cards = Card(Packages(Listed & Tags)) & Side(Listed))
 
 Listed & Usage -> Entries
   Entries = "{NavGroup(Caption = Label(Usage))}{
@@ -302,8 +302,8 @@ Package -> Body
       )
   )
 
-Package -> Card | IoError
-  Card = <li class="pkg" data-usage="{Usage(Name(Package))}" data-search="{Name(Package)} {
+Package -> Card | IoError ! Disk
+  ! Card = <li class="pkg" data-usage="{Usage(Name(Package))}" data-search="{Name(Package)} {
     Description(Readme(Package))
   }" data-types="{Types(Package)}"><div class="head"><a href="{Name(Package)}/">{Name(Package)}</a><span class="ver">{
     Version(Package)
@@ -312,9 +312,9 @@ Package -> Card | IoError
   }</span></li>
     when Written(Contents = Page(Package) & Path = "_site/{Name(Package)}/index.html") = Written
 
-Package -> Demo
-  Demo = "" when Listed(Folder = "{Name(Package)}/demo") = IoError
-  Demo = Ghost(Address = "demo/" & Html = "Demo")
+Package -> Demo ! Disk
+  ! Demo = "" when Listed(Folder = "{Name(Package)}/demo") = IoError
+  ! Demo = Ghost(Address = "demo/" & Html = "Demo")
     when Listed(Folder = "{Name(Package)}/demo") = Listed
 
 Package -> Install
@@ -329,8 +329,8 @@ Package -> Link
   Link = "" when Api(Package) = False
   Link = Ghost(Address = "api/index.html" & Html = "API reference") when Api(Package) = True
 
-Package -> Page
-  Page = Page(
+Package -> Page ! Disk
+  ! Page = Page(
     Bar(Package & Root = "./")
     & Content = "{
         <div class="title"><h1>{Name(Package)}</h1>{Tag(Caption = Version(Package) & Hue = "")}</div>
@@ -352,8 +352,8 @@ Package -> Pull
   }:{Version(Package)} -o {Name(Package)}.wasm</code><button class="kit-button copy">Copy</button></div>
     when Wit(Package) != ""
 
-Package -> Referenced | IoError
-  Referenced = List(
+Package -> Referenced | IoError ! Disk
+  ! Referenced = List(
     Filled(Held(File = "_site/{Name(Package)}/pages.txt"))
     & (Leaf -> Wrapped | IoError = Wrapped(Leaf & Package))
   )
@@ -423,7 +423,7 @@ Release = Text
 Rendered = Html
 Root = Text
 
-Run -> 0 | 1 ! Environment
+Run -> 0 | 1 ! Disk & Environment
   ! 0 when First(Args(Environment)) = Nothing
   ! Referenced(
     Package(

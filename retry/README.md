@@ -11,10 +11,10 @@ Attempts & Backoff & Milliseconds & Retried & Schedule from retry
 
 Config = Text
 
-Path -> Config | IoError
-  Config = Text(Read(File(Path)))
+Path -> Config | IoError ! Disk
+  ! Config = Text(Read(File(Path)))
 
-Run -> 0 | 1 ! MonotonicClock & Output
+Run -> 0 | 1 ! Disk & MonotonicClock & Output
   ! new Output
     = old Output
         then Retried(

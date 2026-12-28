@@ -1,6 +1,6 @@
 List(T) & Position & T -> ReplacedAt(T)
   ReplacedAt = List when Position < 1 | Position > Length(List)
   ReplacedAt = Taken(List & Position - 1) then T then Skipped(List & Position)
-    when Position >= 1 & Position <= Length(List)
+    when 1 <= Position <= Length(List)
 
 ReplacedAt(T) = List(T)

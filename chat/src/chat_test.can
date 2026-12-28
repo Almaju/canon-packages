@@ -1,3 +1,5 @@
+Header from chat
+
 Action(Msg = "Retry" & Html = "Retry") = <button class="chat-action" data-msg="Retry">Retry</button>
 Answered(Html = "Ship it") = <div class="chat-choice chat-answered"><span>Ship it</span></div>
 

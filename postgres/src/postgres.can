@@ -23,13 +23,13 @@ Challenge & Postgres -> Postgres | PostgresError
   PostgresError = "malformed SCRAM challenge"
     when Int(Attribute(AttributeName = "i=" & ServerFirst(Challenge))) = MalformedInt
 
-Database & Host & Password & Port & User -> Postgres | PostgresError ! Random
+Database & Host & Password & Port & User -> Postgres | PostgresError ! Network & Random
   ! Postgres = Authenticated(
     Reply(Postgres(Frames = Startup(Database & User) & Postgres(Pending = "" & Socket)))
     & Password
   )
     when Socket(Host & Port) = Socket
-  PostgresError = SocketError when Socket(Host & Port) = SocketError
+  ! PostgresError = SocketError when Socket(Host & Port) = SocketError
 
 Frames & Postgres -> Postgres | PostgresError
   Postgres = Postgres when Socket(Bytes = Frames & Socket(Postgres)) = Socket
