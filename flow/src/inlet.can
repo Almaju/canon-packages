@@ -1,3 +1,5 @@
+Node from flow
+
 Id & Nodes -> Inlet | Nothing
   Inlet = Spot(Left(Spot(Node)) & Top = Top(Spot(Node)) + 22) when Node(Id & Nodes) = Node
 

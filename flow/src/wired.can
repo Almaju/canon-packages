@@ -1,3 +1,5 @@
+Left from flow
+
 Argument & Graph -> Wired
   Wired = Graph when Spot(Argument = After(Separator = " " & Text = Argument)) = MalformedInt
   Wired = Graph(

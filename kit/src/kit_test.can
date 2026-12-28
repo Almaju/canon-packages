@@ -1,3 +1,5 @@
+Portion from kit
+
 Accordion(
   Html = "{Fold(Caption = "What is kit?" & <p>Components in pure Canon.</p>)}{
     Fold(Caption = "Is it scripted?" & <p>No.</p>)

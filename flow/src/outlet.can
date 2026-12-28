@@ -1,3 +1,5 @@
+Left & Node from flow
+
 Id & Nodes -> Outlet | Nothing
   Outlet = Spot(Left = Left(Spot(Node)) + 160 & Top = Top(Spot(Node)) + 22)
     when Node(Id & Nodes) = Node
