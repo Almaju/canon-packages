@@ -1,3 +1,5 @@
+Entries & Entry from openai-server
+
 Catalog -> Listed
   Listed = "{{\"object\":\"list\",\"data\":[{
     Folded(Catalog & Entries = "" & (Entries & Model -> Entries = Entry(Entries & Model)))

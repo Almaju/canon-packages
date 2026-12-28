@@ -53,6 +53,6 @@ for title, examples in out.items():
     if examples:
         print(f'  Examples = "{{<h3>Examples</h3>}}{examples}" when Text = "{title}"')
 rest = ' | '.join(f'"{title}"' for title, examples in out.items() if examples)
-print(f'  Examples = "" when Text = (Text without ({rest}))')
+print(f'  Examples = "" when Text != ({rest})')
 print(f'\nNothing -> Release\n  Release = "{sys.argv[2]}"\n\nRelease = Text')
 PY

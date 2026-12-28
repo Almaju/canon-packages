@@ -1,3 +1,5 @@
+Node from flow
+
 Argument & Graph -> Moved
   Moved = Graph when Spot(Argument = After(Separator = " " & Text = Argument)) = MalformedInt
   Moved = Graph(

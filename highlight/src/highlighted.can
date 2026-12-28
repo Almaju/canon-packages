@@ -357,7 +357,7 @@ Int & Snippet -> TextStop
   TextStop = TextStop(Int + 1 & Snippet) when Peek(Int & Snippet) != (0 | 60)
 
 Int -> Capital
-  Capital = (Int >= 65 & Int <= 90)
+  Capital = (65 <= Int <= 90)
 
 Int -> Dull
   Dull = (Lettered(Int) = False & Numeral(Int) = False)
@@ -369,10 +369,10 @@ Int -> Gap
   Gap = True when Int = (0 | 9 | 10 | 32)
 
 Int -> Lettered
-  Lettered = ((Int >= 97 & Int <= 122) | Capital(Int) = True | Int = 95 | Int >= 128)
+  Lettered = (97 <= Int <= 122 | Capital(Int) = True | Int = 95 | Int >= 128)
 
 Int -> Numeral
-  Numeral = (Int >= 48 & Int <= 57)
+  Numeral = (48 <= Int <= 57)
 
 Keyed = Text
 Keyword = Bool

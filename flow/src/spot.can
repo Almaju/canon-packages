@@ -1,3 +1,5 @@
+Left from flow
+
 Argument -> Spot | MalformedInt
   Spot = Spot(
     Left = Int(Before(Separator = "," & Text = Argument))

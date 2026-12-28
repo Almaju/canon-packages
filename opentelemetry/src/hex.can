@@ -1,3 +1,5 @@
+HexDigit from opentelemetry
+
 GetRandomBytes -> Hex
   Hex = Folded(
     GetRandomBytes

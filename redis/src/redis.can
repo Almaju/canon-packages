@@ -10,9 +10,9 @@ Deletion & Redis -> Redis | RedisError
 Expiration & Redis -> Redis | RedisError
   Redis = Redis(Command = ("EXPIRE" then Key(Expiration) then Text(TimeToLive(Expiration))) & Redis)
 
-Host & Port -> Redis | RedisError
-  Redis = Socket when Socket(Host & Port) = Socket
-  RedisError = SocketError when Socket(Host & Port) = SocketError
+Host & Port -> Redis | RedisError ! Network
+  ! Redis = Socket when Socket(Host & Port) = Socket
+  ! RedisError = SocketError when Socket(Host & Port) = SocketError
 
 Password & Redis -> Redis | RedisError
   Redis = Redis(Command = ("AUTH" then Password) & Redis)
