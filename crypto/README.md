@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Base64 & Digest & Hmac & HmacKey & HmacMessage & Octets & Sha256 from crypto
 
-Run -> 0 ! Output
+Run -> Nothing ! Output
   ! new Output
     = old Output
         then Base64(Sha256(Digest(Octets(Text = "abc"))))

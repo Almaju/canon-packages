@@ -377,7 +377,7 @@ Model -> View
       )
     }{
       CodeBlock(
-        Code = "Run -> 0 ! Output\n  ! new Output = old Output then \"hello\""
+        Code = "Run -> Nothing ! Output\n  ! new Output = old Output then \"hello\""
         & Language = "canon"
       )
     }{

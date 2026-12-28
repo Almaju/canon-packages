@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon
 Gpt & Prompt & Reply from openai
 
-Run -> 0 | 1 ! Client & Environment & Output
+Run -> Nothing | Text ! Client & Environment & Output
   ! new Output
     = old Output then Reply(Gpt = "gpt-6.3-astra" & Prompt = "Write a haiku about WebAssembly")
 ```

@@ -36,7 +36,7 @@ Incoming -> Answered
   Answered = Line(Rejected) when Incoming = Rejected
   Answered = Line(UnknownMethod(Call)) when Incoming = Call
 
-Run -> 0 ! Output
+Run -> Nothing ! Output
   ! new Output
     = old Output
         then Answered(
@@ -129,7 +129,7 @@ Nothing -> Opening
 
 Opening = Line
 
-Run -> 0 ! Output
+Run -> Nothing ! Output
   ! new Output
     = old Output
         then "{Opening()}{Asked("hello")}{

@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Bound & Drawn & Next & Seed from prng
 
-Run -> 0 ! Output
+Run -> Nothing ! Output
   ! new Output = old Output then "{Drawn(Bound = 6 & Seed = Next(Seed("any text"))) + 1}"
 ```
 

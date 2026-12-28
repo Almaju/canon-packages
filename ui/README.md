@@ -11,7 +11,7 @@ Anchor & Class & Div & H2 & Href & Paragraph from ui
 
 Card = Html
 
-Run -> 0 ! Output
+Run -> Nothing ! Output
   ! new Output = old Output then Card("a <b>user</b> wrote this")
 
 Text -> Card

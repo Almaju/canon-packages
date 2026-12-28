@@ -17,7 +17,7 @@ is how the Canon docs site renders itself.
 ```canon,run
 Markdown from markdown
 
-Run -> 0 ! Output
+Run -> Nothing ! Output
   ! new Output
     = old Output
         then Html(
@@ -36,7 +36,7 @@ A file is read as a `Stream(Text)`, and rendered in one line:
 ```canon
 Markdown from markdown
 
-Run -> 0 | 1 ! Disk & Output
+Run -> Nothing | Text ! Disk & Output
   ! new Output = old Output then Html(Markdown = Text(Read(File(Path = "notes.md"))))
 ```
 
@@ -105,7 +105,7 @@ Excerpt & Language & Markdown from markdown
 Excerpt -> Shown
   Shown = "{Code(Excerpt)}{Html(Rest(Excerpt))}"
 
-Run -> 0 ! Output
+Run -> Nothing ! Output
   ! new Output
     = old Output
         then Shown(Excerpt(Language = "canon" & Markdown = "A step.\n\n```canon\nFee = Int\n```\n"))

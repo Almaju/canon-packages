@@ -31,7 +31,7 @@ Database -> Noted | Text
 
 Noted = Database
 
-Run -> 0 | 1 ! Output
+Run -> Nothing | Text ! Output
   ! new Output = old Output then Counted(Database = Noted(Database = Migrated))
   Migrated = Migrated(
     Database(Name = "notes")

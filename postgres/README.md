@@ -13,7 +13,7 @@ Id = Int
 Note = Id & Title
 Notes = List(Note)
 
-Run -> 0 | 1 ! Network & Output & Random
+Run -> Nothing | Text ! Network & Output & Random
   ! Postgres = Postgres(Database = "app" & Host = "localhost" & Password = "secret" & Port = 5432 & User = "app")
   ! new Output = old Output then Encoded(Notes(Rows))
   Rows = Rows(

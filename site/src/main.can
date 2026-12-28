@@ -385,8 +385,8 @@ Release = Text
 Rendered = Html
 Root = Text
 
-Run -> 0 | 1 ! Disk & Environment
-  ! 0 when First(Args(Environment)) = Nothing
+Run -> Nothing | Text ! Disk & Environment
+  ! Nothing when First(Args(Environment)) = Nothing
   ! Referenced(
     Package(
       Folder = Required(At(Args(Environment) & 2) & "api takes the folder of a package")

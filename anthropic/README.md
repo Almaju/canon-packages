@@ -12,7 +12,7 @@ ApiKey & Claude & Prompt & Reply from anthropic
 Nothing -> ApiKey | Text ! Environment
   ! ApiKey = Required(EnvironmentVariable("ANTHROPIC_API_KEY") & "ANTHROPIC_API_KEY is not set")
 
-Run -> 0 | 1 ! Client & Environment & Output
+Run -> Nothing | Text ! Client & Environment & Output
   ! new Output
     = old Output
         then Reply(

@@ -14,7 +14,7 @@ Checkout -> Shown
   Shown = "not paid yet" when PaymentStatus(Checkout) = Unpaid
   Shown = "paid" when PaymentStatus(Checkout) = Paid
 
-Run -> 0 | 1 ! Client & Environment & Output
+Run -> Nothing | Text ! Client & Environment & Output
   ! new Output
     = old Output
         then Shown(

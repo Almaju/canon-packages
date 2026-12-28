@@ -11,7 +11,7 @@ Every element, live: [the demo](https://almaju.github.io/canon-packages/chat/dem
 ```canon,run
 AssistantMessage & Composer & Hint & Messages & Thread & UserMessage from chat
 
-Run -> 0 ! Output
+Run -> Nothing ! Output
   ! new Output
     = old Output
         then Thread(
