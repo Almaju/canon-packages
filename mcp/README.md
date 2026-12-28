@@ -31,7 +31,7 @@ Nothing -> Greeter
     & Version = "1"
   )
 
-Run -> 0 | 1 ! Output
+Run -> Nothing | Text ! Output
   ! new Output
     = old Output
         then Told(

@@ -24,7 +24,7 @@ Nothing -> Stored | Text ! Network
       )
   )
 
-Run -> 0 | 1 ! Network & Output
+Run -> Nothing | Text ! Network & Output
   ! new Output = old Output then Greeting(Lookup(Key = "greeting" & Redis = Stored()))
 
 Stored = Redis

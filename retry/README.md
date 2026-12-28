@@ -14,7 +14,7 @@ Config = Text
 Path -> Config | IoError ! Disk
   ! Config = Text(Read(File(Path)))
 
-Run -> 0 | 1 ! Disk & MonotonicClock & Output
+Run -> Nothing | Text ! Disk & MonotonicClock & Output
   ! new Output
     = old Output
         then Retried(

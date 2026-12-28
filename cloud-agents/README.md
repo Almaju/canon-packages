@@ -17,7 +17,7 @@ Nothing -> Routine | InvalidUrl | Text ! Environment
     & Url(Required(EnvironmentVariable("CLAUDE_ROUTINE_URL") & "CLAUDE_ROUTINE_URL is not set"))
   )
 
-Run -> 0 | 1 ! Client & Environment & Output
+Run -> Nothing | Text ! Client & Environment & Output
   ! new Output
     = old Output
         then Launched(

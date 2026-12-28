@@ -86,7 +86,7 @@ Picked -> Sample
     when Picked = "typescript"
   Sample = "<!DOCTYPE html>\n<!-- a page -->\n<html lang=\"en\">\n  <body class='main' data-x=1>\n    <h1>Don't \"panic\" &amp; carry on</h1>\n    <img src=\"a.png\" alt=\"A < B\"/>\n  </body>\n</html>"
     when Picked = "html"
-  Sample = "Fee & TooHeavy from post\n\nOrder -> Bill | TooHeavy\n  Bill = \"{{Name(Order)}} pays {{Fee(Order)}} $\" when Weight(Order) > 0\n  Bill = \"nothing to send\" when Weight(Order) = 0\n\nRun -> 0 | 1 ! Output\n  ! new Output = old Output then Bill(Order(Name = \"Ada\" & Weight = 12))"
+  Sample = "Fee & TooHeavy from post\n\nOrder -> Bill | TooHeavy\n  Bill = \"{{Name(Order)}} pays {{Fee(Order)}} $\" when Weight(Order) > 0\n  Bill = \"nothing to send\" when Weight(Order) = 0\n\nRun -> Nothing | Text ! Output\n  ! new Output = old Output then Bill(Order(Name = \"Ada\" & Weight = 12))"
     when Picked = "canon"
   Sample = "\"\"\"Module docstring.\"\"\"\nimport os\nfrom dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: float = 0.0\n\n    def norm(self) -> float:  # it's a comment\n        return (self.x ** 2) ** 0.5 if self.x is not None else 'n/a'\n\nprint(f\"{{Point(3).norm():.2f}}\", len(os.environ), True)"
     when Picked = "python"

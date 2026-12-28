@@ -11,7 +11,7 @@ Every language, colored live: [the demo](https://almaju.github.io/canon-packages
 ```canon,run
 Highlighted & Syntax from highlight
 
-Run -> 0 ! Output
+Run -> Nothing ! Output
   ! new Output = old Output then Highlighted("let total = price * 2; // doubled" & Syntax("rust"))
 ```
 
@@ -34,7 +34,7 @@ Nothing -> Page
 
 Page = Html
 
-Run -> 0 ! Output
+Run -> Nothing ! Output
   ! new Output = old Output then Page()
 ```
 
@@ -46,7 +46,7 @@ its code colored, even while its closing fence has not arrived.
 ```canon
 Fenced from highlight
 
-Run -> 0 ! Output
+Run -> Nothing ! Output
   ! new Output = old Output then Fenced("Run it:\n```sh\necho \"hi\" # greet\n```")
 ```
 

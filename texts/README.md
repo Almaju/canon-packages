@@ -9,7 +9,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 ```canon,run
 Glue & Glued & Replaced from texts
 
-Run -> 0 ! Output
+Run -> Nothing ! Output
   ! new Output
     = old Output
         then "{Glued(Glue = ", " & ("milk" then "eggs" then "bread"))}\n{

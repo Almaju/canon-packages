@@ -12,7 +12,7 @@ Channel & Posted & Token from slack
 Nothing -> Token | Text ! Environment
   ! Token = Required(EnvironmentVariable("SLACK_TOKEN") & "SLACK_TOKEN is not set")
 
-Run -> 0 | 1 ! Client & Environment & Output
+Run -> Nothing | Text ! Client & Environment & Output
   ! new Output
     = old Output
         then "posted at {Timestamp(Posted(Channel = "C0123456789" & "Deployment done" & Token()))}"

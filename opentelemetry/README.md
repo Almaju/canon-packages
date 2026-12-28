@@ -11,7 +11,7 @@ Attribute & Child & Exported & Failed & Name & Span & SpanId & Start from opente
 
 Charged = Exported
 
-Run -> 0 | 1 ! Client & Clock & Environment & Random
+Run -> Nothing | Text ! Client & Clock & Environment & Random
   ! Traced(Span(Attribute("cart.items" & "3") & Span("checkout")))
 
 Span -> Charged | Text ! Client & Clock & Environment & Random

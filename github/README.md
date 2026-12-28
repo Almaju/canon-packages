@@ -16,7 +16,7 @@ Nothing -> Token | Text ! Environment
 
 Opened = Issue
 
-Run -> 0 | 1 ! Client & Environment & Output
+Run -> Nothing | Text ! Client & Environment & Output
   ! new Output
     = old Output
         then "{Link(Comment(Description = "Looking into it" & Issue = Opened(Token()) & Token()))}\n{
