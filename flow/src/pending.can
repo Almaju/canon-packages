@@ -1,3 +1,5 @@
+Left & Node from flow
+
 Id & Left & Nodes & Top -> Pending
   Pending = Lead(Source = Id & Spot(Left = Left(Spot(Node)) + Left & Top = Top(Spot(Node)) + Top))
     when Node(Id & Nodes) = Node

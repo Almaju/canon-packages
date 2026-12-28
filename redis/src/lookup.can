@@ -1,3 +1,5 @@
+Key from redis
+
 Key & Redis -> Lookup | RedisError
   Lookup = Found(Bulk) when Reply(Command = ("GET" then Key) & Redis) = Bulk
   Lookup = Missing when Reply(Command = ("GET" then Key) & Redis) = Nil

@@ -1,3 +1,5 @@
+Status from openai
+
 Answer -> Reply | Unanswered
   Reply = Reply(Parts(Answer)) when Status(Answer) = "completed" & Refused(Parts(Answer)) = ""
   Unanswered = "the response is {Status(Answer)}" when Status(Answer) != "completed"

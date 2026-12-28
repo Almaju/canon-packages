@@ -1,3 +1,5 @@
+Portion from kit
+
 Portion -> Trend
   Trend = <span class="kit-trend kit-trend-down">&#9660; {0 - Portion}%</span> when Portion < 0
   Trend = <span class="kit-trend kit-trend-up">&#9650; {Portion}%</span> when Portion >= 0
