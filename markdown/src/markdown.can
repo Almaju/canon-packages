@@ -128,7 +128,9 @@ Int & Text -> Inline
       & Opens(BracketClose(Int + 1 & Text) + 1 & Pattern = "(" & Text) = False
   Inline = "[{Inline(Int + 1 & Text)}"
     when ByteAt(Text & Int) = Byte & Byte = 91 & BracketClose(Int + 1 & Text) + 1 > Length(Text)
-  Inline = "{Escaped(Substring(Text & From = Int & To = Int))}{Inline(Int + 1 & Text)}"
+  Inline = "{Escaped(Substring(Text & From = Int & To = PlainEnd(Int + 1 & Text) - 1))}{
+    Inline(PlainEnd(Int + 1 & Text) & Text)
+  }"
     when ByteAt(Text & Int) = Byte & Byte != (42 | 91 | 96) & IsUrl(Int & Text) = False
 
 Int & Text -> IsBlockStart
@@ -269,6 +271,13 @@ Int & Text -> ParenClose
   ParenClose = Int when ByteAt(Text & Int) = Byte & Byte = 41
   ParenClose = Int when ByteAt(Text & Int) = Nothing
   ParenClose = ParenClose(Int + 1 & Text) when ByteAt(Text & Int) = Byte & Byte != 41
+
+Int & Text -> PlainEnd
+  PlainEnd = Int when ByteAt(Text & Int) = Byte & Byte != (42 | 91 | 96) & IsUrl(Int & Text) = True
+  PlainEnd = Int when ByteAt(Text & Int) = Byte & Byte = (42 | 91 | 96)
+  PlainEnd = Int when ByteAt(Text & Int) = Nothing
+  PlainEnd = PlainEnd(Int + 1 & Text)
+    when ByteAt(Text & Int) = Byte & Byte != (42 | 91 | 96) & IsUrl(Int & Text) = False
 
 Int & Text -> QuoteBody
   QuoteBody = Inline(1 & Text = QuoteText(Int & Text))
@@ -483,6 +492,7 @@ ParaEnd = Int
 ParaText = Text
 ParenClose = Int
 Piped = Text
+PlainEnd = Int
 QuoteBody = Html
 QuoteEnd = Int
 QuoteText = Text

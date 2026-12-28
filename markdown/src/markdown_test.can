@@ -2,6 +2,13 @@ Excerpt -> Lifted
   Lifted = "{Code(Excerpt)}|{Info(Excerpt)}|{Rest(Excerpt)}"
 
 Lifted = Text
+Long = Text
+
+Long & Steps -> Long
+  Long = Long when Steps = 0
+  Long = Long("{Long}{Long}" & Steps = Steps - 1) when Steps != 0
+
+Steps = Int
 
 Html(
   Markdown = "# Grid\n\n| Lang | Trait |\n|------|-------|\n| Canon | `pure` |\n| Rust | **borrow** |\n\nAfter the table."
@@ -51,6 +58,8 @@ Html(Markdown = "| a | b |\n| --- | --- |\n| 1 | 2 |")
 
 Html(Markdown = "| a | b |\n| --- | --- |\n| `Int \\| Nothing` | 2 |")
   = <table><thead><tr><th> a </th><th> b </th></tr></thead><tbody><tr><td> <code>Int | Nothing</code> </td><td> 2 </td></tr></tbody></table>
+
+Length(Html(Markdown = Long("a plain word, " & Steps = 17))) = 1835015
 
 Lifted(
   Excerpt(
