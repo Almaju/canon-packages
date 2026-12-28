@@ -1,0 +1,4 @@
+Glue & Separator & Text -> Replaced
+  Replaced = Glued(Glue & Split(Separator & Text))
+
+Replaced = Text

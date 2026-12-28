@@ -1,4 +1,5 @@
 Address & AppBar & Brand & Breadcrumbs & Canvas & Caption & Chip & ChipOn & Chips & Crumb & CurrentCrumb & Ghost & Hue & Icon & Layout & Main & NavGroup & NavItem & Prose & Sidebar & Spacer & Tag & Theme from kit
+Glue & Replaced from texts
 Highlighted & Palette & Snippet & Syntax from highlight
 Markdown from markdown
 
@@ -63,11 +64,6 @@ File -> Held ! Disk
   ! Held = Text(Read) when Read(File) = Read
 
 Filled = List(Text)
-Find = Text
-
-Find & Put & Text -> Swapped
-  Pieces = Split(Separator = Find & Text)
-  Swapped = Folded(Skipped(Pieces & 1) & Kept = Lead(Pieces) & (Kept & Text -> Kept = "{Kept}{Put}{Text}"))
 
 Folder & Tags -> Package ! Disk
   ! Package = Package(
@@ -170,7 +166,8 @@ Name = Text
 
 Name -> Usage
   Usage = "backend" when Name = ("acp" | "mcp" | "openai-server" | "router" | "trace")
-  Usage = "data" when Name = ("encoding" | "lists" | "postgres" | "prng" | "redis" | "sqlite")
+  Usage = "data"
+    when Name = ("encoding" | "lists" | "postgres" | "prng" | "redis" | "sqlite" | "texts")
   Usage = "frontend" when Name = ("chat" | "highlight" | "kit" | "markdown" | "morph" | "ui")
   Usage = "language" when Name = "canon"
   Usage = "other"
@@ -202,6 +199,7 @@ Name -> Usage
             | "slack"
             | "sqlite"
             | "stripe"
+            | "texts"
             | "trace"
             | "ui")
   Usage = "services"
@@ -410,7 +408,6 @@ Pieces -> Lead
 
 Plain = Text
 Pull = Html
-Put = Text
 Readme = Text
 
 Readme -> Description
@@ -451,7 +448,6 @@ Sgr = Html
 Side = Html
 Source = Html
 Style = Html
-Swapped = Text
 Tab = Html
 Tags = List(Text)
 Terminal = Html
@@ -469,22 +465,22 @@ Text -> Named
   Named = Before(Separator = "</a>" & Text = After(Separator = "\">" & Text))
 
 Text -> Plain
-  Plain = Swapped(
-    Find = "&amp;"
-    & Put = "&"
-    & Text = Swapped(
-        Find = "&#39;"
-        & Put = "'"
-        & Text = Swapped(
-            Find = "&quot;"
-            & Put = "\""
-            & Text = Swapped(
-                Find = "&gt;"
-                & Put = ">"
-                & Text = Swapped(
-                    Find = "&lt;"
-                    & Put = "<"
-                    & Text = Swapped(Find = "</a>" & Put = "" & Text = Unlinked(Text))
+  Plain = Replaced(
+    Separator = "&amp;"
+    & Glue = "&"
+    & Text = Replaced(
+        Separator = "&#39;"
+        & Glue = "'"
+        & Text = Replaced(
+            Separator = "&quot;"
+            & Glue = "\""
+            & Text = Replaced(
+                Separator = "&gt;"
+                & Glue = ">"
+                & Text = Replaced(
+                    Separator = "&lt;"
+                    & Glue = "<"
+                    & Text = Replaced(Separator = "</a>" & Glue = "" & Text = Unlinked(Text))
                   )
               )
           )
@@ -496,9 +492,9 @@ Text -> Recolored
     Skipped(Split(Separator = "<a href=\"" & Text) & 1)
     & Linked = Highlighted(Snippet = Plain(Text) & Syntax = "canon")
     & (Linked & Text -> Linked
-        = Swapped(
-            Find = ">{Named(Text)}</span>"
-            & Put = "><a href=\"{Before(Separator = "\"" & Text)}\">{Named(Text)}</a></span>"
+        = Replaced(
+            Separator = ">{Named(Text)}</span>"
+            & Glue = "><a href=\"{Before(Separator = "\"" & Text)}\">{Named(Text)}</a></span>"
             & Text = Linked
           )
       )

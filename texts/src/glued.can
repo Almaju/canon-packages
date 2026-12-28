@@ -1,0 +1,8 @@
+Glue = Text
+
+Glue & List(Text) -> Glued
+  Glued = "" when First(List) = Nothing
+  Glued = Folded(Skipped(List & 1) & Glued = Text & (Glued & Text -> Glued = "{Glued}{Glue}{Text}"))
+    when First(List) = Text
+
+Glued = Text
