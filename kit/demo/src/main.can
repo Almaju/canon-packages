@@ -51,113 +51,23 @@ Model & Msg -> Model
   Model = Model
     when Substring(Msg & From = 1 & To = 4)
       != ("Chos" | "Levl" | "Nav:" | "Over" | "Schm" | "Soun" | "Tabs" | "Type" | "Wear")
-  Model = Model(
-    Level = Substring(Msg & From = 6 & To = Length(Msg))
-    & Overlay = "none"
-    & Scheme(Model)
-    & Selected(Model)
-    & Shown(Model)
-    & Sound(Model)
-    & Tabbed(Model)
-    & Typed(Model)
-    & Worn(Model)
-  )
+  Model = Model(Model & Level = Substring(Msg & From = 6 & To = Length(Msg)) & Overlay = "none")
     when Substring(Msg & From = 1 & To = 4) = "Levl"
-  Model = Model(
-    Level(Model)
-    & Overlay = "none"
-    & Scheme = Substring(Msg & From = 6 & To = Length(Msg))
-    & Selected(Model)
-    & Shown(Model)
-    & Sound(Model)
-    & Tabbed(Model)
-    & Typed(Model)
-    & Worn(Model)
-  )
+  Model = Model(Model & Overlay = "none" & Scheme = Substring(Msg & From = 6 & To = Length(Msg)))
     when Substring(Msg & From = 1 & To = 4) = "Schm"
-  Model = Model(
-    Level(Model)
-    & Overlay = "none"
-    & Scheme(Model)
-    & Selected = Substring(Msg & From = 6 & To = Length(Msg))
-    & Shown(Model)
-    & Sound(Model)
-    & Tabbed(Model)
-    & Typed(Model)
-    & Worn(Model)
-  )
+  Model = Model(Model & Overlay = "none" & Selected = Substring(Msg & From = 6 & To = Length(Msg)))
     when Substring(Msg & From = 1 & To = 4) = "Chos"
-  Model = Model(
-    Level(Model)
-    & Overlay = "none"
-    & Scheme(Model)
-    & Selected(Model)
-    & Shown = Substring(Msg & From = 5 & To = Length(Msg))
-    & Sound(Model)
-    & Tabbed(Model)
-    & Typed(Model)
-    & Worn(Model)
-  )
+  Model = Model(Model & Overlay = "none" & Shown = Substring(Msg & From = 5 & To = Length(Msg)))
     when Substring(Msg & From = 1 & To = 4) = "Nav:"
-  Model = Model(
-    Level(Model)
-    & Overlay = "none"
-    & Scheme(Model)
-    & Selected(Model)
-    & Shown(Model)
-    & Sound = Substring(Msg & From = 6 & To = Length(Msg))
-    & Tabbed(Model)
-    & Typed(Model)
-    & Worn(Model)
-  )
+  Model = Model(Model & Overlay = "none" & Sound = Substring(Msg & From = 6 & To = Length(Msg)))
     when Substring(Msg & From = 1 & To = 4) = "Soun"
-  Model = Model(
-    Level(Model)
-    & Overlay = "none"
-    & Scheme(Model)
-    & Selected(Model)
-    & Shown(Model)
-    & Sound(Model)
-    & Tabbed = Substring(Msg & From = 6 & To = Length(Msg))
-    & Typed(Model)
-    & Worn(Model)
-  )
+  Model = Model(Model & Overlay = "none" & Tabbed = Substring(Msg & From = 6 & To = Length(Msg)))
     when Substring(Msg & From = 1 & To = 4) = "Tabs"
-  Model = Model(
-    Level(Model)
-    & Overlay = "none"
-    & Scheme(Model)
-    & Selected(Model)
-    & Shown(Model)
-    & Sound(Model)
-    & Tabbed(Model)
-    & Typed = Substring(Msg & From = 6 & To = Length(Msg))
-    & Worn(Model)
-  )
+  Model = Model(Model & Overlay = "none" & Typed = Substring(Msg & From = 6 & To = Length(Msg)))
     when Substring(Msg & From = 1 & To = 4) = "Type"
-  Model = Model(
-    Level(Model)
-    & Overlay = "none"
-    & Scheme(Model)
-    & Selected(Model)
-    & Shown(Model)
-    & Sound(Model)
-    & Tabbed(Model)
-    & Typed(Model)
-    & Worn = Substring(Msg & From = 6 & To = Length(Msg))
-  )
+  Model = Model(Model & Overlay = "none" & Worn = Substring(Msg & From = 6 & To = Length(Msg)))
     when Substring(Msg & From = 1 & To = 4) = "Wear"
-  Model = Model(
-    Level(Model)
-    & Overlay = Substring(Msg & From = 6 & To = Length(Msg))
-    & Scheme(Model)
-    & Selected(Model)
-    & Shown(Model)
-    & Sound(Model)
-    & Tabbed(Model)
-    & Typed(Model)
-    & Worn(Model)
-  )
+  Model = Model(Model & Overlay = Substring(Msg & From = 6 & To = Length(Msg)))
     when Substring(Msg & From = 1 & To = 4) = "Over"
 
 Model -> Html

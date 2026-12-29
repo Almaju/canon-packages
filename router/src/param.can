@@ -1,7 +1,5 @@
 Key(Text) & Query -> Param | Nothing
   Param = Substring(Text & From = Length(Key) + 2 & To = Length(Text))
-    when First(
-      Filtered(Split(Separator = "&" & Query) & Test = (Text -> Bool = StartsWith(Text & "{Key}=")))
-    ) = Text
+    when First(Filtered(Split(Separator = "&" & Query) & StartsWith(Text & "{Key}="))) = Text
 
 Param = Text

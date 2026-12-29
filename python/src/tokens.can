@@ -66,7 +66,7 @@ Fence & Input & Offset -> QuoteEnd
 
 Fence & Input & Offset -> TripleEnd
   Code = Code(Input & Offset)
-  TripleEnd = Offset + 2 when Code != (0 | 92) & Tripled(Fence & Input & Offset) = True
+  TripleEnd = Offset + 2 when Code != (0 | 92) & Tripled(Fence & Input & Offset)
   TripleEnd = Offset - 1 when Code = 0
   TripleEnd = TripleEnd(Fence & Input & Offset = Offset + 1)
     when Code != (0 | 92) & Tripled(Fence & Input & Offset) = False
@@ -122,7 +122,7 @@ Input & Offset -> LineEnd
 Input & Offset -> NumberEnd
   Character = Character(Code(Input & Offset))
   NumberEnd = NumberEnd(Input & Offset = Offset + 1)
-    when Character != (Digit | Dot | Letter) & Signed(Input & Offset) = True
+    when Character != (Digit | Dot | Letter) & Signed(Input & Offset)
   NumberEnd = NumberEnd(Input & Offset = Offset + 1) when Character = (Digit | Dot | Letter)
   NumberEnd = Offset - 1 when Character != (Digit | Dot | Letter) & Signed(Input & Offset) = False
 
@@ -154,13 +154,12 @@ Input & Offset -> StringEnd
   Fence = Code(Input & Offset)
   StringEnd = QuoteEnd(Fence & Input & Offset = Offset + 1)
     when Tripled(Fence & Input & Offset) = False
-  StringEnd = TripleEnd(Fence & Input & Offset = Offset + 3)
-    when Tripled(Fence & Input & Offset) = True
+  StringEnd = TripleEnd(Fence & Input & Offset = Offset + 3) when Tripled(Fence & Input & Offset)
 
 Input & Offset -> SymbolEnd
   Pair = Substring(Input & From = Offset & To = Offset + 1)
-  SymbolEnd = Offset + 1 when Tripled(Triple) = False & Paired(Pair) = True
-  SymbolEnd = Offset + 2 when Tripled(Triple) = True
+  SymbolEnd = Offset + 1 when Tripled(Triple) = False & Paired(Pair)
+  SymbolEnd = Offset + 2 when Tripled(Triple)
   SymbolEnd = Offset when Tripled(Triple) = False & Paired(Pair) = False
   Triple = Substring(Input & From = Offset & To = Offset + 2)
 
@@ -226,7 +225,7 @@ Scan -> Placed
     & Brackets = Brackets(Scan) + Nesting(Kind)
     & Line = Line(Scan) + Breaks(Lexeme(Token))
     & Offset = Offset(Scan) + Length(Lexeme(Token))
-    & Pending = (Kind != Comment | Pending(Scan) = True)
+    & Pending = (Kind != Comment | Pending(Scan))
     & Tokens = (Tokens(Scan) then Token)
   )
   Token = Token(Input(Scan) & Kind & Line(Scan) & Offset(Scan))
@@ -243,7 +242,7 @@ Scan -> Scanned
       & Brackets(Scan) <= 0
   Scanned = Scanned(Scan = Placed(Scan))
     when Character != (Backslash | Break | Finish | Space)
-      & (Character = Hash | Pending(Scan) = True | Brackets(Scan) > 0)
+      & (Character = Hash | Pending(Scan) | Brackets(Scan) > 0)
   Scanned = Scanned(Scan(Scan & Line = Line(Scan) + 1 & Offset = Offset(Scan) + 2))
     when Character = Backslash & Ahead = 10
   Scanned = Scanned(Scan(Scan & Line = Line(Scan) + 1 & Offset = Offset(Scan) + 3))
@@ -256,7 +255,7 @@ Scan -> Scanned
 Scan -> Terminated
   Terminated = Scan when Pending(Scan) = False
   Terminated = Scan(Scan & Pending = False & Tokens = Marked(Kind = Newline & Scan))
-    when Pending(Scan) = True
+    when Pending(Scan)
 
 Scanned = Tokens
 Signed = Bool

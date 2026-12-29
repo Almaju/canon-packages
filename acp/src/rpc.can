@@ -47,7 +47,7 @@ FromClient -> Rpc
     & Params = {"sessionId":SessionId(ResumeSession),"cwd":Directory(ResumeSession),"replayFrom":{"type":"start"}}
     & Procedure = "session/resume"
   )
-    when FromClient = ResumeSession & Replay(ResumeSession) = True
+    when FromClient = ResumeSession & Replay(ResumeSession)
   Rpc = Requesting(
     Id(ResumeSession)
     & Params = {"sessionId":SessionId(ResumeSession),"cwd":Directory(ResumeSession)}

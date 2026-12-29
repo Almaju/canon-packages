@@ -68,12 +68,10 @@ Int & Peek & Snippet & Syntax -> Lexed
       & Numeral(Peek) = False
       & Lettered(Peek) = False
   Lexed = Spanned(Int & Shade = "number" & Snippet & Stop = NumeralStop(Int & Snippet) & Syntax)
-    when Peek != (0 | 34 | 35 | 36 | 39 | 45 | 47 | 64 | 96) & Numeral(Peek) = True
+    when Peek != (0 | 34 | 35 | 36 | 39 | 45 | 47 | 64 | 96) & Numeral(Peek)
   Lexed = Ticked(Int & Snippet & Syntax) when Peek = 96
   Lexed = Worded(Int & Snippet & Stop = WordStop(Int & Snippet & Syntax) & Syntax)
-    when Peek != (0 | 34 | 35 | 36 | 39 | 45 | 47 | 64 | 96)
-      & Numeral(Peek) = False
-      & Lettered(Peek) = True
+    when Peek != (0 | 34 | 35 | 36 | 39 | 45 | 47 | 64 | 96) & Numeral(Peek) = False & Lettered(Peek)
 
 Int & Peek & Snippet -> MarkupLexed
   MarkupLexed = "" when Peek = 0
@@ -86,8 +84,7 @@ Int & Peek & Snippet -> TagOpened
     when Peek != (33 | 47) & Lettered(Peek) = False
   TagOpened = MarkupSpanned(Int & Shade = "comment" & Snippet & Stop = CommentStop(Int & Snippet))
     when Peek = 33 & Peek(Int + 2 & Snippet) = 45
-  TagOpened = Tagged(Int & NameAt = Int + 1 & Snippet)
-    when Peek != (33 | 47) & Lettered(Peek) = True
+  TagOpened = Tagged(Int & NameAt = Int + 1 & Snippet) when Peek != (33 | 47) & Lettered(Peek)
   TagOpened = Tagged(Int & NameAt = Int + 2 & Snippet)
     when Peek = 33 & Peek(Int + 2 & Snippet) != 45
   TagOpened = Tagged(Int & NameAt = Int + 2 & Snippet) when Peek = 47
@@ -102,7 +99,7 @@ Int & Quote & Snippet & Syntax -> Quoted
   )
     when Tripled(Syntax) = False | Peek(Int + 1 & Snippet) != Quote | Peek(Int + 2 & Snippet) != Quote
   Quoted = Spanned(Int & Shade = "string" & Snippet & Stop = TripleStop(Int + 3 & Quote & Snippet) & Syntax)
-    when Tripled(Syntax) = True & Peek(Int + 1 & Snippet) = Quote & Peek(Int + 2 & Snippet) = Quote
+    when Tripled(Syntax) & Peek(Int + 1 & Snippet) = Quote & Peek(Int + 2 & Snippet) = Quote
 
 Int & Quote & Snippet -> QuoteStop
   QuoteStop = Int + 1 when Peek(Int & Snippet) != (0 | 10 | 92) & Peek(Int & Snippet) = Quote
@@ -237,7 +234,7 @@ Int & Snippet & Syntax -> Hashed
   Hashed = Spanned(Int & Shade = "" & Snippet & Stop = PlainStop(Int & Snippet) & Syntax)
     when Syntax = "shell" & Gap(Peek(Int - 1 & Snippet)) = False
   Hashed = Spanned(Int & Shade = "comment" & Snippet & Stop = LineStop(Int & Snippet) & Syntax)
-    when Syntax = "shell" & Gap(Peek(Int - 1 & Snippet)) = True
+    when Syntax = "shell" & Gap(Peek(Int - 1 & Snippet))
   Hashed = Spanned(Int & Shade = "comment" & Snippet & Stop = LineStop(Int & Snippet) & Syntax)
     when Syntax = ("python" | "toml" | "yaml")
 
@@ -271,10 +268,9 @@ Int & Snippet & Syntax -> WordStop
   WordStop = Int when Peek(Int & Snippet) = 45 & Hyphened(Syntax) = False
   WordStop = WordStop(Int + 1 & Snippet & Syntax)
     when Peek(Int & Snippet) != (36 | 45)
-      & (Lettered(Peek(Int & Snippet)) = True | Numeral(Peek(Int & Snippet)) = True)
-  WordStop = WordStop(Int + 1 & Snippet & Syntax)
-    when Peek(Int & Snippet) = 45 & Hyphened(Syntax) = True
+      & (Lettered(Peek(Int & Snippet)) | Numeral(Peek(Int & Snippet)))
   WordStop = WordStop(Int + 1 & Snippet & Syntax) when Peek(Int & Snippet) = 36
+  WordStop = WordStop(Int + 1 & Snippet & Syntax) when Peek(Int & Snippet) = 45 & Hyphened(Syntax)
 
 Int & Snippet -> BlockStop
   BlockStop = BlockStop(Int + 1 & Snippet)
@@ -314,10 +310,9 @@ Int & Snippet -> NumeralStop
       & Lettered(Peek(Int & Snippet)) = False
   NumeralStop = Int when Peek(Int & Snippet) = 46 & Numeral(Peek(Int + 1 & Snippet)) = False
   NumeralStop = NumeralStop(Int + 1 & Snippet)
-    when Peek(Int & Snippet) != 46
-      & (Numeral(Peek(Int & Snippet)) = True | Lettered(Peek(Int & Snippet)) = True)
+    when Peek(Int & Snippet) != 46 & (Numeral(Peek(Int & Snippet)) | Lettered(Peek(Int & Snippet)))
   NumeralStop = NumeralStop(Int + 1 & Snippet)
-    when Peek(Int & Snippet) = 46 & Numeral(Peek(Int + 1 & Snippet)) = True
+    when Peek(Int & Snippet) = 46 & Numeral(Peek(Int + 1 & Snippet))
 
 Int & Snippet -> Peek
   Peek = 0 when ByteAt(Snippet & Int) = Nothing
@@ -334,7 +329,7 @@ Int & Snippet -> PieceStop
 
 Int & Snippet -> PlainStop
   PlainStop = Int + 1 when Dull(Peek(Int + 1 & Snippet)) = False
-  PlainStop = PlainStop(Int + 1 & Snippet) when Dull(Peek(Int + 1 & Snippet)) = True
+  PlainStop = PlainStop(Int + 1 & Snippet) when Dull(Peek(Int + 1 & Snippet))
 
 Int & Snippet -> Solid
   Solid = Peek(Int & Snippet) when Peek(Int & Snippet) != 32
@@ -346,7 +341,7 @@ Int & Snippet -> TagPainted
   TagPainted = TagSpanned(Int & Shade = "" & Snippet & Stop = Int + 1)
     when Peek(Int & Snippet) != (0 | 34 | 39 | 62) & Lettered(Peek(Int & Snippet)) = False
   TagPainted = TagSpanned(Int & Shade = "property" & Snippet & Stop = WordStop(Int & Snippet & Syntax("html")))
-    when Peek(Int & Snippet) != (0 | 34 | 39 | 62) & Lettered(Peek(Int & Snippet)) = True
+    when Peek(Int & Snippet) != (0 | 34 | 39 | 62) & Lettered(Peek(Int & Snippet))
   TagPainted = TagSpanned(Int & Shade = "string" & Snippet & Stop = QuoteStop(Int + 1 & Quote = 34 & Snippet))
     when Peek(Int & Snippet) = 34
   TagPainted = TagSpanned(Int & Shade = "string" & Snippet & Stop = QuoteStop(Int + 1 & Quote = 39 & Snippet))
@@ -369,7 +364,7 @@ Int -> Gap
   Gap = True when Int = (0 | 9 | 10 | 32)
 
 Int -> Lettered
-  Lettered = (97 <= Int <= 122 | Capital(Int) = True | Int = 95 | Int >= 128)
+  Lettered = (97 <= Int <= 122 | Capital(Int) | Int = 95 | Int >= 128)
 
 Int -> Numeral
   Numeral = (48 <= Int <= 57)
@@ -395,12 +390,12 @@ Peek & Solid & Syntax & Word -> WordShade
       & (Capital(Peek) = False | Typed(Syntax) = False)
       & Primitive(Syntax & Word) = False
       & Solid = 40
-  WordShade = "keyword" when Keyword(Syntax & Word) = True
-  WordShade = "number" when Keyword(Syntax & Word) = False & Constant(Word) = True
+  WordShade = "keyword" when Keyword(Syntax & Word)
+  WordShade = "number" when Keyword(Syntax & Word) = False & Constant(Word)
   WordShade = "type"
     when Keyword(Syntax & Word) = False
       & Constant(Word) = False
-      & ((Capital(Peek) = True & Typed(Syntax) = True) | Primitive(Syntax & Word) = True)
+      & ((Capital(Peek) & Typed(Syntax)) | Primitive(Syntax & Word))
   WordShade = Keyed(Solid & Syntax)
     when Keyword(Syntax & Word) = False
       & Constant(Word) = False
@@ -458,7 +453,7 @@ Syntax & Word -> Primitive
          & Contains(
              " bool char f32 f64 list option result s16 s32 s64 s8 string tuple u16 u32 u64 u8 "
              & " {Word} "
-           ) = True)
+           ))
 
 Syntax -> Hyphened
   Hyphened = False when Syntax != ("css" | "html" | "shell" | "toml" | "wit" | "yaml")

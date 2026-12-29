@@ -8,7 +8,7 @@ Hex -> HexRead | MalformedHex
 
 HexBlock = HexDigits
 HexDecoded = HexRead
-HexDigits = Text
+HexDigits = Text where HexDigits = ("{HexDigits}{HexSymbol}" | "{HexSymbol}")
 
 HexDigits -> HexNumber
   HexNumber >= 0
@@ -24,7 +24,7 @@ HexNumber & HexWidth -> HexBlock
   Length(HexBlock(HexNumber & HexWidth)) >= HexWidth
 
 HexRead = Text
-HexSymbol = Text
+HexSymbol = Text where HexSymbol = ("{HexLetter}" | "{IntDigit}")
 
 HexSymbol -> HexValue
   HexValue(HexSymbol = "{HexLetter}") = HexLetter - 87
@@ -38,13 +38,9 @@ Int -> HexLetter | Nothing
 MalformedHex = Text
 
 Text -> HexDigits | Nothing
-  HexDigits("{HexDigits}{HexSymbol}") = "{HexDigits}{HexSymbol}"
-  HexDigits("{HexSymbol}") = "{HexSymbol}"
 
 Text -> HexEncoded
   HexEncoded("") = ""
   HexEncoded("{Byte}{Text}") = "{HexBlock(HexNumber = Byte & HexWidth = 2)}{HexEncoded(Text)}"
 
 Text -> HexSymbol | Nothing
-  HexSymbol("{HexLetter}") = "{HexLetter}"
-  HexSymbol("{IntDigit}") = "{IntDigit}"

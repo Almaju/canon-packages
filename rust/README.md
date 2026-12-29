@@ -15,7 +15,7 @@ Run -> Nothing ! Output
         then Length(
                Filtered(
                  Tokens("/// Adds one.\nfn inc(x: i32) -> i32 {{ x + 1 }} // done")
-                 & Test = (Token -> Bool = Kind(Token) = (Comment | Documentation))
+                 & Kind(Token) = (Comment | Documentation)
                )
              )
 ```

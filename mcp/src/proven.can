@@ -2,10 +2,8 @@ Condition = Held & Refusal
 Conditions = List(Condition)
 
 Conditions -> Proven | Text
-  Proven = Nothing
-    when First(Filtered(Conditions & Test = (Condition -> Bool = Held(Condition) = False))) = Nothing
-  Text = Refusal(Condition)
-    when First(Filtered(Conditions & Test = (Condition -> Bool = Held(Condition) = False))) = Condition
+  Proven = Nothing when First(Filtered(Conditions & Held(Condition) = False)) = Nothing
+  Text = Refusal(Condition) when First(Filtered(Conditions & Held(Condition) = False)) = Condition
 
 Held = Bool
 Proven = Nothing

@@ -25,11 +25,11 @@ Fall & Model -> Landed
   Landed = Model(Model & Drop(Column = Next(Model) & Fall = 0) & Lives = Lives(Model) - 1)
     when Fall >= 160000 & Caught(Basket(Model) & Column(Drop(Model))) = False
   Landed = Model(Model & Drop(Column = Next(Model) & Fall = 0) & Score = Score(Model) + 1)
-    when Fall >= 160000 & Caught(Basket(Model) & Column(Drop(Model))) = True
+    when Fall >= 160000 & Caught(Basket(Model) & Column(Drop(Model)))
   Landed = Model(Model & Drop(Drop(Model) & Fall)) when Fall < 160000
 
 Frame & Model -> Model
-  Model = Init() when Lives(Model) <= 0 & Pressed(Frame & "Space") = True
+  Model = Init() when Lives(Model) <= 0 & Pressed(Frame & "Space")
   Model = Landed(
     Model(Model & Basket = Moved(Basket(Model) & Frame))
     & Fall = Fall(Drop(Model)) + Elapsed(Frame) * (Score(Model) * 6 + 70)
@@ -73,7 +73,7 @@ Over = Html
 
 Pressed -> Pull
   Pull = 0 when Pressed = False
-  Pull = 240 when Pressed = True
+  Pull = 240 when Pressed
 
 Pull = Int
 Scene = Html

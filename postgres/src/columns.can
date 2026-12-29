@@ -1,11 +1,12 @@
 ColumnHead = Text
+  where ColumnHead = "{HeadName}\u0000{HeadLong 1}{HeadShort 1}{HeadLong 2}{HeadShort 2}{HeadLong 3}{HeadShort 3}"
 
 ColumnHead -> Column
   Column(
     ColumnHead = "{HeadName}\u0000{HeadLong 1}{HeadShort 1}{HeadLong 2}{HeadShort 2}{HeadLong 3}{HeadShort 3}"
   ) = Column(ColumnName = HeadName & Oid = Decoded32(Offset = 1 & Text = HeadLong 2))
 
-ColumnHeads = Text
+ColumnHeads = Text where ColumnHeads = ("{ColumnHead}" | "{ColumnHead}{ColumnHeads}")
 
 ColumnHeads -> HeadList
   HeadList(ColumnHeads = "{ColumnHead}") = List(ColumnHead)
@@ -15,9 +16,9 @@ Columns = List(Column)
 HeadAny = Byte where 0 <= HeadAny <= 255
 HeadByte = Byte where 1 <= HeadByte <= 255
 HeadList = List(ColumnHead)
-HeadLong = Text
-HeadName = Text
-HeadShort = Text
+HeadLong = Text where HeadLong = "{HeadAny 1}{HeadAny 2}{HeadAny 3}{HeadAny 4}"
+HeadName = Text where HeadName = ("" | "{HeadByte}{HeadName}")
+HeadShort = Text where HeadShort = "{HeadAny 1}{HeadAny 2}"
 
 Int -> HeadAny | Nothing
 
@@ -29,21 +30,11 @@ Payload -> Columns
     when ColumnHeads(Substring(Payload & From = 3 & To = Length(Payload))) = ColumnHeads
 
 Text -> ColumnHead | Nothing
-  ColumnHead(
-    "{HeadName}\u0000{HeadLong 1}{HeadShort 1}{HeadLong 2}{HeadShort 2}{HeadLong 3}{HeadShort 3}"
-  )
-    = "{HeadName}\u0000{HeadLong 1}{HeadShort 1}{HeadLong 2}{HeadShort 2}{HeadLong 3}{HeadShort 3}"
 
 Text -> ColumnHeads | Nothing
-  ColumnHeads("{ColumnHead}") = "{ColumnHead}"
-  ColumnHeads("{ColumnHead}{ColumnHeads}") = "{ColumnHead}{ColumnHeads}"
 
 Text -> HeadLong | Nothing
-  HeadLong("{HeadAny 1}{HeadAny 2}{HeadAny 3}{HeadAny 4}") = "{HeadAny 1}{HeadAny 2}{HeadAny 3}{HeadAny 4}"
 
 Text -> HeadName | Nothing
-  HeadName("") = ""
-  HeadName("{HeadByte}{HeadName}") = "{HeadByte}{HeadName}"
 
 Text -> HeadShort | Nothing
-  HeadShort("{HeadAny 1}{HeadAny 2}") = "{HeadAny 1}{HeadAny 2}"

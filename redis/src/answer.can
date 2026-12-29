@@ -30,7 +30,7 @@ Frames = Text
 
 Int -> LineByte | Nothing
 
-Line = Text
+Line = Text where Line = ("" | "{Line}{LineByte}")
 LineByte = Byte where LineByte != 10 & LineByte != 13
 
 List(Answer) -> Frames
@@ -41,7 +41,5 @@ Numeral = Int
 Status = Line
 
 Text -> Line | Nothing
-  Line("") = ""
-  Line("{Line}{LineByte}") = "{Line}{LineByte}"
 
 Unread = Broken | Unfinished

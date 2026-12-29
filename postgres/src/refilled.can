@@ -1,6 +1,6 @@
 Postgres -> Refilled | PostgresError
   PostgresError = SocketError when Received(Socket(Postgres)) = SocketError
-  Refilled = Reply(Postgres(Pending = "{Pending(Postgres)}{Received}" & Socket(Postgres)))
+  Refilled = Reply(Postgres(Postgres & Pending = "{Pending(Postgres)}{Received}"))
     when Received(Socket(Postgres)) = Received
 
 Refilled = Reply

@@ -15,7 +15,7 @@ Run -> Nothing ! Output
         then Length(
                Filtered(
                  Tokens("x := a / 2 // half\ns := `raw // not a comment`")
-                 & Test = (Token -> Bool = Kind(Token) = Comment)
+                 & Kind(Token) = Comment
                )
              )
 ```

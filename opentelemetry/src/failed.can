@@ -1,12 +1,4 @@
 Failed = Text
 
 Failed & Span -> Span
-  Span = Span(
-    Attributes(Span)
-    & Failure = Failed
-    & Name(Span)
-    & Parent(Span)
-    & SpanId(Span)
-    & Start(Span)
-    & TraceId(Span)
-  )
+  Span = Span(Span & Failure = Failed)

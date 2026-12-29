@@ -1,7 +1,7 @@
 Failure = PostgresError
 FieldByte = Byte where 1 <= FieldByte <= 255
 FieldCode = Byte where 1 <= FieldCode <= 255 & FieldCode != 77
-FieldText = Text
+FieldText = Text where FieldText = ("" | "{FieldByte}{FieldText}")
 
 Int -> FieldByte | Nothing
 
@@ -13,5 +13,3 @@ Text -> Failure
   Failure("{FieldCode}{FieldText}\u0000{Text}") = Failure(Text)
 
 Text -> FieldText | Nothing
-  FieldText("") = ""
-  FieldText("{FieldByte}{FieldText}") = "{FieldByte}{FieldText}"

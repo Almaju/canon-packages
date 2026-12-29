@@ -101,13 +101,13 @@ Nothing -> Site
   Site = "https://example.com"
 
 Request & Secret & Unix -> Consented
-  Consented = Denied("no path") when SignedIn(Request) = True & Path(Request) = Nothing
+  Consented = Denied("no path") when SignedIn(Request) & Path(Request) = Nothing
   Consented = Denied(Text)
-    when SignedIn(Request) = True
+    when SignedIn(Request)
       & Path(Request) = Path
       & Granted(Authorization = Path & Redirects = ClaudeCallbacks() & Secret & Unix) = Text
   Consented = Response(Body = "" & Headers(Headers() & "location" & Granted) & Status = 302)
-    when SignedIn(Request) = True
+    when SignedIn(Request)
       & Path(Request) = Path
       & Granted(Authorization = Path & Redirects = ClaudeCallbacks() & Secret & Unix) = Granted
   Consented = Response(Body = "sign in first" & Headers() & Status = 401)
@@ -139,7 +139,7 @@ Request & Secret & Unix -> Routed
 
 Request & Secret & Unix -> Served
   Served = Heard(Rpc = Text(Chunks(Request)))
-    when Header(Request & "authorization") = Header & Authorized(Bearer = Header & Secret & Unix) = True
+    when Header(Request & "authorization") = Header & Authorized(Bearer = Header & Secret & Unix)
   Served = Unauthorized(Site())
     when Header(Request & "authorization") = Header & Authorized(Bearer = Header & Secret & Unix) = False
   Served = Unauthorized(Site()) when Header(Request & "authorization") = Nothing

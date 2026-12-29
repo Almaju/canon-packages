@@ -5,8 +5,8 @@ Postgres -> Reply | PostgresError
   Reply = Backend(
     Payload = Substring(Pending(Postgres) & From = 6 & To = End)
     & Postgres(
-        Pending = Substring(Pending(Postgres) & From = End + 1 & To = Length(Pending(Postgres)))
-        & Socket(Postgres)
+        Postgres
+        & Pending = Substring(Pending(Postgres) & From = End + 1 & To = Length(Pending(Postgres)))
       )
     & Tag = Substring(Pending(Postgres) & From = 1 & To = 1)
   )

@@ -101,7 +101,7 @@ Input & Offset -> LineEnd
 Input & Offset -> NumberEnd
   Character = Character(Code(Input & Offset))
   NumberEnd = NumberEnd(Input & Offset = Offset + 1)
-    when Character != (Digit | Dot | Letter) & Signed(Input & Offset) = True
+    when Character != (Digit | Dot | Letter) & Signed(Input & Offset)
   NumberEnd = NumberEnd(Input & Offset = Offset + 1) when Character = (Digit | Dot | Letter)
   NumberEnd = Offset - 1 when Character != (Digit | Dot | Letter) & Signed(Input & Offset) = False
 
@@ -113,8 +113,8 @@ Input & Offset -> Signed
 
 Input & Offset -> SymbolEnd
   Pair = Substring(Input & From = Offset & To = Offset + 1)
-  SymbolEnd = Offset + 1 when Tripled(Triple) = False & Paired(Pair) = True
-  SymbolEnd = Offset + 2 when Tripled(Triple) = True
+  SymbolEnd = Offset + 1 when Tripled(Triple) = False & Paired(Pair)
+  SymbolEnd = Offset + 2 when Tripled(Triple)
   SymbolEnd = Offset when Tripled(Triple) = False & Paired(Pair) = False
   Triple = Substring(Input & From = Offset & To = Offset + 2)
 

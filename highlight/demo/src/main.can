@@ -18,7 +18,7 @@ Model & Msg -> Model
     & Picked = Substring(Msg & From = 6 & To = Length(Msg))
   )
     when Substring(Msg & From = 1 & To = 5) = "Lang:"
-  Model = Model(Draft = Substring(Msg & From = 6 & To = Length(Msg)) & Picked(Model))
+  Model = Model(Model & Draft = Substring(Msg & From = 6 & To = Length(Msg)))
     when Substring(Msg & From = 1 & To = 5) = "Code:"
 
 Model -> Html

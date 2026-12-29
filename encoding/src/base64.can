@@ -6,7 +6,9 @@ Base64 -> Base64Decoded | MalformedBase64
 Base64Block = Base64Digits
 Base64Capital = Byte where 65 <= Base64Capital <= 90
 Base64Decoded = Text
+
 Base64Digit = Text
+  where Base64Digit = ("+" | "/" | "{Base64Capital}" | "{Base64Small}" | "{IntDigit}")
 
 Base64Digit -> Base64Value
   Base64Value(Base64Digit = "+") = 62
@@ -15,7 +17,7 @@ Base64Digit -> Base64Value
   Base64Value(Base64Digit = "{Base64Small}") = Base64Small - 71
   Base64Value(Base64Digit = "{IntDigit}") = IntDigit + 4
 
-Base64Digits = Text
+Base64Digits = Text where Base64Digits = ("{Base64Digits}{Base64Digit}" | "{Base64Digit}")
 
 Base64Digits -> Base64Number
   Base64Number >= 0
@@ -40,15 +42,8 @@ Int -> Base64Small | Nothing
 MalformedBase64 = Text
 
 Text -> Base64Digit | Nothing
-  Base64Digit("+") = "+"
-  Base64Digit("/") = "/"
-  Base64Digit("{Base64Capital}") = "{Base64Capital}"
-  Base64Digit("{Base64Small}") = "{Base64Small}"
-  Base64Digit("{IntDigit}") = "{IntDigit}"
 
 Text -> Base64Digits | Nothing
-  Base64Digits("{Base64Digits}{Base64Digit}") = "{Base64Digits}{Base64Digit}"
-  Base64Digits("{Base64Digit}") = "{Base64Digit}"
 
 Text -> Base64Encoded
   Base64Encoded("") = ""

@@ -3,6 +3,6 @@ Backend & ServerSignature -> Verified | PostgresError
     when Tag(Backend) != "E" & EndsWith(Payload(Backend) & "v={ServerSignature}") = False
   PostgresError = Failure(Payload(Backend)) when Tag(Backend) = "E"
   Verified = Ready(Reply(Postgres(Backend)))
-    when Tag(Backend) != "E" & EndsWith(Payload(Backend) & "v={ServerSignature}") = True
+    when Tag(Backend) != "E" & EndsWith(Payload(Backend) & "v={ServerSignature}")
 
 Verified = Postgres
