@@ -7,6 +7,6 @@ AttributeName & ServerFirst -> Attribute
     & (Attribute & Text -> Attribute
         Attribute = Attribute when StartsWith(Text & AttributeName) = False
         Attribute = Substring(Text & From = 3 & To = Length(Text))
-          when StartsWith(Text & AttributeName) = True
+          when StartsWith(Text & AttributeName)
       )
   )

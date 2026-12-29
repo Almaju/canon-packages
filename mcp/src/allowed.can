@@ -2,4 +2,4 @@ Allowed = Bool
 Callback = Text
 
 Callback & Redirects -> Allowed
-  Allowed = (First(Filtered(Redirects & Test = (Text -> Bool = Text = Callback))) != Nothing)
+  Allowed = (First(Filtered(Redirects & (Text = Callback))) != Nothing)

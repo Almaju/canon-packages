@@ -5,7 +5,7 @@ Oid & Text -> Rendered
   Rendered = "false" when Oid = 16 & Text != "t"
   Rendered = "true" when Oid = 16 & Text = "t"
   Rendered = Encoded(Text) when Oid != (16 | 20 | 21 | 23 | 114 | 700 | 701 | 1700 | 3802)
-  Rendered = Encoded(Text) when Oid = (700 | 701 | 1700) & NotFinite = True
+  Rendered = Encoded(Text) when Oid = (700 | 701 | 1700) & NotFinite
   Rendered = Text when Oid = (20 | 21 | 23 | 114 | 3802)
   Rendered = Text when Oid = (700 | 701 | 1700) & NotFinite = False
 

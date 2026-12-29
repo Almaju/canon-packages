@@ -2,12 +2,10 @@ Int -> RouteByte | Nothing
 
 Query = Text
 RouteByte = Byte where 0 <= RouteByte <= 255 & RouteByte != 63
-RouteText = Text
+RouteText = Text where RouteText = ("" | "{RouteByte}{RouteText}")
 
 Text -> Query
   Query = ""
   Query("{RouteText}?{Text}") = Text
 
 Text -> RouteText | Nothing
-  RouteText("") = ""
-  RouteText("{RouteByte}{RouteText}") = "{RouteByte}{RouteText}"

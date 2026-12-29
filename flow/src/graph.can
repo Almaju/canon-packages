@@ -15,13 +15,7 @@ Edit & Graph -> Graph
       != ("Add" | "Cut" | "Drop" | "In" | "Moved" | "Out" | "Panned" | "Wiring" | "Zoom")
   Graph = Graph when Gesture(Edit) = "In" & Pending(Graph) = Nothing
   Graph = Graph when Gesture(Edit) = "Panned" & Spot(Argument(Edit)) = MalformedInt
-  Graph = Graph(
-    Graph
-    & Edges = Filtered(
-        Edges(Graph)
-        & Test = (Edge -> Bool = "{Source(Edge)} {Target(Edge)}" != Argument(Edit))
-      )
-  )
+  Graph = Graph(Graph & Edges = Filtered(Edges(Graph) & "{Source(Edge)} {Target(Edge)}" != Argument(Edit)))
     when Gesture(Edit) = "Cut"
   Graph = Graph(Graph & Pan(Left(Spot) & Top(Spot)))
     when Gesture(Edit) = "Panned" & Spot(Argument(Edit)) = Spot

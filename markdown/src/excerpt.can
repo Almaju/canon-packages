@@ -25,13 +25,13 @@ Int & Language & Markdown -> ExcerptAt
   ExcerptAt = 0 when Int > Length(Markdown)
   ExcerptAt = ExcerptAt(FenceEnd(LineEnd(Int & Markdown) + 1 & Markdown) & Language & Markdown)
     when Int <= Length(Markdown)
-      & IsFence(Int & Markdown) = True
+      & IsFence(Int & Markdown)
       & Syntax(FenceInfo(Int & Markdown)) != Syntax(Language)
   ExcerptAt = ExcerptAt(LineEnd(Int & Markdown) + 1 & Language & Markdown)
     when Int <= Length(Markdown) & IsFence(Int & Markdown) = False
   ExcerptAt = Int
     when Int <= Length(Markdown)
-      & IsFence(Int & Markdown) = True
+      & IsFence(Int & Markdown)
       & Syntax(FenceInfo(Int & Markdown)) = Syntax(Language)
 
 Language = Text

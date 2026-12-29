@@ -27,7 +27,7 @@ Nothing -> Init
 
 Pressed -> Step
   Step = 0 when Pressed = False
-  Step = 1 when Pressed = True
+  Step = 1 when Pressed
 
 Step = Int
 ```

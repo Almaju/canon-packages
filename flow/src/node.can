@@ -1,4 +1,4 @@
 Id & Nodes -> Node | Nothing
-  Node = First(Filtered(Nodes & Test = (Node -> Bool = Id(Node) = Id)))
+  Node = First(Filtered(Nodes & Id(Node) = Id))
 
 Node = Id & Label & Spot

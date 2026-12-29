@@ -12,12 +12,7 @@ Token & Tokens from python
 Run -> Nothing ! Output
   ! new Output
     = old Output
-        then Length(
-               Filtered(
-                 Tokens("def f():\n    return 1  # one\n")
-                 & Test = (Token -> Bool = Kind(Token) = Comment)
-               )
-             )
+        then Length(Filtered(Tokens("def f():\n    return 1  # one\n") & Kind(Token) = Comment))
 ```
 
 `Tokens(Text)` lexes the text; each `Token` is a `Kind`, its

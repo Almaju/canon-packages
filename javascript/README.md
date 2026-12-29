@@ -15,7 +15,7 @@ Run -> Nothing ! Output
         then Length(
                Filtered(
                  Tokens("const a = b / 2; // half\nconst r = /\\/\\//g;")
-                 & Test = (Token -> Bool = Kind(Token) = Comment)
+                 & Kind(Token) = Comment
                )
              )
 ```

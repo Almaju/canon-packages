@@ -1,10 +1,10 @@
 Authorized = Bool
 
 Bearer & Secret & Unix -> Authorized
-  Authorized = (StartsWith(Opened & "token.") = True & Fresh(Opened & Unix) = True)
-    when StartsWith(Bearer & "Bearer ") = True
-      & Opened(Sealed = Substring(Bearer & From = 8 & To = Length(Bearer)) & Secret) = Opened
   Authorized = False
-    when StartsWith(Bearer & "Bearer ") = True
+    when StartsWith(Bearer & "Bearer ")
       & Opened(Sealed = Substring(Bearer & From = 8 & To = Length(Bearer)) & Secret) = Nothing
   Authorized = False when StartsWith(Bearer & "Bearer ") = False
+  Authorized = StartsWith(Opened & "token.") & Fresh(Opened & Unix)
+    when StartsWith(Bearer & "Bearer ")
+      & Opened(Sealed = Substring(Bearer & From = 8 & To = Length(Bearer)) & Secret) = Opened

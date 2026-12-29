@@ -118,14 +118,14 @@ Leaf -> Root
     & Kept = ""
     & (Kept & Text -> Kept = "{Kept}../")
   )
-    when Contains(Leaf & "/") = True
+    when Contains(Leaf & "/")
 
 Link = Html
 Links = Html
 
 Listed & Tags -> Packages ! Disk
   ! Packages = List(
-    Filtered(Folders(Listed) & Test = (Folder -> Bool = Readme(Folder) != ""))
+    Filtered(Folders(Listed) & Readme(Folder) != "")
     & (Folder -> Package = Package(Folder & Tags))
   )
 
@@ -135,7 +135,7 @@ Listed & Tags -> Page | IoError ! Disk
 Listed & Usage -> Entries
   Entries = "{NavGroup(Caption = Label(Usage))}{
     Folded(
-      Filtered(Folders(Listed) & Test = (Folder -> Bool = Usage(Name(Folder)) = Usage))
+      Filtered(Folders(Listed) & Usage(Name(Folder)) = Usage)
       & Html = ""
       & (Folder & Html -> Html
           = "{Html}{NavItem(Address = "{Name(Folder)}/" & Html = Name(Folder))}"
@@ -218,7 +218,7 @@ Outline & Package & Root -> Side
   }{NavItem(Address = "{Root}api/index.html" & Html = "API reference")}{Outline}{
     <script src="{Root}api/search.js"></script>
   }"
-    when Api(Package) = True
+    when Api(Package)
 
 Output = Text
 
@@ -292,7 +292,7 @@ Package -> Install
 
 Package -> Link
   Link = "" when Api(Package) = False
-  Link = Ghost(Address = "api/index.html" & Html = "API reference") when Api(Package) = True
+  Link = Ghost(Address = "api/index.html" & Html = "API reference") when Api(Package)
 
 Package -> Page ! Disk
   ! Page = Page(
@@ -325,7 +325,7 @@ Package -> Referenced | IoError ! Disk
 
 Package -> Release | Nothing
   Release = After(Separator = "@v" & Text = First(Texts))
-  Texts = Reversed(Filtered(Tags(Package) & Test = (Text -> Bool = StartsWith(Text & "{Name(Package)}@v"))))
+  Texts = Reversed(Filtered(Tags(Package) & StartsWith(Text & "{Name(Package)}@v")))
 
 Package -> Rendered
   Html = Output(Package)
@@ -418,7 +418,7 @@ Tags = List(Text)
 Terminal = Html
 
 Text -> Filled
-  Filled = Filtered(Lines(Text) & Test = (Text -> Bool = Text != ""))
+  Filled = Filtered(Lines(Text) & Text != "")
 
 Text -> Following
   Following = Html(Markdown = After(Separator = "\n```" & Text))

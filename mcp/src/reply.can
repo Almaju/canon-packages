@@ -3,8 +3,7 @@ Envelope = Id & Json
 
 Envelope & Server -> Reply
   Reply = Invocation(Arguments(Json(Envelope)) & Id(Envelope) & Name = Wanted(Json(Envelope)))
-    when Procedure(Json(Envelope)) = "tools/call"
-      & Declared(Tools(Server) & Wanted(Json(Envelope))) = True
+    when Procedure(Json(Envelope)) = "tools/call" & Declared(Tools(Server) & Wanted(Json(Envelope)))
   Reply = Rejected(
     Fault(FaultCode = -32601 & Reason = "Method not found: {Procedure(Json(Envelope))}")
     & Id(Envelope)
@@ -72,7 +71,7 @@ Rpc & Server -> Reply
     when Json(Rpc) = Json & Field(Json & "id") = Field
 
 Tools & Wanted -> Declared
-  Declared = (First(Filtered(Tools & Test = (Tool -> Bool = Name(Tool) = Wanted))) != Nothing)
+  Declared = (First(Filtered(Tools & Name(Tool) = Wanted)) != Nothing)
 
 Tools -> Listed
   Listed = {"tools":Tools}

@@ -2,6 +2,6 @@ Streamed from openai-server
 
 Answer & Chat -> Reply
   Reply = Completion(Answer & Model(Chat)) when Streams(Chat) = False
-  Reply = Streamed(Answer & Model(Chat)) when Streams(Chat) = True
+  Reply = Streamed(Answer & Model(Chat)) when Streams(Chat)
 
 Reply = Response

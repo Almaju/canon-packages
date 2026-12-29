@@ -15,7 +15,6 @@ Challenge & Postgres -> Postgres | PostgresError
   )
     when Int(Attribute(AttributeName = "i=" & ServerFirst(Challenge))) = Int
       & StartsWith(Attribute(AttributeName = "r=" & ServerFirst(Challenge)) & Nonce(Challenge))
-          = True
   PostgresError = "SCRAM server nonce does not extend ours"
     when Int(Attribute(AttributeName = "i=" & ServerFirst(Challenge))) = Int
       & StartsWith(Attribute(AttributeName = "r=" & ServerFirst(Challenge)) & Nonce(Challenge))

@@ -4,14 +4,7 @@ Int -> Capital | Nothing
 
 Int -> Small | Nothing
 
-Kept = Text
+Kept = Text where Kept = ("-" | "." | "_" | "{Capital}" | "{IntDigit}" | "{Small}" | "~")
 Small = Byte where 97 <= Small <= 122
 
 Text -> Kept | Nothing
-  Kept("-") = "-"
-  Kept(".") = "."
-  Kept("_") = "_"
-  Kept("{Capital}") = "{Capital}"
-  Kept("{IntDigit}") = "{IntDigit}"
-  Kept("{Small}") = "{Small}"
-  Kept("~") = "~"
