@@ -40,7 +40,7 @@ wkg oci pull ghcr.io/almaju/canon-packages/ansi:0.1.0 -o ansi.wasm
 ```
 
 A package depends on another of this repository the way a program does,
-by a pin in its `src/` (`markdown/src/highlight@0.5.0`), and imports it by
+by a pin in its `src/` (`markdown/src/highlight@0.5.1`), and imports it by
 name (`Highlighted from highlight`). A program that adds the package gets
 what it pins: one pinned version, released, never the folder beside it.
 
