@@ -16,7 +16,7 @@ Run -> Nothing | Text ! Client & Clock & Environment & Random
 
 Span -> Charged | Text ! Client & Clock & Environment & Random
   ! Charged = Exported(
-    Span(Failed = "card declined" & Span(Child(Name = "charge" & SpanId() & Start(Clock)) & Span))
+    Span(Failed = "card declined" & Span(Child(Name = "charge" & SpanId() & Start()) & Span))
   )
 
 Span -> Traced | Text ! Client & Clock & Environment & Random

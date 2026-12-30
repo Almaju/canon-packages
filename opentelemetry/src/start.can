@@ -1,6 +1,6 @@
 Now from canon.wasi.clocks.system-clock
 
-Clock -> Start
-  ! Start = Seconds(Now(Clock)) * 1000000000 + Nanoseconds(Now(Clock))
+Nothing -> Start ! Clock
+  ! Start = Seconds(Now()) * 1000000000 + Nanoseconds(Now())
 
 Start = Int

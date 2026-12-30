@@ -147,7 +147,7 @@ Request & Secret & Unix -> Served
 Request -> Response ! Clock & Environment
   ! Response = Response(Body = "MCP_SECRET is not set" & Headers() & Status = 500)
     when EnvironmentVariable("MCP_SECRET") = Nothing
-  ! Response = Routed(Request & Secret = EnvironmentVariable & Unix(Clock))
+  ! Response = Routed(Request & Secret = EnvironmentVariable & Unix())
     when EnvironmentVariable("MCP_SECRET") = EnvironmentVariable
 
 Request -> Route

@@ -6,7 +6,7 @@ Backend & Password -> Authenticated | PostgresError ! Random
     & Password
   )
     when Tag(Backend) = "R" & Method = 3
-  ! Authenticated = Postgres(Postgres(Backend) & Scram(Nonce(Random) & Password))
+  ! Authenticated = Postgres(Postgres(Backend) & Scram(Nonce() & Password))
     when Tag(Backend) = "R" & Method = 10
   Authenticated = Ready(Reply(Postgres(Backend))) when Tag(Backend) = "R" & Method = 0
   Method = Decoded32(Offset = 1 & Payload(Backend))

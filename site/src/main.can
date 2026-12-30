@@ -386,19 +386,16 @@ Rendered = Html
 Root = Text
 
 Run -> Nothing | Text ! Disk & Environment
-  ! Nothing when First(Args(Environment)) = Nothing
+  ! Nothing when First(Args()) = Nothing
   ! Referenced(
     Package(
-      Folder = Required(At(Args(Environment) & 2) & "api takes the folder of a package")
-      & Tags = Skipped(Args(Environment) & 2)
+      Folder = Required(At(Args() & 2) & "api takes the folder of a package")
+      & Tags = Skipped(Args() & 2)
     )
   )
-    when First(Args(Environment)) = "api"
-  ! Written(
-    Contents = Page(Listed(Folder = ".") & Tags = Args(Environment))
-    & Path = "_site/index.html"
-  )
-    when First(Args(Environment)) != "api"
+    when First(Args()) = "api"
+  ! Written(Contents = Page(Listed(Folder = ".") & Tags = Args()) & Path = "_site/index.html")
+    when First(Args()) != "api"
 
 Sample = Html
 Script = Html

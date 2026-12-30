@@ -2,9 +2,5 @@ Base64 & Octets from crypto
 
 Nonce = Text
 
-Random -> Nonce
-  ! Nonce = Base64(
-    Octets = (Octets(GetRandomU64(Random))
-       then Octets(GetRandomU64(Random))
-       then Octets(GetRandomU64(Random)))
-  )
+Nothing -> Nonce ! Random
+  ! Nonce = Base64(Octets = (Octets(GetRandomU64()) then Octets(GetRandomU64()) then Octets(GetRandomU64())))
