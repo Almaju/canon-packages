@@ -20,8 +20,8 @@ Html -> Discussion
 Init = Model
 
 Label & Opened & Topic -> Entry
-  Entry = CurrentThread(Html = Label) when Topic(Page = Opened) = Topic
-  Entry = ThreadItem(Msg(Page = Topic) & Html = Label) when Topic(Page = Opened) != Topic
+  Entry = CurrentThread(Html = Escaped(Label)) when Topic(Page = Opened) = Topic
+  Entry = ThreadItem(Msg(Page = Topic) & Html = Escaped(Label)) when Topic(Page = Opened) != Topic
 
 Latest = Text
 

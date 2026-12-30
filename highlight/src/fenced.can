@@ -53,6 +53,6 @@ Shut = Int
 Tail = Int
 
 Text -> Fenced
-  Fenced = Walked(Past = 1 & Text)
+  Fenced = Html(Walked(Past = 1 & Text))
 
 Walked = Text

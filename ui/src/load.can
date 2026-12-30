@@ -2,6 +2,6 @@ Endpoint & Msg -> Load
   Load = <div data-fetch-msg="{Msg}" data-load="{Endpoint}"></div>
 
 Every & Load -> Load
-  Load = "<div data-every=\"{Every}\"{Substring(Load & From = 5 & To = Length(Load))}"
+  Load = Html("<div data-every=\"{Every}\"{Substring(Load & From = 5 & To = Length(Load))}")
 
 Load = Html

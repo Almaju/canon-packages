@@ -138,7 +138,7 @@ Listed & Usage -> Entries
       Filtered(Folders(Listed) & Usage(Name(Folder)) = Usage)
       & Html = ""
       & (Folder & Html -> Html
-          = "{Html}{NavItem(Address = "{Name(Folder)}/" & Html = Name(Folder))}"
+          = "{Html}{NavItem(Address = "{Name(Folder)}/" & Html = Escaped(Name(Folder)))}"
         )
     )
   }"
@@ -249,7 +249,7 @@ Package & Root -> Bar
   Bar = "{
     Breadcrumbs(
       Html = "{Crumb(Address = "{Root}../" & Html = "packages")}{<span class="sep">/</span>}{
-        Crumb(Address = Root & Html = Name(Package))
+        Crumb(Address = Root & Html = Escaped(Name(Package)))
       }"
     )
   }{Tag(Caption = Version(Package) & Hue = "")}{Spacer()}{Links()}"
@@ -328,7 +328,7 @@ Package -> Release | Nothing
   Texts = Reversed(Filtered(Tags(Package) & StartsWith(Text & "{Name(Package)}@v")))
 
 Package -> Rendered
-  Html = Output(Package)
+  Html = Html(Output(Package))
   Rendered = "" when Output(Package) = ""
   Rendered = <div class="out render">{Html}</div>
     when Output(Package) != "" & Name(Package) = ("markdown" | "ui")
@@ -424,12 +424,14 @@ Text -> Following
   Following = Html(Markdown = After(Separator = "\n```" & Text))
 
 Text -> Inside
-  Inside = Before(Separator = "</main>" & Text = After(Separator = "<main class=\"main\">" & Text))
+  Inside = Html(Before(Separator = "</main>" & Text = After(Separator = "<main class=\"main\">" & Text)))
 
 Text -> Outline
-  Outline = Before(
-    Separator = "</aside>"
-    & Text = After(Separator = "<ul class=\"results\" hidden></ul>" & Text)
+  Outline = Html(
+    Before(
+      Separator = "</aside>"
+      & Text = After(Separator = "<ul class=\"results\" hidden></ul>" & Text)
+    )
   )
 
 Text -> Sample
