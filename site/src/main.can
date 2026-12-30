@@ -394,10 +394,7 @@ Run -> Nothing | Text ! Disk & Environment
     )
   )
     when First(Args()) = "api"
-  ! Written(
-    Contents = Page(Listed(Folder = ".") & Tags = Args())
-    & Path = "_site/index.html"
-  )
+  ! Written(Contents = Page(Listed(Folder = ".") & Tags = Args()) & Path = "_site/index.html")
     when First(Args()) != "api"
 
 Sample = Html
