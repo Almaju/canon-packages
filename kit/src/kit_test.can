@@ -24,7 +24,7 @@ Avatars(Html = "{Avatar(Html = "AL")}{Avatar(Html = "GH")}{Avatar(Html = "LT")}"
 
 Badge(Html = "3") = <span class="kit-badge">3</span>
 
-Banner(Hue = "yellow" & Html = "Rate limited")
+Banner(Html = "Rate limited" & Hue = "yellow")
   = <div class="kit-banner kit-hue-yellow">Rate limited</div>
 
 Bar(Caption = "Canon" & Portion = 40)
@@ -36,7 +36,7 @@ Bars(Html = "{Bar(Caption = "Canon" & Portion = 80)}{Bar(Caption = "Rust" & Port
 Beside(Html = "{Canvas(<p>The page.</p>)}{Aside(<p>Beside it.</p>)}")
   = <div class="kit-beside"><div class="kit-canvas"><div class="kit-canvas-column"><p>The page.</p></div></div><aside class="kit-aside"><p>Beside it.</p></aside></div>
 
-BottomBar(Html = "{BottomItem(Msg = "Open:home" & Html = "Home")}{BottomCurrent(Html = "Inbox")}")
+BottomBar(Html = "{BottomItem(Html = "Home" & Msg = "Open:home")}{BottomCurrent(Html = "Inbox")}")
   = <nav class="kit-bottombar"><button class="kit-bottom-item" data-msg="Open:home">Home</button><button class="kit-bottom-item kit-bottom-current" disabled>Inbox</button></nav>
 
 BottomSheet(Caption = "Share" & Msg = "Shut" & <p>Copy the link.</p>)
@@ -44,23 +44,23 @@ BottomSheet(Caption = "Share" & Msg = "Shut" & <p>Copy the link.</p>)
 
 Brand(Html = "Acme") = <div class="kit-brand">Acme</div>
 
-Breadcrumbs(Html = "{Crumb(Msg = "Open:1" & Html = "Project")}{CurrentCrumb(Html = "Thread")}")
+Breadcrumbs(Html = "{Crumb(Html = "Project" & Msg = "Open:1")}{CurrentCrumb(Html = "Thread")}")
   = <nav class="kit-crumbs"><button class="kit-crumb" data-msg="Open:1">Project</button><b class="kit-crumb">Thread</b></nav>
 
 ButtonGroup(
-  Html = "{Secondary(Msg = "Day" & Html = "Day")}{Secondary(Msg = "Week" & Html = "Week")}"
+  Html = "{Secondary(Html = "Day" & Msg = "Day")}{Secondary(Html = "Week" & Msg = "Week")}"
 )
   = <div class="kit-group" role="group"><button class="kit-button" data-msg="Day">Day</button><button class="kit-button" data-msg="Week">Week</button></div>
 
 Calendar(
   Caption = "December"
   & Html = "{DayName(Html = "Mo")}{DayName(Html = "Tu")}{DayOff(Html = "30")}{DayPicked(Html = "1")}{
-      DayLink(Msg = "Day:2" & Html = "2")
+      DayLink(Html = "2" & Msg = "Day:2")
     }"
 )
   = <div class="kit-calendar"><b>December</b><div class="kit-days"><span class="kit-weekday">Mo</span><span class="kit-weekday">Tu</span><span class="kit-day kit-day-off">30</span><span class="kit-day kit-day-picked">1</span><button class="kit-day" data-msg="Day:2">2</button></div></div>
 
-Callout(Caption = "Saved" & Hue = "green" & Html = "Done.")
+Callout(Caption = "Saved" & Html = "Done." & Hue = "green")
   = <div class="kit-callout kit-hue-green"><b>Saved</b><div>Done.</div></div>
 
 Carousel(Html = "{Slide(Html = "One")}{Slide(Html = "Two")}{Slide(Html = "Three")}")
@@ -71,16 +71,16 @@ Cell(Html = "Ada") = <td>Ada</td>
 Check(Caption = "divides" & Hue = "red" & Summary = "expected 2, got 3")
   = <li class="kit-check kit-hue-red">divides<pre>expected 2, got 3</pre></li>
 
-Checkbox(Msg = "Agree" & Html = "Terms")
+Checkbox(Html = "Terms" & Msg = "Agree")
   = <button class="kit-checkbox" role="checkbox" aria-checked="false" data-msg="Agree">Terms</button>
 
-CheckboxOn(Msg = "Refuse" & Html = "Terms")
+CheckboxOn(Html = "Terms" & Msg = "Refuse")
   = <button class="kit-checkbox kit-checkbox-on" role="checkbox" aria-checked="true" data-msg="Refuse">Terms</button>
 
 Checks(Caption = "2 passed" & Check(Caption = "adds" & Hue = "green" & Summary = ""))
   = <details class="kit-fold kit-checks" open><summary>2 passed</summary><ul><li class="kit-check kit-hue-green">adds<pre></pre></li></ul></details>
 
-Chips(Html = "{ChipOn(Msg = "All" & Html = "All")}{Chip(Msg = "Open" & Html = "Open")}")
+Chips(Html = "{ChipOn(Html = "All" & Msg = "All")}{Chip(Html = "Open" & Msg = "Open")}")
   = <div class="kit-chips"><button class="kit-chip kit-chip-on" data-msg="All">All</button><button class="kit-chip" data-msg="Open">Open</button></div>
 
 Commands(
@@ -256,7 +256,7 @@ Contains(
 
 CurrentTab(Html = "Details") = <span class="kit-tab kit-tab-current">Details</span>
 
-Danger(Msg = "Delete" & Html = "Delete")
+Danger(Html = "Delete" & Msg = "Delete")
   = <button class="kit-button kit-button-danger" data-msg="Delete">Delete</button>
 
 DataRow(Html = "{Cell(Html = "Canon")}{Cell(Html = "Ada")}") = <tr><td>Canon</td><td>Ada</td></tr>
@@ -271,15 +271,15 @@ DataTable(
 DateBox(Msg = "Day:" & Typed = "2026-12-21")
   = <input class="kit-input" type="date" value="2026-12-21" data-msg-input="Day:">
 
-DayLink(Msg = "Day:21" & Html = "21") = <button class="kit-day" data-msg="Day:21">21</button>
+DayLink(Html = "21" & Msg = "Day:21") = <button class="kit-day" data-msg="Day:21">21</button>
 DayName(Html = "Mo") = <span class="kit-weekday">Mo</span>
 DayOff(Html = "30") = <span class="kit-day kit-day-off">30</span>
 DayPicked(Html = "21") = <span class="kit-day kit-day-picked">21</span>
 
 Dialog(
   Caption = "Sure?"
+  & Html = "<p>The file goes for good.</p>{Danger(Html = "Delete" & Msg = "Delete")}"
   & Msg = "Close"
-  & Html = "<p>The file goes for good.</p>{Danger(Msg = "Delete" & Html = "Delete")}"
 )
   = <div class="kit-dialog" data-msg-escape="Close"><button class="kit-sheet-shade" data-msg="Close" aria-label="Close" tabindex="-1"></button><div role="dialog"><div class="kit-dialog-head">Sure?<button data-msg="Close">&#215;</button></div><p>The file goes for good.</p><button class="kit-button kit-button-danger" data-msg="Delete">Delete</button></div></div>
 
@@ -326,7 +326,7 @@ Form(
 )
   = <form class="kit-form" method="post" action="/notes" enctype="text/plain" data-fetch="/notes"><input class="kit-input" name="title" placeholder="Title" value="" autocomplete="off"><button class="kit-button kit-button-primary">Add</button></form>
 
-Ghost(Msg = "Skip" & Html = "Skip")
+Ghost(Html = "Skip" & Msg = "Skip")
   = <button class="kit-button kit-button-ghost" data-msg="Skip">Skip</button>
 
 Grid(Html = "{Tile(Caption = "One" & <p>A Tile.</p>)}{Tile(Caption = "Two" & <p>A Tile.</p>)}")
@@ -345,14 +345,14 @@ Icon("plus")
 
 Icon("unicorn") = <svg class="kit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg>
 
-IconButton(Caption = "Close" & Msg = "Shut" & Html = "x")
+IconButton(Caption = "Close" & Html = "x" & Msg = "Shut")
   = <button class="kit-button kit-button-icon" title="Close" aria-label="Close" data-msg="Shut">x</button>
 
 Invalid(Caption = "Email" & <input> & Summary = "Needs an @")
   = <label class="kit-field kit-field-invalid"><span>Email</span><input><small>Needs an @</small></label>
 
 ItemList(
-  ListItem(Caption = "Sound" & Switch(Msg = "Sound" & Html = "Sound") & Summary = "Play on reply")
+  ListItem(Caption = "Sound" & Switch(Html = "Sound" & Msg = "Sound") & Summary = "Play on reply")
 )
   = <div class="kit-items"><div class="kit-item"><div><b>Sound</b><small>Play on reply</small></div><button class="kit-switch" role="switch" aria-checked="false" data-msg="Sound">Sound</button></div></div>
 
@@ -366,16 +366,16 @@ Labelled(
 Lightbox(Address = "dawn.svg" & Caption = "Dawn" & Msg = "Close")
   = <button class="kit-lightbox" data-msg="Close"><img src="dawn.svg" alt="Dawn"></button>
 
-LinkedItem(Address = "/map" & Caption = "Map" & Marks = "" & Html = "")
+LinkedItem(Address = "/map" & Caption = "Map" & Html = "" & Marks = "")
   = <div class="kit-item kit-item-linked"><div><a href="/map"><b>Map</b></a><small></small></div></div>
 
-ListItem(Caption = "Sound" & Switch(Msg = "Sound" & Html = "Sound") & Summary = "Play on reply")
+ListItem(Caption = "Sound" & Switch(Html = "Sound" & Msg = "Sound") & Summary = "Play on reply")
   = <div class="kit-item"><div><b>Sound</b><small>Play on reply</small></div><button class="kit-switch" role="switch" aria-checked="false" data-msg="Sound">Sound</button></div>
 
 Main(Html = "{AppBar(Html = "Home")}{Canvas(<p>The page.</p>)}")
   = <main class="kit-main"><header class="kit-appbar">Home</header><div class="kit-canvas"><div class="kit-canvas-column"><p>The page.</p></div></div></main>
 
-MarkedItem(Caption = "Map" & Marks = Tag(Caption = "Objective" & Hue = "blue") & Html = "")
+MarkedItem(Caption = "Map" & Html = "" & Marks = Tag(Caption = "Objective" & Hue = "blue"))
   = <div class="kit-item"><div><b>Map</b><small><span class="kit-tag kit-hue-blue">Objective</span></small></div></div>
 
 Memo(Caption = "Say more" & Named = "body" & Typed = "a<b")
@@ -401,13 +401,13 @@ Metric(Caption = "Revenue" & Html = "$4k" & Summary = "+12%")
 MilestoneLink(Address = "/r/3" & Caption = "Shipped" & Summary = "today")
   = <li class="kit-milestone"><a class="kit-anchor" href="/r/3"><b>Shipped</b></a><small>today</small></li>
 
-More(Caption = "More" & Ghost(Msg = "Rename" & Html = "Rename"))
+More(Caption = "More" & Ghost(Html = "Rename" & Msg = "Rename"))
   = <details class="kit-more" name="kit-over"><summary title="More">&#8943;</summary><div class="kit-menu"><button class="kit-button kit-button-ghost" data-msg="Rename">Rename</button></div></details>
 
-NavCurrent(Html = "Home") = <button class="kit-nav-item kit-nav-current" disabled>Home</button>
-
-NavCurrent(Msg = "Home" & Html = "Home")
+NavCurrent(Html = "Home" & Msg = "Home")
   = <button class="kit-nav-item kit-nav-current" data-msg="Home" aria-current="page">Home</button>
+
+NavCurrent(Html = "Home") = <button class="kit-nav-item kit-nav-current" disabled>Home</button>
 
 NavFold(Caption = "Paused" & Html = "x")
   = <details class="kit-nav-fold"><summary class="kit-nav-group">Paused</summary>x</details>
@@ -415,32 +415,32 @@ NavFold(Caption = "Paused" & Html = "x")
 NavGroup(Caption = "Team") = <div class="kit-nav-group">Team</div>
 NavItem(Address = "/inbox" & Html = "Inbox") = <a class="kit-nav-item" href="/inbox">Inbox</a>
 
-NavItem(Msg = "Open:home" & Html = "Home")
+NavItem(Html = "Home" & Msg = "Open:home")
   = <button class="kit-nav-item" data-msg="Open:home">Home</button>
 
-NavItem(Msg = "{{\"nav\":\"home\"}}" & Html = "Home")
+NavItem(Html = "Home" & Msg = "{{\"nav\":\"home\"}}")
   = <button class="kit-nav-item" data-msg="{{&quot;nav&quot;:&quot;home&quot;}}">Home</button>
 
-Nested(Level = "2" & Html = "x") = <div class="kit-nest kit-nest-2">x</div>
+Nested(Html = "x" & Level = "2") = <div class="kit-nest kit-nest-2">x</div>
 
 NumberBox(Least = 1 & Most = 50 & Msg = "Seats:" & Step = 1 & Typed = "5")
   = <input class="kit-input kit-number" type="number" min="1" max="50" step="1" value="5" data-msg-input="Seats:">
 
 PageCurrent(Html = "1") = <span class="kit-page kit-page-current" aria-current="page">1</span>
-PageLink(Msg = "Page:2" & Html = "2") = <button class="kit-page" data-msg="Page:2">2</button>
+PageLink(Html = "2" & Msg = "Page:2") = <button class="kit-page" data-msg="Page:2">2</button>
 
-Pages(Html = "{PageCurrent(Html = "1")}{PageLink(Msg = "Page:2" & Html = "2")}")
+Pages(Html = "{PageCurrent(Html = "1")}{PageLink(Html = "2" & Msg = "Page:2")}")
   = <nav class="kit-pages"><span class="kit-page kit-page-current" aria-current="page">1</span><button class="kit-page" data-msg="Page:2">2</button></nav>
 
 Pane(Html = "x") = <section class="kit-main kit-pane">x</section>
 Pick(Caption = "Small") = <option>Small</option>
 Picked(Caption = "Large") = <option selected>Large</option>
 
-Picker(Msg = "Size:" & Html = "{Picked(Caption = "Small")}{Pick(Caption = "Large")}")
-  = <select class="kit-input kit-picker" data-msg-input="Size:"><option selected>Small</option><option>Large</option></select>
-
-Picker(Named = "t" & Html = "{Choose("Dark" & Typed = "dark")}{Chosen("Light" & Typed = "light")}")
+Picker(Html = "{Choose("Dark" & Typed = "dark")}{Chosen("Light" & Typed = "light")}" & Named = "t")
   = <select class="kit-input kit-picker" name="t" onchange="this.form.requestSubmit()"><option value="dark">Dark</option><option value="light" selected>Light</option></select>
+
+Picker(Html = "{Picked(Caption = "Small")}{Pick(Caption = "Large")}" & Msg = "Size:")
+  = <select class="kit-input kit-picker" data-msg-input="Size:"><option selected>Small</option><option>Large</option></select>
 
 Pill(Caption = "Done" & Hue = "green") = <span class="kit-pill kit-hue-green">Done</span>
 
@@ -456,11 +456,10 @@ Presence(Avatar(Html = "AL") & Hue = "green")
 Primary(Address = "/new" & Html = "New")
   = <a class="kit-button kit-button-primary" href="/new">New</a>
 
-Primary(Html = "Save") = <button class="kit-button kit-button-primary" disabled>Save</button>
-
-Primary(Msg = "Save" & Html = "Save")
+Primary(Html = "Save" & Msg = "Save")
   = <button class="kit-button kit-button-primary" data-msg="Save">Save</button>
 
+Primary(Html = "Save") = <button class="kit-button kit-button-primary" disabled>Save</button>
 Progress(Portion = 30) = <div class="kit-progress"><i style="width:30%"></i></div>
 
 Property(Caption = "Model" & Summary = "Smart")
@@ -468,33 +467,33 @@ Property(Caption = "Model" & Summary = "Smart")
 
 Prose(<p>Hi</p>) = <div class="kit-prose"><p>Hi</p></div>
 
-Radio(Msg = "Plan:pro" & Html = "Pro")
-  = <button class="kit-radio" role="radio" aria-checked="false" data-msg="Plan:pro">Pro</button>
-
-Radio(Named = "t" & Html = "Paused" & Typed = "pause")
+Radio(Html = "Paused" & Named = "t" & Typed = "pause")
   = <button class="kit-radio" role="radio" aria-checked="false" name="t" value="pause">Paused</button>
+
+Radio(Html = "Pro" & Msg = "Plan:pro")
+  = <button class="kit-radio" role="radio" aria-checked="false" data-msg="Plan:pro">Pro</button>
 
 RadioOn(Html = "Pro")
   = <span class="kit-radio kit-radio-on" role="radio" aria-checked="true">Pro</span>
 
-Radios(Html = "{RadioOn(Html = "Free")}{Radio(Msg = "Plan:pro" & Html = "Pro")}")
+Radios(Html = "{RadioOn(Html = "Free")}{Radio(Html = "Pro" & Msg = "Plan:pro")}")
   = <div class="kit-radios" role="radiogroup"><span class="kit-radio kit-radio-on" role="radio" aria-checked="true">Free</span><button class="kit-radio" role="radio" aria-checked="false" data-msg="Plan:pro">Pro</button></div>
 
 Resizable(<p>Drag the corner.</p>) = <div class="kit-resizable"><p>Drag the corner.</p></div>
 
-Row(Html = "{Secondary(Msg = "Back" & Html = "Back")}{Primary(Msg = "Next" & Html = "Next")}")
+Row(Html = "{Secondary(Html = "Back" & Msg = "Back")}{Primary(Html = "Next" & Msg = "Next")}")
   = <div class="kit-row"><button class="kit-button" data-msg="Back">Back</button><button class="kit-button kit-button-primary" data-msg="Next">Next</button></div>
 
 Rule() = <hr class="kit-rule">
 Scroll(<p>A long log.</p>) = <div class="kit-scroll"><p>A long log.</p></div>
-Secondary(Msg = "Back" & Html = "Back") = <button class="kit-button" data-msg="Back">Back</button>
+Secondary(Html = "Back" & Msg = "Back") = <button class="kit-button" data-msg="Back">Back</button>
 
 Section(Caption = "Files" & Vacant(Html = "No files yet."))
   = <section class="kit-section"><h3>Files</h3><div class="kit-empty">No files yet.</div></section>
 
 Sequence(
   Html = "{Actor(Html = "Browser")}{Actor(Html = "Server")}{
-    Signal(Receiver = 2 & Sender = 1 & Html = "GET /")
+    Signal(Html = "GET /" & Receiver = 2 & Sender = 1)
   }"
   & Tracks = 2
 )
@@ -508,10 +507,10 @@ Sheet(Caption = "Edit" & Msg = "Shut" & <p>The form.</p>)
 
 Shortcut(Html = "K") = <kbd class="kit-kbd">K</kbd>
 
-Signal(Receiver = 1 & Sender = 3 & Html = "200")
+Signal(Html = "200" & Receiver = 1 & Sender = 3)
   = <div class="kit-signal kit-signal-back" style="grid-column:1/span 3;--kit-span:3">200</div>
 
-Signal(Receiver = 3 & Sender = 1 & Html = "GET /")
+Signal(Html = "GET /" & Receiver = 3 & Sender = 1)
   = <div class="kit-signal" style="grid-column:1/span 3;--kit-span:3">GET /</div>
 
 Skeleton() = <div class="kit-skeleton"><i></i><i></i><i></i></div>
@@ -549,7 +548,7 @@ Stepper(StepDone(Html = "Account"))
 Steps(Html = "{StepDone(Html = "Read")}{StepActive(Html = "Draft")}{StepPending(Html = "Send")}")
   = <ol class="kit-steps"><li class="kit-step kit-step-done">Read</li><li class="kit-step kit-step-active">Draft</li><li class="kit-step kit-step-pending">Send</li></ol>
 
-Submit(Named = "state" & Html = "Keep" & Typed = "kept")
+Submit(Html = "Keep" & Named = "state" & Typed = "kept")
   = <button class="kit-button" name="state" value="kept">Keep</button>
 
 Suggest(Caption = "Language" & Msg = "Lang:" & <option>Canon</option> & Typed = "")
@@ -557,16 +556,16 @@ Suggest(Caption = "Language" & Msg = "Lang:" & <option>Canon</option> & Typed = 
 
 Swatch(Hue = "orange") = <i class="kit-swatch kit-swatch-orange"></i>
 
-Switch(Msg = "On" & Html = "Sound")
+Switch(Html = "Sound" & Msg = "On")
   = <button class="kit-switch" role="switch" aria-checked="false" data-msg="On">Sound</button>
 
-SwitchOn(Msg = "Off" & Html = "Sound")
+SwitchOn(Html = "Sound" & Msg = "Off")
   = <button class="kit-switch kit-switch-on" role="switch" aria-checked="true" data-msg="Off">Sound</button>
 
-Tab(Msg = "Tab:files" & Html = "Files")
+Tab(Html = "Files" & Msg = "Tab:files")
   = <button class="kit-tab" data-msg="Tab:files">Files</button>
 
-Tabs(Html = "{CurrentTab(Html = "Overview")}{Tab(Msg = "Tab:files" & Html = "Files")}")
+Tabs(Html = "{CurrentTab(Html = "Overview")}{Tab(Html = "Files" & Msg = "Tab:files")}")
   = <div class="kit-tabs"><span class="kit-tab kit-tab-current">Overview</span><button class="kit-tab" data-msg="Tab:files">Files</button></div>
 
 Tag(Caption = "Objective" & Hue = "blue") = <span class="kit-tag kit-hue-blue">Objective</span>
@@ -584,7 +583,7 @@ TextBox(Caption = "Name" & Msg = "Name:" & Typed = "Ada")
 Thumbnail(Address = "dawn.svg" & Caption = "Dawn" & Msg = "Zoom")
   = <button class="kit-thumbnail" data-msg="Zoom"><img src="dawn.svg" alt="Dawn" loading="lazy"></button>
 
-Tile(Actions = Ghost(Msg = "Export" & Html = "Export") & Caption = "Revenue" & <p>$4,200</p>)
+Tile(Actions = Ghost(Html = "Export" & Msg = "Export") & Caption = "Revenue" & <p>$4,200</p>)
   = <div class="kit-tile"><header class="kit-tile-head"><b>Revenue</b><span><button class="kit-button kit-button-ghost" data-msg="Export">Export</button></span></header><p>$4,200</p></div>
 
 Tile(Address = "#buttons" & Caption = "Buttons" & <p>Primary, Secondary</p>)
@@ -597,19 +596,19 @@ Timeline(Milestone(Caption = "Merged" & Summary = "2 min ago"))
 
 Toast(Html = "Copied") = <div class="kit-toast" role="status">Copied</div>
 
-Toggle(Msg = "Bold" & Html = "B")
+Toggle(Html = "B" & Msg = "Bold")
   = <button class="kit-button kit-toggle" aria-pressed="false" data-msg="Bold">B</button>
 
-ToggleOn(Msg = "Plain" & Html = "B")
+ToggleOn(Html = "B" & Msg = "Plain")
   = <button class="kit-button kit-toggle kit-toggle-on" aria-pressed="true" data-msg="Plain">B</button>
 
 Tooltip(Caption = "Copy" & Html = "x")
   = <span class="kit-tooltip">x<span role="tooltip">Copy</span></span>
 
-TreeCurrent(Level = "1" & Html = "Map")
+TreeCurrent(Html = "Map" & Level = "1")
   = <b class="kit-tree-link kit-tree-current kit-tree-level-1">Map</b>
 
-TreeLink(Address = "/n/2" & Level = "2" & Html = "Map")
+TreeLink(Address = "/n/2" & Html = "Map" & Level = "2")
   = <a class="kit-tree-link kit-tree-level-2" href="/n/2">Map</a>
 
 Trend(Portion = 0 - 8) = <span class="kit-trend kit-trend-down">&#9660; 8%</span>

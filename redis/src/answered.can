@@ -3,7 +3,7 @@ Answered = Answer
 Frame & Redis -> Answered | RedisError
   Answered = Answer when Answer(Frame) = Answer
   Answered = Answered(Frame = "{Frame}{Received}" & Redis)
-    when Answer(Frame) = Unread & Unread = Unfinished & Received(Redis) = Received
+    when Answer(Frame) = Unread & Received(Redis) = Received & Unread = Unfinished
   RedisError = "malformed reply" when Answer(Frame) = Unread & Unread = Broken
   RedisError = SocketError
-    when Answer(Frame) = Unread & Unread = Unfinished & Received(Redis) = SocketError
+    when Answer(Frame) = Unread & Received(Redis) = SocketError & Unread = Unfinished

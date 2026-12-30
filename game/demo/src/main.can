@@ -23,9 +23,9 @@ Fall = Int
 
 Fall & Model -> Landed
   Landed = Model(Model & Drop(Column = Next(Model) & Fall = 0) & Lives = Lives(Model) - 1)
-    when Fall >= 160000 & Caught(Basket(Model) & Column(Drop(Model))) = False
+    when Caught(Basket(Model) & Column(Drop(Model))) = False & Fall >= 160000
   Landed = Model(Model & Drop(Column = Next(Model) & Fall = 0) & Score = Score(Model) + 1)
-    when Fall >= 160000 & Caught(Basket(Model) & Column(Drop(Model)))
+    when Caught(Basket(Model) & Column(Drop(Model))) & Fall >= 160000
   Landed = Model(Model & Drop(Drop(Model) & Fall)) when Fall < 160000
 
 Frame & Model -> Model

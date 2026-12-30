@@ -37,9 +37,9 @@ Id & Params -> Initialize | MalformedJson
 
 Id & Params -> ListSessions | MalformedJson
   ListSessions = ListSessions(Cursor = Decoded(Field) & Id)
-    when Field(Params & "cursor") = Field & Field != "null"
+    when Field != "null" & Field(Params & "cursor") = Field
   ListSessions = ListSessions(Cursor = Nothing & Id)
-    when Field(Params & "cursor") = Field & Field = "null"
+    when Field = "null" & Field(Params & "cursor") = Field
   ListSessions = ListSessions(Cursor = Nothing & Id) when Field(Params & "cursor") = MalformedJson
 
 Id & Params -> NewSession | MalformedJson
@@ -77,25 +77,25 @@ Incoming
 
 Json & Procedure -> Requested
   Requested = Commanded
-    when Identified(Json) = Id & Commanded(Id & Params(Json) & Procedure) = Commanded
+    when Commanded(Id & Params(Json) & Procedure) = Commanded & Identified(Json) = Id
   Requested = Notification(Params(Json) & Procedure)
-    when Identified(Json) = Nothing
-      & Field(Json & "id") = MalformedJson
+    when Field(Json & "id") = MalformedJson
+      & Identified(Json) = Nothing
       & Signalled(Params(Json) & Procedure) = MalformedJson
-  Requested = Rejected(Invalid()) when Identified(Json) = Nothing & Field(Json & "id") = Field
+  Requested = Rejected(Invalid()) when Field(Json & "id") = Field & Identified(Json) = Nothing
   Requested = Rejected(Misfit(Id & MalformedJson))
-    when Identified(Json) = Id & Commanded(Id & Params(Json) & Procedure) = MalformedJson
+    when Commanded(Id & Params(Json) & Procedure) = MalformedJson & Identified(Json) = Id
   Requested = Signalled
-    when Identified(Json) = Nothing
-      & Field(Json & "id") = MalformedJson
+    when Field(Json & "id") = MalformedJson
+      & Identified(Json) = Nothing
       & Signalled(Params(Json) & Procedure) = Signalled
 
 Json -> Incoming
   Incoming = Rejected(Invalid())
-    when Field(Json & "method") = Field & Decoded(Field) = MalformedJson
+    when Decoded(Field) = MalformedJson & Field(Json & "method") = Field
   Incoming = Replied(Json) when Field(Json & "method") = MalformedJson
   Incoming = Requested(Json & Procedure = Decoded)
-    when Field(Json & "method") = Field & Decoded(Field) = Decoded
+    when Decoded(Field) = Decoded & Field(Json & "method") = Field
 
 Json -> Params
   Params = Field when Field(Json & "params") = Field
@@ -103,14 +103,14 @@ Json -> Params
 
 Json -> Replied
   Replied = Failed(Fault & Identified(Json))
-    when Field(Json & "error") = Field & Fault(Field) = Fault
+    when Fault(Field) = Fault & Field(Json & "error") = Field
   Replied = Rejected(Invalid())
     when Field(Json & "error") = MalformedJson
       & Field(Json & "result") = Field
       & Identified(Json) = Nothing
   Replied = Rejected(Invalid())
     when Field(Json & "error") = MalformedJson & Field(Json & "result") = MalformedJson
-  Replied = Rejected(Invalid()) when Field(Json & "error") = Field & Fault(Field) = MalformedJson
+  Replied = Rejected(Invalid()) when Fault(Field) = MalformedJson & Field(Json & "error") = Field
   Replied = Resolved(Id & Outcome(Field))
     when Field(Json & "error") = MalformedJson & Field(Json & "result") = Field & Identified(Json) = Id
 
@@ -126,15 +126,15 @@ Params -> CancelRequest | MalformedJson
 
 Params -> Replay | MalformedJson
   MalformedJson = "unknown replay cursor `{Decoded(Field(Field & "type"))}`"
-    when Field(Params & "replayFrom") = Field
+    when Decoded(Field(Field & "type")) != "start"
       & Field != "null"
-      & Decoded(Field(Field & "type")) != "start"
-  Replay = False when Field(Params & "replayFrom") = Field & Field = "null"
+      & Field(Params & "replayFrom") = Field
+  Replay = False when Field = "null" & Field(Params & "replayFrom") = Field
   Replay = False when Field(Params & "replayFrom") = MalformedJson
   Replay = True
-    when Field(Params & "replayFrom") = Field
+    when Decoded(Field(Field & "type")) = "start"
       & Field != "null"
-      & Decoded(Field(Field & "type")) = "start"
+      & Field(Params & "replayFrom") = Field
 
 Params -> SessionId | MalformedJson
   SessionId = Decoded(Field(Params & "sessionId"))

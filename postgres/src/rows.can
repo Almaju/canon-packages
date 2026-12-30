@@ -1,8 +1,8 @@
 Backend & Columns & Objects -> Rows | PostgresError
   ! Ready(Reply(Postgres(Backend))) when Tag(Backend) = "E"
   PostgresError = Failure(Payload(Backend)) when Tag(Backend) = "E"
-  PostgresError = MalformedJson when Tag(Backend) = "Z" & Json(Array(Objects)) = MalformedJson
-  Rows = Json when Tag(Backend) = "Z" & Json(Array(Objects)) = Json
+  PostgresError = MalformedJson when Json(Array(Objects)) = MalformedJson & Tag(Backend) = "Z"
+  Rows = Json when Json(Array(Objects)) = Json & Tag(Backend) = "Z"
   Rows = Rows(
     Reply(Postgres(Backend))
     & Columns

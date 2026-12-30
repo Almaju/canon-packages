@@ -23,9 +23,9 @@ Edit & Graph -> Graph
   Graph = Graph(Graph & Pending = Pending(Id = Argument(Edit) & Left = 160 & Nodes(Graph) & Top = 22))
     when Gesture(Edit) = "Out"
   Graph = Graph(Graph & Zoom = Maximum(Zoom(Graph) - 10 & 30))
-    when Gesture(Edit) = "Zoom" & Argument(Edit) != "in"
+    when Argument(Edit) != "in" & Gesture(Edit) = "Zoom"
   Graph = Graph(Graph & Zoom = Minimum(Zoom(Graph) + 10 & 200))
-    when Gesture(Edit) = "Zoom" & Argument(Edit) = "in"
+    when Argument(Edit) = "in" & Gesture(Edit) = "Zoom"
   Graph = Moved(Argument(Edit) & Graph) when Gesture(Edit) = "Moved"
   Graph = Wired(Argument(Edit) & Graph) when Gesture(Edit) = "Wiring"
 

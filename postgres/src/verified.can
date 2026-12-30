@@ -1,8 +1,8 @@
 Backend & ServerSignature -> Verified | PostgresError
   PostgresError = "SCRAM server signature does not match"
-    when Tag(Backend) != "E" & EndsWith(Payload(Backend) & "v={ServerSignature}") = False
+    when EndsWith(Payload(Backend) & "v={ServerSignature}") = False & Tag(Backend) != "E"
   PostgresError = Failure(Payload(Backend)) when Tag(Backend) = "E"
   Verified = Ready(Reply(Postgres(Backend)))
-    when Tag(Backend) != "E" & EndsWith(Payload(Backend) & "v={ServerSignature}")
+    when EndsWith(Payload(Backend) & "v={ServerSignature}") & Tag(Backend) != "E"
 
 Verified = Postgres

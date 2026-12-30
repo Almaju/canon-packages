@@ -10,7 +10,7 @@ Install it with the command and version on [the package index](https://almaju.gi
 Caption & Primary & Tile from kit
 
 Run -> Nothing ! Output
-  ! new Output = old Output then Tile(Caption = "Plan" & Primary(Msg = "Buy" & Html = "Buy now"))
+  ! new Output = old Output then Tile(Caption = "Plan" & Primary(Html = "Buy now" & Msg = "Buy"))
 ```
 
 One constructor per component, each `= Html`, for the

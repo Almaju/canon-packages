@@ -2,8 +2,8 @@ Accepted = Reply
 
 Outcome & Reply -> Accepted | Text
   Accepted = Reply when Succeeded(Outcome)
-  Text = "Slack refused the call" when Succeeded(Outcome) = False & Problem(Outcome) = Nothing
-  Text = Text when Succeeded(Outcome) = False & Problem(Outcome) = Text
+  Text = "Slack refused the call" when Problem(Outcome) = Nothing & Succeeded(Outcome) = False
+  Text = Text when Problem(Outcome) = Text & Succeeded(Outcome) = False
 
 Reply -> Accepted | Text
   Accepted = Accepted(Outcome(Reply) & Reply)

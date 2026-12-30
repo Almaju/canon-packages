@@ -16,10 +16,10 @@ Request -> Echoed | MalformedJson
   Echoed = Reply(Answer = "You said: {Asked(Chat)}" & Chat)
 
 Request -> Response
-  Response = Echoed when Method(Request) != "GET" & Echoed(Request) = Echoed
+  Response = Echoed when Echoed(Request) = Echoed & Method(Request) != "GET"
   Response = Models(Model = "echo") when Method(Request) = "GET"
   Response = Response(Body = Text(MalformedJson) & Headers() & Status = 400)
-    when Method(Request) != "GET" & Echoed(Request) = MalformedJson
+    when Echoed(Request) = MalformedJson & Method(Request) != "GET"
 ```
 
 Point a client's "OpenAI compatible" provider at the handler: it lists

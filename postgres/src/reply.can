@@ -10,7 +10,7 @@ Postgres -> Reply | PostgresError
       )
     & Tag = Substring(Pending(Postgres) & From = 1 & To = 1)
   )
-    when Length(Pending(Postgres)) >= 5 & End <= Length(Pending(Postgres))
-  Reply = Refilled(Postgres) when Length(Pending(Postgres)) < 5 | End > Length(Pending(Postgres))
+    when End <= Length(Pending(Postgres)) & Length(Pending(Postgres)) >= 5
+  Reply = Refilled(Postgres) when End > Length(Pending(Postgres)) | Length(Pending(Postgres)) < 5
 
 Reply = Backend

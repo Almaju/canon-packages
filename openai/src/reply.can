@@ -1,10 +1,10 @@
 Status from openai
 
 Answer -> Reply | Unanswered
-  Reply = Reply(Parts(Answer)) when Status(Answer) = "completed" & Refused(Parts(Answer)) = ""
+  Reply = Reply(Parts(Answer)) when Refused(Parts(Answer)) = "" & Status(Answer) = "completed"
   Unanswered = "the response is {Status(Answer)}" when Status(Answer) != "completed"
   Unanswered = Refused(Parts(Answer))
-    when Status(Answer) = "completed" & Refused(Parts(Answer)) != ""
+    when Refused(Parts(Answer)) != "" & Status(Answer) = "completed"
 
 Gpt & Prompt -> Reply | Text ! Client & Environment
   ! Reply = Reply(

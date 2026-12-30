@@ -21,30 +21,30 @@ Code = Int
 
 Code -> Character
   Character = Break when Code = 10
-  Character = Closer when Code = (41 | 93 | 125)
+  Character = Closer when Code = (125 | 41 | 93)
   Character = Digit when 48 <= Code <= 57
   Character = Dot when Code = 46
   Character = Finish when Code = 0
   Character = Hash when Code = 35
   Character = Letter when 65 <= Code <= 90 | 97 <= Code <= 122 | Code = (36 | 95) | Code >= 128
-  Character = Opener when Code = (40 | 91 | 123)
+  Character = Opener when Code = (123 | 40 | 91)
   Character = Quote when Code = (34 | 39)
   Character = Slash when Code = 47
-  Character = Space when Code = (9 | 11 | 12 | 13 | 32)
+  Character = Space when Code = (11 | 12 | 13 | 32 | 9)
   Character = Symbol
-    when Code < 0
-      | 1 <= Code <= 8
+    when 1 <= Code <= 8
       | 14 <= Code <= 31
       | 42 <= Code <= 45
       | 58 <= Code <= 64
-      | Code = (33 | 37 | 38 | 92 | 94 | 124 | 126 | 127)
+      | Code < 0
+      | Code = (124 | 126 | 127 | 33 | 37 | 38 | 92 | 94)
   Character = Tick when Code = 96
 
 Depth = Int
 
 Depth & Input & Offset -> HoleEnd
   Code = Code(Input & Offset)
-  HoleEnd = HoleEnd(Depth & Input & Offset = Offset + 1) when Code != (0 | 34 | 39 | 96 | 123 | 125)
+  HoleEnd = HoleEnd(Depth & Input & Offset = Offset + 1) when Code != (0 | 123 | 125 | 34 | 39 | 96)
   HoleEnd = HoleEnd(Depth & Input & Offset = QuoteEnd(Fence = Code & Input & Offset = Offset + 1) + 1)
     when Code = (34 | 39)
   HoleEnd = HoleEnd(Depth & Input & Offset = TemplateEnd(Input & Offset = Offset + 1) + 1)
@@ -76,18 +76,18 @@ Divides & Input & Offset -> Kind
   Ahead = Code(Input & Offset = Offset + 1)
   Character = Character(Code(Input & Offset))
   Kind = Closing when Character = Closer
-  Kind = Comment when Character = Hash & Ahead = 33
-  Kind = Comment when Character = Slash & Ahead = (42 | 47)
+  Kind = Comment when Ahead = (42 | 47) & Character = Slash
+  Kind = Comment when Ahead = 33 & Character = Hash
   Kind = Identifier when Character = Letter
+  Kind = Literal when Ahead != (42 | 47 | 62) & Character = Slash & Divides = False
   Kind = Literal when Character = (Digit | Quote | Tick)
   Kind = Literal when Character = Dot & Character(Code = Ahead) = Digit
-  Kind = Literal when Character = Slash & Ahead != (42 | 47 | 62) & Divides = False
   Kind = Opening when Character = Opener
+  Kind = Punctuation when Ahead != (42 | 47 | 62) & Character = Slash & Divides
+  Kind = Punctuation when Ahead != 33 & Character = Hash
+  Kind = Punctuation when Ahead = 62 & Character = Slash
   Kind = Punctuation when Character = (Break | Finish | Space | Symbol)
   Kind = Punctuation when Character = Dot & Character(Code = Ahead) != Digit
-  Kind = Punctuation when Character = Hash & Ahead != 33
-  Kind = Punctuation when Character = Slash & Ahead != (42 | 47 | 62) & Divides
-  Kind = Punctuation when Character = Slash & Ahead = 62
 
 Divides & Token -> Divides
   Divides = (Lexeme(Token)
@@ -145,16 +145,16 @@ Input & Kind & Line & Offset -> Token
 Input & Kind & Offset -> End
   Ahead = Code(Input & Offset = Offset + 1)
   Character = Character(Code(Input & Offset))
-  End = BlockEnd(Input & Offset = Offset + 2) when Kind = Comment & Ahead = 42
-  End = LineEnd(Input & Offset) when Kind = Comment & Ahead != 42
-  End = NumberEnd(Input & Offset) when Kind = Literal & Character != (Quote | Slash | Tick)
+  End = BlockEnd(Input & Offset = Offset + 2) when Ahead = 42 & Kind = Comment
+  End = LineEnd(Input & Offset) when Ahead != 42 & Kind = Comment
+  End = NumberEnd(Input & Offset) when Character != (Quote | Slash | Tick) & Kind = Literal
   End = Offset when Kind = (Closing | Opening)
   End = PatternEnd(Grouped = False & Input & Offset = Offset + 1)
-    when Kind = Literal & Character = Slash
+    when Character = Slash & Kind = Literal
   End = QuoteEnd(Fence = Code(Input & Offset) & Input & Offset = Offset + 1)
-    when Kind = Literal & Character = Quote
+    when Character = Quote & Kind = Literal
   End = SymbolEnd(Input & Offset) when Kind = Punctuation
-  End = TemplateEnd(Input & Offset = Offset + 1) when Kind = Literal & Character = Tick
+  End = TemplateEnd(Input & Offset = Offset + 1) when Character = Tick & Kind = Literal
   End = WordEnd(Input & Offset) when Kind = Identifier
 
 Input & Offset -> BlockEnd
@@ -179,15 +179,15 @@ Input & Offset -> NumberEnd
 
 Input & Offset -> Signed
   Signed
-    = (Code(Input & Offset) = (43 | 45)
-         & Code(Input & Offset = Offset - 1) = (69 | 101)
-         & Character(Code(Input & Offset = Offset + 1)) = Digit)
+    = (Character(Code(Input & Offset = Offset + 1)) = Digit
+         & Code(Input & Offset = Offset - 1) = (101 | 69)
+         & Code(Input & Offset) = (43 | 45))
 
 Input & Offset -> SymbolEnd
   Pair = Substring(Input & From = Offset & To = Offset + 1)
-  SymbolEnd = Offset + 1 when Tripled(Triple) = False & Paired(Pair)
+  SymbolEnd = Offset + 1 when Paired(Pair) & Tripled(Triple) = False
   SymbolEnd = Offset + 2 when Tripled(Triple)
-  SymbolEnd = Offset when Tripled(Triple) = False & Paired(Pair) = False
+  SymbolEnd = Offset when Paired(Pair) = False & Tripled(Triple) = False
   Triple = Substring(Input & From = Offset & To = Offset + 2)
 
 Input & Offset -> TemplateEnd
@@ -196,9 +196,9 @@ Input & Offset -> TemplateEnd
   TemplateEnd = Offset - 1 when Code = 0
   TemplateEnd = Offset when Code = 96
   TemplateEnd = TemplateEnd(Input & Offset = HoleEnd(Depth = 1 & Input & Offset = Offset + 2) + 1)
-    when Code = 36 & Ahead = 123
+    when Ahead = 123 & Code = 36
+  TemplateEnd = TemplateEnd(Input & Offset = Offset + 1) when Ahead != 123 & Code = 36
   TemplateEnd = TemplateEnd(Input & Offset = Offset + 1) when Code != (0 | 36 | 92 | 96)
-  TemplateEnd = TemplateEnd(Input & Offset = Offset + 1) when Code = 36 & Ahead != 123
   TemplateEnd = TemplateEnd(Input & Offset = Offset + 2) when Code = 92
 
 Input & Offset -> WordEnd

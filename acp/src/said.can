@@ -1,7 +1,7 @@
 Block -> Said
-  Said = "" when Field(Block & "text") = Field & Decoded(Field) = MalformedJson
+  Said = "" when Decoded(Field) = MalformedJson & Field(Block & "text") = Field
   Said = "" when Field(Block & "text") = MalformedJson
-  Said = Decoded when Field(Block & "text") = Field & Decoded(Field) = Decoded
+  Said = Decoded when Decoded(Field) = Decoded & Field(Block & "text") = Field
 
 Content -> Said
   Said = Folded(Content & Said = "" & (Block & Said -> Said = "{Said}{Said(Block)}"))

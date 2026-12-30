@@ -4,9 +4,9 @@ Oid & Text -> Rendered
   NotFinite = (Text = ("-Infinity" | "Infinity" | "NaN"))
   Rendered = "false" when Oid = 16 & Text != "t"
   Rendered = "true" when Oid = 16 & Text = "t"
-  Rendered = Encoded(Text) when Oid != (16 | 20 | 21 | 23 | 114 | 700 | 701 | 1700 | 3802)
-  Rendered = Encoded(Text) when Oid = (700 | 701 | 1700) & NotFinite
-  Rendered = Text when Oid = (20 | 21 | 23 | 114 | 3802)
-  Rendered = Text when Oid = (700 | 701 | 1700) & NotFinite = False
+  Rendered = Encoded(Text) when NotFinite & Oid = (1700 | 700 | 701)
+  Rendered = Encoded(Text) when Oid != (114 | 16 | 1700 | 20 | 21 | 23 | 3802 | 700 | 701)
+  Rendered = Text when NotFinite = False & Oid = (1700 | 700 | 701)
+  Rendered = Text when Oid = (114 | 20 | 21 | 23 | 3802)
 
 Rendered = Text

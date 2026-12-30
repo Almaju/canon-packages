@@ -1,8 +1,8 @@
 Branch & Branches & Next & Previous -> BranchPicker
   BranchPicker = <span class="chat-branches">{
-    BranchStep(Branch = Branch - 1 & Branches & Msg = Previous & Html = "&#8249;")
+    BranchStep(Branch = Branch - 1 & Branches & Html = "&#8249;" & Msg = Previous)
   }{Branch} / {Branches}{
-    BranchStep(Branch = Branch + 1 & Branches & Msg = Next & Html = "&#8250;")
+    BranchStep(Branch = Branch + 1 & Branches & Html = "&#8250;" & Msg = Next)
   }</span>
 
 BranchPicker = Html
