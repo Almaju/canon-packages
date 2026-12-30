@@ -1,4 +1,4 @@
 El = Html
 
 Html & Tag -> El
-  El = "<{Tag}>{Html}</{Tag}>"
+  El = Html("<{Tag}>{Html}</{Tag}>")

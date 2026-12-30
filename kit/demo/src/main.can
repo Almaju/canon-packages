@@ -26,20 +26,20 @@ Label & Selected & Target -> Choice
   Choice = Picked(Caption = Label) when Selected = Target
 
 Label & Selected & Target -> Plan
-  Plan = Radio(Msg = "Chos:{Target}" & Html = Label) when Selected != Target
-  Plan = RadioOn(Html = Label) when Selected = Target
+  Plan = Radio(Msg = "Chos:{Target}" & Html = Escaped(Label)) when Selected != Target
+  Plan = RadioOn(Html = Escaped(Label)) when Selected = Target
 
 Label & Shown & Target -> NavRow
-  NavRow = NavCurrent(Html = Label) when Shown = Target
-  NavRow = NavItem(Msg = "Nav:{Target}" & Html = Label) when Shown != Target
+  NavRow = NavCurrent(Html = Escaped(Label)) when Shown = Target
+  NavRow = NavItem(Msg = "Nav:{Target}" & Html = Escaped(Label)) when Shown != Target
 
 Label & Shown & Target -> Thumb
-  Thumb = BottomCurrent(Html = Label) when Shown = Target
-  Thumb = BottomItem(Msg = "Nav:{Target}" & Html = Label) when Shown != Target
+  Thumb = BottomCurrent(Html = Escaped(Label)) when Shown = Target
+  Thumb = BottomItem(Msg = "Nav:{Target}" & Html = Escaped(Label)) when Shown != Target
 
 Label & Target & Worn -> Outfit
-  Outfit = Chip(Msg = "Wear:{Target}" & Html = Label) when Worn != Target
-  Outfit = ChipOn(Msg = "Noop" & Html = Label) when Worn = Target
+  Outfit = Chip(Msg = "Wear:{Target}" & Html = Escaped(Label)) when Worn != Target
+  Outfit = ChipOn(Msg = "Noop" & Html = Escaped(Label)) when Worn = Target
 
 Level -> Volume
   Volume = Slider(Msg = "Levl:" & Portion = 40) when Int(Text = Level) = MalformedInt

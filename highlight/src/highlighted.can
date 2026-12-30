@@ -418,10 +418,10 @@ Slashed = Painted
 Snippet = Text
 
 Snippet & Syntax -> Rendered
-  Rendered = DiffPainted(1 & Snippet) when Syntax = "diff"
   Rendered = Escaped(Snippet) when Syntax = "plain"
-  Rendered = MarkupPainted(1 & Snippet) when Syntax = "html"
-  Rendered = Painted(1 & Snippet & Syntax) when Syntax != ("diff" | "html" | "plain")
+  Rendered = Html(DiffPainted(1 & Snippet)) when Syntax = "diff"
+  Rendered = Html(MarkupPainted(1 & Snippet)) when Syntax = "html"
+  Rendered = Html(Painted(1 & Snippet & Syntax)) when Syntax != ("diff" | "html" | "plain")
 
 Solid = Int
 
