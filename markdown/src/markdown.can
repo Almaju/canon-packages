@@ -22,32 +22,32 @@ Int & Pattern & Text -> Opens
   Opens = Matches(Checked = 0 & Pattern & Position = Int & Text)
 
 Int & Text -> BodyCells
-  BodyCells = "" when ByteAt(Text & Int) = Byte & Byte = 10
+  BodyCells = "" when Byte = 10 & ByteAt(Text & Int) = Byte
   BodyCells = "" when ByteAt(Text & Int) = Nothing
   BodyCells = "<td>{TableCell(Int & Text)}</td>{BodyCells(NextPipe(Int & Text) + 1 & Text)}"
-    when ByteAt(Text & Int) = Byte & Byte != 10
+    when Byte != 10 & ByteAt(Text & Int) = Byte
 
 Int & Text -> BodyRows
-  BodyRows = "" when ByteAt(Text & Int) = Byte & Byte != 124
+  BodyRows = "" when Byte != 124 & ByteAt(Text & Int) = Byte
   BodyRows = "" when ByteAt(Text & Int) = Nothing
   BodyRows = "<tr>{BodyCells(Int + 1 & Text)}</tr>{BodyRows(LineEnd(Int & Text) + 1 & Text)}"
-    when ByteAt(Text & Int) = Byte & Byte = 124
+    when Byte = 124 & ByteAt(Text & Int) = Byte
 
 Int & Text -> BracketClose
-  BracketClose = BracketClose(Int + 1 & Text) when ByteAt(Text & Int) = Byte & Byte != 93
-  BracketClose = Int when ByteAt(Text & Int) = Byte & Byte = 93
+  BracketClose = BracketClose(Int + 1 & Text) when Byte != 93 & ByteAt(Text & Int) = Byte
+  BracketClose = Int when Byte = 93 & ByteAt(Text & Int) = Byte
   BracketClose = Int when ByteAt(Text & Int) = Nothing
 
 Int & Text -> DigitRun
-  DigitRun = 0 when ByteAt(Text & Int) = Byte & (Byte < 48 | Byte > 57)
+  DigitRun = 0 when (Byte < 48 | Byte > 57) & ByteAt(Text & Int) = Byte
   DigitRun = 0 when ByteAt(Text & Int) = Nothing
-  DigitRun = DigitRun(Int + 1 & Text) + 1 when ByteAt(Text & Int) = Byte & 48 <= Byte <= 57
+  DigitRun = DigitRun(Int + 1 & Text) + 1 when 48 <= Byte <= 57 & ByteAt(Text & Int) = Byte
 
 Int & Text -> FenceBody
   FenceBody = "" when Int <= Length(Text) & IsFence(Int & Text)
   FenceBody = "" when Int > Length(Text)
   FenceBody = "\n{FenceBody(LineEnd(Int & Text) + 1 & Text)}"
-    when LineEnd(Int & Text) <= Int <= Length(Text) & IsFence(Int & Text) = False
+    when IsFence(Int & Text) = False & LineEnd(Int & Text) <= Int <= Length(Text)
   FenceBody = "{Substring(Text & From = Int & To = LineEnd(Int & Text) - 1)}\n{
     FenceBody(LineEnd(Int & Text) + 1 & Text)
   }"
@@ -65,22 +65,22 @@ Int & Text -> FenceInfo
     when Int + 3 <= LineEnd(Int & Text) - 1
 
 Int & Text -> HashCount
-  HashCount = 0 when ByteAt(Text & Int) = Byte & Byte != 35
+  HashCount = 0 when Byte != 35 & ByteAt(Text & Int) = Byte
   HashCount = 0 when ByteAt(Text & Int) = Nothing
-  HashCount = HashCount(Int + 1 & Text) + 1 when ByteAt(Text & Int) = Byte & Byte = 35
+  HashCount = HashCount(Int + 1 & Text) + 1 when Byte = 35 & ByteAt(Text & Int) = Byte
 
 Int & Text -> HeadCells
-  HeadCells = "" when ByteAt(Text & Int) = Byte & Byte = 10
+  HeadCells = "" when Byte = 10 & ByteAt(Text & Int) = Byte
   HeadCells = "" when ByteAt(Text & Int) = Nothing
   HeadCells = "<th>{TableCell(Int & Text)}</th>{HeadCells(NextPipe(Int & Text) + 1 & Text)}"
-    when ByteAt(Text & Int) = Byte & Byte != 10
+    when Byte != 10 & ByteAt(Text & Int) = Byte
 
 Int & Text -> Inline
   Inline = "" when ByteAt(Text & Int) = Nothing
-  Inline = "*" when ByteAt(Text & Int) = Byte & Byte = 42 & Int + 1 > Length(Text)
+  Inline = "*" when Byte = 42 & ByteAt(Text & Int) = Byte & Int + 1 > Length(Text)
   Inline = "*{Inline(Int + 1 & Text)}"
-    when ByteAt(Text & Int) = Byte
-      & Byte = 42
+    when Byte = 42
+      & ByteAt(Text & Int) = Byte
       & Int + 1 <= Length(Text) < StarOneClose(Int + 1 & Text)
       & Opens(Int + 1 & Pattern = "*" & Text) = False
   Inline = "<a href=\"{
@@ -94,53 +94,53 @@ Int & Text -> Inline
   }\">{LinkText(Substring(Text & From = Int + 1 & To = BracketClose(Int + 1 & Text) - 1))}</a>{
     Inline(ParenClose(BracketClose(Int + 1 & Text) + 1 & Text) + 1 & Text)
   }"
-    when ByteAt(Text & Int) = Byte
+    when BracketClose(Int + 1 & Text) + 1 <= Length(Text)
       & Byte = 91
-      & BracketClose(Int + 1 & Text) + 1 <= Length(Text)
+      & ByteAt(Text & Int) = Byte
       & Opens(BracketClose(Int + 1 & Text) + 1 & Pattern = "(" & Text)
   Inline = "<a href=\"{Escaped(UrlText(Int & Text))}\">{Escaped(UrlText(Int & Text))}</a>{
     Inline(UrlEnd(Int & Text) & Text)
   }"
-    when ByteAt(Text & Int) = Byte & Byte != (42 | 91 | 96) & IsUrl(Int & Text)
+    when Byte != (42 | 91 | 96) & ByteAt(Text & Int) = Byte & IsUrl(Int & Text)
   Inline = "<code>{Escaped(Substring(Text & From = Int + 1 & To = TickClose(Int + 1 & Text) - 1))}</code>{
     Inline(TickClose(Int + 1 & Text) + 1 & Text)
   }"
-    when ByteAt(Text & Int) = Byte & Byte = 96
+    when Byte = 96 & ByteAt(Text & Int) = Byte
   Inline = "<em>{Inline(1 & Substring(Text & From = Int + 1 & To = StarOneClose(Int + 1 & Text) - 1))}</em>{
     Inline(StarOneClose(Int + 1 & Text) + 1 & Text)
   }"
-    when ByteAt(Text & Int) = Byte
-      & Byte = 42
+    when Byte = 42
+      & ByteAt(Text & Int) = Byte
       & Int + 1 <= Length(Text)
       & Opens(Int + 1 & Pattern = "*" & Text) = False
       & StarOneClose(Int + 1 & Text) <= Length(Text)
   Inline = "<strong>{Inline(1 & Substring(Text & From = Int + 2 & To = StarClose(Int + 2 & Text) - 1))}</strong>{
     Inline(StarClose(Int + 2 & Text) + 2 & Text)
   }"
-    when ByteAt(Text & Int) = Byte
-      & Byte = 42
+    when Byte = 42
+      & ByteAt(Text & Int) = Byte
       & Int + 1 <= Length(Text)
       & Opens(Int + 1 & Pattern = "*" & Text)
   Inline = "[{Inline(Int + 1 & Text)}"
-    when ByteAt(Text & Int) = Byte
+    when BracketClose(Int + 1 & Text) + 1 <= Length(Text)
       & Byte = 91
-      & BracketClose(Int + 1 & Text) + 1 <= Length(Text)
+      & ByteAt(Text & Int) = Byte
       & Opens(BracketClose(Int + 1 & Text) + 1 & Pattern = "(" & Text) = False
   Inline = "[{Inline(Int + 1 & Text)}"
-    when ByteAt(Text & Int) = Byte & Byte = 91 & BracketClose(Int + 1 & Text) + 1 > Length(Text)
+    when BracketClose(Int + 1 & Text) + 1 > Length(Text) & Byte = 91 & ByteAt(Text & Int) = Byte
   Inline = "{Escaped(Substring(Text & From = Int & To = PlainEnd(Int + 1 & Text) - 1))}{
     Inline(PlainEnd(Int + 1 & Text) & Text)
   }"
-    when ByteAt(Text & Int) = Byte & Byte != (42 | 91 | 96) & IsUrl(Int & Text) = False
+    when Byte != (42 | 91 | 96) & ByteAt(Text & Int) = Byte & IsUrl(Int & Text) = False
 
 Int & Text -> IsBlockStart
   IsBlockStart
     = IsFence(Int & Text)
         | IsHeading(Int & Text)
         | IsItem(Int & Text)
-        | IsSubItem(Int & Text)
         | IsOrdered(Int & Text)
         | IsQuote(Int & Text)
+        | IsSubItem(Int & Text)
         | IsTable(Int & Text)
 
 Int & Text -> IsFence
@@ -156,25 +156,25 @@ Int & Text -> IsItem
 
 Int & Text -> IsOrdered
   IsOrdered = False
-    when ByteAt(Text & Int) = Byte & 48 <= Byte <= 57 & Int + DigitRun(Int & Text) + 1 > Length(Text)
-  IsOrdered = False when ByteAt(Text & Int) = Byte & (Byte < 48 | Byte > 57)
+    when 48 <= Byte <= 57 & ByteAt(Text & Int) = Byte & Int + DigitRun(Int & Text) + 1 > Length(Text)
+  IsOrdered = False when (Byte < 48 | Byte > 57) & ByteAt(Text & Int) = Byte
   IsOrdered = False when ByteAt(Text & Int) = Nothing
   IsOrdered = Opens(Int + DigitRun(Int & Text) & Pattern = ". " & Text)
-    when ByteAt(Text & Int) = Byte & 48 <= Byte <= 57 & Int + DigitRun(Int & Text) + 1 <= Length(Text)
+    when 48 <= Byte <= 57 & ByteAt(Text & Int) = Byte & Int + DigitRun(Int & Text) + 1 <= Length(Text)
 
 Int & Text -> IsPara
-  IsPara = (IsBlockStart(Int & Text) = False) when ByteAt(Text & Int) = Byte & Byte != 10
-  IsPara = False when ByteAt(Text & Int) = Byte & Byte = 10
+  IsPara = (IsBlockStart(Int & Text) = False) when Byte != 10 & ByteAt(Text & Int) = Byte
+  IsPara = False when Byte = 10 & ByteAt(Text & Int) = Byte
   IsPara = False when ByteAt(Text & Int) = Nothing
 
 Int & Text -> IsQuote
   IsQuote = Opens(Int & Pattern = "> " & Text)
 
 Int & Text -> IsSepLine
-  IsSepLine = False when ByteAt(Text & Int) = Byte & Byte != (10 | 32 | 45 | 58 | 124)
+  IsSepLine = False when Byte != (10 | 124 | 32 | 45 | 58) & ByteAt(Text & Int) = Byte
   IsSepLine = IsSepLine(Int + 1 & Text)
-    when ByteAt(Text & Int) = Byte & Byte != 10 & (Byte = 45 | Byte = 58 | Byte = 124 | Byte = 32)
-  IsSepLine = True when ByteAt(Text & Int) = Byte & Byte = 10
+    when (Byte = 124 | Byte = 32 | Byte = 45 | Byte = 58) & Byte != 10 & ByteAt(Text & Int) = Byte
+  IsSepLine = True when Byte = 10 & ByteAt(Text & Int) = Byte
   IsSepLine = True when ByteAt(Text & Int) = Nothing
 
 Int & Text -> IsSubItem
@@ -188,7 +188,7 @@ Int & Text -> IsTable
   IsTable = False when Opens(Int & Pattern = "|" & Text) = False
 
 Int & Text -> IsUrl
-  IsUrl = Opens(Int & Pattern = "https://" & Text) | Opens(Int & Pattern = "http://" & Text)
+  IsUrl = Opens(Int & Pattern = "http://" & Text) | Opens(Int & Pattern = "https://" & Text)
 
 Int & Text -> ItemEnd
   ItemEnd = ItemEnd(LineEnd(Int & Text) + 1 & Text) when IsPara(LineEnd(Int & Text) + 1 & Text)
@@ -203,9 +203,9 @@ Int & Text -> ItemText
     when IsPara(LineEnd(Int & Text) + 1 & Text) = False
 
 Int & Text -> LineEnd
-  LineEnd = Int when ByteAt(Text & Int) = Byte & Byte = 10
+  LineEnd = Int when Byte = 10 & ByteAt(Text & Int) = Byte
   LineEnd = Int when ByteAt(Text & Int) = Nothing
-  LineEnd = LineEnd(Int + 1 & Text) when ByteAt(Text & Int) = Byte & Byte != 10
+  LineEnd = LineEnd(Int + 1 & Text) when Byte != 10 & ByteAt(Text & Int) = Byte
 
 Int & Text -> ListEnd
   ListEnd = Int when IsItem(Int & Text) = False & IsSubItem(Int & Text) = False
@@ -214,24 +214,24 @@ Int & Text -> ListEnd
 Int & Text -> ListItems
   ListItems = "" when IsItem(Int & Text) = False
   ListItems = "<li></li>{ListItems(LineEnd(Int & Text) + 1 & Text)}"
-    when IsItem(Int & Text) & Int + 2 > LineEnd(Int & Text) - 1
+    when Int + 2 > LineEnd(Int & Text) - 1 & IsItem(Int & Text)
   ListItems = "<li>{Inline(1 & Text = ItemText(Int + 2 & Text))}</li>{ListItems(ItemEnd(Int & Text) & Text)}"
-    when IsItem(Int & Text)
-      & Int + 2 <= LineEnd(Int & Text) - 1
+    when Int + 2 <= LineEnd(Int & Text) - 1
+      & IsItem(Int & Text)
       & IsSubItem(ItemEnd(Int & Text) & Text) = False
   ListItems = "<li>{Inline(1 & Text = ItemText(Int + 2 & Text))}<ul>{SubItems(ItemEnd(Int & Text) & Text)}</ul></li>{
     ListItems(SubEnd(ItemEnd(Int & Text) & Text) & Text)
   }"
-    when IsItem(Int & Text) & Int + 2 <= LineEnd(Int & Text) - 1 & IsSubItem(ItemEnd(Int & Text) & Text)
+    when Int + 2 <= LineEnd(Int & Text) - 1 & IsItem(Int & Text) & IsSubItem(ItemEnd(Int & Text) & Text)
 
 Int & Text -> NextPipe
-  NextPipe = Int when ByteAt(Text & Int) = Byte & Byte = (10 | 124)
+  NextPipe = Int when Byte = (10 | 124) & ByteAt(Text & Int) = Byte
   NextPipe = Int when ByteAt(Text & Int) = Nothing
   NextPipe = NextPipe(Int + 1 & Text)
-    when ByteAt(Text & Int) = Byte & Byte = 92 & Opens(Int & Pattern = "\\|" & Text) = False
-  NextPipe = NextPipe(Int + 1 & Text) when ByteAt(Text & Int) = Byte & Byte != (10 | 92 | 124)
+    when Byte = 92 & ByteAt(Text & Int) = Byte & Opens(Int & Pattern = "\\|" & Text) = False
+  NextPipe = NextPipe(Int + 1 & Text) when Byte != (10 | 124 | 92) & ByteAt(Text & Int) = Byte
   NextPipe = NextPipe(Int + 2 & Text)
-    when ByteAt(Text & Int) = Byte & Byte = 92 & Opens(Int & Pattern = "\\|" & Text)
+    when Byte = 92 & ByteAt(Text & Int) = Byte & Opens(Int & Pattern = "\\|" & Text)
 
 Int & Text -> OrderedEnd
   OrderedEnd = Int when IsOrdered(Int & Text) = False
@@ -240,11 +240,11 @@ Int & Text -> OrderedEnd
 Int & Text -> OrderedItems
   OrderedItems = "" when IsOrdered(Int & Text) = False
   OrderedItems = "<li></li>{OrderedItems(LineEnd(Int & Text) + 1 & Text)}"
-    when IsOrdered(Int & Text) & Int + DigitRun(Int & Text) + 2 > LineEnd(Int & Text) - 1
+    when Int + DigitRun(Int & Text) + 2 > LineEnd(Int & Text) - 1 & IsOrdered(Int & Text)
   OrderedItems = "<li>{Inline(1 & Text = ItemText(Int + DigitRun(Int & Text) + 2 & Text))}</li>{
     OrderedItems(ItemEnd(Int & Text) & Text)
   }"
-    when IsOrdered(Int & Text) & Int + DigitRun(Int & Text) + 2 <= LineEnd(Int & Text) - 1
+    when Int + DigitRun(Int & Text) + 2 <= LineEnd(Int & Text) - 1 & IsOrdered(Int & Text)
 
 Int & Text -> ParaBody
   ParaBody = Inline(1 & Text = ParaText(Int & Text))
@@ -262,16 +262,16 @@ Int & Text -> ParaText
     when IsPara(LineEnd(Int & Text) + 1 & Text) = False
 
 Int & Text -> ParenClose
-  ParenClose = Int when ByteAt(Text & Int) = Byte & Byte = 41
+  ParenClose = Int when Byte = 41 & ByteAt(Text & Int) = Byte
   ParenClose = Int when ByteAt(Text & Int) = Nothing
-  ParenClose = ParenClose(Int + 1 & Text) when ByteAt(Text & Int) = Byte & Byte != 41
+  ParenClose = ParenClose(Int + 1 & Text) when Byte != 41 & ByteAt(Text & Int) = Byte
 
 Int & Text -> PlainEnd
-  PlainEnd = Int when ByteAt(Text & Int) = Byte & Byte != (42 | 91 | 96) & IsUrl(Int & Text)
-  PlainEnd = Int when ByteAt(Text & Int) = Byte & Byte = (42 | 91 | 96)
+  PlainEnd = Int when Byte != (42 | 91 | 96) & ByteAt(Text & Int) = Byte & IsUrl(Int & Text)
+  PlainEnd = Int when Byte = (42 | 91 | 96) & ByteAt(Text & Int) = Byte
   PlainEnd = Int when ByteAt(Text & Int) = Nothing
   PlainEnd = PlainEnd(Int + 1 & Text)
-    when ByteAt(Text & Int) = Byte & Byte != (42 | 91 | 96) & IsUrl(Int & Text) = False
+    when Byte != (42 | 91 | 96) & ByteAt(Text & Int) = Byte & IsUrl(Int & Text) = False
 
 Int & Text -> QuoteBody
   QuoteBody = Inline(1 & Text = QuoteText(Int & Text))
@@ -294,39 +294,39 @@ Int & Text -> QuoteText
 
 Int & Text -> RenderedBlocks
   RenderedBlocks = "" when ByteAt(Text & Int) = Nothing
-  RenderedBlocks = RenderedBlocks(Int + 1 & Text) when ByteAt(Text & Int) = Byte & Byte = 10
+  RenderedBlocks = RenderedBlocks(Int + 1 & Text) when Byte = 10 & ByteAt(Text & Int) = Byte
   RenderedBlocks = RenderedFence(Int & Text)
-    when ByteAt(Text & Int) = Byte & Byte != 10 & IsFence(Int & Text)
+    when Byte != 10 & ByteAt(Text & Int) = Byte & IsFence(Int & Text)
   RenderedBlocks = RenderedList(Int & Text)
-    when ByteAt(Text & Int) = Byte
-      & Byte != 10
+    when Byte != 10
+      & ByteAt(Text & Int) = Byte
       & IsFence(Int & Text) = False
-      & IsQuote(Int & Text) = False
       & IsItem(Int & Text)
-  RenderedBlocks = RenderedNonList(Int & Text)
-    when ByteAt(Text & Int) = Byte
-      & Byte != 10
-      & IsFence(Int & Text) = False
       & IsQuote(Int & Text) = False
+  RenderedBlocks = RenderedNonList(Int & Text)
+    when Byte != 10
+      & ByteAt(Text & Int) = Byte
+      & IsFence(Int & Text) = False
       & IsItem(Int & Text) = False
       & IsOrdered(Int & Text) = False
+      & IsQuote(Int & Text) = False
       & IsTable(Int & Text) = False
   RenderedBlocks = RenderedOrdered(Int & Text)
-    when ByteAt(Text & Int) = Byte
-      & Byte != 10
+    when Byte != 10
+      & ByteAt(Text & Int) = Byte
       & IsFence(Int & Text) = False
-      & IsQuote(Int & Text) = False
       & IsItem(Int & Text) = False
       & IsOrdered(Int & Text)
-  RenderedBlocks = RenderedQuote(Int & Text)
-    when ByteAt(Text & Int) = Byte & Byte != 10 & IsFence(Int & Text) = False & IsQuote(Int & Text)
-  RenderedBlocks = RenderedTable(Int & Text)
-    when ByteAt(Text & Int) = Byte
-      & Byte != 10
-      & IsFence(Int & Text) = False
       & IsQuote(Int & Text) = False
+  RenderedBlocks = RenderedQuote(Int & Text)
+    when Byte != 10 & ByteAt(Text & Int) = Byte & IsFence(Int & Text) = False & IsQuote(Int & Text)
+  RenderedBlocks = RenderedTable(Int & Text)
+    when Byte != 10
+      & ByteAt(Text & Int) = Byte
+      & IsFence(Int & Text) = False
       & IsItem(Int & Text) = False
       & IsOrdered(Int & Text) = False
+      & IsQuote(Int & Text) = False
       & IsTable(Int & Text)
 
 Int & Text -> RenderedFence
@@ -353,15 +353,15 @@ Int & Text -> RenderedList
 
 Int & Text -> RenderedNonList
   RenderedNonList = RenderedHeading(Int & Text)
-    when Opens(Int & Pattern = "#" & Text)
-      & Int + HashCount(Int & Text) <= Length(Text)
+    when Int + HashCount(Int & Text) <= Length(Text)
+      & Opens(Int & Pattern = "#" & Text)
       & Opens(Int + HashCount(Int & Text) & Pattern = " " & Text)
   RenderedNonList = RenderedParagraph(Int & Text)
-    when Opens(Int & Pattern = "#" & Text)
-      & Int + HashCount(Int & Text) <= Length(Text)
+    when Int + HashCount(Int & Text) <= Length(Text)
+      & Opens(Int & Pattern = "#" & Text)
       & Opens(Int + HashCount(Int & Text) & Pattern = " " & Text) = False
   RenderedNonList = RenderedParagraph(Int & Text)
-    when Opens(Int & Pattern = "#" & Text) & Int + HashCount(Int & Text) > Length(Text)
+    when Int + HashCount(Int & Text) > Length(Text) & Opens(Int & Pattern = "#" & Text)
   RenderedNonList = RenderedParagraph(Int & Text) when Opens(Int & Pattern = "#" & Text) = False
 
 Int & Text -> RenderedOrdered
@@ -388,16 +388,16 @@ Int & Text -> StarClose
 
 Int & Text -> StarOneClose
   StarOneClose = Int
-    when ByteAt(Text & Int) = Byte
-      & Byte = 42
+    when Byte = 42
+      & ByteAt(Text & Int) = Byte
       & Int + 1 <= Length(Text)
       & Opens(Int + 1 & Pattern = "*" & Text) = False
-  StarOneClose = Int when ByteAt(Text & Int) = Byte & Byte = 42 & Int + 1 > Length(Text)
+  StarOneClose = Int when Byte = 42 & ByteAt(Text & Int) = Byte & Int + 1 > Length(Text)
   StarOneClose = Int when ByteAt(Text & Int) = Nothing
-  StarOneClose = StarOneClose(Int + 1 & Text) when ByteAt(Text & Int) = Byte & Byte != 42
+  StarOneClose = StarOneClose(Int + 1 & Text) when Byte != 42 & ByteAt(Text & Int) = Byte
   StarOneClose = StarOneClose(StarClose(Int + 2 & Text) + 2 & Text)
-    when ByteAt(Text & Int) = Byte
-      & Byte = 42
+    when Byte = 42
+      & ByteAt(Text & Int) = Byte
       & Int + 1 <= Length(Text)
       & Opens(Int + 1 & Pattern = "*" & Text)
 
@@ -408,22 +408,22 @@ Int & Text -> SubEnd
 Int & Text -> SubItems
   SubItems = "" when IsSubItem(Int & Text) = False
   SubItems = "<li></li>{SubItems(LineEnd(Int & Text) + 1 & Text)}"
-    when IsSubItem(Int & Text) & Int + 4 > LineEnd(Int & Text) - 1
+    when Int + 4 > LineEnd(Int & Text) - 1 & IsSubItem(Int & Text)
   SubItems = "<li>{Inline(1 & Text = ItemText(Int + 4 & Text))}</li>{SubItems(ItemEnd(Int & Text) & Text)}"
-    when IsSubItem(Int & Text) & Int + 4 <= LineEnd(Int & Text) - 1
+    when Int + 4 <= LineEnd(Int & Text) - 1 & IsSubItem(Int & Text)
 
 Int & Text -> TableCell
   TableCell = Inline(1 & Text = Piped(Substring(Text & From = Int & To = NextPipe(Int & Text) - 1)))
 
 Int & Text -> TableEnd
-  TableEnd = Int when ByteAt(Text & Int) = Byte & Byte != 124
+  TableEnd = Int when Byte != 124 & ByteAt(Text & Int) = Byte
   TableEnd = Int when ByteAt(Text & Int) = Nothing
-  TableEnd = TableEnd(LineEnd(Int & Text) + 1 & Text) when ByteAt(Text & Int) = Byte & Byte = 124
+  TableEnd = TableEnd(LineEnd(Int & Text) + 1 & Text) when Byte = 124 & ByteAt(Text & Int) = Byte
 
 Int & Text -> TickClose
-  TickClose = Int when ByteAt(Text & Int) = Byte & Byte = 96
+  TickClose = Int when Byte = 96 & ByteAt(Text & Int) = Byte
   TickClose = Int when ByteAt(Text & Int) = Nothing
-  TickClose = TickClose(Int + 1 & Text) when ByteAt(Text & Int) = Byte & Byte != 96
+  TickClose = TickClose(Int + 1 & Text) when Byte != 96 & ByteAt(Text & Int) = Byte
 
 Int & Text -> UrlEnd
   UrlEnd = UrlStop(Int & Text)

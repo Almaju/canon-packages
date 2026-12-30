@@ -29,11 +29,11 @@ Message
   = Asked | Edited | Halted | Named | Page | Picked | Regenerated | Restarted | Ticked | Turned
 
 Message & Model -> Model
-  Model = Model when Message = Asked & Asked = ""
+  Model = Model when Asked = "" & Message = Asked
   Model = Model(Model & Earlier = "" & Latest = "" & Page = LivePage & Shown = 0 & Variant = 1)
     when Message = Restarted
   Model = Model(Model & Earlier = Turn(Model) & Latest = Asked & Page = LivePage & Shown = 0 & Variant = 1)
-    when Message = Asked & Asked != ""
+    when Asked != "" & Message = Asked
   Model = Model(Model & Page = LivePage) when Message = Named
   Model = Model(Model & Page = MessagesPage) when Message = Edited
   Model = Model(Model & Page) when Message = Page
@@ -73,8 +73,8 @@ Model -> View
     Discussion(
       Html = "{UserMessage(Html = "Plan the release.")}{
         Artifact(
-          Title = "Release notes"
-          & Detail = "Open beside the thread"
+          Detail = "Open beside the thread"
+          & Title = "Release notes"
           & Msg(Page = CardsPage)
         )
       }"
@@ -104,8 +104,8 @@ Model -> View
   View = Discussion(
     Html = "{Divider(Label = "Yesterday")}{
       Attachments(
-        Html = "{Attachment(Name = "brief.pdf" & Detail = "240 kB")}{
-          Attachment(Name = "dawn.svg" & Detail = "image")
+        Html = "{Attachment(Detail = "240 kB" & Name = "brief.pdf")}{
+          Attachment(Detail = "image" & Name = "dawn.svg")
         }"
       )
     }{
@@ -119,8 +119,8 @@ Model -> View
     }{
       Actions(
         Html = "{Copy(Label = "Copy")}{Pressed(Html = "&#128077;")}{
-          Action(Msg = "Noop" & Html = "&#128078;")
-        }{Action(Msg = "Noop" & Html = "Again")}"
+          Action(Html = "&#128078;" & Msg = "Noop")
+        }{Action(Html = "Again" & Msg = "Noop")}"
       )
     }{Note(Html = "Smart · 3 s")}"
   )
@@ -153,8 +153,8 @@ Model -> View
       )
     }"
   )
-    when Page(Model) = (LivePage | RenamingPage)
-      & Latest(Model) != ""
+    when Latest(Model) != ""
+      & Page(Model) = (LivePage | RenamingPage)
       & Shown(Model) >= Length(Answer(Variant(Model)))
   View = Discussion(
     Html = "{UserMessage(Html = "How does a pull request ship?")}{
@@ -183,12 +183,12 @@ Model -> View
       )
     }{
       Sequence(
-        Tracks = 3
-        & Html = "{Actor(Html = "Browser")}{Actor(Html = "Server")}{Actor(Html = "Model")}{
-            Signal(Sender = 1 & Receiver = 2 & Html = "POST /chat")
-          }{Signal(Sender = 2 & Receiver = 3 & Html = "prompt")}{
-            Signal(Sender = 3 & Receiver = 2 & Html = "tokens")
-          }{Signal(Sender = 2 & Receiver = 1 & Html = "stream")}"
+        Html = "{Actor(Html = "Browser")}{Actor(Html = "Server")}{Actor(Html = "Model")}{
+          Signal(Html = "POST /chat" & Receiver = 2 & Sender = 1)
+        }{Signal(Html = "prompt" & Receiver = 3 & Sender = 2)}{
+          Signal(Html = "tokens" & Receiver = 2 & Sender = 3)
+        }{Signal(Html = "stream" & Receiver = 1 & Sender = 2)}"
+        & Tracks = 3
       )
     }{AssistantMessage(<p>And <code>Bars</code>, a chart of <code>Bar</code>s.</p>)}{
       Bars(
@@ -228,18 +228,18 @@ Model -> View
       )
     }{
       Question(
-        Title = "Ship today or wait for the review?"
-        & Html = "{
-            Recommended(
-              Msg(Page = ShippedPage)
-              & Html = "Ship today (a <code>Recommended</code> choice)"
-            )
-          }{Choice(Msg(Page = DelayedPage) & Html = "Wait for the review (a <code>Choice</code>)")}"
+        Html = "{
+          Recommended(
+            Msg(Page = ShippedPage)
+            & Html = "Ship today (a <code>Recommended</code> choice)"
+          )
+        }{Choice(Msg(Page = DelayedPage) & Html = "Wait for the review (a <code>Choice</code>)")}"
+        & Title = "Ship today or wait for the review?"
       )
     }{
       Artifact(
-        Title = "Release notes"
-        & Detail = "An Artifact: press to open its Panel"
+        Detail = "An Artifact: press to open its Panel"
+        & Title = "Release notes"
         & Msg(Page = NotesPage)
       )
     }"
@@ -278,11 +278,11 @@ Model -> View
           & Html = "{
               TreeFolder(
                 Caption = "src"
-                & Html = "{TreeFile(Msg = "Noop" & Caption = "stylesheet.can")}{
-                    TreeFile(Msg = "Noop" & Caption = "tab.can")
+                & Html = "{TreeFile(Caption = "stylesheet.can" & Msg = "Noop")}{
+                    TreeFile(Caption = "tab.can" & Msg = "Noop")
                   }"
               )
-            }{TreeFile(Msg = "Noop" & Caption = "README.md")}"
+            }{TreeFile(Caption = "README.md" & Msg = "Noop")}"
         )
       )
     }{
@@ -360,20 +360,16 @@ Model -> View
       )
     }{
       Sources(
-        Label = "2 sources"
-        & Html = "{
-            Source(
-              Title = "Canon"
-              & Detail = "github.com"
-              & Link = "https://github.com/Almaju/canon"
-            )
-          }{
-            Source(
-              Title = "canon-packages"
-              & Detail = "github.com"
-              & Link = "https://github.com/Almaju/canon-packages"
-            )
-          }"
+        Html = "{
+          Source(Detail = "github.com" & Link = "https://github.com/Almaju/canon" & Title = "Canon")
+        }{
+          Source(
+            Detail = "github.com"
+            & Link = "https://github.com/Almaju/canon-packages"
+            & Title = "canon-packages"
+          )
+        }"
+        & Label = "2 sources"
       )
     }{
       CodeBlock(
@@ -392,20 +388,20 @@ Model -> View
   View = Discussion(
     Html = "{UserMessage(Html = "What is the weather in Lisbon?")}{
       Reasoning(
-        Label = "Thought for 2 seconds"
-        & Html = "The user wants today's weather. <code>Reasoning</code> folds this away under its label."
+        Html = "The user wants today's weather. <code>Reasoning</code> folds this away under its label."
+        & Label = "Thought for 2 seconds"
       )
     }{
       ToolCall(
-        Tool = "weather"
-        & Arguments = "{{\"city\":\"Lisbon\"}}"
+        Arguments = "{{\"city\":\"Lisbon\"}}"
         & Outcome = "{{\"sky\":\"clear\",\"celsius\":17}}"
+        & Tool = "weather"
       )
     }{
       AssistantMessage(
         <p>Clear sky and 17 °C in Lisbon. The folded line above is a <code>ToolCall</code>: open it to read what was sent and what came back. Below, a <code>ToolRunning</code> has no outcome yet.</p>
       )
-    }{ToolRunning(Tool = "forecast" & Arguments = "{{\"city\":\"Lisbon\",\"days\":3}}")}"
+    }{ToolRunning(Arguments = "{{\"city\":\"Lisbon\",\"days\":3}}" & Tool = "forecast")}"
   )
     when Page(Model) = ToolsPage
   View = Discussion(
@@ -429,14 +425,14 @@ Model -> View
       }"
     )
   )
-    when Page(Model) = (LivePage | RenamingPage) & Latest(Model) = ""
+    when Latest(Model) = "" & Page(Model) = (LivePage | RenamingPage)
   View = Thread(
     Html = "{
       Banner(
-        Hue = "yellow"
-        & Html = "A yellow <code>Banner</code>: you are offline, replies will be sent when you are back."
+        Html = "A yellow <code>Banner</code>: you are offline, replies will be sent when you are back."
+        & Hue = "yellow"
       )
-    }{Banner(Hue = "" & Html = "A <code>Banner</code>: this thread is shared, read only.")}{
+    }{Banner(Html = "A <code>Banner</code>: this thread is shared, read only." & Hue = "")}{
       Messages(
         Html = "{UserMessage(Html = "Which states can a run be in?")}{
           AssistantMessage(
@@ -478,13 +474,13 @@ Model -> View
           )
         }{
           Subagent(
-            Name = "Reviewer"
-            & Detail = "done in 12 s"
-            & Html = "{Author(Name = "Reviewer" & Detail = "Fast")}{
+            Detail = "done in 12 s"
+            & Html = "{Author(Detail = "Fast" & Name = "Reviewer")}{
                 AssistantMessage(<p>The diff is safe to merge.</p>)
               }"
+            & Name = "Reviewer"
           )
-        }{Subagent(Name = "Tester" & Detail = "running" & Shimmer(Html = "Running the suite…"))}{
+        }{Subagent(Detail = "running" & Name = "Tester" & Shimmer(Html = "Running the suite…"))}{
           Note(
             Html = "Under the thread, a <code>Queue</code> of two <code>Queued</code> messages waiting for the run to end."
           )
@@ -505,7 +501,7 @@ Model -> View
         Html = "Menus, quotes, reactions{
           More(
             Caption = "More"
-            & Html = "{Action(Msg = "Noop" & Html = "Rename")}{Action(Msg = "Noop" & Html = "Archive")}"
+            & Html = "{Action(Html = "Rename" & Msg = "Noop")}{Action(Html = "Archive" & Msg = "Noop")}"
           )
         }"
       )
@@ -513,8 +509,8 @@ Model -> View
       Messages(
         Html = "{
           Chips(
-            Html = "{ChipOn(Msg = "Noop" & Html = "All")}{Chip(Msg = "Noop" & Html = "Unread")}{
-              Chip(Msg = "Noop" & Html = "Mine")
+            Html = "{ChipOn(Html = "All" & Msg = "Noop")}{Chip(Html = "Unread" & Msg = "Noop")}{
+              Chip(Html = "Mine" & Msg = "Noop")
             }"
           )
         }{
@@ -523,7 +519,7 @@ Model -> View
               Mention(Html = "@reviewer")
             }?"
           )
-        }{Author(Name = "Reviewer" & Detail = "12:04")}{
+        }{Author(Detail = "12:04" & Name = "Reviewer")}{
           AssistantMessage(
             <p>Yes {Tag(Caption = "0.4.0" & Hue = "")}. Above: <code>Chips</code> to filter, a <code>Quote</code> and a <code>Mention</code> in the message, an <code>Author</code> over this reply and a <code>Tagged</code> label in it. The dots in the header are a <code>More</code> menu. Under this reply: <code>Speak</code> reads it aloud, then <code>Reactions</code>, <code>Stats</code> and a <code>Feedback</code> field.</p>
           )
@@ -532,20 +528,20 @@ Model -> View
             Html = "{Copy(Label = "Copy")}{Speak(Label = "Read aloud")}{
               More(
                 Caption = "More"
-                & Html = "{Action(Msg = "Noop" & Html = "Share")}{Action(Msg = "Noop" & Html = "Report")}"
+                & Html = "{Action(Html = "Share" & Msg = "Noop")}{Action(Html = "Report" & Msg = "Noop")}"
               )
             }"
           )
         }{
           Reactions(
-            Html = "{Reacted(Msg = "Noop" & Html = "&#128077; 2")}{
-              Reaction(Msg = "Noop" & Html = "&#127881; 1")
+            Html = "{Reacted(Html = "&#128077; 2" & Msg = "Noop")}{
+              Reaction(Html = "&#127881; 1" & Msg = "Noop")
             }"
           )
         }{
           Stats(
-            Html = "{Stat(Name = "tokens" & Detail = "1 204")}{Stat(Name = "seconds" & Detail = "3.2")}{
-              Stat(Name = "tokens a second" & Detail = "376")
+            Html = "{Stat(Detail = "1 204" & Name = "tokens")}{Stat(Detail = "3.2" & Name = "seconds")}{
+              Stat(Detail = "376" & Name = "tokens a second")
             }"
           )
         }{Feedback(Hint = "What went wrong?" & Msg = "Noop")}{
@@ -566,7 +562,7 @@ Model -> View
         & Msg = "asked"
         & Toolbar(Attach(Msg = "Noop"))
         & Tray(
-            Html = "{Quoted(Msg = "Noop" & Html = "One constructor per element.")}{
+            Html = "{Quoted(Html = "One constructor per element." & Msg = "Noop")}{
               Menu(
                 Html = "{
                   MenuItem(
@@ -597,8 +593,8 @@ Model -> View
       )
     }{Waiting(Hint = "Streaming…" & Msg(Message = Halted))}"
   )
-    when Page(Model) = (LivePage | RenamingPage)
-      & Latest(Model) != ""
+    when Latest(Model) != ""
+      & Page(Model) = (LivePage | RenamingPage)
       & Shown(Model) < Length(Answer(Variant(Model)))
   View = Thread(
     Html = "{
@@ -607,7 +603,7 @@ Model -> View
           AssistantMessage(
             <p>A <code>Thumbnail</code> opens a <code>Lightbox</code>: press the picture, press again to close.</p>
           )
-        }{Thumbnail(Caption = "Dawn" & Address = "dawn.svg" & Msg(Page = ZoomPage))}{
+        }{Thumbnail(Address = "dawn.svg" & Caption = "Dawn" & Msg(Page = ZoomPage))}{
           AssistantMessage(
             <p><code>Voice</code> covers the thread while listening, a <code>Toast</code> is a short notice, and the round <code>Launcher</code> at the bottom right opens a <code>Popup</code>: a whole chat over any page.</p>
           )
@@ -633,7 +629,7 @@ Model -> View
           Failed(
             Html = "The model did not answer. <code>Failed</code> says why; an <code>Action</code> under it retries."
           )
-        }{Actions(Action(Msg = "Noop" & Html = "Retry"))}"
+        }{Actions(Action(Html = "Retry" & Msg = "Noop"))}"
       )
     }{Waiting(Hint = "Waiting for the reply…" & Msg = "Noop")}"
   )
@@ -709,8 +705,8 @@ Page -> Composing
     & Msg = "asked"
     & Toolbar(Html = "{Attach(Msg(Page = ComposerPage))}{Dictate(Msg(Page = DictatingPage))}")
     & Tray(
-        Html = "{Attached(Name = "brief.pdf" & Detail = "240 kB" & Msg(Page = ComposerPage))}{
-          Attached(Name = "dawn.svg" & Detail = "image" & Msg(Page = ComposerPage))
+        Html = "{Attached(Detail = "240 kB" & Name = "brief.pdf" & Msg(Page = ComposerPage))}{
+          Attached(Detail = "image" & Name = "dawn.svg" & Msg(Page = ComposerPage))
         }"
       )
   )
@@ -725,11 +721,11 @@ Page -> Composing
 
 Page -> Decision
   Decision = Approval(
-    Title = "Run this command?"
-    & Detail = "git push origin main"
+    Detail = "git push origin main"
     & Html = "{Approve(Msg(Page = AllowedPage) & Html = "Allow")}{
         Deny(Msg(Page = RefusedPage) & Html = "Refuse")
       }"
+    & Title = "Run this command?"
   )
     when Page != (AllowedPage | RefusedPage)
   Decision = Approved(Html = "Allowed: the card leaves an <code>Approved</code> line")
@@ -739,33 +735,33 @@ Page -> Decision
 
 Page -> Details
   Details = SidePanel(
-    Title = "Thread details"
+    Html = "{Tabs(Html = "{CurrentTab(Html = "Details")}{Tab(Msg(Page = FilesPage) & Html = "Files")}")}{
+      Section(
+        Caption = "Run"
+        & Html = "{Property(Caption = "Status" & Summary = "Running")}{
+            Property(Caption = "Model" & Summary = "Smart")
+          }{Property(Caption = "Started" & Summary = "2 min ago")}"
+      )
+    }{Section(Caption = "Context" & Meter(Caption = "Used" & Portion = 62))}{
+      Section(
+        Caption = "Plan"
+        & Steps(
+            Html = "{StepDone(Html = "Read the brief")}{StepActive(Html = "Draft the answer")}{
+              StepPending(Html = "Check the sources")
+            }"
+          )
+      )
+    }"
     & Msg(Page = ClosedPage)
-    & Html = "{Tabs(Html = "{CurrentTab(Html = "Details")}{Tab(Msg(Page = FilesPage) & Html = "Files")}")}{
-        Section(
-          Caption = "Run"
-          & Html = "{Property(Caption = "Status" & Summary = "Running")}{
-              Property(Caption = "Model" & Summary = "Smart")
-            }{Property(Caption = "Started" & Summary = "2 min ago")}"
-        )
-      }{Section(Caption = "Context" & Meter(Caption = "Used" & Portion = 62))}{
-        Section(
-          Caption = "Plan"
-          & Steps(
-              Html = "{StepDone(Html = "Read the brief")}{StepActive(Html = "Draft the answer")}{
-                StepPending(Html = "Check the sources")
-              }"
-            )
-        )
-      }"
+    & Title = "Thread details"
   )
     when Page != FilesPage
   Details = SidePanel(
-    Title = "Thread details"
+    Html = "{Tabs(Html = "{Tab(Msg(Page = PanelPage) & Html = "Details")}{CurrentTab(Html = "Files")}")}{
+      Section(Caption = "Files" & Vacant(Html = "No files yet: this is a <code>Vacant</code>."))
+    }"
     & Msg(Page = ClosedPage)
-    & Html = "{Tabs(Html = "{Tab(Msg(Page = PanelPage) & Html = "Details")}{CurrentTab(Html = "Files")}")}{
-        Section(Caption = "Files" & Vacant(Html = "No files yet: this is a <code>Vacant</code>."))
-      }"
+    & Title = "Thread details"
   )
     when Page = FilesPage
 
@@ -776,14 +772,14 @@ Page -> Overlay
     when Page = ToastPage
   Overlay = Launcher(Label = "Open the chat" & Msg(Page = PopupPage))
     when Page != (PopupPage | ToastPage | VoicePage | ZoomPage)
-  Overlay = Lightbox(Caption = "Dawn" & Address = "dawn.svg" & Msg(Page = OverlaysPage))
+  Overlay = Lightbox(Address = "dawn.svg" & Caption = "Dawn" & Msg(Page = OverlaysPage))
     when Page = ZoomPage
   Overlay = Popup(
-    Title = "Help"
+    Html = "{Messages(AssistantMessage(<p>A <code>Popup</code> holds a thread and a composer.</p>))}{
+      Composer(Hint = "Ask anything" & Msg = "Noop")
+    }"
     & Msg(Page = OverlaysPage)
-    & Html = "{Messages(AssistantMessage(<p>A <code>Popup</code> holds a thread and a composer.</p>))}{
-        Composer(Hint = "Ask anything" & Msg = "Noop")
-      }"
+    & Title = "Help"
   )
     when Page = PopupPage
   Overlay = Voice(Label = "Listening…" & Msg(Page = OverlaysPage)) when Page = VoicePage
@@ -791,17 +787,17 @@ Page -> Overlay
 Page -> Renamed
   Renamed = Renaming(Draft = "Live thread" & Msg = "named") when Page = RenamingPage
   Renamed = ThreadEntry(
+    Html = "{Badge(Html = "1")}{Action(Msg(Page = RenamingPage) & Html = "&#9998;")}"
+    & Msg(Page = LivePage)
+    & Title = "Live thread"
+  )
+    when Page = LivePage
+  Renamed = ThreadEntry(
     Title = "Live thread"
     & Msg(Page = LivePage)
     & Action(Msg(Page = RenamingPage) & Html = "&#9998;")
   )
     when Page != (LivePage | RenamingPage)
-  Renamed = ThreadEntry(
-    Title = "Live thread"
-    & Msg(Page = LivePage)
-    & Html = "{Badge(Html = "1")}{Action(Msg(Page = RenamingPage) & Html = "&#9998;")}"
-  )
-    when Page = LivePage
 
 Page -> Sidebar
   Sidebar = ThreadList(

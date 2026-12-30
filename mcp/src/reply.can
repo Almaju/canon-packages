@@ -3,7 +3,7 @@ Envelope = Id & Json
 
 Envelope & Server -> Reply
   Reply = Invocation(Arguments(Json(Envelope)) & Id(Envelope) & Name = Wanted(Json(Envelope)))
-    when Procedure(Json(Envelope)) = "tools/call" & Declared(Tools(Server) & Wanted(Json(Envelope)))
+    when Declared(Tools(Server) & Wanted(Json(Envelope))) & Procedure(Json(Envelope)) = "tools/call"
   Reply = Rejected(
     Fault(FaultCode = -32601 & Reason = "Method not found: {Procedure(Json(Envelope))}")
     & Id(Envelope)
@@ -13,8 +13,8 @@ Envelope & Server -> Reply
     Fault(FaultCode = -32602 & Reason = "Unknown tool: {Wanted(Json(Envelope))}")
     & Id(Envelope)
   )
-    when Procedure(Json(Envelope)) = "tools/call"
-      & Declared(Tools(Server) & Wanted(Json(Envelope))) = False
+    when Declared(Tools(Server) & Wanted(Json(Envelope))) = False
+      & Procedure(Json(Envelope)) = "tools/call"
   Reply = Rejected(Fault(FaultCode = -32600 & Reason = "Invalid Request") & Id(Envelope))
     when Procedure(Json(Envelope)) = ""
   Reply = Success(Id(Envelope) & Outcome = Initialized(Json(Envelope) & Server))
@@ -29,34 +29,34 @@ Json & Server -> Initialized
   Initialized = {"protocolVersion":Protocol(Json),"capabilities":{"tools":{}},"serverInfo":{"name":Name(Server),"version":Version(Server)},"instructions":Instructions(Server)}
 
 Json -> Procedure
-  Procedure = "" when Field(Json & "method") = Field & Decoded(Field) = MalformedJson
+  Procedure = "" when Decoded(Field) = MalformedJson & Field(Json & "method") = Field
   Procedure = "" when Field(Json & "method") = MalformedJson
-  Procedure = Decoded when Field(Json & "method") = Field & Decoded(Field) = Decoded
+  Procedure = Decoded when Decoded(Field) = Decoded & Field(Json & "method") = Field
 
 Json -> Protocol
   Protocol = "2025-06-18"
-    when Field(Json & "params") = Field
+    when Decoded(Field(Field & "protocolVersion")) = MalformedJson
       & Field(Field & "protocolVersion") = Field
-      & Decoded(Field(Field & "protocolVersion")) = MalformedJson
+      & Field(Json & "params") = Field
   Protocol = "2025-06-18"
-    when Field(Json & "params") = Field & Field(Field & "protocolVersion") = MalformedJson
+    when Field(Field & "protocolVersion") = MalformedJson & Field(Json & "params") = Field
   Protocol = "2025-06-18" when Field(Json & "params") = MalformedJson
   Protocol = Decoded
-    when Field(Json & "params") = Field
+    when Decoded(Field(Field & "protocolVersion")) = Decoded
       & Field(Field & "protocolVersion") = Field
-      & Decoded(Field(Field & "protocolVersion")) = Decoded
+      & Field(Json & "params") = Field
 
 Json -> Wanted
   Wanted = ""
-    when Field(Json & "params") = Field
+    when Decoded(Field(Field & "name")) = MalformedJson
       & Field(Field & "name") = Field
-      & Decoded(Field(Field & "name")) = MalformedJson
-  Wanted = "" when Field(Json & "params") = Field & Field(Field & "name") = MalformedJson
+      & Field(Json & "params") = Field
+  Wanted = "" when Field(Field & "name") = MalformedJson & Field(Json & "params") = Field
   Wanted = "" when Field(Json & "params") = MalformedJson
   Wanted = Decoded
-    when Field(Json & "params") = Field
+    when Decoded(Field(Field & "name")) = Decoded
       & Field(Field & "name") = Field
-      & Decoded(Field(Field & "name")) = Decoded
+      & Field(Json & "params") = Field
 
 Listed = Outcome
 Procedure = Text
@@ -64,11 +64,11 @@ Protocol = Text
 Reply = Answer | Invocation | Notified
 
 Rpc & Server -> Reply
-  Reply = Notified when Json(Rpc) = Json & Field(Json & "id") = MalformedJson
+  Reply = Notified when Field(Json & "id") = MalformedJson & Json(Rpc) = Json
   Reply = Rejected(Fault(FaultCode = -32700 & Reason = "Parse error"))
     when Json(Rpc) = MalformedJson
   Reply = Reply(Envelope(Id = Field & Json) & Server)
-    when Json(Rpc) = Json & Field(Json & "id") = Field
+    when Field(Json & "id") = Field & Json(Rpc) = Json
 
 Tools & Wanted -> Declared
   Declared = (First(Filtered(Tools & Name(Tool) = Wanted)) != Nothing)

@@ -8,16 +8,16 @@ Update -> Payload
   Payload = {"sessionUpdate":"state_update","state":"requires_action"} when Update = RequiresAction
   Payload = {"sessionUpdate":"state_update","state":"running"} when Update = Running
   Payload = {"sessionUpdate":"tool_call_update","toolCallId":ToolCallId(ToolCall),"status":Progress(ToolCall),"title":Title(ToolCall)}
-    when Update = ToolCall & Progress(ToolCall) != Nothing & Title(ToolCall) != Nothing
+    when Progress(ToolCall) != Nothing & Title(ToolCall) != Nothing & Update = ToolCall
   Payload = {"sessionUpdate":"tool_call_update","toolCallId":ToolCallId(ToolCall),"status":Progress(ToolCall)}
-    when Update = ToolCall & Progress(ToolCall) != Nothing & Title(ToolCall) = Nothing
+    when Progress(ToolCall) != Nothing & Title(ToolCall) = Nothing & Update = ToolCall
   Payload = {"sessionUpdate":"tool_call_update","toolCallId":ToolCallId(ToolCall),"title":Title(ToolCall)}
-    when Update = ToolCall & Progress(ToolCall) = Nothing & Title(ToolCall) != Nothing
+    when Progress(ToolCall) = Nothing & Title(ToolCall) != Nothing & Update = ToolCall
   Payload = {"sessionUpdate":"tool_call_update","toolCallId":ToolCallId(ToolCall)}
-    when Update = ToolCall & Progress(ToolCall) = Nothing & Title(ToolCall) = Nothing
+    when Progress(ToolCall) = Nothing & Title(ToolCall) = Nothing & Update = ToolCall
   Payload = {"sessionUpdate":"{Role(Speaker(Chunk))}_chunk","messageId":MessageId(Chunk),"content":Block(Chunk)}
     when Update = Chunk
   Payload = {"sessionUpdate":Role(Speaker(Message)),"messageId":MessageId(Message),"content":Content(Message),"_meta":Json}
-    when Update = Message & Meta(Message) = Json
+    when Meta(Message) = Json & Update = Message
   Payload = {"sessionUpdate":Role(Speaker(Message)),"messageId":MessageId(Message),"content":Content(Message)}
-    when Update = Message & Meta(Message) = Nothing
+    when Meta(Message) = Nothing & Update = Message

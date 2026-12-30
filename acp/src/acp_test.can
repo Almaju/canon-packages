@@ -21,14 +21,14 @@ Text -> Echoed
 
 Text -> Greeting
   Greeting = ""
+    when FromClient
+        = (CancelSession | CloseSession | ListSessions | NewSession | Prompt | ResumeSession)
+      & Incoming(Rpc(Text)) = FromClient
+  Greeting = ""
     when Incoming(Rpc(Text))
       = (Call | CancelRequest | Failed | FromAgent | Notification | Rejected | Resolved)
-  Greeting = ""
-    when Incoming(Rpc(Text)) = FromClient
-      & FromClient
-          = (CancelSession | CloseSession | ListSessions | NewSession | Prompt | ResumeSession)
   Greeting = Text(Welcomed(Info(Name = "agent" & Version = "1") & Initialize))
-    when Incoming(Rpc(Text)) = FromClient & FromClient = Initialize
+    when FromClient = Initialize & Incoming(Rpc(Text)) = FromClient
 
 Update -> Shown
   Shown = Rpc(FromAgent = Updated(SessionId = "s1" & Update))

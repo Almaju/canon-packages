@@ -5,15 +5,15 @@ Backend & Password -> Authenticated | PostgresError ! Random
     Reply(Postgres(Frames = Frame(Payload = "{Password}\u0000" & Tag = "p") & Postgres(Backend)))
     & Password
   )
-    when Tag(Backend) = "R" & Method = 3
+    when Method = 3 & Tag(Backend) = "R"
   ! Authenticated = Postgres(Postgres(Backend) & Scram(Nonce() & Password))
-    when Tag(Backend) = "R" & Method = 10
-  Authenticated = Ready(Reply(Postgres(Backend))) when Tag(Backend) = "R" & Method = 0
+    when Method = 10 & Tag(Backend) = "R"
+  Authenticated = Ready(Reply(Postgres(Backend))) when Method = 0 & Tag(Backend) = "R"
   Method = Decoded32(Offset = 1 & Payload(Backend))
   PostgresError = "unexpected message {Tag(Backend)} during authentication"
     when Tag(Backend) != ("E" | "R")
   PostgresError = "unsupported authentication method {Method}"
-    when Tag(Backend) = "R" & Method != (0 | 3 | 10)
+    when Method != (0 | 10 | 3) & Tag(Backend) = "R"
   PostgresError = Failure(Payload(Backend)) when Tag(Backend) = "E"
 
 Method = Int

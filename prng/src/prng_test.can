@@ -1,5 +1,5 @@
-Drawn(Seed = 1103527590 & Bound = 0) = 0
-Drawn(Seed = 1103527590 & Bound = 6) = 2
+Drawn(Bound = 0 & Seed = 1103527590) = 0
+Drawn(Bound = 6 & Seed = 1103527590) = 2
 Next(Seed = 1) = 1103527590
 Seed("") = 0
 Seed("ab") = 3105

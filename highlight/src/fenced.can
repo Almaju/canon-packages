@@ -18,7 +18,7 @@ FenceAt & InfoStop & Past & Text -> Lined
     FenceAt
     & InfoStop
     & Past
-    & Shut = Cut(Separator = "\n```" & Position = InfoStop & Text)
+    & Shut = Cut(Position = InfoStop & Separator = "\n```" & Text)
     & Text
   )
     when InfoStop != 0
@@ -26,28 +26,28 @@ FenceAt & InfoStop & Past & Text -> Lined
 
 FenceAt & Past & Text -> Found
   Found = Escaped(Substring(Text & From = Past & To = Length(Text))) when FenceAt = 0
-  Found = Lined(FenceAt & InfoStop = Cut(Separator = "\n" & Position = FenceAt & Text) & Past & Text)
+  Found = Lined(FenceAt & InfoStop = Cut(Position = FenceAt & Separator = "\n" & Text) & Past & Text)
     when FenceAt != 0
 
 FenceAt & Text -> Tail
-  Tail = FenceAt - 1 when ByteAt(Text & FenceAt - 1) = Byte & Byte != 10
+  Tail = FenceAt - 1 when Byte != 10 & ByteAt(Text & FenceAt - 1) = Byte
   Tail = FenceAt - 1 when ByteAt(Text & FenceAt - 1) = Nothing
-  Tail = FenceAt - 2 when ByteAt(Text & FenceAt - 1) = Byte & Byte = 10
+  Tail = FenceAt - 2 when Byte = 10 & ByteAt(Text & FenceAt - 1) = Byte
 
 Fenced = Html
 Found = Walked
 InfoStop = Int
 
 Int & Text -> Past
-  Past = Int + 1 when ByteAt(Text & Int) = Byte & Byte = 10
-  Past = Int when ByteAt(Text & Int) = Byte & Byte != 10
+  Past = Int + 1 when Byte = 10 & ByteAt(Text & Int) = Byte
+  Past = Int when Byte != 10 & ByteAt(Text & Int) = Byte
   Past = Int when ByteAt(Text & Int) = Nothing
 
 Lined = Found
 Past = Int
 
 Past & Text -> Walked
-  Walked = Found(FenceAt = Cut(Separator = "```" & Position = Past & Text) & Past & Text)
+  Walked = Found(FenceAt = Cut(Position = Past & Separator = "```" & Text) & Past & Text)
 
 Shut = Int
 Tail = Int

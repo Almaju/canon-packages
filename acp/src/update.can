@@ -16,8 +16,8 @@ Payload & Speaker -> Message | MalformedJson
   )
 
 Payload -> Idle
-  Idle = Decoded when Field(Payload & "stopReason") = Field & Decoded(Field) = Decoded
-  Idle = Nothing when Field(Payload & "stopReason") = Field & Decoded(Field) = MalformedJson
+  Idle = Decoded when Decoded(Field) = Decoded & Field(Payload & "stopReason") = Field
+  Idle = Nothing when Decoded(Field) = MalformedJson & Field(Payload & "stopReason") = Field
   Idle = Nothing when Field(Payload & "stopReason") = MalformedJson
 
 Payload -> Known | MalformedJson

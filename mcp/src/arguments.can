@@ -2,6 +2,6 @@ Arguments = Json
 
 Json -> Arguments
   Arguments = Field(Field & "arguments")
-    when Field(Json & "params") = Field & Field(Field & "arguments") = Field
-  Arguments = {} when Field(Json & "params") = Field & Field(Field & "arguments") = MalformedJson
+    when Field(Field & "arguments") = Field & Field(Json & "params") = Field
+  Arguments = {} when Field(Field & "arguments") = MalformedJson & Field(Json & "params") = Field
   Arguments = {} when Field(Json & "params") = MalformedJson

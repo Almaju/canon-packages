@@ -1,12 +1,12 @@
 Header from chat
 
-Action(Msg = "Retry" & Html = "Retry") = <button class="chat-action" data-msg="Retry">Retry</button>
+Action(Html = "Retry" & Msg = "Retry") = <button class="chat-action" data-msg="Retry">Retry</button>
 Answered(Html = "Ship it") = <div class="chat-choice chat-answered"><span>Ship it</span></div>
 
 Approval(Detail = "rm -rf build" & Html = "" & Title = "Run this command?")
   = <div class="chat-approval"><b>Run this command?</b><pre>rm -rf build</pre><div class="chat-approval-row"></div></div>
 
-Approve(Msg = "Yes" & Html = "Allow") = <button class="chat-approve" data-msg="Yes">Allow</button>
+Approve(Html = "Allow" & Msg = "Yes") = <button class="chat-approve" data-msg="Yes">Allow</button>
 Approved(Html = "Allowed") = <div class="chat-settled chat-approved">Allowed</div>
 
 Artifact(Detail = "HTML" & Msg = "Open:1" & Title = "Landing page")
@@ -25,13 +25,13 @@ Author(Detail = "12:04" & Name = "Reviewer")
 BranchPicker(Branch = 2 & Branches = 3 & Next = "Branch:3" & Previous = "Branch:1")
   = <span class="chat-branches"><button class="chat-action" data-msg="Branch:1">&#8249;</button>2 / 3<button class="chat-action" data-msg="Branch:3">&#8250;</button></span>
 
-Checkpoint(Msg = "Restore:3" & Html = "Restore")
+Checkpoint(Html = "Restore" & Msg = "Restore:3")
   = <div class="chat-checkpoint"><button class="chat-action" data-msg="Restore:3">Restore</button></div>
 
-Choice(Label = "blue" & Name = "answer" & Html = "Blue")
+Choice(Html = "Blue" & Label = "blue" & Name = "answer")
   = <button class="chat-choice" name="answer" value="blue"><span>Blue</span></button>
 
-Choice(Msg = "Answer:a" & Html = "Ship it")
+Choice(Html = "Ship it" & Msg = "Answer:a")
   = <button class="chat-choice" data-msg="Answer:a"><span>Ship it</span></button>
 
 Citation(Index = 2 & Link = "https://example.com/?a=1&b=2")
@@ -52,7 +52,7 @@ CurrentThread(Html = "Trip to Lisbon")
   = <button class="chat-item chat-item-current" disabled>Trip to Lisbon</button>
 
 Denied(Html = "Refused") = <div class="chat-settled chat-denied">Refused</div>
-Deny(Msg = "No" & Html = "Refuse") = <button class="chat-deny" data-msg="No">Refuse</button>
+Deny(Html = "Refuse" & Msg = "No") = <button class="chat-deny" data-msg="No">Refuse</button>
 Divider(Label = "Today") = <div class="chat-divider"><span>Today</span></div>
 
 EndsWith(
@@ -93,15 +93,15 @@ Messages(UserMessage(Html = "Hi"))
 ModelChoice(Label = "Fast" & Slug = "fast") = <option value="fast">Fast</option>
 ModelChosen(Label = "Smart" & Slug = "smart") = <option value="smart" selected>Smart</option>
 
-ModelPicker(Msg = "Model:" & Html = "")
+ModelPicker(Html = "" & Msg = "Model:")
   = <select class="chat-model" data-msg-input="Model:"></select>
 
-NewThread(Msg = "New" & Html = "New chat")
+NewThread(Html = "New chat" & Msg = "New")
   = <button class="chat-new" data-msg="New">New chat</button>
 
 Note(Html = "Smart, 3 s") = <div class="chat-note">Smart, 3 s</div>
 
-Panel(Msg = "Close" & Html = "" & Title = "Landing page")
+Panel(Html = "" & Msg = "Close" & Title = "Landing page")
   = <aside class="chat-panel"><div class="chat-panel-head"><b>Landing page</b><button class="chat-action" data-msg="Close">&#215;</button></div><div class="chat-panel-body"></div></aside>
 
 Picture(Alt = "a \"cat\"" & Link = "/cat.png")
@@ -109,7 +109,7 @@ Picture(Alt = "a \"cat\"" & Link = "/cat.png")
 
 Plain(Html = "one") = <div class="chat-assistant chat-plain">one</div>
 
-Popup(Msg = "Close" & Html = "" & Title = "Help")
+Popup(Html = "" & Msg = "Close" & Title = "Help")
   = <div class="chat-shell chat-popup"><div class="chat-panel-head"><b>Help</b><button class="chat-action" data-msg="Close">&#215;</button></div></div>
 
 Postbox(Hint = "Reply" & Link = "/message/3" & Name = "t")
@@ -126,21 +126,21 @@ Question(Html = "" & Title = "Ship today?")
 Queue(Html = "") = <div class="chat-queue"></div>
 Quote(Html = "as said") = <blockquote class="chat-quote">as said</blockquote>
 
-Reactions(Html = "{Reacted(Msg = "Up" & Html = "+1 2")}{Reaction(Msg = "Down" & Html = "-1")}")
+Reactions(Html = "{Reacted(Html = "+1 2" & Msg = "Up")}{Reaction(Html = "-1" & Msg = "Down")}")
   = <div class="chat-reactions"><button class="chat-reaction chat-reacted" data-msg="Up">+1 2</button><button class="chat-reaction" data-msg="Down">-1</button></div>
 
 Reactions(
-  Link = "/react/3"
-  & Html = "{Reacted(Label = "up" & Name = "t" & Html = "👍")}{
-      Reaction(Label = "down" & Name = "t" & Html = "👎")
-    }"
+  Html = "{Reacted(Html = "👍" & Label = "up" & Name = "t")}{
+    Reaction(Html = "👎" & Label = "down" & Name = "t")
+  }"
+  & Link = "/react/3"
 )
   = <form class="chat-reactions" method="post" action="/react/3" enctype="text/plain" data-fetch="/react/3"><button class="chat-reaction chat-reacted" name="t" value="up">👍</button><button class="chat-reaction" name="t" value="down">👎</button></form>
 
-Reasoning(Label = "Thought for 4 s" & Html = "The user wants a date.")
+Reasoning(Html = "The user wants a date." & Label = "Thought for 4 s")
   = <details class="chat-fold"><summary>Thought for 4 s</summary><div class="chat-fold-body">The user wants a date.</div></details>
 
-Recommended(Msg = "Answer:a" & Html = "Ship it")
+Recommended(Html = "Ship it" & Msg = "Answer:a")
   = <button class="chat-choice chat-recommended" data-msg="Answer:a"><span>Ship it</span></button>
 
 Renaming(Draft = "Trip" & Msg = "Rename:")
@@ -148,16 +148,16 @@ Renaming(Draft = "Trip" & Msg = "Rename:")
 
 Shimmer(Html = "Searching") = <span class="chat-shimmer">Searching</span>
 
-SidePanel(Msg = "Close" & Html = "" & Title = "Details")
+SidePanel(Html = "" & Msg = "Close" & Title = "Details")
   = <aside class="chat-side"><div class="chat-panel-head"><b>Details</b><button class="chat-action" data-msg="Close">&#215;</button></div><div class="chat-side-body"></div></aside>
 
 Source(Detail = "example.com" & Link = "https://example.com" & Title = "Canon")
   = <a class="chat-source" href="https://example.com" target="_blank" rel="noreferrer"><b>Canon</b><small>example.com</small></a>
 
-Sources(Label = "2 sources" & Html = "")
+Sources(Html = "" & Label = "2 sources")
   = <details class="chat-fold chat-sources"><summary>2 sources</summary><div class="chat-source-list"></div></details>
 
-StartsWith(Actions(Action(Msg = "Copy" & Html = "Copy")) & "<div class=\"chat-actions\"><button")
+StartsWith(Actions(Action(Html = "Copy" & Msg = "Copy")) & "<div class=\"chat-actions\"><button")
   = True
 
 StartsWith(
@@ -187,7 +187,7 @@ StartsWith(
 StartsWith(Dictating(Msg = "Mic") & "<button class=\"chat-tool-button chat-recording\"") = True
 
 StartsWith(
-  Editing(Draft = "Say \"hi\"" & Msg = "Save:" & Html = "")
+  Editing(Draft = "Say \"hi\"" & Html = "" & Msg = "Save:")
   & "<form class=\"chat-editing\" data-msg-form=\"Save:\"><input id=\"chat-edit\" autocomplete=\"off\" value=\"Say &quot;hi&quot;\">"
 )
   = True
@@ -205,13 +205,13 @@ StartsWith(
   = True
 
 StartsWith(
-  Queued(Msg = "Drop:1" & Html = "And then deploy")
+  Queued(Html = "And then deploy" & Msg = "Drop:1")
   & "<div class=\"chat-queued\"><span>And then deploy</span><button class=\"chat-remove\" type=\"button\" data-msg=\"Drop:1\">"
 )
   = True
 
 StartsWith(
-  Quoted(Msg = "Unquote" & Html = "as said")
+  Quoted(Html = "as said" & Msg = "Unquote")
   & "<div class=\"chat-quoted\"><span>as said</span><button class=\"chat-remove\" type=\"button\" data-msg=\"Unquote\">"
 )
   = True
@@ -251,18 +251,18 @@ Stop(Label = "Stop" & Msg = "Halt")
 Streaming(<p>Hel</p>)
   = <div class="chat-assistant chat-streaming"><p>Hel</p><span class="chat-caret"></span></div>
 
-Subagent(Detail = "running" & Name = "Reviewer" & Html = "")
+Subagent(Detail = "running" & Html = "" & Name = "Reviewer")
   = <details class="chat-fold chat-subagent"><summary><b>Reviewer</b><small>running</small></summary><div class="chat-fold-body"></div></details>
 
-Suggestions(Suggestion(Msg = "Send:What is Canon?" & Html = "What is Canon?"))
+Suggestions(Suggestion(Html = "What is Canon?" & Msg = "Send:What is Canon?"))
   = <div class="chat-suggestions"><button class="chat-suggestion" data-msg="Send:What is Canon?">What is Canon?</button></div>
 
-ThreadEntry(Msg = "Open:1" & Html = "" & Title = "Trip")
+ThreadEntry(Html = "" & Msg = "Open:1" & Title = "Trip")
   = <div class="chat-entry"><button class="chat-item" data-msg="Open:1">Trip</button><span class="chat-entry-tools"></span></div>
 
 ThreadGroup(Label = "Today") = <div class="chat-group">Today</div>
 
-ThreadItem(Msg = "Open:2" & Html = "Bread recipe")
+ThreadItem(Html = "Bread recipe" & Msg = "Open:2")
   = <button class="chat-item" data-msg="Open:2">Bread recipe</button>
 
 ThreadLink(

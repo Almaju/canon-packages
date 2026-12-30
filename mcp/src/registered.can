@@ -3,8 +3,8 @@ Registered = Json
 Registration = Text
 
 Registration -> RedirectUris
-  RedirectUris = Field when Json(Registration) = Json & Field(Json & "redirect_uris") = Field
-  RedirectUris = [] when Json(Registration) = Json & Field(Json & "redirect_uris") = MalformedJson
+  RedirectUris = Field when Field(Json & "redirect_uris") = Field & Json(Registration) = Json
+  RedirectUris = [] when Field(Json & "redirect_uris") = MalformedJson & Json(Registration) = Json
   RedirectUris = [] when Json(Registration) = MalformedJson
 
 Registration -> Registered

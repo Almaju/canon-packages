@@ -23,23 +23,23 @@ Code = Int
 Code -> Character
   Character = Backslash when Code = 92
   Character = Break when Code = 10
-  Character = Closer when Code = (41 | 93 | 125)
+  Character = Closer when Code = (125 | 41 | 93)
   Character = Digit when 48 <= Code <= 57
   Character = Dot when Code = 46
   Character = Finish when Code = 0
   Character = Hash when Code = 35
   Character = Letter when 65 <= Code <= 90 | 97 <= Code <= 122 | Code = 95 | Code >= 128
-  Character = Opener when Code = (40 | 91 | 123)
+  Character = Opener when Code = (123 | 40 | 91)
   Character = Quote when Code = (34 | 39)
-  Character = Space when Code = (9 | 12 | 13 | 32)
+  Character = Space when Code = (12 | 13 | 32 | 9)
   Character = Symbol
-    when Code < 0
-      | 1 <= Code <= 8
+    when 1 <= Code <= 8
       | 14 <= Code <= 31
       | 36 <= Code <= 38
       | 42 <= Code <= 45
       | 58 <= Code <= 64
-      | Code = (11 | 33 | 47 | 94 | 96 | 124 | 126 | 127)
+      | Code < 0
+      | Code = (11 | 124 | 126 | 127 | 33 | 47 | 94 | 96)
 
 Column = Int
 
@@ -74,9 +74,9 @@ Fence & Input & Offset -> TripleEnd
 
 Fence & Input & Offset -> Tripled
   Tripled
-    = (Code(Input & Offset) = Fence
-         & Code(Input & Offset = Offset + 1) = Fence
-         & Code(Input & Offset = Offset + 2) = Fence)
+    = (Code(Input & Offset = Offset + 1) = Fence
+         & Code(Input & Offset = Offset + 2) = Fence
+         & Code(Input & Offset) = Fence)
 
 Indents = List(Column)
 
@@ -130,25 +130,25 @@ Input & Offset -> Prefix | Nothing
   Ahead = Code(Input & Offset = Offset + 1)
   Code = Code(Input & Offset)
   Nothing
-    when Code = (66 | 70 | 82 | 84 | 85 | 98 | 102 | 114 | 116 | 117)
-      & Ahead != (34 | 39 | 66 | 70 | 82 | 98 | 102 | 114)
+    when Ahead != (102 | 114 | 34 | 39 | 66 | 70 | 82 | 98)
+      & Code = (102 | 114 | 116 | 117 | 66 | 70 | 82 | 84 | 85 | 98)
   Nothing
-    when Code = (66 | 70 | 82 | 84 | 85 | 98 | 102 | 114 | 116 | 117)
-      & Ahead = (66 | 70 | 82 | 98 | 102 | 114)
+    when Ahead = (102 | 114 | 66 | 70 | 82 | 98)
+      & Code = (102 | 114 | 116 | 117 | 66 | 70 | 82 | 84 | 85 | 98)
       & Code(Input & Offset = Offset + 2) != (34 | 39)
-  Nothing when Code != (34 | 39 | 66 | 70 | 82 | 84 | 85 | 98 | 102 | 114 | 116 | 117)
+  Nothing when Code != (102 | 114 | 116 | 117 | 34 | 39 | 66 | 70 | 82 | 84 | 85 | 98)
   Prefix = 0 when Code = (34 | 39)
-  Prefix = 1 when Code = (66 | 70 | 82 | 84 | 85 | 98 | 102 | 114 | 116 | 117) & Ahead = (34 | 39)
+  Prefix = 1 when Ahead = (34 | 39) & Code = (102 | 114 | 116 | 117 | 66 | 70 | 82 | 84 | 85 | 98)
   Prefix = 2
-    when Code = (66 | 70 | 82 | 84 | 85 | 98 | 102 | 114 | 116 | 117)
-      & Ahead = (66 | 70 | 82 | 98 | 102 | 114)
+    when Ahead = (102 | 114 | 66 | 70 | 82 | 98)
+      & Code = (102 | 114 | 116 | 117 | 66 | 70 | 82 | 84 | 85 | 98)
       & Code(Input & Offset = Offset + 2) = (34 | 39)
 
 Input & Offset -> Signed
   Signed
-    = (Code(Input & Offset) = (43 | 45)
-         & Code(Input & Offset = Offset - 1) = (69 | 101)
-         & Character(Code(Input & Offset = Offset + 1)) = Digit)
+    = (Character(Code(Input & Offset = Offset + 1)) = Digit
+         & Code(Input & Offset = Offset - 1) = (101 | 69)
+         & Code(Input & Offset) = (43 | 45))
 
 Input & Offset -> StringEnd
   Fence = Code(Input & Offset)
@@ -158,9 +158,9 @@ Input & Offset -> StringEnd
 
 Input & Offset -> SymbolEnd
   Pair = Substring(Input & From = Offset & To = Offset + 1)
-  SymbolEnd = Offset + 1 when Tripled(Triple) = False & Paired(Pair)
+  SymbolEnd = Offset + 1 when Paired(Pair) & Tripled(Triple) = False
   SymbolEnd = Offset + 2 when Tripled(Triple)
-  SymbolEnd = Offset when Tripled(Triple) = False & Paired(Pair) = False
+  SymbolEnd = Offset when Paired(Pair) = False & Tripled(Triple) = False
   Triple = Substring(Input & From = Offset & To = Offset + 2)
 
 Input & Offset -> WordEnd
@@ -234,21 +234,21 @@ Scan -> Scanned
   Ahead = Code(Input(Scan) & Offset = Offset(Scan) + 1)
   Character = Character(Code(Input(Scan) & Offset(Scan)))
   Scanned = Scanned(Scan = Broken(Scan = Terminated(Scan)))
-    when Character = Break & Brackets(Scan) <= 0
-  Scanned = Scanned(Scan = Broken(Scan)) when Character = Break & Brackets(Scan) > 0
+    when Brackets(Scan) <= 0 & Character = Break
+  Scanned = Scanned(Scan = Broken(Scan)) when Brackets(Scan) > 0 & Character = Break
   Scanned = Scanned(Scan = Placed(Scan = Aligned(Column = Offset(Scan) - Margin(Scan) & Scan)))
-    when Character != (Backslash | Break | Finish | Hash | Space)
+    when Brackets(Scan) <= 0
+      & Character != (Backslash | Break | Finish | Hash | Space)
       & Pending(Scan) = False
-      & Brackets(Scan) <= 0
   Scanned = Scanned(Scan = Placed(Scan))
-    when Character != (Backslash | Break | Finish | Space)
-      & (Character = Hash | Pending(Scan) | Brackets(Scan) > 0)
+    when (Brackets(Scan) > 0 | Character = Hash | Pending(Scan))
+      & Character != (Backslash | Break | Finish | Space)
   Scanned = Scanned(Scan(Scan & Line = Line(Scan) + 1 & Offset = Offset(Scan) + 2))
-    when Character = Backslash & Ahead = 10
+    when Ahead = 10 & Character = Backslash
   Scanned = Scanned(Scan(Scan & Line = Line(Scan) + 1 & Offset = Offset(Scan) + 3))
-    when Character = Backslash & Ahead = 13
+    when Ahead = 13 & Character = Backslash
   Scanned = Scanned(Scan(Scan & Offset = Offset(Scan) + 1))
-    when Character = Backslash & Ahead != (10 | 13)
+    when Ahead != (10 | 13) & Character = Backslash
   Scanned = Scanned(Scan(Scan & Offset = Offset(Scan) + 1)) when Character = Space
   Scanned = Tokens(Aligned(Column = 0 & Scan = Terminated(Scan))) when Character = Finish
 

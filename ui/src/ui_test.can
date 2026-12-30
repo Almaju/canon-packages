@@ -2,21 +2,21 @@ Input from ui
 
 Anchor(Href = "/x?a=1&b=2" & Html = "go") = <a href="/x?a=1&amp;b=2">go</a>
 
-Button(Endpoint = "/todos?a=1&b=2" & Msg = "Load:" & Html = "load")
+Button(Endpoint = "/todos?a=1&b=2" & Html = "load" & Msg = "Load:")
   = <button data-fetch="/todos?a=1&amp;b=2" data-fetch-msg="Load:">load</button>
 
-Button(Msg = "inc" & Html = "click") = <button data-msg="inc">click</button>
+Button(Html = "click" & Msg = "inc") = <button data-msg="inc">click</button>
 Div(Html = "hi") = <div>hi</div>
 El(Html = "hi" & Tag = "p") = <p>hi</p>
 ElAttr(Attr = "class=\"x\"" & Html = "hi" & Tag = "p") = <p class="x">hi</p>
 
-Form(Endpoint = "/todos" & Msg = "Saved:" & Html = "f")
+Form(Endpoint = "/todos" & Html = "f" & Msg = "Saved:")
   = <form data-fetch="/todos" data-fetch-msg="Saved:">f</form>
 
-Form(Msg = "Add:" & Html = "f") = <form data-msg-form="Add:">f</form>
+Form(Html = "f" & Msg = "Add:") = <form data-msg-form="Add:">f</form>
 H1(Html = "Title") = <h1>Title</h1>
 Html(Class = "card" & Div(Html = "hi")) = <div class="card">hi</div>
-Html(Class = "cta" & Button(Msg = "go" & Html = "x")) = <button class="cta" data-msg="go">x</button>
+Html(Class = "cta" & Button(Html = "x" & Msg = "go")) = <button class="cta" data-msg="go">x</button>
 Img(Alt = "a<b" & Src = "/p.png") = <img src="/p.png" alt="a&lt;b">
 Input(Msg = "Name:" & Placeholder = "who?") = <input data-msg-input="Name:" placeholder="who?">
 Li(Html = "item") = <li>item</li>
@@ -25,7 +25,7 @@ Load(Endpoint = "/inbox" & Msg = "Inbox:") = <div data-fetch-msg="Inbox:" data-l
 Load(Every = 5000 & Load(Endpoint = "/inbox" & Msg = "Inbox:"))
   = <div data-every="5000" data-fetch-msg="Inbox:" data-load="/inbox"></div>
 
-NavLink(Href = "/done?a=1&b=2" & Msg = "Path:" & Html = "done")
+NavLink(Href = "/done?a=1&b=2" & Html = "done" & Msg = "Path:")
   = <a data-nav="Path:" href="/done?a=1&amp;b=2">done</a>
 
 Span(Html = "hi") = <span>hi</span>

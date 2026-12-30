@@ -26,20 +26,20 @@ Label & Selected & Target -> Choice
   Choice = Picked(Caption = Label) when Selected = Target
 
 Label & Selected & Target -> Plan
-  Plan = Radio(Msg = "Chos:{Target}" & Html = Escaped(Label)) when Selected != Target
+  Plan = Radio(Html = Escaped(Label) & Msg = "Chos:{Target}") when Selected != Target
   Plan = RadioOn(Html = Escaped(Label)) when Selected = Target
 
 Label & Shown & Target -> NavRow
   NavRow = NavCurrent(Html = Escaped(Label)) when Shown = Target
-  NavRow = NavItem(Msg = "Nav:{Target}" & Html = Escaped(Label)) when Shown != Target
+  NavRow = NavItem(Html = Escaped(Label) & Msg = "Nav:{Target}") when Shown != Target
 
 Label & Shown & Target -> Thumb
   Thumb = BottomCurrent(Html = Escaped(Label)) when Shown = Target
-  Thumb = BottomItem(Msg = "Nav:{Target}" & Html = Escaped(Label)) when Shown != Target
+  Thumb = BottomItem(Html = Escaped(Label) & Msg = "Nav:{Target}") when Shown != Target
 
 Label & Target & Worn -> Outfit
-  Outfit = Chip(Msg = "Wear:{Target}" & Html = Escaped(Label)) when Worn != Target
-  Outfit = ChipOn(Msg = "Noop" & Html = Escaped(Label)) when Worn = Target
+  Outfit = Chip(Html = Escaped(Label) & Msg = "Wear:{Target}") when Worn != Target
+  Outfit = ChipOn(Html = Escaped(Label) & Msg = "Noop") when Worn = Target
 
 Level -> Volume
   Volume = Slider(Msg = "Levl:" & Portion = 40) when Int(Text = Level) = MalformedInt
@@ -137,9 +137,9 @@ Model -> Pane
           )
         }<p>A <code>Row</code> lines up, a <code>Spacer</code> pushes the rest to the end:</p>{
           Row(
-            Html = "{Secondary(Msg = "Noop" & Html = "Back")}{Spacer()}{
-              Ghost(Msg = "Noop" & Html = "Skip")
-            }{Primary(Msg = "Noop" & Html = "Next")}"
+            Html = "{Secondary(Html = "Back" & Msg = "Noop")}{Spacer()}{
+              Ghost(Html = "Skip" & Msg = "Noop")
+            }{Primary(Html = "Next" & Msg = "Noop")}"
           )
         }<p>A <code>Stack</code> piles:</p>{
           Stack(
@@ -164,8 +164,8 @@ Model -> Pane
       Row(
         Html = "{
           ButtonGroup(
-            Html = "{Secondary(Msg = "Noop" & Html = "Day")}{Secondary(Msg = "Noop" & Html = "Week")}{
-              Secondary(Msg = "Noop" & Html = "Month")
+            Html = "{Secondary(Html = "Day" & Msg = "Noop")}{Secondary(Html = "Week" & Msg = "Noop")}{
+              Secondary(Html = "Month" & Msg = "Noop")
             }"
           )
         }{
@@ -178,9 +178,9 @@ Model -> Pane
       )
     }{
       Row(
-        Html = "{Primary(Msg = "Noop" & Html = "Primary")}{Secondary(Msg = "Noop" & Html = "Secondary")}{
-          Ghost(Msg = "Noop" & Html = "Ghost")
-        }{Danger(Msg = "Noop" & Html = "Danger")}"
+        Html = "{Primary(Html = "Primary" & Msg = "Noop")}{Secondary(Html = "Secondary" & Msg = "Noop")}{
+          Ghost(Html = "Ghost" & Msg = "Noop")
+        }{Danger(Html = "Danger" & Msg = "Noop")}"
       )
     }{
       Row(
@@ -205,7 +205,7 @@ Model -> Pane
         Html = "{
           Tooltip(
             Caption = "A Tooltip, shown on hover"
-            & Secondary(Msg = "Noop" & Html = "Hover me")
+            & Secondary(Html = "Hover me" & Msg = "Noop")
           )
         }{Mute(Sound(Model))}"
       )
@@ -244,7 +244,7 @@ Model -> Pane
             Property(Caption = "Model" & Summary = "Smart")
           }{Meter(Caption = "Used" & Portion = 62)}{Progress(Portion = 40)}{
             Footer(
-              Html = "{Ghost(Msg = "Noop" & Html = "Cancel")}{Primary(Msg = "Noop" & Html = "Save")}"
+              Html = "{Ghost(Html = "Cancel" & Msg = "Noop")}{Primary(Html = "Save" & Msg = "Noop")}"
             )
           }"
       )
@@ -390,9 +390,9 @@ Model -> Pane
       )
     }{
       Pages(
-        Html = "{PageLink(Msg = "Noop" & Html = "&#8249;")}{PageCurrent(Html = "1")}{
-          PageLink(Msg = "Noop" & Html = "2")
-        }{PageLink(Msg = "Noop" & Html = "3")}{PageLink(Msg = "Noop" & Html = "&#8250;")}"
+        Html = "{PageLink(Html = "&#8249;" & Msg = "Noop")}{PageCurrent(Html = "1")}{
+          PageLink(Html = "2" & Msg = "Noop")
+        }{PageLink(Html = "3" & Msg = "Noop")}{PageLink(Html = "&#8250;" & Msg = "Noop")}"
       )
     }{
       Row(
@@ -403,27 +403,27 @@ Model -> Pane
                 DayName(Html = "Th")
               }{DayName(Html = "Fr")}{DayName(Html = "Sa")}{DayName(Html = "Su")}{
                 DayOff(Html = "30")
-              }{DayLink(Msg = "Noop" & Html = "1")}{DayLink(Msg = "Noop" & Html = "2")}{
-                DayLink(Msg = "Noop" & Html = "3")
-              }{DayLink(Msg = "Noop" & Html = "4")}{DayLink(Msg = "Noop" & Html = "5")}{
-                DayLink(Msg = "Noop" & Html = "6")
-              }{DayLink(Msg = "Noop" & Html = "7")}{DayLink(Msg = "Noop" & Html = "8")}{
-                DayLink(Msg = "Noop" & Html = "9")
-              }{DayLink(Msg = "Noop" & Html = "10")}{DayLink(Msg = "Noop" & Html = "11")}{
-                DayLink(Msg = "Noop" & Html = "12")
-              }{DayLink(Msg = "Noop" & Html = "13")}{DayLink(Msg = "Noop" & Html = "14")}{
-                DayLink(Msg = "Noop" & Html = "15")
-              }{DayLink(Msg = "Noop" & Html = "16")}{DayLink(Msg = "Noop" & Html = "17")}{
-                DayLink(Msg = "Noop" & Html = "18")
-              }{DayLink(Msg = "Noop" & Html = "19")}{DayLink(Msg = "Noop" & Html = "20")}{
+              }{DayLink(Html = "1" & Msg = "Noop")}{DayLink(Html = "2" & Msg = "Noop")}{
+                DayLink(Html = "3" & Msg = "Noop")
+              }{DayLink(Html = "4" & Msg = "Noop")}{DayLink(Html = "5" & Msg = "Noop")}{
+                DayLink(Html = "6" & Msg = "Noop")
+              }{DayLink(Html = "7" & Msg = "Noop")}{DayLink(Html = "8" & Msg = "Noop")}{
+                DayLink(Html = "9" & Msg = "Noop")
+              }{DayLink(Html = "10" & Msg = "Noop")}{DayLink(Html = "11" & Msg = "Noop")}{
+                DayLink(Html = "12" & Msg = "Noop")
+              }{DayLink(Html = "13" & Msg = "Noop")}{DayLink(Html = "14" & Msg = "Noop")}{
+                DayLink(Html = "15" & Msg = "Noop")
+              }{DayLink(Html = "16" & Msg = "Noop")}{DayLink(Html = "17" & Msg = "Noop")}{
+                DayLink(Html = "18" & Msg = "Noop")
+              }{DayLink(Html = "19" & Msg = "Noop")}{DayLink(Html = "20" & Msg = "Noop")}{
                 DayPicked(Html = "21")
-              }{DayLink(Msg = "Noop" & Html = "22")}{DayLink(Msg = "Noop" & Html = "23")}{
-                DayLink(Msg = "Noop" & Html = "24")
-              }{DayLink(Msg = "Noop" & Html = "25")}{DayLink(Msg = "Noop" & Html = "26")}{
-                DayLink(Msg = "Noop" & Html = "27")
-              }{DayLink(Msg = "Noop" & Html = "28")}{DayLink(Msg = "Noop" & Html = "29")}{
-                DayLink(Msg = "Noop" & Html = "30")
-              }{DayLink(Msg = "Noop" & Html = "31")}{DayOff(Html = "1")}{DayOff(Html = "2")}{
+              }{DayLink(Html = "22" & Msg = "Noop")}{DayLink(Html = "23" & Msg = "Noop")}{
+                DayLink(Html = "24" & Msg = "Noop")
+              }{DayLink(Html = "25" & Msg = "Noop")}{DayLink(Html = "26" & Msg = "Noop")}{
+                DayLink(Html = "27" & Msg = "Noop")
+              }{DayLink(Html = "28" & Msg = "Noop")}{DayLink(Html = "29" & Msg = "Noop")}{
+                DayLink(Html = "30" & Msg = "Noop")
+              }{DayLink(Html = "31" & Msg = "Noop")}{DayOff(Html = "1")}{DayOff(Html = "2")}{
                 DayOff(Html = "3")
               }"
           )
@@ -466,9 +466,9 @@ Model -> Pane
     }{
       Sequence(
         Html = "{Actor(Html = "Browser")}{Actor(Html = "Server")}{Actor(Html = "Model")}{
-          Signal(Receiver = 2 & Sender = 1 & Html = "POST /chat")
-        }{Signal(Receiver = 3 & Sender = 2 & Html = "prompt")}{
-          Signal(Receiver = 1 & Sender = 3 & Html = "stream")
+          Signal(Html = "POST /chat" & Receiver = 2 & Sender = 1)
+        }{Signal(Html = "prompt" & Receiver = 3 & Sender = 2)}{
+          Signal(Html = "stream" & Receiver = 1 & Sender = 3)
         }"
         & Tracks = 3
       )
@@ -512,10 +512,10 @@ Model -> Pane
           Labelled(
             Caption = "Plan"
             & Picker(
-                Msg = "Chos:"
-                & Html = "{Choice(Selected(Model) & Label = "Free" & Target = "Free")}{
-                    Choice(Selected(Model) & Label = "Pro" & Target = "Pro")
-                  }{Choice(Selected(Model) & Label = "Team" & Target = "Team")}"
+                Html = "{Choice(Selected(Model) & Label = "Free" & Target = "Free")}{
+                  Choice(Selected(Model) & Label = "Pro" & Target = "Pro")
+                }{Choice(Selected(Model) & Label = "Team" & Target = "Team")}"
+                & Msg = "Chos:"
               )
             & Summary = "A Picker: the radios below follow it"
           )
@@ -538,8 +538,8 @@ Model -> Pane
             Caption = "Language"
             & Suggest(
                 Caption = "Pick or type"
-                & Msg = "Type:"
                 & Html = "{Pick(Caption = "Canon")}{Pick(Caption = "Rust")}{Pick(Caption = "Python")}"
+                & Msg = "Type:"
                 & Typed = ""
               )
             & Summary = "A Suggest offers values as you type"
@@ -572,13 +572,13 @@ Model -> Pane
       )
     }{
       Row(
-        Html = "{CheckboxOn(Msg = "Noop" & Html = "A CheckboxOn")}{
-          Checkbox(Msg = "Noop" & Html = "A Checkbox")
+        Html = "{CheckboxOn(Html = "A CheckboxOn" & Msg = "Noop")}{
+          Checkbox(Html = "A Checkbox" & Msg = "Noop")
         }"
       )
     }{Labelled(Caption = "Volume" & Volume(Level(Model)) & Summary = "A Slider sends its percent")}{
       Rule()
-    }{Row(Html = "{Primary(Msg = "Noop" & Html = "Save")}{Ghost(Msg = "Noop" & Html = "Cancel")}")}{
+    }{Row(Html = "{Primary(Html = "Save" & Msg = "Noop")}{Ghost(Html = "Cancel" & Msg = "Noop")}")}{
       Examples("forms")
     }"
   )
@@ -617,7 +617,7 @@ Model -> Pane
       )
     }{
       Breadcrumbs(
-        Html = "{Crumb(Msg = "Noop" & Html = "Projects")}{Crumb(Msg = "Noop" & Html = "Canon")}{
+        Html = "{Crumb(Html = "Projects" & Msg = "Noop")}{Crumb(Html = "Canon" & Msg = "Noop")}{
           CurrentCrumb(Html = "Packages")
         }"
       )
@@ -625,14 +625,14 @@ Model -> Pane
       Row(
         Html = "{
           Chips(
-            Html = "{ChipOn(Msg = "Noop" & Html = "All")}{Chip(Msg = "Noop" & Html = "Open")}{
-              Chip(Msg = "Noop" & Html = "Closed")
+            Html = "{ChipOn(Html = "All" & Msg = "Noop")}{Chip(Html = "Open" & Msg = "Noop")}{
+              Chip(Html = "Closed" & Msg = "Noop")
             }"
           )
         }{
           More(
             Caption = "More"
-            & Html = "{Ghost(Msg = "Noop" & Html = "Rename")}{Ghost(Msg = "Noop" & Html = "Archive")}"
+            & Html = "{Ghost(Html = "Rename" & Msg = "Noop")}{Ghost(Html = "Archive" & Msg = "Noop")}"
           )
         }"
       )
@@ -648,11 +648,11 @@ Model -> Pane
   Pane = Canvas(
     Html = "<h2>Over the page</h2>{Thumbnail(Address = "dawn.svg" & Caption = "Dawn" & Msg = "Over:zoom")}{
       Row(
-        Html = "{Secondary(Msg = "Over:dialog" & Html = "Open a dialog")}{
-          Secondary(Msg = "Over:toast" & Html = "Show a toast")
-        }{Secondary(Msg = "Over:sheet" & Html = "Open a sheet")}{
-          Secondary(Msg = "Over:drawer" & Html = "Open a bottom sheet")
-        }{Secondary(Msg = "Over:commands" & Html = "Commands {Shortcut(Html = "K")}")}"
+        Html = "{Secondary(Html = "Open a dialog" & Msg = "Over:dialog")}{
+          Secondary(Html = "Show a toast" & Msg = "Over:toast")
+        }{Secondary(Html = "Open a sheet" & Msg = "Over:sheet")}{
+          Secondary(Html = "Open a bottom sheet" & Msg = "Over:drawer")
+        }{Secondary(Html = "Commands {Shortcut(Html = "K")}" & Msg = "Over:commands")}"
       )
     }{
       Row(
@@ -660,7 +660,7 @@ Model -> Pane
           Popover(
             Caption = "A Popover"
             & Html = "<p>Content under its button, open until pressed again.</p>{
-                Primary(Msg = "Noop" & Html = "Apply")
+                Primary(Html = "Apply" & Msg = "Noop")
               }"
           )
         }{
@@ -677,12 +677,12 @@ Model -> Pane
     Html = "<h2>States</h2>{
       Callout(
         Caption = "Heads up"
-        & Hue = "blue"
         & Html = "A <code>Callout</code> carries a title and a tone."
+        & Hue = "blue"
       )
-    }{Callout(Caption = "Saved" & Hue = "green" & Html = "Every change is on the server.")}{
-      Callout(Caption = "Check this" & Hue = "orange" & Html = "The key expires in three days.")
-    }{Callout(Caption = "Failed" & Hue = "red" & Html = "The build stopped at step two.")}{
+    }{Callout(Caption = "Saved" & Html = "Every change is on the server." & Hue = "green")}{
+      Callout(Caption = "Check this" & Html = "The key expires in three days." & Hue = "orange")
+    }{Callout(Caption = "Failed" & Html = "The build stopped at step two." & Hue = "red")}{
       Row(
         Html = "{Presence(Avatar(Html = "AL") & Hue = "green")}{
           Presence(Avatar(Html = "GH") & Hue = "orange")
@@ -696,10 +696,10 @@ Model -> Pane
           Badge(Html = "3")
         }</span>{Spinner()}"
       )
-    }{Banner(Hue = "" & Html = "A Banner says something to everyone.")}{
-      Banner(Hue = "green" & Html = "A green Banner says it went well.")
-    }{Banner(Hue = "red" & Html = "A red one says it went wrong.")}{
-      Banner(Hue = "yellow" & Html = "A yellow one warns.")
+    }{Banner(Html = "A Banner says something to everyone." & Hue = "")}{
+      Banner(Html = "A green Banner says it went well." & Hue = "green")
+    }{Banner(Html = "A red one says it went wrong." & Hue = "red")}{
+      Banner(Html = "A yellow one warns." & Hue = "yellow")
     }{Skeleton()}{Vacant(Html = "A <code>Vacant</code> says nothing is here yet.")}{
       Steps(
         Html = "{StepDone(Html = "Read the brief")}{StepActive(Html = "Draft the answer")}{
@@ -728,7 +728,7 @@ Model -> Pane
       Wardrobe(Worn(Model))
     }{
       Row(
-        Html = "{Primary(Msg = "Noop" & Html = "Primary")}{Secondary(Msg = "Noop" & Html = "Secondary")}{
+        Html = "{Primary(Html = "Primary" & Msg = "Noop")}{Secondary(Html = "Secondary" & Msg = "Noop")}{
           Badge(Html = "3")
         }{Pill(Caption = "running" & Hue = "blue")}{Pill(Caption = "done" & Hue = "green")}{
           Pill(Caption = "failed" & Hue = "red")
@@ -766,8 +766,8 @@ Model -> Pane
           Tile(
             Address = "#buttons"
             & Caption = "Buttons"
-            & Html = "<div class=\"demo-sample\">{Primary(Msg = "Noop" & Html = "Primary")}{
-                Secondary(Msg = "Noop" & Html = "Secondary")
+            & Html = "<div class=\"demo-sample\">{Primary(Html = "Primary" & Msg = "Noop")}{
+                Secondary(Html = "Secondary" & Msg = "Noop")
               }</div><p>Primary, Secondary, Ghost, Danger, ButtonGroup, IconButton, Toggle, Icon</p>"
           )
         }{
@@ -817,10 +817,10 @@ Model -> Pane
             Caption = "Navigation"
             & Html = "<div class=\"demo-sample\">{
                 Breadcrumbs(
-                  Html = "{Crumb(Msg = "Noop" & Html = "Projects")}{CurrentCrumb(Html = "Canon")}"
+                  Html = "{Crumb(Html = "Projects" & Msg = "Noop")}{CurrentCrumb(Html = "Canon")}"
                 )
               }</div><p>MenuBar, Stepper, Breadcrumbs, Tabs, Chips, NavItem, BottomBar, Timeline</p>{
-                Footer(Ghost(Msg = "Nav:navigation" & Html = "Open{Icon("arrow-right")}"))
+                Footer(Ghost(Html = "Open{Icon("arrow-right")}" & Msg = "Nav:navigation"))
               }"
           )
         }{
@@ -900,15 +900,14 @@ Overlay -> Floating
     when Overlay != ("commands" | "dialog" | "drawer" | "search" | "sheet" | "toast" | "zoom")
   Floating = BottomSheet(
     Caption = "Share"
-    & Msg = "Over:none"
     & Html = "<p>A <code>BottomSheet</code> rises from the bottom: the phone's way to ask.</p>{
-        Primary(Msg = "Over:none" & Html = "Copy the link")
+        Primary(Html = "Copy the link" & Msg = "Over:none")
       }"
+    & Msg = "Over:none"
   )
     when Overlay = "drawer"
   Floating = Commands(
     Caption = "Go to a family of components"
-    & Msg = "Over:none"
     & Html = "{
         MenuItem(
           Caption = "Buttons"
@@ -984,11 +983,11 @@ Overlay -> Floating
           & Summary = "Metrics, a deploy, who is on call"
         )
       }"
+    & Msg = "Over:none"
   )
     when Overlay = "search"
   Floating = Commands(
     Caption = "Type a command or search"
-    & Msg = "Over:none"
     & Html = "{MenuItem(Caption = "New file" & Msg = "Over:none" & Summary = "Create a file here")}{
         MenuItem(
           Caption = "Open settings"
@@ -996,25 +995,25 @@ Overlay -> Floating
           & Summary = "Colours, sound, account"
         )
       }{MenuItem(Caption = "Sign out" & Msg = "Over:none" & Summary = "See you soon")}"
+    & Msg = "Over:none"
   )
     when Overlay = "commands"
   Floating = Dialog(
     Caption = "Delete this project?"
-    & Msg = "Over:none"
     & Html = "<p>A <code>Dialog</code> asks over the page. This cannot be undone.</p>{
         Row(
-          Html = "{Danger(Msg = "Over:none" & Html = "Delete")}{
-            Ghost(Msg = "Over:none" & Html = "Cancel")
+          Html = "{Danger(Html = "Delete" & Msg = "Over:none")}{
+            Ghost(Html = "Cancel" & Msg = "Over:none")
           }"
         )
       }"
+    & Msg = "Over:none"
   )
     when Overlay = "dialog"
   Floating = Lightbox(Address = "dawn.svg" & Caption = "Dawn" & Msg = "Over:none")
     when Overlay = "zoom"
   Floating = Sheet(
     Caption = "Edit profile"
-    & Msg = "Over:none"
     & Html = "<p>A <code>Sheet</code> slides in from the side and keeps the page behind it.</p>{
         Labelled(
           Caption = "Name"
@@ -1023,9 +1022,10 @@ Overlay -> Floating
         )
       }{
         Row(
-          Html = "{Primary(Msg = "Over:none" & Html = "Save")}{Ghost(Msg = "Over:none" & Html = "Cancel")}"
+          Html = "{Primary(Html = "Save" & Msg = "Over:none")}{Ghost(Html = "Cancel" & Msg = "Over:none")}"
         )
       }"
+    & Msg = "Over:none"
   )
     when Overlay = "sheet"
   Floating = Toast(Html = "Saved: this is a Toast") when Overlay = "toast"
@@ -1053,21 +1053,21 @@ Shown = Text
 Sound = Text
 
 Sound -> Mute
-  Mute = Switch(Msg = "Soun:on" & Html = "Sound") when Sound != "on"
-  Mute = SwitchOn(Msg = "Soun:off" & Html = "Sound") when Sound = "on"
+  Mute = Switch(Html = "Sound" & Msg = "Soun:on") when Sound != "on"
+  Mute = SwitchOn(Html = "Sound" & Msg = "Soun:off") when Sound = "on"
 
 Strip = Html
 Tabbed = Text
 
 Tabbed -> Strip
-  Strip = "{Tabs(Html = "{CurrentTab(Html = "Overview")}{Tab(Msg = "Tabs:files" & Html = "Files")}")}{
+  Strip = "{Tabs(Html = "{CurrentTab(Html = "Overview")}{Tab(Html = "Files" & Msg = "Tabs:files")}")}{
     Section(
       Caption = "Overview"
       & <p><code>Tabs</code> over a <code>Section</code>: press Files.</p>
     )
   }"
     when Tabbed != "files"
-  Strip = "{Tabs(Html = "{Tab(Msg = "Tabs:overview" & Html = "Overview")}{CurrentTab(Html = "Files")}")}{
+  Strip = "{Tabs(Html = "{Tab(Html = "Overview" & Msg = "Tabs:overview")}{CurrentTab(Html = "Files")}")}{
     Section(Caption = "Files" & Vacant(Html = "No files yet."))
   }"
     when Tabbed = "files"

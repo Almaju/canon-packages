@@ -33,12 +33,12 @@ Cards & Side -> Page
     & Content = "{
         <div class="find">{
           Chips(
-            Html = "{ChipOn(Msg = "" & Html = "All <span id=\"count\"></span>")}{
-              Chip(Msg = "language" & Html = "Language")
-            }{Chip(Msg = "frontend" & Html = "Frontend")}{Chip(Msg = "backend" & Html = "Backend")}{
-              Chip(Msg = "data" & Html = "Data")
-            }{Chip(Msg = "services" & Html = "AI and services")}{
-              Chip(Msg = "source" & Html = "Source code")
+            Html = "{ChipOn(Html = "All <span id=\"count\"></span>" & Msg = "")}{
+              Chip(Html = "Language" & Msg = "language")
+            }{Chip(Html = "Frontend" & Msg = "frontend")}{Chip(Html = "Backend" & Msg = "backend")}{
+              Chip(Html = "Data" & Msg = "data")
+            }{Chip(Html = "AI and services" & Msg = "services")}{
+              Chip(Html = "Source code" & Msg = "source")
             }"
           )
         }</div>
@@ -331,9 +331,9 @@ Package -> Rendered
   Html = Html(Output(Package))
   Rendered = "" when Output(Package) = ""
   Rendered = <div class="out render">{Html}</div>
-    when Output(Package) != "" & Name(Package) = ("markdown" | "ui")
+    when Name(Package) = ("markdown" | "ui") & Output(Package) != ""
   Rendered = <pre class="out">{Terminal(Output(Package))}</pre>
-    when Output(Package) != "" & Name(Package) != ("markdown" | "ui")
+    when Name(Package) != ("markdown" | "ui") & Output(Package) != ""
 
 Package -> Source
   Source = Hub(

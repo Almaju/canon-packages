@@ -11,11 +11,11 @@ JsonResponse & Location & NotFound & Redirect & Segments from router
 
 Request -> Response
   Response = JsonResponse({"notes":[]})
-    when Path(Request) = Path & First(Segments(Path)) = Text & Text = "notes"
+    when First(Segments(Path)) = Text & Path(Request) = Path & Text = "notes"
+  Response = NotFound() when First(Segments(Path)) = Text & Path(Request) = Path & Text != "notes"
   Response = NotFound() when Path(Request) = Nothing
-  Response = NotFound() when Path(Request) = Path & First(Segments(Path)) = Text & Text != "notes"
   Response = Redirect(Location = "/notes")
-    when Path(Request) = Path & First(Segments(Path)) = Nothing
+    when First(Segments(Path)) = Nothing & Path(Request) = Path
 ```
 
 Pure Canon over the prelude's handler surface. Reading the request
