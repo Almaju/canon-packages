@@ -7,6 +7,6 @@ Text -> Span ! Clock & Random
     & Name = Text
     & Parent = ""
     & SpanId()
-    & Start(Clock)
+    & Start()
     & TraceId()
   )

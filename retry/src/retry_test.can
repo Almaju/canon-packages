@@ -22,7 +22,7 @@ Nothing -> RetriedReturnsTheFirstSuccess ! MonotonicClock
     when Retried(Schedule(Attempts = 3 & Backoff = Milliseconds(1)) & (Nothing -> Int | Text = 7)) = Text
 
 Nothing -> RetriedWaitsLongerAfterEachFailure ! MonotonicClock
-  ! RetriedWaitsLongerAfterEachFailure = TestResult(Waited(Started = Mark(MonotonicClock)))
+  ! RetriedWaitsLongerAfterEachFailure = TestResult(Waited(Started = Mark()))
 
 RetriedGivesUpWithTheLastError = TestResult
 RetriedReturnsTheFirstSuccess = TestResult
@@ -34,16 +34,16 @@ Started -> Waited ! MonotonicClock
     when Retried(
       Schedule(Attempts = 4 & Backoff = Milliseconds(10))
       & (Nothing -> Int | Text
-          ! Int = 3 when Mark(MonotonicClock) - Started >= 25000000
-          ! Text = "too early" when Mark(MonotonicClock) - Started < 25000000
+          ! Int = 3 when Mark() - Started >= 25000000
+          ! Text = "too early" when Mark() - Started < 25000000
         )
     ) = Retried
   ! Waited = False
     when Retried(
       Schedule(Attempts = 4 & Backoff = Milliseconds(10))
       & (Nothing -> Int | Text
-          ! Int = 3 when Mark(MonotonicClock) - Started >= 25000000
-          ! Text = "too early" when Mark(MonotonicClock) - Started < 25000000
+          ! Int = 3 when Mark() - Started >= 25000000
+          ! Text = "too early" when Mark() - Started < 25000000
         )
     ) = Text
 

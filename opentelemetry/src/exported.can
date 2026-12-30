@@ -3,7 +3,7 @@ Exported = Nothing
 Span -> Exported | Text ! Client & Clock & Environment
   ! Exported = Nothing
     when Fetched(
-      Body = Payload(End(Clock) & Service() & Span)
+      Body = Payload(End() & Service() & Span)
       & Method = "POST"
       & RequestHeaders = "content-type: application/json"
       & Url("{Endpoint()}/v1/traces")

@@ -1,4 +1,4 @@
-Clock -> End
-  ! End = Start(Clock)
-
 End = Int
+
+Nothing -> End ! Clock
+  ! End = Start()
