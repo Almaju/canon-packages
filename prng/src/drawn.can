@@ -1,4 +1,5 @@
 Bound & Seed -> Drawn
-  Drawn = Remainder(Quotient(Seed & 65536) & Bound)
+  Drawn = 0 when Bound = 0
+  Drawn = Remainder(Quotient(Seed & 65536) & Bound) when Bound != 0
 
 Drawn = Int
